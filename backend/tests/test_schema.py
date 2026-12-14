@@ -34,7 +34,7 @@ def covered(area: str, **kw: Any) -> dict[str, Any]:
 def test_valid_plan() -> None:
     p = make_plan(
         cov={
-            **covered("inpatient", limits_status="none"),
+            **covered("inpatient", limits_status="none", limits_evidence=ev("Full cover")),
             **covered(
                 "dental",
                 limits_status="stated",
@@ -73,8 +73,22 @@ def test_json_round_trip() -> None:
 
 
 def test_accepts_irish_table_optional_addon_and_none_slots() -> None:
-    addon = {"area": "dental", "status": "optional_addon", "evidence": ev(), "limits_status": "none"}
-    plan = make_plan(cov={"dental": addon}, doc_type="table_of_cover", country="IE", language="en")
+    addon = {
+        "area": "dental",
+        "status": "optional_addon",
+        "evidence": ev(),
+        "limits_status": "none",
+        "limits_evidence": ev(),
+    }
+    plan = make_plan(
+        cov={"dental": addon},
+        doc_type="table_of_cover",
+        country="IE",
+        language="en",
+        overall_limit_status="none",
+        general_excess_status="none",
+        plan_evidence={"overall_limit": ev(), "general_excess": ev()},
+    )
     assert plan.country == "IE"
 
 
@@ -164,6 +178,14 @@ def test_accepts_irish_table_optional_addon_and_none_slots() -> None:
                 )
             },
         ),
+        ("limits none without evidence", {"cov": covered("dental", limits_status="none")}),
+        ("cost sharing none without evidence", {"cov": covered("dental", cost_sharing_status="none")}),
+        ("limits evidence without none", {"cov": covered("dental", limits_evidence=ev())}),
+        ("cost sharing evidence without none", {"cov": covered("dental", cost_sharing_evidence=ev())}),
+        ("overall limit none without evidence", {"overall_limit_status": "none"}),
+        ("general excess none without evidence", {"general_excess_status": "none"}),
+        ("overall limit evidence without none", {"plan_evidence": {"overall_limit": ev()}}),
+        ("general excess evidence without none", {"plan_evidence": {"general_excess": ev()}}),
         ("evidence for unset plan fact", {"plan_evidence": {"network_model": ev()}}),
         ("covered without evidence", {"cov": {"inpatient": {"area": "inpatient", "status": "covered"}}}),
         ("stated limits but none given", {"cov": covered("inpatient", limits_status="stated")}),
@@ -173,6 +195,7 @@ def test_accepts_irish_table_optional_addon_and_none_slots() -> None:
                 "cov": covered(
                     "dental",
                     limits_status="none",
+                    limits_evidence=ev(),
                     limits=[{"max_count": 3, "basis": "per_year", "evidence": ev()}],
                 )
             },

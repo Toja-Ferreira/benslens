@@ -18,8 +18,10 @@ Silence = `not_stated`. Inventing a value is the worst error; missing one is the
 - `page`: 1-based **physical** PDF page. `quote`: shortest verbatim span that proves the label,
   original language, 1–25 words, whitespace fixed only.
 - Evidence is **required** for: every area status except `not_stated`; every limit, cost share and exclusion;
-  every `stated` or `none` waiting period (`waiting_evidence`); and every plan-level fact that is set
-  (`plan_evidence` keys: `is_group_product`, `network_model`, `territorial_scope`, `general_waiting`).
+  every `stated` or `none` waiting period (`waiting_evidence`); every `none` limits or cost-sharing slot
+  (`limits_evidence`, `cost_sharing_evidence`, e.g. the "Full cover" quote); and every plan-level fact that is set
+  (`plan_evidence` keys: `is_group_product`, `network_model`, `territorial_scope`, `general_waiting`,
+  plus `overall_limit` and `general_excess` when their status is `none`).
 - Evidence is **not** required for `insurer` and `product_name` (they're graded, but they're the document header).
 - `not_stated` never has evidence.
 
@@ -59,8 +61,12 @@ Every covered or optional area has three slots, each `stated`, `none` or `not_st
 | Document says | Slot status | Value |
 |---|---|---|
 | a number ("€2,000 per year", "copago 5 €", "9 meses") | `stated` | filled in |
-| explicitly nothing ("Full cover", "sem copagamento", "no waiting period") | `none` | empty |
+| explicitly nothing ("Full cover", "sem copagamento", "no waiting period") | `none` | empty, with evidence |
 | nothing, or "capitais variam conforme contratado", "see policy conditions" | `not_stated` | empty |
+
+Evidence for `none` goes in `limits_evidence`, `cost_sharing_evidence` or `waiting_evidence`. A `stated`
+limit or cost share carries its own evidence, so `limits_evidence` and `cost_sharing_evidence` stay empty.
+At plan level, `none` uses the `plan_evidence` keys `overall_limit`, `general_excess` and `general_waiting`.
 
 `excluded` and `not_stated` areas: all three slots stay `not_stated` and empty.
 The same three-way status applies to the plan-level `overall_limit_status`, `general_excess_status` and

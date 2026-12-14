@@ -1,4 +1,4 @@
-# benefits-lens
+# benslens
 
 Portfolio demo: multilingual EU health/dental benefit docs →
 structured, evaluated data + gaps vs statutory baseline.

@@ -1,5 +1,5 @@
 [project]
-name = "benefits-lens"
+name = "benslens"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = ["pydantic>=2"]

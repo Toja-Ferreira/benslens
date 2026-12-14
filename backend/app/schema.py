@@ -1,4 +1,4 @@
-"""benefits-lens: canonical schema for one health/dental insurance plan.
+"""benslens: canonical schema for one health/dental insurance plan.
 
 One `Plan` = one plan tier described by one source document.
 Every extracted value carries `evidence` (page + short verbatim quote).
@@ -153,8 +153,10 @@ class AreaCover(BaseModel):
     evidence: list[Evidence] = []
     limits_status: SlotStatus = "not_stated"
     limits: list[Limit] = []
+    limits_evidence: list[Evidence] = []  # only for 'none'; stated limits carry their own
     cost_sharing_status: SlotStatus = "not_stated"
     cost_sharing: list[CostShare] = []
+    cost_sharing_evidence: list[Evidence] = []  # only for 'none'
     waiting_status: SlotStatus = "not_stated"
     waiting_period_days: int | None = Field(default=None, ge=1)
     waiting_evidence: list[Evidence] = []
@@ -175,6 +177,14 @@ class AreaCover(BaseModel):
         _check_slot(f"{a}.limits", self.limits_status, bool(self.limits))
         _check_slot(f"{a}.cost_sharing", self.cost_sharing_status, bool(self.cost_sharing))
         _check_slot(f"{a}.waiting", self.waiting_status, self.waiting_period_days is not None)
+        for slot, status, evidence in (
+            ("limits", self.limits_status, self.limits_evidence),
+            ("cost_sharing", self.cost_sharing_status, self.cost_sharing_evidence),
+        ):
+            if status == "none" and not evidence:
+                raise ValueError(f"{a}: {slot} 'none' needs {slot}_evidence")
+            if status != "none" and evidence:
+                raise ValueError(f"{a}: {slot}_evidence is only for status 'none'")
         if self.waiting_status == "not_stated" and self.waiting_evidence:
             raise ValueError(f"{a}: waiting 'not_stated' must have no waiting_evidence")
         if self.waiting_status in ("stated", "none") and not self.waiting_evidence:
@@ -201,7 +211,14 @@ class Exclusion(BaseModel):
     evidence: list[Evidence] = Field(min_length=1)
 
 
-PlanEvidenceKey = Literal["is_group_product", "network_model", "territorial_scope", "general_waiting"]
+PlanEvidenceKey = Literal[
+    "is_group_product",
+    "network_model",
+    "territorial_scope",
+    "general_waiting",
+    "overall_limit",  # only for status 'none'
+    "general_excess",  # only for status 'none'
+]
 
 
 class Plan(BaseModel):
@@ -262,6 +279,8 @@ class Plan(BaseModel):
             "network_model": self.network_model != "not_stated",
             "territorial_scope": self.territorial_scope != "not_stated",
             "general_waiting": self.general_waiting_status != "not_stated",
+            "overall_limit": self.overall_limit_status == "none",
+            "general_excess": self.general_excess_status == "none",
         }
         for key, required in needs.items():
             has = bool(self.plan_evidence.get(key))  # type: ignore[call-overload]
