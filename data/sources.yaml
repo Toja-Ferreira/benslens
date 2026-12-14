@@ -2,7 +2,6 @@
 # status: candidate = found by search, not yet opened; ok = opened and checked; drop = unusable
 # Target: 8 PT + 8 ES + 10 IE (7 tables of cover, 3 Laya IPIDs). Group/company products preferred.
 # Split constraints (near-duplicates across dev and test would leak tuning into the test score):
-# - es_axa_complet_colectivos and es_axa_vip_colectivos must be in the same split.
 # - ie_laya_companycare_advanced, ie_laya_companycare_plus and ie_laya_companyhealth share one
 #   template: keep them in the same split.
 
@@ -102,13 +101,13 @@
   group: true
   status: candidate
 
-- id: es_axa_vip_colectivos
-  url: https://www.axa.es/documents/776357/32351850/IPID+Vip+y+Vip+Plus.pdf/6e6e9012-3a07-d1cc-6700-9734fc1f7f30
+- id: es_cigna_salud_plena
+  url: https://www.cignasalud.es/sites/default/files/2026-03/PV-IPID_Salud%20Plena_Asistencia%20Sanitaria_IPMI_2026_ES.pdf
   doc_type: ipid
   country: ES
   language: es
-  group: true
-  status: candidate
+  group: false
+  status: candidate  # versioned URL, may change at next revision
 
 - id: es_asisa_completa_pymes
   url: https://www.asisa.es/content/dam/wasisa/documentos-web/autonomos-pymes/asisa-completa-pymes-plus-plus/DIP-ASISA-COMPLETA-PYMES-PLUS-PLUS-2026-AFR01S0247.pdf
