@@ -130,7 +130,7 @@
   group: false
   status: candidate  # may bundle a longer "nota previa": label IPID pages only
 
-# IE: Irish tables of cover and one IPID, from insurer sites only (no scraping of hia.ie).
+# IE: Irish tables of cover and IPIDs, from insurer sites only (no scraping of hia.ie).
 # Irish Life index: https://www.irishlife.ie/health-insurance/help/tables-of-cover
 # Vhi: https://www.vhi.ie/downloads (each plan name opens its current table)
 # Laya: no public table of benefits found (2026-12-14), only IPIDs and membership rules.
@@ -154,6 +154,22 @@
 
 - id: ie_laya_companycare_advanced
   url: https://www.layahealthcare.ie/api/document/dynamic/ipid?id=109&asOnDate=2026-12-14
+  doc_type: ipid
+  country: IE
+  language: en
+  group: true
+  status: candidate  # IPID generated on request for the asOnDate in the URL
+
+- id: ie_laya_companycare_plus
+  url: https://www.layahealthcare.ie/api/document/dynamic/ipid?id=39&asOnDate=2026-12-14
+  doc_type: ipid
+  country: IE
+  language: en
+  group: true
+  status: candidate  # IPID generated on request for the asOnDate in the URL
+
+- id: ie_laya_companyhealth
+  url: https://www.layahealthcare.ie/api/document/dynamic/ipid?id=23&asOnDate=2026-12-14
   doc_type: ipid
   country: IE
   language: en
