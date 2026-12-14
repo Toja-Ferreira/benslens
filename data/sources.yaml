@@ -1,6 +1,10 @@
 # benslens document sources. PDFs are NOT committed: scripts/download.py fetches them.
 # status: candidate = found by search, not yet opened; ok = opened and checked; drop = unusable
 # Target: 8 PT + 8 ES + 10 IE (7 tables of cover, 3 Laya IPIDs). Group/company products preferred.
+# Split constraints (near-duplicates across dev and test would leak tuning into the test score):
+# - es_axa_complet_colectivos and es_axa_vip_colectivos must be in the same split.
+# - ie_laya_companycare_advanced, ie_laya_companycare_plus and ie_laya_companyhealth share one
+#   template: keep them in the same split.
 
 - id: pt_medis_pme
   url: https://www.medis.pt/media/4ivp40ug/ipid-medis-pme-pt.pdf
@@ -10,8 +14,8 @@
   group: true
   status: candidate
 
-- id: pt_ageas_medis_empresas
-  url: https://investimentos.millenniumbcp.pt/pt/Documents/SC0456-PT.pdf
+- id: pt_caravela_medis_pme
+  url: https://caravelaseguros.pt/wp-content/uploads/2025/02/DISPS-PME.pdf
   doc_type: ipid
   country: PT
   language: pt
@@ -43,12 +47,12 @@
   status: candidate
 
 - id: pt_tranquilidade_saude_empresas
-  url: https://generalitranquilidade.pt/-/media/files/saude-empresas/fp026---ficha-produto-dds-adv-saude-empresas.pdf
+  url: https://www.generalitranquilidade.pt/-/media/files/saude-empresas/fp026---ficha-produto-dds---saude-empresas.pdf
   doc_type: ipid
   country: PT
   language: pt
   group: true
-  status: candidate  # filename says "ficha produto": confirm it is the IPID
+  status: candidate
 
 - id: pt_novobanco_saude_negocios
   url: https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/DIPS_Seguro%20Sa%C3%BAde%20Neg%C3%B3cios.pdf.coredownload.inline.pdf
@@ -82,45 +86,45 @@
   group: true
   status: candidate
 
-- id: es_adeslas_empresas
-  url: https://segurcaixaadeslas.es/sites/default/files/documentacion/negocios-y-empresas/es/adeslas-empresas/pid-empresas-25.pdf
+- id: es_axa_premier_colectivos
+  url: https://www.axa.es/documents/776357/32351850/IPID+Premier.pdf/8c1a3228-695a-17e1-f7b6-fd609c71d17d
   doc_type: ipid
   country: ES
   language: es
   group: true
   status: candidate
 
-- id: es_adeslas_pymes_total
-  url: https://segurcaixaadeslas.es/sites/default/files/documentacion/negocios-y-empresas/es/adeslas-pymes-total/pid-pymes-total-25.pdf
+- id: es_axa_complet_colectivos
+  url: https://www.axa.es/documents/776357/32351850/IPID+Complet+Colectivos.pdf/a64e00e7-9c8a-7bb4-71c8-d1ecd3b3249c
   doc_type: ipid
   country: ES
   language: es
   group: true
   status: candidate
 
-- id: es_adeslas_empresas_dental
-  url: https://www.segurcaixaadeslas.es/sites/default/files/ipid/IPID-AdeslasEMPRESASDENTAL.pdf
+- id: es_axa_vip_colectivos
+  url: https://www.axa.es/documents/776357/32351850/IPID+Vip+y+Vip+Plus.pdf/6e6e9012-3a07-d1cc-6700-9734fc1f7f30
   doc_type: ipid
   country: ES
   language: es
   group: true
   status: candidate
 
-- id: es_bbva_sanitas_salud_empresas
-  url: https://www.bbva.es/content/dam/public-web/bbvaes/documents/productos/seguros/ipid/salud-empresas.pdf
+- id: es_asisa_completa_pymes
+  url: https://www.asisa.es/content/dam/wasisa/documentos-web/autonomos-pymes/asisa-completa-pymes-plus-plus/DIP-ASISA-COMPLETA-PYMES-PLUS-PLUS-2026-AFR01S0247.pdf
   doc_type: ipid
   country: ES
   language: es
   group: true
-  status: candidate
+  status: candidate  # versioned URL, may change at next revision
 
-- id: es_adeslas_plena_vital
-  url: https://www.segurcaixaadeslas.es/sites/default/files/2025-12/ipid-plena-vital-26.pdf
+- id: es_asisa_proxima_pymes
+  url: https://www.asisa.es/content/dam/wasisa/documentos-web/autonomos-pymes/salud-proxima-pymes/2026/DIP_ASISA_Proxima_Pymes_2026_AIG12302.pdf
   doc_type: ipid
   country: ES
   language: es
-  group: false
-  status: candidate
+  group: true
+  status: candidate  # versioned URL, may change at next revision
 
 - id: es_sanitas_mas_salud_familias_plus
   url: https://www.sanitas.es/media/documento/archivo/notapreviainformativamassaludfamiliasplus/np_sanitas_mas_salud_familias_plus.pdf

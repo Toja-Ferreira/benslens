@@ -8,10 +8,12 @@
     "status": "ok"
   },
   {
-    "id": "pt_ageas_medis_empresas",
-    "url": "https://investimentos.millenniumbcp.pt/pt/Documents/SC0456-PT.pdf",
-    "status": "failed",
-    "error": "HTTP Error 404: NOT FOUND"
+    "id": "pt_caravela_medis_pme",
+    "url": "https://caravelaseguros.pt/wp-content/uploads/2025/02/DISPS-PME.pdf",
+    "sha256": "1be40d3eb43fb3117a299175c7423c5530000a33f07234ebe15c32fb9c223705",
+    "pages": 2,
+    "downloaded": "2026-12-14",
+    "status": "ok"
   },
   {
     "id": "pt_ageas_medis_light_dental_empresas",
@@ -39,9 +41,11 @@
   },
   {
     "id": "pt_tranquilidade_saude_empresas",
-    "url": "https://generalitranquilidade.pt/-/media/files/saude-empresas/fp026---ficha-produto-dds-adv-saude-empresas.pdf",
-    "status": "failed",
-    "error": "not a PDF (starts with b'\\r\\n\\r\\n\\r\\n<!DOCTYPE')"
+    "url": "https://www.generalitranquilidade.pt/-/media/files/saude-empresas/fp026---ficha-produto-dds---saude-empresas.pdf",
+    "sha256": "99c8a8386302c9176aa42f1a4d9f8193ca49a23408a438b3c34adb8df45edf8a",
+    "pages": 2,
+    "downloaded": "2026-12-14",
+    "status": "ok"
   },
   {
     "id": "pt_novobanco_saude_negocios",
@@ -72,34 +76,44 @@
     "error": "not a PDF (starts with b'<html><head></h')"
   },
   {
-    "id": "es_adeslas_empresas",
-    "url": "https://segurcaixaadeslas.es/sites/default/files/documentacion/negocios-y-empresas/es/adeslas-empresas/pid-empresas-25.pdf",
-    "status": "failed",
-    "error": "HTTP Error 403: Forbidden"
+    "id": "es_axa_premier_colectivos",
+    "url": "https://www.axa.es/documents/776357/32351850/IPID+Premier.pdf/8c1a3228-695a-17e1-f7b6-fd609c71d17d",
+    "sha256": "d8406252f1a09f0ba67d65b59e257426208921d7ca3b338b157758c381e5e978",
+    "pages": 2,
+    "downloaded": "2026-12-14",
+    "status": "ok"
   },
   {
-    "id": "es_adeslas_pymes_total",
-    "url": "https://segurcaixaadeslas.es/sites/default/files/documentacion/negocios-y-empresas/es/adeslas-pymes-total/pid-pymes-total-25.pdf",
-    "status": "failed",
-    "error": "HTTP Error 403: Forbidden"
+    "id": "es_axa_complet_colectivos",
+    "url": "https://www.axa.es/documents/776357/32351850/IPID+Complet+Colectivos.pdf/a64e00e7-9c8a-7bb4-71c8-d1ecd3b3249c",
+    "sha256": "7901d9c095285fe6a769bd3aa074e90eed7dc05c587bdfd484bc1baa9d001397",
+    "pages": 2,
+    "downloaded": "2026-12-14",
+    "status": "ok"
   },
   {
-    "id": "es_adeslas_empresas_dental",
-    "url": "https://www.segurcaixaadeslas.es/sites/default/files/ipid/IPID-AdeslasEMPRESASDENTAL.pdf",
-    "status": "failed",
-    "error": "HTTP Error 403: Forbidden"
+    "id": "es_axa_vip_colectivos",
+    "url": "https://www.axa.es/documents/776357/32351850/IPID+Vip+y+Vip+Plus.pdf/6e6e9012-3a07-d1cc-6700-9734fc1f7f30",
+    "sha256": "8a3c72c63ac26fd31604d46af935687d5c9ff5a374827e8b95635418ee00ad50",
+    "pages": 2,
+    "downloaded": "2026-12-14",
+    "status": "ok"
   },
   {
-    "id": "es_bbva_sanitas_salud_empresas",
-    "url": "https://www.bbva.es/content/dam/public-web/bbvaes/documents/productos/seguros/ipid/salud-empresas.pdf",
-    "status": "failed",
-    "error": "HTTP Error 403: Forbidden"
+    "id": "es_asisa_completa_pymes",
+    "url": "https://www.asisa.es/content/dam/wasisa/documentos-web/autonomos-pymes/asisa-completa-pymes-plus-plus/DIP-ASISA-COMPLETA-PYMES-PLUS-PLUS-2026-AFR01S0247.pdf",
+    "sha256": "9764d0da6dc9373669db841fe916c134a8866af9acf76f92dbadd0c65bf6e444",
+    "pages": 2,
+    "downloaded": "2026-12-14",
+    "status": "ok"
   },
   {
-    "id": "es_adeslas_plena_vital",
-    "url": "https://www.segurcaixaadeslas.es/sites/default/files/2025-12/ipid-plena-vital-26.pdf",
-    "status": "failed",
-    "error": "HTTP Error 403: Forbidden"
+    "id": "es_asisa_proxima_pymes",
+    "url": "https://www.asisa.es/content/dam/wasisa/documentos-web/autonomos-pymes/salud-proxima-pymes/2026/DIP_ASISA_Proxima_Pymes_2026_AIG12302.pdf",
+    "sha256": "db8735f54b3f0b3c7ef87f9c7f83aa0885d60ecb143845071163001a9c241a27",
+    "pages": 2,
+    "downloaded": "2026-12-14",
+    "status": "ok"
   },
   {
     "id": "es_sanitas_mas_salud_familias_plus",
