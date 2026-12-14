@@ -1,0 +1,13 @@
+# Held-out test split. Fixed before any extraction prompt existed: do not edit or redraw.
+# Never look at extraction outputs on these documents while iterating prompts (LABELLING.md §9).
+# Drawn from data/sources.yaml as of commit f24dfa1, seed 20261214, one draw.
+# Rules: 2 PT, 2 ES, 2 IE; the IE pair is 1 Laya IPID + 1 table of cover; at least 2 group plans.
+# (AXA near-twins in the same split: not applicable, es_axa_vip_colectivos was removed.)
+# Method: list every id set satisfying the rules (PT pairs x ES pairs x Laya IPIDs x tables, ids
+# sorted, itertools order, 16464 sets), then random.Random(20261214).choice(sets).
+es_asisa_completa_pymes
+es_cigna_salud_plena
+ie_laya_companycare_plus
+ie_vhi_enhancedcare_350
+pt_ageas_medis_light_dental_empresas
+pt_novobanco_saude_negocios
