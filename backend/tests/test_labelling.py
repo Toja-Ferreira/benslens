@@ -1,0 +1,236 @@
+import io
+import json
+import urllib.error
+from email.message import Message
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+import compare as compare_module
+import merge_gold
+from app.schema import CoverageArea, Plan
+from compare import (
+    PENDING,
+    agreement_md,
+    audit_md,
+    compare,
+    disagreements_md,
+    draft,
+    flatten,
+    notes_md,
+    read_decisions,
+    read_marks,
+)
+from label_gemini import label
+from labelling import AGENT_FILE, agent_file, finalize, llm_schema, to_plan
+
+SOURCE = {"id": "t", "url": "https://e.org/a.pdf", "doc_type": "ipid", "country": "PT", "language": "pt"}
+EV = [{"page": 1, "quote": "q"}]
+
+
+def reply(cov: dict[str, Any] | None = None, **kw: Any) -> str:
+    areas: dict[str, dict[str, Any]] = {
+        a.value: {"area": a.value, "status": "not_stated"} for a in CoverageArea
+    }
+    for name, extra in (cov or {}).items():
+        areas[name] = {"area": name, "status": "covered", "evidence": EV, **extra}
+    return json.dumps({"insurer": "X", "product_name": "Y", "coverage": list(areas.values()), **kw})
+
+
+def plan(cov: dict[str, Any] | None = None, **kw: Any) -> dict[str, Any]:
+    return to_plan(reply(cov, **kw), SOURCE).model_dump(mode="json")
+
+
+def limit(amount: float, page: int = 1) -> dict[str, Any]:
+    return {"money": {"amount": amount}, "basis": "per_year", "evidence": [{"page": page, "quote": "q"}]}
+
+
+def dental(*limits: dict[str, Any]) -> dict[str, Any]:
+    return {"dental": {"limits_status": "stated", "limits": list(limits)}}
+
+
+def test_provenance_comes_from_sources_not_the_model() -> None:
+    result = to_plan("```json\n" + reply(plan_id="zzz", country="ES") + "\n```", SOURCE)
+    assert (result.plan_id, result.country) == ("t", "PT")
+
+
+def test_several_tiers_need_a_plan_name() -> None:
+    with pytest.raises(ValueError, match="plan_name must name"):
+        plan(tier_count=3)
+
+
+def test_schema_hides_provenance_and_string_amounts() -> None:
+    schema = llm_schema()
+    assert "plan_id" not in schema["properties"] and "coverage" in schema["required"]
+    assert schema["$defs"]["Money"]["properties"]["amount"] == {
+        "anyOf": [{"minimum": 0.0, "type": "number"}],
+        "title": "Amount",
+    }
+
+
+def test_agent_file_is_in_sync_with_guidelines() -> None:
+    assert AGENT_FILE.read_text(encoding="utf-8") == agent_file(), "run: python scripts/labelling.py agent"
+
+
+def test_identical_labels_agree_and_structural_slots_are_not_counted() -> None:
+    result = compare(plan(), plan())
+    assert not result.disagreed
+    assert "coverage.dental.status" in result.agreed and "coverage.dental.limits_status" not in result.agreed
+
+
+def test_covered_against_not_stated_is_one_decision_for_the_whole_area() -> None:
+    a, b = plan(), plan(dental(limit(50)))
+    result = compare(a, b)
+    assert list(result.disagreed) == ["coverage.dental.status"]
+    area = next(c for c in draft(a, result)["coverage"] if c["area"] == "dental")
+    assert area == {"area": "dental", "status": PENDING}
+    merged = merge_gold.merge(a, b, {"coverage.dental.status": "b"}).model_dump(mode="json")
+    assert flatten(merged) == flatten(b)
+
+
+def test_hand_written_plan_values() -> None:
+    a, b = plan(), plan(overall_limit_status="none", plan_evidence={"overall_limit": EV})
+    assert list(compare(a, b).disagreed) == ["overall_limit_status"]
+    custom = {"overall_limit_status": '{"value": "none", "page": 2, "quote": "unlimited"}'}
+    assert merge_gold.merge(a, b, custom).plan_evidence["overall_limit"][0].page == 2
+
+
+def test_limits_are_compared_as_sets_without_quotes() -> None:
+    a = plan(dental(limit(50), limit(100)))
+    b = plan(dental(limit(100.0), {**limit(50), "evidence": [{"page": 1, "quote": "other"}]}))
+    assert not compare(a, b).disagreed
+
+
+def test_differences_are_reported_with_pages() -> None:
+    a, b = plan(dental(limit(50))), plan(dental(limit(60)))
+    assert list(compare(a, b).disagreed) == ["coverage.dental.limits"]
+    far = plan(dental(limit(50, page=2)))
+    assert list(compare(a, far).disagreed) == ["coverage.dental.limits.pages"]
+
+
+def test_plan_name_compares_the_tier_only() -> None:
+    a = plan(tier_count=2, plan_name="Medis PME (Opção 1)")
+    b = plan(tier_count=2, plan_name="Seguro Saúde Médis (opção 1)")
+    assert not compare(a, b).disagreed
+
+
+def test_exclusion_listed_by_one_labeller() -> None:
+    a = plan(exclusions=[{"category": "cosmetic", "evidence": EV}])
+    result = compare(a, plan())
+    assert list(result.disagreed) == ["exclusions.cosmetic"]
+    assert draft(a, result)["exclusions"] == [{"category": "cosmetic", "evidence": PENDING}]
+
+
+def test_merge_applies_decisions() -> None:
+    a = plan(dental(limit(50)), network_model="network", plan_evidence={"network_model": EV})
+    b = plan()
+    paths = compare(a, b).disagreed
+    with pytest.raises(ValueError, match="undecided"):
+        merge_gold.merge(a, b, {})
+    assert flatten(merge_gold.merge(a, b, dict.fromkeys(paths, "a")).model_dump(mode="json")) == flatten(a)
+    assert flatten(merge_gold.merge(a, b, dict.fromkeys(paths, "b")).model_dump(mode="json")) == flatten(b)
+
+
+def test_merge_custom_value_and_dependent_fields() -> None:
+    a, b = plan(dental(limit(50))), plan()
+    decisions = dict.fromkeys(compare(a, b).disagreed, "a")
+    decisions["coverage.dental.status"] = '{"value": "excluded", "page": 2, "quote": "not covered"}'
+    result = merge_gold.merge(a, b, decisions)
+    area = next(c for c in result.coverage if c.area == "dental")
+    assert (area.status, area.limits_status, area.limits) == ("excluded", "not_stated", [])
+    assert isinstance(result, Plan)
+
+
+def test_hand_written_status_keeps_the_other_labellers_limits() -> None:
+    a, b = plan(), plan(dental(limit(50)))
+    custom = {"coverage.dental.status": '{"value": "covered", "page": 2, "quote": "q2"}'}
+    area = next(c for c in merge_gold.merge(a, b, custom).coverage if c.area == "dental")
+    assert area.limits[0].money is not None and area.evidence[0].page == 2
+    assert compare(a, b).disagreed["coverage.dental.status"][1].value["status"] == "covered"
+
+
+def test_contradicting_decisions_are_rejected() -> None:
+    a = plan({"dental": {"limits_status": "none", "limits_evidence": EV}})
+    b = plan(dental(limit(50)))
+    with pytest.raises(ValueError):
+        merge_gold.merge(a, b, {"coverage.dental.limits_status": "a", "coverage.dental.limits": "b"})
+
+
+def test_pages_only_draft_cannot_pass_as_final() -> None:
+    a, b = plan(dental(limit(50))), plan(dental(limit(50, page=2)))
+    with pytest.raises(ValueError):
+        Plan.model_validate(draft(a, compare(a, b)))
+
+
+def test_stale_decisions_are_not_applied(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    gold, labels = tmp_path / "data" / "gold", tmp_path / "labels"
+    labels.mkdir()
+    for module in (compare_module, merge_gold):
+        monkeypatch.setattr(module, "ROOT", tmp_path)
+        monkeypatch.setattr(module, "LABELS", labels)
+    pair = {"t": (plan(dental(limit(50))), plan(dental(limit(60))))}
+    monkeypatch.setattr(merge_gold, "labelled", lambda: pair)
+    text, _ = disagreements_md({"t": compare(*pair["t"])}, {})
+    (labels / "disagreements.md").write_text(text.replace("decision:\n", "decision: b\n"), encoding="utf-8")
+    assert merge_gold.main() == 0
+    assert '"amount": 60.0' in (gold / "t.json").read_text()
+
+    pair["t"] = (pair["t"][0], plan(dental(limit(70))))  # B re-run: the old "b" must not pick up 70
+    assert merge_gold.main() == 1
+    assert PENDING in (gold / "t.json").read_text()
+
+
+def test_decisions_and_marks_survive_a_rerun() -> None:
+    results = {"t": compare(plan(dental(limit(50))), plan(dental(limit(60))))}
+    text, _ = disagreements_md(results, {})
+    decided = text.replace("decision:\n", "decision: b\n")
+    again, lost = disagreements_md(results, read_decisions(decided))
+    assert again == decided and not lost
+    assert disagreements_md({}, read_decisions(decided))[1], "a vanished decision must be reported"
+
+    audit, _ = audit_md(results, {})
+    assert audit_md(results, {})[0] == audit
+    marked = audit.replace("correct: [ ]", "correct: [x]", 1)
+    assert audit_md(results, read_marks(marked))[0] == marked
+
+
+def test_agreement_and_notes() -> None:
+    a, b = plan(tier_count=2, plan_name="P (A)"), plan(tier_count=3, plan_name="P (A)")
+    report = agreement_md({"t": compare(a, b)}, {"t": "pt"}, {"one": "x", "two": "n", "three": " "})
+    assert "| pt |" in report and "1 of 2 checked are correct" in report
+    notes = notes_md("# Mine\nkeep me\n", {"t": (a, b)})
+    assert "keep me" in notes and "- t: 2 tiers (A), 3 (B)" in notes
+    assert notes_md(notes, {"t": (a, b)}) == notes
+
+
+def test_finalize_keeps_the_error_after_giving_up(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("labelling.sources", lambda: {"t": SOURCE})
+    (tmp_path / "t.json").write_text("{}", encoding="utf-8")
+    assert finalize("t", tmp_path, give_up=False) == 1 and (tmp_path / "t.json").exists()
+    assert finalize("t", tmp_path, give_up=True) == 1
+    assert (tmp_path / "t.error.json").exists() and not (tmp_path / "t.json").exists()
+
+
+def gemini(text: str) -> dict[str, Any]:
+    return {"candidates": [{"content": {"parts": [{"text": text}]}}], "usageMetadata": {"totalTokenCount": 7}}
+
+
+def test_gemini_retries_once_with_the_errors(tmp_path: Path) -> None:
+    replies, sent = [gemini("{}"), gemini(reply())], []
+
+    def post(body: dict[str, Any]) -> dict[str, Any]:
+        sent.append(len(body["contents"]))
+        return replies.pop(0)
+
+    assert label("t", SOURCE, b"%PDF-", "m", post, tmp_path)
+    assert sent == [1, 3] and (tmp_path / "t.json").exists()
+    assert len((tmp_path / "usage.jsonl").read_text().splitlines()) == 2
+
+
+def test_gemini_saves_the_error_and_moves_on(tmp_path: Path) -> None:
+    def post(body: dict[str, Any]) -> dict[str, Any]:
+        raise urllib.error.HTTPError("u", 401, "no", Message(), io.BytesIO(b"bad key"))
+
+    assert not label("t", SOURCE, b"%PDF-", "m", post, tmp_path)
+    assert "HTTP 401: bad key" in (tmp_path / "t.error.json").read_text()

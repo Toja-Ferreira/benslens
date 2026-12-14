@@ -1,7 +1,7 @@
 # Labelling guidelines (gold set v2)
 
 Schema: `backend/app/schema.py` (the source of truth; this file explains how to fill it).
-One JSON file per plan in `data/gold/<plan_id>.json`. Reference labels come from two blind
+One JSON file per document in `data/gold/<id>.json`. Reference labels come from two blind
 LLM labellers plus human adjudication of disagreements (see §10); the same rules bind all three.
 
 ## 0. Golden rule
@@ -10,8 +10,14 @@ Silence = `not_stated`. Inventing a value is the worst error; missing one is the
 
 ## 1. Scope
 - Health and dental plans only; group/company products preferred.
-- One record per plan tier. Several tiers in one document → one record each, `plan_id` suffix `_t1`, `_t2`.
-  Inseparable tiers → label the base tier and log it in `data/gold/NOTES.md`.
+- One record per document. If a document describes several plan tiers or options, label the one it
+  **lists first**. A value shared by all tiers is labelled normally; where tiers differ, use the first
+  tier's value.
+- `tier_count`: how many tiers the document describes (1 if it has one). When it is more than 1,
+  `plan_name` is the plan name with the labelled tier in parentheses, e.g. "Médis PME (Opção 1)";
+  otherwise `plan_name` is null.
+- Documents with several tiers, and how many, are logged in `data/gold/NOTES.md`. Other tiers are not
+  evaluated.
 - `plan_id`, `source_url`, `doc_type`, `country`, `language` come from `sources.yaml` and are not graded.
 
 ## 2. Evidence
@@ -22,7 +28,8 @@ Silence = `not_stated`. Inventing a value is the worst error; missing one is the
   (`limits_evidence`, `cost_sharing_evidence`, e.g. the "Full cover" quote); and every plan-level fact that is set
   (`plan_evidence` keys: `is_group_product`, `network_model`, `territorial_scope`, `general_waiting`,
   plus `overall_limit` and `general_excess` when their status is `none`).
-- Evidence is **not** required for `insurer` and `product_name` (they're graded, but they're the document header).
+- Evidence is **not** required for `insurer` and `product_name` (they're graded, but they're the document
+  header), nor for `tier_count` and `plan_name`.
 - `not_stated` never has evidence.
 
 ## 3. Coverage status (all 15 areas, every plan)
@@ -82,7 +89,7 @@ The same three-way status applies to the plan-level `overall_limit_status`, `gen
   "€150 excess per claim" → `excess 150, per_claim`.
 - Bases: `per_year` (calendar or policy year), `per_event` (per admission, per pregnancy, per treatment),
   `per_visit` (per consultation or session), `per_day` (per night in hospital), `per_claim` (per claim submitted),
-  `lifetime` (for the life of the policy). If none fits, use the closest and log it in NOTES.md.
+  `lifetime` (for the life of the policy). If none fits, use the closest and log it in `ambiguities`.
 - Waiting periods in days: 1 month = 30, 1 year = 365. "9 meses" → 270.
 
 ## 6. Plan-level fields
@@ -120,7 +127,8 @@ one entry with several evidences. Area-level exclusions ("dental not covered") g
 
 ## 8. Ambiguity
 If two readings are plausible, choose the one that claims **less** cover, and log `plan_id`, field and
-reason in `data/gold/NOTES.md`. Logged fields are reported separately in error analysis.
+reason in `ambiguities` (`scripts/compare.py` copies these into `data/gold/NOTES.md`). Logged fields are
+reported separately in error analysis.
 
 ## 9. Held-out test split
 Before running any extraction model: pick 6 docs (2 per language, at least 1 Irish table), write their ids to
@@ -138,4 +146,5 @@ Before running any extraction model: pick 6 docs (2 per language, at least 1 Iri
 - Numbers: exact match after normalisation; a wrong `basis` or `kind` counts as wrong.
 - Waiting periods: exact days.
 - Exclusions: precision, recall and F1 over categories.
+- `tier_count` and `plan_name` are recorded, not graded.
 - Evidence: page accuracy; quotes must be substrings of the page text (checked, not graded).

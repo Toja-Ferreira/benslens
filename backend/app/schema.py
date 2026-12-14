@@ -1,6 +1,6 @@
 """benslens: canonical schema for one health/dental insurance plan.
 
-One `Plan` = one plan tier described by one source document.
+One `Plan` = one source document. If it has several tiers, the first listed one (LABELLING.md §1).
 Every extracted value carries `evidence` (page + short verbatim quote).
 
 Design choices (human rules in LABELLING.md):
@@ -230,6 +230,9 @@ class Plan(BaseModel):
     language: Lang
     insurer: str = Field(min_length=1)  # graded, no evidence required
     product_name: str = Field(min_length=1)  # graded, no evidence required
+    tier_count: int = Field(default=1, ge=1)  # recorded, not graded
+    plan_name: str | None = Field(default=None, min_length=1)  # "Name (labelled tier)" if tier_count > 1
+    ambiguities: list[str] = Field(default_factory=list)  # reference labels only; not graded
 
     # plan-level facts: evidence in plan_evidence when set
     is_group_product: bool | None = None
@@ -254,6 +257,9 @@ class Plan(BaseModel):
             raise ValueError(
                 f"country {self.country.value} requires language '{COUNTRY_LANG[self.country].value}'"
             )
+
+        if self.tier_count > 1 and not self.plan_name:
+            raise ValueError("several tiers: plan_name must name the labelled tier")
 
         seen = [c.area for c in self.coverage]
         if len(seen) != len(set(seen)):
