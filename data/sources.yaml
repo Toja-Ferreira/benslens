@@ -69,21 +69,21 @@
   group: false
   status: candidate  # individual: keep only if PT group docs run short
 
-- id: es_dkv_saludplus_company
-  url: https://de.dkv.es/sites/default/files/pdf-docs/IPIDS/IP.090-DKV-SaludPlus%26Company.pdf
+- id: es_imq_azul
+  url: https://www.imq.es/static-file/Documentaci%C3%B3n%202026/Azul/IPID%20Azul.pdf
   doc_type: ipid
   country: ES
   language: es
-  group: true
-  status: candidate
+  group: false
+  status: candidate  # versioned URL, may change at next revision
 
-- id: es_dkv_sanify_empresas
-  url: https://dkv.es/sites/default/files/pdf-docs/IPIDS/IP.110-DKV-Sanify-Empresas.pdf
+- id: es_mgc_as_ideal
+  url: https://www.mgc.es/wp-content/uploads/2025/04/ipid_as_ideal_es.pdf
   doc_type: ipid
   country: ES
   language: es
-  group: true
-  status: candidate
+  group: false
+  status: candidate  # versioned URL, may change at next revision
 
 - id: es_axa_premier_colectivos
   url: https://www.axa.es/documents/776357/32351850/IPID+Premier.pdf/8c1a3228-695a-17e1-f7b6-fd609c71d17d

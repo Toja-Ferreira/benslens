@@ -64,16 +64,20 @@
     "status": "ok"
   },
   {
-    "id": "es_dkv_saludplus_company",
-    "url": "https://de.dkv.es/sites/default/files/pdf-docs/IPIDS/IP.090-DKV-SaludPlus%26Company.pdf",
-    "status": "failed",
-    "error": "not a PDF (starts with b'<html><head></h')"
+    "id": "es_imq_azul",
+    "url": "https://www.imq.es/static-file/Documentaci%C3%B3n%202026/Azul/IPID%20Azul.pdf",
+    "sha256": "354d35fbf5d6468e16209a945371855c92415e0a23a63f8fb941b7aa8f80d6f8",
+    "pages": 2,
+    "downloaded": "2026-12-14",
+    "status": "ok"
   },
   {
-    "id": "es_dkv_sanify_empresas",
-    "url": "https://dkv.es/sites/default/files/pdf-docs/IPIDS/IP.110-DKV-Sanify-Empresas.pdf",
-    "status": "failed",
-    "error": "not a PDF (starts with b'<html><head></h')"
+    "id": "es_mgc_as_ideal",
+    "url": "https://www.mgc.es/wp-content/uploads/2025/04/ipid_as_ideal_es.pdf",
+    "sha256": "dfe05858e6406ce5bf49acc2464b98dbdc8c27ded494b6ca3af73e49aab5e74c",
+    "pages": 2,
+    "downloaded": "2026-12-14",
+    "status": "ok"
   },
   {
     "id": "es_axa_premier_colectivos",
