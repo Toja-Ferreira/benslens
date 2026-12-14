@@ -1,0 +1,5 @@
+# Send only what the image needs, so PDFs and .env never reach the build context.
+*
+!pyproject.toml
+!backend/app
+**/__pycache__

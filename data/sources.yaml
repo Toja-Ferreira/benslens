@@ -1,6 +1,6 @@
 # benslens document sources. PDFs are NOT committed: scripts/download.py fetches them.
 # status: candidate = found by search, not yet opened; ok = opened and checked; drop = unusable
-# Target: 8 PT + 8 ES + 8 IE (EN). Group/company products preferred.
+# Target: 8 PT + 8 ES + 10 IE (7 tables of cover, 3 Laya IPIDs). Group/company products preferred.
 
 - id: pt_medis_pme
   url: https://www.medis.pt/media/4ivp40ug/ipid-medis-pme-pt.pdf

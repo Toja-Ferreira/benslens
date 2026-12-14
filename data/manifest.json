@@ -1,0 +1,192 @@
+[
+  {
+    "id": "pt_medis_pme",
+    "url": "https://www.medis.pt/media/4ivp40ug/ipid-medis-pme-pt.pdf",
+    "sha256": "7b9ef13be337dcd9fc5b4cdfe209689f23258c95f0f0a8fa90f753edbbe7c65f",
+    "pages": 3,
+    "downloaded": "2026-12-14",
+    "status": "ok"
+  },
+  {
+    "id": "pt_ageas_medis_empresas",
+    "url": "https://investimentos.millenniumbcp.pt/pt/Documents/SC0456-PT.pdf",
+    "status": "failed",
+    "error": "HTTP Error 404: NOT FOUND"
+  },
+  {
+    "id": "pt_ageas_medis_light_dental_empresas",
+    "url": "https://ind.millenniumbcp.pt/pt/negocios/seguros/Documents/dips/DIPS_SC0610_SegMedisLight-DentalEmpresas.pdf",
+    "sha256": "727f14dfc4c7b57f192cd88d2ed285e0b4136098b26fb7c45db38361203470df",
+    "pages": 2,
+    "downloaded": "2026-12-14",
+    "status": "ok"
+  },
+  {
+    "id": "pt_mapfre_saude_empresas",
+    "url": "https://www.mapfre.pt/media/DIPS_223_MAPFRE_Saude_Empresas_01022023.pdf",
+    "sha256": "0058d34233813d667bc9b2453d51f59b46c7fa626f06385cd1c6a0314d7d5c8e",
+    "pages": 2,
+    "downloaded": "2026-12-14",
+    "status": "ok"
+  },
+  {
+    "id": "pt_allianz_saude_empresas",
+    "url": "https://www.allianz.pt/content/dam/onemarketing/iberolatam/allianz-pt/seguros-/sa%C3%BAde-empresas/docs/DISPSSa%C3%BAdeEmpresas.pdf",
+    "sha256": "952f6d90a38de0427b9c942c5b27e501716c6edbe813c9b2d4bac088c61afade",
+    "pages": 3,
+    "downloaded": "2026-12-14",
+    "status": "ok"
+  },
+  {
+    "id": "pt_tranquilidade_saude_empresas",
+    "url": "https://generalitranquilidade.pt/-/media/files/saude-empresas/fp026---ficha-produto-dds-adv-saude-empresas.pdf",
+    "status": "failed",
+    "error": "not a PDF (starts with b'\\r\\n\\r\\n\\r\\n<!DOCTYPE')"
+  },
+  {
+    "id": "pt_novobanco_saude_negocios",
+    "url": "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/DIPS_Seguro%20Sa%C3%BAde%20Neg%C3%B3cios.pdf.coredownload.inline.pdf",
+    "sha256": "10ab538482da4d74fceb2d756f89faeb5a42b95a3ed630af04f0635efefa9048",
+    "pages": 2,
+    "downloaded": "2026-12-14",
+    "status": "ok"
+  },
+  {
+    "id": "pt_mapfre_saude_individual",
+    "url": "https://www.mapfre.pt/media/DIPS_222_MAPFRE_Saude_Individual_01022023.pdf",
+    "sha256": "021b7e09501be77d476c4ef8558b5eb7c7344d6730912047294e484ac78af6fd",
+    "pages": 2,
+    "downloaded": "2026-12-14",
+    "status": "ok"
+  },
+  {
+    "id": "es_dkv_saludplus_company",
+    "url": "https://de.dkv.es/sites/default/files/pdf-docs/IPIDS/IP.090-DKV-SaludPlus%26Company.pdf",
+    "status": "failed",
+    "error": "not a PDF (starts with b'<html><head></h')"
+  },
+  {
+    "id": "es_dkv_sanify_empresas",
+    "url": "https://dkv.es/sites/default/files/pdf-docs/IPIDS/IP.110-DKV-Sanify-Empresas.pdf",
+    "status": "failed",
+    "error": "not a PDF (starts with b'<html><head></h')"
+  },
+  {
+    "id": "es_adeslas_empresas",
+    "url": "https://segurcaixaadeslas.es/sites/default/files/documentacion/negocios-y-empresas/es/adeslas-empresas/pid-empresas-25.pdf",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": "es_adeslas_pymes_total",
+    "url": "https://segurcaixaadeslas.es/sites/default/files/documentacion/negocios-y-empresas/es/adeslas-pymes-total/pid-pymes-total-25.pdf",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": "es_adeslas_empresas_dental",
+    "url": "https://www.segurcaixaadeslas.es/sites/default/files/ipid/IPID-AdeslasEMPRESASDENTAL.pdf",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": "es_bbva_sanitas_salud_empresas",
+    "url": "https://www.bbva.es/content/dam/public-web/bbvaes/documents/productos/seguros/ipid/salud-empresas.pdf",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": "es_adeslas_plena_vital",
+    "url": "https://www.segurcaixaadeslas.es/sites/default/files/2025-12/ipid-plena-vital-26.pdf",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": "es_sanitas_mas_salud_familias_plus",
+    "url": "https://www.sanitas.es/media/documento/archivo/notapreviainformativamassaludfamiliasplus/np_sanitas_mas_salud_familias_plus.pdf",
+    "sha256": "4c7fcecebb44b4d0d0846eb8adba7b8443a0cfd24b432f301e1eaa15a5b392a9",
+    "pages": 2,
+    "downloaded": "2026-12-14",
+    "status": "ok"
+  },
+  {
+    "id": "ie_irishlife_first_cover",
+    "url": "https://www.irishlifehealth.ie/IrishLifeHealth/media/Irish-life-Health/pdfs/tables-of-cover/First-Cover-TOC.pdf",
+    "sha256": "dee80c240d286a50cda2164f799ef6b7250bc1b3424b497702628b9755386aa7",
+    "pages": 3,
+    "downloaded": "2026-12-14",
+    "status": "ok"
+  },
+  {
+    "id": "ie_irishlife_business_plan_extra",
+    "url": "https://www.irishlifehealth.ie/IrishLifeHealth/media/Irish-life-Health/pdfs/tables-of-cover/Business-Plan-Extra-TOC.pdf",
+    "sha256": "9a790dd0bb1fc1098435877263c1889918262180334c42a32635fac80d4d5728",
+    "pages": 4,
+    "downloaded": "2026-12-14",
+    "status": "ok"
+  },
+  {
+    "id": "ie_laya_companycare_advanced",
+    "url": "https://www.layahealthcare.ie/api/document/dynamic/ipid?id=109&asOnDate=2026-12-14",
+    "sha256": "66ed157ec98716ccd32769f4484961cc3baaa70e73f8d81d2137b9c964921c22",
+    "pages": 3,
+    "downloaded": "2026-12-14",
+    "status": "ok"
+  },
+  {
+    "id": "ie_laya_companycare_plus",
+    "url": "https://www.layahealthcare.ie/api/document/dynamic/ipid?id=39&asOnDate=2026-12-14",
+    "sha256": "58c520a790e0c74a90a916b67c15550ca120807a6b7bfea3ce2615cc90c4db66",
+    "pages": 3,
+    "downloaded": "2026-12-14",
+    "status": "ok"
+  },
+  {
+    "id": "ie_laya_companyhealth",
+    "url": "https://www.layahealthcare.ie/api/document/dynamic/ipid?id=23&asOnDate=2026-12-14",
+    "sha256": "e0aa68843bc14fa42010e98f62ad1c401c3fdebd4101c2b96e5208c9df13e9ce",
+    "pages": 3,
+    "downloaded": "2026-12-14",
+    "status": "ok"
+  },
+  {
+    "id": "ie_irishlife_4d_health_5",
+    "url": "https://www.irishlifehealth.ie/IrishLifeHealth/media/Irish-life-Health/pdfs/tables-of-cover/4D-Health-5-TOC.pdf",
+    "sha256": "bc5b7b196b4cfe265ff2227379dce7f1bd4c964b5eaf5d7c8b5e1b472ad2e694",
+    "pages": 5,
+    "downloaded": "2026-12-14",
+    "status": "ok"
+  },
+  {
+    "id": "ie_vhi_publicplus_care",
+    "url": "https://www1.vhi.ie/content/dam/vhi/tob/TOB_PublicPlus%20Care_V20_Oct2026.pdf",
+    "sha256": "1ebd24b66a825f1c0b0cfbec64494a1f0b4155118fe211aeb4707d9242d60fb4",
+    "pages": 4,
+    "downloaded": "2026-12-14",
+    "status": "ok"
+  },
+  {
+    "id": "ie_vhi_company_plan",
+    "url": "https://www1.vhi.ie/content/dam/vhi/tob/TOB_Company%20Plan_V61_Oct2026.pdf",
+    "sha256": "08db012661985f643991170a31396e191e6abb55e0a0e49957a04102518ca6f1",
+    "pages": 7,
+    "downloaded": "2026-12-14",
+    "status": "ok"
+  },
+  {
+    "id": "ie_vhi_enhancedcare_350",
+    "url": "https://www1.vhi.ie/content/dam/vhi/tob/TOB_EnhancedCare%20350_V16_Oct2026.pdf",
+    "sha256": "aca5c392f3cd4a15be111ad078d96bb7d3b1378796e3ea97e60bca047e73522d",
+    "pages": 7,
+    "downloaded": "2026-12-14",
+    "status": "ok"
+  },
+  {
+    "id": "ie_vhi_company_plan_extra_l2",
+    "url": "https://www1.vhi.ie/content/dam/vhi/tob/TOB_Company%20Plan%20Extra%20Level%202_V69_Oct2026.pdf",
+    "sha256": "b4922442dfa4ebb8c3864723c1febf09a400593ba72847d10febd657d2c4a9ca",
+    "pages": 9,
+    "downloaded": "2026-12-14",
+    "status": "ok"
+  }
+]

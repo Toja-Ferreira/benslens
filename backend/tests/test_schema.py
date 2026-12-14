@@ -1,3 +1,4 @@
+import re
 from typing import Any
 
 import pytest
@@ -92,11 +93,47 @@ def test_accepts_irish_table_optional_addon_and_none_slots() -> None:
     assert plan.country == "IE"
 
 
+LIMIT = {"money": {"amount": 100}, "basis": "per_year", "evidence": ev()}
+COPAY = {"kind": "copay_fixed", "money": {"amount": 5}, "basis": "per_visit", "evidence": ev()}
+EXCESS = {"kind": "excess", "money": {"amount": 150}, "basis": "per_claim", "evidence": ev()}
+
+
 @pytest.mark.parametrize(
-    "name,kwargs",
+    "slots",
+    [
+        {"cost_sharing_status": "none", "cost_sharing_evidence": ev("sem copagamento")},
+        {"cost_sharing_status": "stated", "cost_sharing": [COPAY]},
+        {"limits_status": "stated", "limits": [LIMIT]},
+        {"waiting_status": "none", "waiting_evidence": ev("sem período de carência")},
+    ],
+)
+def test_accepts_area_slot(slots: dict[str, Any]) -> None:
+    make_plan(cov=covered("dental", **slots))
+
+
+@pytest.mark.parametrize(
+    "fields",
+    [
+        {"overall_limit_status": "stated", "overall_annual_limit": LIMIT},
+        {"general_excess_status": "stated", "general_excess": EXCESS},
+        {"general_waiting_status": "none", "plan_evidence": {"general_waiting": ev()}},
+        {
+            "general_waiting_status": "stated",
+            "general_waiting_period_days": 90,
+            "plan_evidence": {"general_waiting": ev()},
+        },
+    ],
+)
+def test_accepts_plan_slot(fields: dict[str, Any]) -> None:
+    make_plan(**fields)
+
+
+@pytest.mark.parametrize(
+    "name,message,kwargs",
     [
         (
             "empty quote",
+            "quote is empty",
             {
                 "cov": covered("inpatient")
                 | {"inpatient": {"area": "inpatient", "status": "covered", "evidence": ev("   ")}}
@@ -104,6 +141,7 @@ def test_accepts_irish_table_optional_addon_and_none_slots() -> None:
         ),
         (
             "quote over 25 words",
+            "quote has more than 25 words",
             {
                 "cov": {
                     "inpatient": {
@@ -116,6 +154,7 @@ def test_accepts_irish_table_optional_addon_and_none_slots() -> None:
         ),
         (
             "string amount",
+            "amount must be a JSON number",
             {
                 "cov": covered(
                     "dental",
@@ -126,6 +165,7 @@ def test_accepts_irish_table_optional_addon_and_none_slots() -> None:
         ),
         (
             "money and count in one limit",
+            "Limit needs exactly one of money or max_count",
             {
                 "cov": covered(
                     "dental",
@@ -138,6 +178,7 @@ def test_accepts_irish_table_optional_addon_and_none_slots() -> None:
         ),
         (
             "excluded area with waiting period",
+            "maternity: 'excluded' area cannot have limits",
             {
                 "cov": {
                     "maternity": {
@@ -151,11 +192,20 @@ def test_accepts_irish_table_optional_addon_and_none_slots() -> None:
                 }
             },
         ),
-        ("waiting not_stated with evidence", {"cov": covered("inpatient", waiting_evidence=ev())}),
-        ("table_of_cover outside IE", {"doc_type": "table_of_cover"}),
-        ("language not matching country", {"country": "ES", "language": "pt"}),
+        (
+            "waiting not_stated with evidence",
+            "waiting 'not_stated' must have no waiting_evidence",
+            {"cov": covered("inpatient", waiting_evidence=ev())},
+        ),
+        ("table_of_cover outside IE", "table_of_cover requires country IE", {"doc_type": "table_of_cover"}),
+        (
+            "language not matching country",
+            "country ES requires language 'es'",
+            {"country": "ES", "language": "pt"},
+        ),
         (
             "general excess with wrong kind",
+            "general_excess must be kind 'excess'",
             {
                 "general_excess_status": "stated",
                 "general_excess": {
@@ -168,6 +218,7 @@ def test_accepts_irish_table_optional_addon_and_none_slots() -> None:
         ),
         (
             "copay with member_pct",
+            "copay_fixed needs money only",
             {
                 "cov": covered(
                     "dental",
@@ -178,19 +229,64 @@ def test_accepts_irish_table_optional_addon_and_none_slots() -> None:
                 )
             },
         ),
-        ("limits none without evidence", {"cov": covered("dental", limits_status="none")}),
-        ("cost sharing none without evidence", {"cov": covered("dental", cost_sharing_status="none")}),
-        ("limits evidence without none", {"cov": covered("dental", limits_evidence=ev())}),
-        ("cost sharing evidence without none", {"cov": covered("dental", cost_sharing_evidence=ev())}),
-        ("overall limit none without evidence", {"overall_limit_status": "none"}),
-        ("general excess none without evidence", {"general_excess_status": "none"}),
-        ("overall limit evidence without none", {"plan_evidence": {"overall_limit": ev()}}),
-        ("general excess evidence without none", {"plan_evidence": {"general_excess": ev()}}),
-        ("evidence for unset plan fact", {"plan_evidence": {"network_model": ev()}}),
-        ("covered without evidence", {"cov": {"inpatient": {"area": "inpatient", "status": "covered"}}}),
-        ("stated limits but none given", {"cov": covered("inpatient", limits_status="stated")}),
+        (
+            "limits none without evidence",
+            "limits 'none' needs limits_evidence",
+            {"cov": covered("dental", limits_status="none")},
+        ),
+        (
+            "cost sharing none without evidence",
+            "cost_sharing 'none' needs cost_sharing_evidence",
+            {"cov": covered("dental", cost_sharing_status="none")},
+        ),
+        (
+            "limits evidence without none",
+            "limits_evidence is only for status 'none'",
+            {"cov": covered("dental", limits_evidence=ev())},
+        ),
+        (
+            "cost sharing evidence without none",
+            "cost_sharing_evidence is only for status 'none'",
+            {"cov": covered("dental", cost_sharing_evidence=ev())},
+        ),
+        (
+            "overall limit none without evidence",
+            "plan_evidence['overall_limit'] is missing",
+            {"overall_limit_status": "none"},
+        ),
+        (
+            "general excess none without evidence",
+            "plan_evidence['general_excess'] is missing",
+            {"general_excess_status": "none"},
+        ),
+        (
+            "overall limit evidence without none",
+            "plan_evidence['overall_limit'] given but",
+            {"plan_evidence": {"overall_limit": ev()}},
+        ),
+        (
+            "general excess evidence without none",
+            "plan_evidence['general_excess'] given but",
+            {"plan_evidence": {"general_excess": ev()}},
+        ),
+        (
+            "evidence for unset plan fact",
+            "plan_evidence['network_model'] given but",
+            {"plan_evidence": {"network_model": ev()}},
+        ),
+        (
+            "covered without evidence",
+            "status 'covered' needs evidence",
+            {"cov": {"inpatient": {"area": "inpatient", "status": "covered"}}},
+        ),
+        (
+            "stated limits but none given",
+            "limits: status 'stated' but no value",
+            {"cov": covered("inpatient", limits_status="stated")},
+        ),
         (
             "limits given but status none",
+            "limits: value given but status is 'none'",
             {
                 "cov": covered(
                     "dental",
@@ -202,6 +298,7 @@ def test_accepts_irish_table_optional_addon_and_none_slots() -> None:
         ),
         (
             "coinsurance without member_pct",
+            "coinsurance needs member_pct only",
             {
                 "cov": covered(
                     "dental",
@@ -210,10 +307,15 @@ def test_accepts_irish_table_optional_addon_and_none_slots() -> None:
                 )
             },
         ),
-        ("plan fact without evidence", {"network_model": "network"}),
-        ("missing areas", {"coverage": []}),
+        (
+            "plan fact without evidence",
+            "plan_evidence['network_model'] is missing",
+            {"network_model": "network"},
+        ),
+        ("missing areas", "every area must be labelled", {"coverage": []}),
         (
             "overall limit not per_year",
+            "overall_annual_limit must have basis per_year",
             {
                 "overall_limit_status": "stated",
                 "overall_annual_limit": {"money": {"amount": 1}, "basis": "per_visit", "evidence": ev()},
@@ -221,6 +323,7 @@ def test_accepts_irish_table_optional_addon_and_none_slots() -> None:
         ),
         (
             "duplicate exclusion category",
+            "one Exclusion per category",
             {
                 "exclusions": [
                     {"category": "cosmetic", "evidence": ev()},
@@ -228,8 +331,43 @@ def test_accepts_irish_table_optional_addon_and_none_slots() -> None:
                 ]
             },
         ),
+        (
+            "stated limit with limits_evidence",
+            "limits_evidence is only for status 'none'",
+            {"cov": covered("dental", limits_status="stated", limits=[LIMIT], limits_evidence=ev())},
+        ),
+        (
+            "stated cost share with cost_sharing_evidence",
+            "cost_sharing_evidence is only for status 'none'",
+            {
+                "cov": covered(
+                    "dental",
+                    cost_sharing_status="stated",
+                    cost_sharing=[COPAY],
+                    cost_sharing_evidence=ev(),
+                )
+            },
+        ),
+        (
+            "stated overall limit with plan_evidence",
+            "plan_evidence['overall_limit'] given but",
+            {
+                "overall_limit_status": "stated",
+                "overall_annual_limit": LIMIT,
+                "plan_evidence": {"overall_limit": ev()},
+            },
+        ),
+        (
+            "stated general excess with plan_evidence",
+            "plan_evidence['general_excess'] given but",
+            {
+                "general_excess_status": "stated",
+                "general_excess": EXCESS,
+                "plan_evidence": {"general_excess": ev()},
+            },
+        ),
     ],
 )
-def test_rejects(name: str, kwargs: dict[str, Any]) -> None:
-    with pytest.raises(ValidationError):
+def test_rejects(name: str, message: str, kwargs: dict[str, Any]) -> None:
+    with pytest.raises(ValidationError, match=re.escape(message)):
         make_plan(**kwargs)
