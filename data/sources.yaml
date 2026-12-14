@@ -3,8 +3,8 @@
 # Target: 8 PT + 8 ES + 10 IE (7 tables of cover, 3 Laya IPIDs). Group/company products preferred.
 # Split constraints (near-duplicates across dev and test would leak tuning into the test score):
 # - ie_laya_companycare_advanced, ie_laya_companycare_plus and ie_laya_companyhealth share one
-#   template. One is held out for test and two are in dev (data/splits/), so report the score on
-#   the held-out Laya IPID separately: it is likely optimistic.
+#   template. All three are in dev (data/splits/); English IPID results are indicative (one
+#   insurer's template) and not held out.
 
 - id: pt_medis_pme
   url: https://www.medis.pt/media/4ivp40ug/ipid-medis-pme-pt.pdf

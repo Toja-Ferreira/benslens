@@ -18,3 +18,10 @@ def test_splits_match_sources() -> None:
     assert not sources - set(test + dev), "sources in no split"
     assert len(test + dev) == len(set(test + dev)), "duplicate ids"
     assert len(test) == 6
+
+
+def test_irish_test_pair_is_two_tables_from_different_insurers() -> None:
+    sources = {e["id"]: e for e in yaml.safe_load((DATA / "sources.yaml").read_text(encoding="utf-8"))}
+    irish = [i for i in read_split("test.txt") if sources[i]["country"] == "IE"]
+    assert [sources[i]["doc_type"] for i in irish] == ["table_of_cover"] * 2
+    assert len({i.split("_")[1] for i in irish}) == 2, "same insurer twice"
