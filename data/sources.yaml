@@ -130,13 +130,76 @@
   group: false
   status: candidate  # may bundle a longer "nota previa": label IPID pages only
 
-# IE: Irish tables of cover. Collect from insurer pages (no scraping of hia.ie).
+# IE: Irish tables of cover and one IPID, from insurer sites only (no scraping of hia.ie).
 # Irish Life index: https://www.irishlife.ie/health-insurance/help/tables-of-cover
-# Add 8 entries: ~3 Irish Life Health, ~3 Laya Healthcare, ~2 Vhi. Mix in corporate plans if listed.
-# - id: ie_<insurer>_<plan>
-#   url: <pdf url>
-#   doc_type: table_of_cover
-#   country: IE
-#   language: en
-#   group: <true|false>
-#   status: candidate
+# Vhi: https://www.vhi.ie/downloads (each plan name opens its current table)
+# Laya: no public table of benefits found (2026-12-14), only IPIDs and membership rules.
+# Laya IPIDs: https://www.layahealthcare.ie/productsandservices/plan/?id=<n>
+
+- id: ie_irishlife_first_cover
+  url: https://www.irishlifehealth.ie/IrishLifeHealth/media/Irish-life-Health/pdfs/tables-of-cover/First-Cover-TOC.pdf
+  doc_type: table_of_cover
+  country: IE
+  language: en
+  group: false
+  status: candidate  # effective from 2026-10-31
+
+- id: ie_irishlife_business_plan_extra
+  url: https://www.irishlifehealth.ie/IrishLifeHealth/media/Irish-life-Health/pdfs/tables-of-cover/Business-Plan-Extra-TOC.pdf
+  doc_type: table_of_cover
+  country: IE
+  language: en
+  group: true
+  status: candidate  # effective from 2026-07-01
+
+- id: ie_laya_companycare_advanced
+  url: https://www.layahealthcare.ie/api/document/dynamic/ipid?id=109&asOnDate=2026-12-14
+  doc_type: ipid
+  country: IE
+  language: en
+  group: true
+  status: candidate  # IPID generated on request for the asOnDate in the URL
+
+- id: ie_irishlife_4d_health_5
+  url: https://www.irishlifehealth.ie/IrishLifeHealth/media/Irish-life-Health/pdfs/tables-of-cover/4D-Health-5-TOC.pdf
+  doc_type: table_of_cover
+  country: IE
+  language: en
+  group: false
+  status: candidate  # effective from 2026-07-01
+
+- id: ie_vhi_publicplus_care
+  # versioned URL, may change at next revision
+  url: https://www1.vhi.ie/content/dam/vhi/tob/TOB_PublicPlus%20Care_V20_Oct2026.pdf
+  doc_type: table_of_cover
+  country: IE
+  language: en
+  group: false
+  status: candidate  # renewals on/after 2026-10-01
+
+- id: ie_vhi_company_plan
+  # versioned URL, may change at next revision
+  url: https://www1.vhi.ie/content/dam/vhi/tob/TOB_Company%20Plan_V61_Oct2026.pdf
+  doc_type: table_of_cover
+  country: IE
+  language: en
+  group: true
+  status: candidate  # renewals on/after 2026-10-01
+
+- id: ie_vhi_enhancedcare_350
+  # versioned URL, may change at next revision
+  url: https://www1.vhi.ie/content/dam/vhi/tob/TOB_EnhancedCare%20350_V16_Oct2026.pdf
+  doc_type: table_of_cover
+  country: IE
+  language: en
+  group: false
+  status: candidate  # renewals on/after 2026-10-01
+
+- id: ie_vhi_company_plan_extra_l2
+  # versioned URL, may change at next revision
+  url: https://www1.vhi.ie/content/dam/vhi/tob/TOB_Company%20Plan%20Extra%20Level%202_V69_Oct2026.pdf
+  doc_type: table_of_cover
+  country: IE
+  language: en
+  group: true
+  status: candidate  # renewals on/after 2026-10-01
