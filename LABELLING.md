@@ -1,0 +1,135 @@
+# Labelling guidelines (gold set v2)
+
+Schema: `backend/app/schema.py` (the source of truth; this file explains how to fill it).
+One JSON file per plan in `data/gold/<plan_id>.json`. Reference labels come from two blind
+LLM labellers plus human adjudication of disagreements (see §10); the same rules bind all three.
+
+## 0. Golden rule
+Label **only what this document states**. Don't use the insurer's website, other documents or market knowledge.
+Silence = `not_stated`. Inventing a value is the worst error; missing one is the second worst.
+
+## 1. Scope
+- Health and dental plans only; group/company products preferred.
+- One record per plan tier. Several tiers in one document → one record each, `plan_id` suffix `_t1`, `_t2`.
+  Inseparable tiers → label the base tier and log it in `data/gold/NOTES.md`.
+- `plan_id`, `source_url`, `doc_type`, `country`, `language` come from `sources.yaml` and are not graded.
+
+## 2. Evidence
+- `page`: 1-based **physical** PDF page. `quote`: shortest verbatim span that proves the label,
+  original language, 1–25 words, whitespace fixed only.
+- Evidence is **required** for: every area status except `not_stated`; every limit, cost share and exclusion;
+  every `stated` or `none` waiting period (`waiting_evidence`); and every plan-level fact that is set
+  (`plan_evidence` keys: `is_group_product`, `network_model`, `territorial_scope`, `general_waiting`).
+- Evidence is **not** required for `insurer` and `product_name` (they're graded, but they're the document header).
+- `not_stated` never has evidence.
+
+## 3. Coverage status (all 15 areas, every plan)
+| IPID cue | Table-of-cover cue | Status |
+|---|---|---|
+| ✓ under "What is insured? / Que riscos são segurados? / ¿Qué se asegura?" | row with a value or "Full cover" | `covered` |
+| ✗ under "What is not insured? / Que riscos não são segurados? / ¿Qué no está asegurado?" | "Not covered", "No benefit", "—" | `excluded` |
+| "coberturas opcionais / coberturas opcionales / optional / add-on" | separate add-on table | `optional_addon` |
+| not mentioned | not mentioned | `not_stated` |
+
+`!` items ("restrictions on cover") don't change status; they feed limits, cost sharing and waiting periods.
+
+Area cues (PT / ES / EN):
+- `inpatient`: hospitalização, internamento, cirurgia / hospitalización, cirugía / in-patient, hospital cover
+- `day_case`: cirurgia de ambulatório / cirugía ambulatoria / day-case, day-patient
+- `outpatient_gp`: clínica geral, medicina geral e familiar / medicina general, atención primaria / GP
+- `outpatient_specialist`: consultas de especialidade / especialidades médicas / consultant, specialist
+- `diagnostics`: meios complementares de diagnóstico, exames / pruebas diagnósticas / scans, MRI, x-ray
+- `emergency`: urgência / urgencias / A&E, emergency
+- `maternity`: parto, gravidez / parto, embarazo / maternity, pre-natal, post-natal
+- `mental_health`: psiquiatria, psicologia / psiquiatría, psicología / psychiatric, mental health
+- `dental`: estomatologia, medicina dentária / odontología, bucodental / dental
+- `optical`: óculos, lentes / gafas, óptica / optical (lenses and frames; eye *consultations* → specialist)
+- `therapies`: fisioterapia, MFR / fisioterapia, rehabilitación / physiotherapy, occupational, speech
+- `pharmacy`: medicamentos (outside hospital) / farmacia / prescriptions
+- `oncology`: oncologia (cancer only) / oncología / cancer care
+- `overseas_emergency`: assistência em viagem, urgência no estrangeiro / asistencia en viaje / overseas emergency
+- `telemedicine`: consulta online, videoconsulta / videoconsulta / digital GP, virtual consultation
+
+A grouped row ("consultations and diagnostics") gives the same status and evidence to both areas.
+Items with no area (second medical opinion, wellness discounts) are not labelled.
+
+## 4. The three-way slot status (limits, cost sharing, waiting periods)
+Every covered or optional area has three slots, each `stated`, `none` or `not_stated`:
+
+| Document says | Slot status | Value |
+|---|---|---|
+| a number ("€2,000 per year", "copago 5 €", "9 meses") | `stated` | filled in |
+| explicitly nothing ("Full cover", "sem copagamento", "no waiting period") | `none` | empty |
+| nothing, or "capitais variam conforme contratado", "see policy conditions" | `not_stated` | empty |
+
+`excluded` and `not_stated` areas: all three slots stay `not_stated` and empty.
+The same three-way status applies to the plan-level `overall_limit_status`, `general_excess_status` and
+`general_waiting_status`.
+
+## 5. Numbers
+- Write amounts as **JSON numbers** with no separators: `2.000€`, `€2,000` → `2000`; `12,50 €` → `12.5`.
+  Strings are rejected by the schema.
+- One fact = one object. "€50 per visit, up to 10 visits per year" → two limits:
+  `{money 50, per_visit}` and `{max_count 10, per_year}`. A limit never has both money and a count.
+- **Cost sharing is what the member pays.** "comparticipação 80%" or "insurer pays 80%" →
+  `coinsurance, member_pct 20`. "copago 5 € por consulta" → `copay_fixed 5, per_visit`.
+  "€150 excess per claim" → `excess 150, per_claim`.
+- Bases: `per_year` (calendar or policy year), `per_event` (per admission, per pregnancy, per treatment),
+  `per_visit` (per consultation or session), `per_day` (per night in hospital), `per_claim` (per claim submitted),
+  `lifetime` (for the life of the policy). If none fits, use the closest and log it in NOTES.md.
+- Waiting periods in days: 1 month = 30, 1 year = 365. "9 meses" → 270.
+
+## 6. Plan-level fields
+- `overall_annual_limit`: a single cap on everything the plan pays in a year ("capital anual €25.000",
+  "overall annual limit"). Basis is always `per_year`. Area-specific caps go on the area, not here.
+- `general_excess`: an excess that applies to the whole plan, not one area. Kind is always `excess`.
+- `general_waiting_period_days`: a waiting period for all cover ("período de carência geral").
+  Area-specific periods (maternity: 10 months) go on the area.
+- `network_model`: "prestações convencionadas / cuadro médico concertado / approved network" → `network`;
+  "reembolso / reembolso de gastos / refund" → `reimbursement`; both → `mixed`.
+- `territorial_scope` (from "Where am I covered? / Onde estou coberto? / ¿Dónde estoy cubierto?"):
+  `national` = only the country of sale; `europe` = EU/EEA or "Europe"; `worldwide` = anywhere, with or
+  without exceptions (e.g. "except USA"). Emergency-only cover abroad doesn't widen the scope;
+  it sets `overseas_emergency`.
+- `is_group_product`: true only if the document says so (collective, "Empresas", "PME", "Company", employer scheme);
+  false only if it says so (individual, "Particulares", "Individual e Familiar"); otherwise null.
+
+## 7. Exclusions
+Only from the general exclusions list. One entry per category; several items in the same category →
+one entry with several evidences. Area-level exclusions ("dental not covered") go to coverage `excluded`.
+
+| Category | Includes |
+|---|---|
+| `pre_existing` | conditions known or existing before the start date |
+| `cosmetic` | aesthetic or plastic surgery not medically needed |
+| `fertility` | infertility treatment, IVF, assisted reproduction |
+| `self_inflicted` | suicide attempts, deliberate self-injury |
+| `alcohol_drugs` | alcoholism, drug use, intoxication |
+| `hazardous_sports` | professional sport, dangerous or competitive sport |
+| `compulsory_insurance` | events covered by compulsory insurance (work accidents, road traffic) |
+| `epidemics` | declared epidemics or pandemics |
+| `war_terrorism` | war, riots, terrorism, nuclear events |
+| `experimental` | unproven, experimental or non-clinically necessary treatment |
+| `other` | anything else (use sparingly) |
+
+## 8. Ambiguity
+If two readings are plausible, choose the one that claims **less** cover, and log `plan_id`, field and
+reason in `data/gold/NOTES.md`. Logged fields are reported separately in error analysis.
+
+## 9. Held-out test split
+Before running any extraction model: pick 6 docs (2 per language, at least 1 Irish table), write their ids to
+`data/splits/test.txt` and commit. Never look at extraction outputs on them while iterating prompts.
+
+## 10. How reference labels are made
+1. Two labellers from different vendors each label every document blind, with these rules as their prompt.
+2. Fields where they agree → accepted; you audit a random sample of 40 agreed fields against the PDF and
+   report the accuracy.
+3. Fields where they disagree → you decide, using these rules.
+
+## 11. Eval mapping
+- Area status: accuracy per area, macro-averaged; `not_stated → covered` (invented cover) reported on its own.
+- Slot statuses: accuracy; `not_stated → stated` (invented value) reported on its own.
+- Numbers: exact match after normalisation; a wrong `basis` or `kind` counts as wrong.
+- Waiting periods: exact days.
+- Exclusions: precision, recall and F1 over categories.
+- Evidence: page accuracy; quotes must be substrings of the page text (checked, not graded).

@@ -1,0 +1,22 @@
+# benefits-lens
+
+Portfolio demo: multilingual EU health/dental benefit docs →
+structured, evaluated data + gaps vs statutory baseline.
+
+## Rules
+- backend/app/schema.py is the source of truth; LABELLING.md
+  defines how values are labelled. Keep them in sync.
+- Never commit PDFs, extracted text or secrets (see .gitignore).
+- Extracted text goes only in data/extracted/.
+- Repo must run with one command: `make up`.
+- Every new module gets tests; CI (ruff, mypy, pytest) must pass.
+- Eval numbers come only from scripts, never hand-edited.
+- Scope is fixed per evening; ask before adding features.
+- Gap flags are computed from Plan + Baseline (Evening 3); they are not stored in Plan.
+
+## Stack
+Python 3.12, FastAPI, SQLAlchemy, Postgres+pgvector, Docker,
+React+TypeScript (Evening 3), GitHub Actions.
+
+## Models
+Main: sonnet. Review: reviewer agent (opus). Search: Explore (haiku).

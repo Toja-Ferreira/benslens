@@ -1,0 +1,142 @@
+# benefits-lens document sources. PDFs are NOT committed: scripts/download.py fetches them.
+# status: candidate = found by search, not yet opened; ok = opened and checked; drop = unusable
+# Target: 8 PT + 8 ES + 8 IE (EN). Group/company products preferred.
+
+- id: pt_medis_pme
+  url: https://www.medis.pt/media/4ivp40ug/ipid-medis-pme-pt.pdf
+  doc_type: ipid
+  country: PT
+  language: pt
+  group: true
+  status: candidate
+
+- id: pt_ageas_medis_empresas
+  url: https://investimentos.millenniumbcp.pt/pt/Documents/SC0456-PT.pdf
+  doc_type: ipid
+  country: PT
+  language: pt
+  group: true
+  status: candidate
+
+- id: pt_ageas_medis_light_dental_empresas
+  url: https://ind.millenniumbcp.pt/pt/negocios/seguros/Documents/dips/DIPS_SC0610_SegMedisLight-DentalEmpresas.pdf
+  doc_type: ipid
+  country: PT
+  language: pt
+  group: true
+  status: candidate
+
+- id: pt_mapfre_saude_empresas
+  url: https://www.mapfre.pt/media/DIPS_223_MAPFRE_Saude_Empresas_01022023.pdf
+  doc_type: ipid
+  country: PT
+  language: pt
+  group: true
+  status: candidate  # dated 2023-02: check for a newer version
+
+- id: pt_allianz_saude_empresas
+  url: https://www.allianz.pt/content/dam/onemarketing/iberolatam/allianz-pt/seguros-/sa%C3%BAde-empresas/docs/DISPSSa%C3%BAdeEmpresas.pdf
+  doc_type: ipid
+  country: PT
+  language: pt
+  group: true
+  status: candidate
+
+- id: pt_tranquilidade_saude_empresas
+  url: https://generalitranquilidade.pt/-/media/files/saude-empresas/fp026---ficha-produto-dds-adv-saude-empresas.pdf
+  doc_type: ipid
+  country: PT
+  language: pt
+  group: true
+  status: candidate  # filename says "ficha produto": confirm it is the IPID
+
+- id: pt_novobanco_saude_negocios
+  url: https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/DIPS_Seguro%20Sa%C3%BAde%20Neg%C3%B3cios.pdf.coredownload.inline.pdf
+  doc_type: ipid
+  country: PT
+  language: pt
+  group: true
+  status: candidate
+
+- id: pt_mapfre_saude_individual
+  url: https://www.mapfre.pt/media/DIPS_222_MAPFRE_Saude_Individual_01022023.pdf
+  doc_type: ipid
+  country: PT
+  language: pt
+  group: false
+  status: candidate  # individual: keep only if PT group docs run short
+
+- id: es_dkv_saludplus_company
+  url: https://de.dkv.es/sites/default/files/pdf-docs/IPIDS/IP.090-DKV-SaludPlus%26Company.pdf
+  doc_type: ipid
+  country: ES
+  language: es
+  group: true
+  status: candidate
+
+- id: es_dkv_sanify_empresas
+  url: https://dkv.es/sites/default/files/pdf-docs/IPIDS/IP.110-DKV-Sanify-Empresas.pdf
+  doc_type: ipid
+  country: ES
+  language: es
+  group: true
+  status: candidate
+
+- id: es_adeslas_empresas
+  url: https://segurcaixaadeslas.es/sites/default/files/documentacion/negocios-y-empresas/es/adeslas-empresas/pid-empresas-25.pdf
+  doc_type: ipid
+  country: ES
+  language: es
+  group: true
+  status: candidate
+
+- id: es_adeslas_pymes_total
+  url: https://segurcaixaadeslas.es/sites/default/files/documentacion/negocios-y-empresas/es/adeslas-pymes-total/pid-pymes-total-25.pdf
+  doc_type: ipid
+  country: ES
+  language: es
+  group: true
+  status: candidate
+
+- id: es_adeslas_empresas_dental
+  url: https://www.segurcaixaadeslas.es/sites/default/files/ipid/IPID-AdeslasEMPRESASDENTAL.pdf
+  doc_type: ipid
+  country: ES
+  language: es
+  group: true
+  status: candidate
+
+- id: es_bbva_sanitas_salud_empresas
+  url: https://www.bbva.es/content/dam/public-web/bbvaes/documents/productos/seguros/ipid/salud-empresas.pdf
+  doc_type: ipid
+  country: ES
+  language: es
+  group: true
+  status: candidate
+
+- id: es_adeslas_plena_vital
+  url: https://www.segurcaixaadeslas.es/sites/default/files/2025-12/ipid-plena-vital-26.pdf
+  doc_type: ipid
+  country: ES
+  language: es
+  group: false
+  status: candidate
+
+- id: es_sanitas_mas_salud_familias_plus
+  url: https://www.sanitas.es/media/documento/archivo/notapreviainformativamassaludfamiliasplus/np_sanitas_mas_salud_familias_plus.pdf
+  doc_type: ipid
+  country: ES
+  language: es
+  group: false
+  status: candidate  # may bundle a longer "nota previa": label IPID pages only
+
+# IE: Irish tables of cover. Collect from insurer pages (no scraping of hia.ie).
+# Irish Life index: https://www.irishlife.ie/health-insurance/help/tables-of-cover
+# Add 8 entries: ~3 Irish Life Health, ~3 Laya Healthcare, ~2 Vhi. Mix in corporate plans if listed.
+# - id: ie_<insurer>_<plan>
+#   url: <pdf url>
+#   doc_type: table_of_cover
+#   country: IE
+#   language: en
+#   group: <true|false>
+#   status: candidate
