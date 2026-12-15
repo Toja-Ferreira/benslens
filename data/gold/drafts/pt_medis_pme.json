@@ -9,13 +9,14 @@
   "tier_count": 5,
   "plan_name": "Seguro Saúde Médis (Opção A)",
   "ambiguities": [
-    "coverage.outpatient_gp: 'Ambulatório (consultas, exames e tratamentos)' does not distinguish GP from specialist consultations; labelled covered for both",
-    "coverage.outpatient_specialist: generic 'consultas' under Ambulatório, labelled covered as grouped row",
-    "coverage.therapies: 'tratamentos' under Ambulatório too vague to map to therapies; left not_stated",
-    "coverage.maternity.limits: 'incluído no capital de hospitalização' shares the inpatient €20,000 cap without restating it; left not_stated",
-    "coverage.inpatient.limits: €20,000 capital has no stated period; basis unspecified",
-    "is_group_product: document does not say collective/company or individual; null",
-    "exclusions: 'Na Proteção Oncológica Reforçada excluem-se tumores benignos' applies to tiers B+ only; not labelled"
+    "tier_count: options Hospitalização, A, B, C, D; Opção Hospitalização has no outpatient cover, so Opção A is labelled",
+    "coverage.outpatient_gp: 'Ambulatório (consultas, exames e tratamentos)' does not separate GP from specialist consultations; both labelled covered with the shared €1,000 capital",
+    "coverage.maternity.limits: 'Parto (incluído no capital de hospitalização)' explicitly ties maternity to the €20,000 hospitalisation capital, recorded on maternity",
+    "coverage.inpatient.limits: capital of €20,000 has no stated period, basis unspecified",
+    "coverage.mental_health.limits: '20 dias' of psychiatric admission recorded as max_count 20 with basis unspecified",
+    "is_group_product: document id suggests PME but the PDF does not say collective or individual",
+    "general_waiting_status: document says 'Existem períodos de carência em algumas coberturas' without values",
+    "exclusions: benign tumours exclusion applies only to Proteção Oncológica Reforçada (tiers B-D), not labelled"
   ],
   "is_group_product": null,
   "network_model": "mixed",
@@ -214,8 +215,27 @@
           "quote": "Parto (incluído no capital de hospitalização);"
         }
       ],
-      "limits_status": "PENDING",
-      "limits": "PENDING",
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 20000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Parto (incluído no capital de hospitalização);"
+            },
+            {
+              "page": 1,
+              "quote": "Hospitalização (internamento hospitalar) - € 20.000,00;"
+            }
+          ]
+        }
+      ],
       "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],

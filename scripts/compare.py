@@ -1,9 +1,9 @@
 """Compare the two labellers' outputs and prepare the human adjudication.
 
 Usage:  python scripts/compare.py [--force]
-Writes data/gold/<id>.json drafts ("PENDING" where the labellers differ), data/gold/NOTES.md (tiers),
+Writes data/gold/drafts/<id>.json ("PENDING" where the labellers differ), data/gold/NOTES.md,
 data/labels/{disagreements,audit,agreement}.md. Decisions and audit marks already entered are kept;
-it stops rather than drop one, unless --force. Gold files are reset to drafts: run merge_gold.py after.
+it stops rather than drop one, unless --force. Final gold is reset to drafts: run merge_gold.py after.
 """
 
 import copy
@@ -234,10 +234,11 @@ def draft(a: dict[str, Any], result: Result) -> dict[str, Any]:
 
 
 def write_draft(doc: str, a: dict[str, Any], result: Result) -> None:
-    gold = ROOT / "data" / "gold"
-    gold.mkdir(parents=True, exist_ok=True)
+    drafts = ROOT / "data" / "gold" / "drafts"
+    drafts.mkdir(parents=True, exist_ok=True)
     body = json.dumps(draft(a, result), indent=2, ensure_ascii=False)
-    (gold / f"{doc}.json").write_text(body + "\n", encoding="utf-8")
+    (drafts / f"{doc}.json").write_text(body + "\n", encoding="utf-8")
+    (ROOT / "data" / "gold" / f"{doc}.json").unlink(missing_ok=True)  # never leave a stale final file
 
 
 def _line(label: str, f: Field) -> str:
@@ -411,6 +412,9 @@ def main(argv: list[str]) -> int:
         return 1
     for doc, result in results.items():
         write_draft(doc, labels[doc][0], result)  # merge_gold.py turns these into final gold
+    for doc in set(sources()) - set(labels):  # a label went away: its gold is stale
+        (ROOT / "data" / "gold" / f"{doc}.json").unlink(missing_ok=True)
+        (ROOT / "data" / "gold" / "drafts" / f"{doc}.json").unlink(missing_ok=True)
     dis_file.write_text(dis, encoding="utf-8")
     audit_file.write_text(audit, encoding="utf-8")
     languages = {doc: sources()[doc]["language"] for doc in results}

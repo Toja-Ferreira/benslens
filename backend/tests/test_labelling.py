@@ -22,7 +22,7 @@ from compare import (
     read_decisions,
     read_marks,
 )
-from label_gemini import label
+from label_gemini import DailyQuota, call, is_current, label, prompt_sha
 from labelling import AGENT_FILE, agent_file, finalize, llm_schema, to_plan
 
 SOURCE = {"id": "t", "url": "https://e.org/a.pdf", "doc_type": "ipid", "country": "PT", "language": "pt"}
@@ -179,7 +179,8 @@ def test_stale_decisions_are_not_applied(tmp_path: Path, monkeypatch: pytest.Mon
 
     pair["t"] = (pair["t"][0], plan(dental(limit(70))))  # B re-run: the old "b" must not pick up 70
     assert merge_gold.main() == 1
-    assert PENDING in (gold / "t.json").read_text()
+    assert PENDING in (gold / "drafts" / "t.json").read_text()
+    assert not (gold / "t.json").exists(), "an old final file must not survive"
 
 
 def test_decisions_and_marks_survive_a_rerun() -> None:
@@ -253,3 +254,66 @@ def test_unspecified_basis() -> None:
     value = {"money": {"amount": 10}, "basis": "unspecified", "evidence": EV}
     result = plan(dental(value), overall_limit_status="stated", overall_annual_limit=value)
     assert result["overall_annual_limit"]["basis"] == "unspecified"
+
+
+def http_error(code: int, body: dict[str, Any]) -> urllib.error.HTTPError:
+    return urllib.error.HTTPError("u", code, "x", Message(), io.BytesIO(json.dumps(body).encode()))
+
+
+def quota_error(quota_id: str, delay: str = "7s") -> urllib.error.HTTPError:
+    details = [{"violations": [{"quotaId": quota_id}]}, {"retryDelay": delay}]
+    return http_error(429, {"error": {"details": details}})
+
+
+def test_gemini_waits_out_a_per_minute_limit() -> None:
+    results: list[Any] = [quota_error("RequestsPerMinute"), quota_error("RequestsPerMinute"), gemini("{}")]
+    waits: list[float] = []
+
+    def post(body: dict[str, Any]) -> dict[str, Any]:
+        result = results.pop(0)
+        if isinstance(result, Exception):
+            raise result
+        return result  # type: ignore[no-any-return]
+
+    assert call(post, {}, waits.append) == gemini("{}")
+    assert waits == [7.0, 7.0]
+
+
+def test_gemini_stops_on_the_daily_quota_without_saving_an_error(tmp_path: Path) -> None:
+    def post(body: dict[str, Any]) -> dict[str, Any]:
+        raise quota_error("GenerateRequestsPerDayPerProjectPerModel-FreeTier")
+
+    with pytest.raises(DailyQuota, match="PerDay"):
+        label("t", SOURCE, b"%PDF-", "m", post, tmp_path, lambda _: None)
+    assert not list(tmp_path.glob("t.*"))
+
+
+def test_a_failed_rerun_does_not_leave_a_current_label(tmp_path: Path) -> None:
+    label("t", SOURCE, b"%PDF-", "old", lambda _: gemini(reply()), tmp_path)
+    assert not label("t", SOURCE, b"%PDF-", "new", lambda _: gemini("{}"), tmp_path)
+    assert not is_current(tmp_path, "t", prompt_sha("new")) and not (tmp_path / "t.json").exists()
+
+
+def test_an_unnamed_429_that_never_clears_stops_the_run() -> None:
+    def post(body: dict[str, Any]) -> dict[str, Any]:
+        raise http_error(429, {"error": {}})
+
+    with pytest.raises(DailyQuota, match="persisted"):
+        call(post, {}, lambda _: None)
+
+
+def test_gemini_keeps_the_body_of_other_http_errors(tmp_path: Path) -> None:
+    def post(body: dict[str, Any]) -> dict[str, Any]:
+        raise http_error(503, {"error": "overloaded"})
+
+    assert not label("t", SOURCE, b"%PDF-", "m", post, tmp_path, lambda _: None)
+    assert "overloaded" in (tmp_path / "t.error.json").read_text()
+
+
+def test_gemini_resumes_only_documents_with_a_current_label(tmp_path: Path) -> None:
+    label("t", SOURCE, b"%PDF-", "m", lambda _: gemini(reply()), tmp_path)
+    assert is_current(tmp_path, "t", prompt_sha("m"))
+    assert not is_current(tmp_path, "t", prompt_sha("another-model"))
+    assert not is_current(tmp_path, "other", prompt_sha("m"))
+    (tmp_path / "t.json").write_text("{}", encoding="utf-8")
+    assert not is_current(tmp_path, "t", prompt_sha("m"))

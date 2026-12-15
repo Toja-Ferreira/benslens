@@ -4,23 +4,23 @@ Evidence pages agree if the two page sets overlap.
 
 | overall | agreed | fields | rate |
 |---|---|---|---|
-| all values | 117 | 142 | 82% |
-| values either labeller filled | 69 | 94 | 73% |
+| all values | 123 | 143 | 86% |
+| values either labeller filled | 74 | 94 | 79% |
 
 | language | agreed | fields | rate |
 |---|---|---|---|
-| en | 68 | 91 | 75% |
-| pt | 49 | 51 | 96% |
+| en | 72 | 92 | 78% |
+| pt | 51 | 51 | 100% |
 
 | field type | agreed | fields | rate |
 |---|---|---|---|
 | area_status | 30 | 30 | 100% |
-| cost_sharing | 3 | 12 | 25% |
-| evidence_pages | 41 | 41 | 100% |
+| cost_sharing | 4 | 13 | 31% |
+| evidence_pages | 45 | 45 | 100% |
 | exclusion | 4 | 4 | 100% |
-| limits | 10 | 17 | 59% |
+| limits | 13 | 17 | 76% |
 | plan_field | 7 | 10 | 70% |
-| slot_status | 63 | 69 | 91% |
+| slot_status | 65 | 69 | 94% |
 
 Audit, filled values: 0 of 0 checked are correct (sample of 20).
 Audit, all values: 0 of 0 checked are correct (sample of 20).

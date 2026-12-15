@@ -9,11 +9,10 @@
   "tier_count": 5,
   "plan_name": "Seguro Saúde Médis (Opção A)",
   "ambiguities": [
-    "coverage.outpatient_gp: grouped under 'Ambulatório (consultas, exames e tratamentos)' without distinguishing GP vs specialist consultations",
-    "coverage.outpatient_specialist: grouped under 'Ambulatório (consultas, exames e tratamentos)' without distinguishing GP vs specialist consultations",
-    "coverage.therapies: 'tratamentos' in 'Ambulatório (consultas, exames e tratamentos)' is generic and does not explicitly name physiotherapy or rehabilitation",
-    "coverage.maternity.limits: 'Parto (incluído no capital de hospitalização)' shares the € 20.000,00 inpatient limit rather than stating a separate sublimit",
-    "exclusions: 'Na Proteção Oncológica Reforçada excluem-se tumores benignos' applies to a benefit not included in Opção A and was omitted"
+    "coverage.day_case: 'Ambulatório (consultas, exames e tratamentos)' does not explicitly mention cirurgia de ambulatório or day-case surgery.",
+    "coverage.therapies: 'Ambulatório (consultas, exames e tratamentos)' does not explicitly mention fisioterapia or specific therapies.",
+    "coverage.mental_health.limits: no time period is stated for '20 dias' and '20 sessões', so basis is set to unspecified.",
+    "exclusions: 'Na Proteção Oncológica Reforçada excluem-se tumores benignos' omitted because Proteção Oncológica Reforçada is not included in Opção A."
   ],
   "is_group_product": null,
   "network_model": "mixed",

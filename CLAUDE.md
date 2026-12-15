@@ -9,7 +9,8 @@ structured, evaluated data + gaps vs statutory baseline.
 - Never commit PDFs, extracted text or secrets (see .gitignore).
 - Exception: data/labels/ and data/gold/ contain quotes of at most 25
   words from source PDFs, needed for citations and eval. Re-check before
-  making the repo public.
+  making the repo public. Run `make check-quotes` before committing
+  either.
 - Extracted text goes only in data/extracted/.
 - Repo must run with one command: `make up`.
 - Every new module gets tests; CI (ruff, mypy, pytest) must pass.

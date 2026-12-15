@@ -113,12 +113,27 @@ The same three-way status applies to the plan-level `overall_limit_status`, `gen
   `coinsurance, member_pct 20`. "copago 5 € por consulta" → `copay_fixed 5, per_visit`.
   "€150 excess per claim" → `excess 150, per_claim`.
 - Bases: `per_year` (calendar or policy year), `per_event` (per admission, per pregnancy, per treatment),
-  `per_visit` (per consultation or session), `per_day` (per night in hospital), `per_claim` (per claim submitted),
+  `per_visit` (per consultation or session), `per_day` (per night in hospital, as a cap on treatment cost), `per_claim` (per claim submitted),
   `lifetime` (for the life of the policy). If a period or unit is stated but none fits, use the closest and
   log it in `ambiguities`.
-- `unspecified`: only when the document gives an amount (money, a count or a percentage) but **no period or
-  unit** it applies to, e.g. "Excess €10" or "comparticipação 80%". Never guess a basis.
+- A percentage on a visits row ("50% up to €30 x 25 visits", "50% per visit") has basis `per_visit`. The
+  count in the same row (`max_count 25`) is `unspecified` unless the document gives a period.
+- `unspecified`: only when the document gives an amount (money, a count or a **percentage**) but **no period
+  or unit** it applies to, e.g. "Excess €10" or "comparticipação 80%". Never guess a basis.
 - Waiting periods in days: 1 month = 30, 1 year = 365. "9 meses" → 270.
+
+### What to record
+- Record only limits and cost shares **on treatment itself**. Leave out travel, accommodation, companion,
+  repatriation and room-class allowances, and other side benefits (classes, home help, grants, hospital cash,
+  per-night allowances). If the only limits an area has are left-out side benefits, `limits_status` is
+  `not_stated`. For `overseas_emergency`, record the cap on medical or hospital expenses abroad, not
+  repatriation, travel or companion costs.
+- Where an excess or cover level differs by hospital, use the **first private-hospital column** and log the
+  other values in `ambiguities`.
+- A limit shared by several areas is recorded only on the areas the document **explicitly ties it to**
+  ("Parto (incluído no capital de hospitalização)" ties €20.000 to inpatient and to maternity; the quote is
+  the sharing wording). Never copy it to an area the document does not name as sharing it: there
+  `limits_status` stays `not_stated`.
 
 ## 6. Plan-level fields
 - `overall_annual_limit`: a single cap on everything the plan pays in a year ("capital anual €25.000",

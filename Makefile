@@ -1,4 +1,4 @@
-.PHONY: up test download
+.PHONY: up test download check-quotes
 
 up:
 	docker compose up --build
@@ -15,3 +15,7 @@ test: .venv/.installed
 
 download: .venv/.installed
 	.venv/bin/python scripts/download.py
+
+# Run before committing labels or gold. Needs the PDFs (make download).
+check-quotes: .venv/.installed
+	.venv/bin/python scripts/check_quotes.py

@@ -9,14 +9,16 @@
   "tier_count": 1,
   "plan_name": null,
   "ambiguities": [
-    "is_group_product: name 'Business Plan Extra' implies a company product but the document never says group/employer explicitly; set true",
-    "network_model: hospital List 1, approved centres and a Pay & Claim item suggest network and refund, but no explicit network/reimbursement statement; left not_stated",
-    "overall_limit_status: 'Maximum limits per policy €4000' applies only to Day to Day Benefits, not the whole plan; left not_stated and not added to areas",
-    "general_excess_status: €75 per claim excess (private hospitals) and €10 day-to-day excess are section-specific; recorded on areas, not plan level",
-    "coverage.inpatient.cost_sharing: public hospital column is 'Covered' without excess, private/high-tech columns carry €75 excess per claim; labelled the excess (less cover)",
-    "coverage.day_case.cost_sharing: same as inpatient; €75 excess per claim in private/high-tech hospitals only",
-    "coverage.diagnostics.cost_sharing: MRI/CT/PET at approved centres 'Covered' but day-to-day pathology/radiology tests '50% Cover'; labelled 50% coinsurance (less cover)",
-    "coverage.*.limits max_count: day-to-day visit counts ('x 25 visits') have no period stated except combined visits (footnote 3, per policy year); basis unspecified"
+    "is_group_product: only cue is the product name 'Business Plan Extra'; read as a company product",
+    "network_model: hospital list (List 1) and 'Pay & Claim' items both appear; no explicit network/refund statement, left not_stated",
+    "overall_limit_status: 'Maximum limits per policy €4000' applies to the Day to Day Benefits section only, not the whole plan; not recorded on areas",
+    "general_excess_status: 'Individual Day-to-day excess €10' applies only to Day to Day Benefits; recorded as excess on the day-to-day areas (GP, dental, therapies, optical, pharmacy, specialist, emergency, maternity) instead",
+    "coverage.inpatient.cost_sharing: public hospital 'Covered' with no excess; high-tech hospital €75 excess (Beacon) or 45%/35% cover with €500 excess (Mater Private, Blackrock Clinic); first private column used",
+    "coverage.inpatient.cost_sharing: €500 co-payment applies only to certain orthopaedic procedures; basis unspecified",
+    "coverage.diagnostics.cost_sharing: MRI/CT/PET-CT at approved centre 'Covered' while radiology/pathology cost of test is 50% cover; less-cover reading (50%) used",
+    "coverage.mental_health.limits: 150 days for non-substance psychiatric treatment; substance abuse 91 days per 5 years not recorded (no basis fits)",
+    "coverage.oncology.status: only cancer-specific items are Oncotype DX, Foundation One CDx, psycho-oncology counselling; marked covered",
+    "coverage.*.limits: visit counts ('x 25 visits') give no period except combined visits per policy year (footnote 3); basis unspecified for non-combined counts"
   ],
   "is_group_product": "PENDING",
   "network_model": "PENDING",
@@ -45,11 +47,42 @@
           "quote": "Inpatient Consultant fees and Inpatient Scans are fully covered"
         }
       ],
-      "limits_status": "PENDING",
+      "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
       "cost_sharing_status": "stated",
-      "cost_sharing": "PENDING",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 75.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_claim",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Covered subject to €75 excess per claim"
+            }
+          ]
+        },
+        {
+          "kind": "copay_fixed",
+          "money": {
+            "amount": 500.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "€500 co-payment on certain orthopaedic procedures"
+            }
+          ]
+        }
+      ],
       "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
@@ -182,7 +215,24 @@
       "limits": [],
       "limits_evidence": [],
       "cost_sharing_status": "stated",
-      "cost_sharing": "PENDING",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 50.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 4,
+              "quote": "Radiology: Cost of test 50% Cover"
+            },
+            {
+              "page": 4,
+              "quote": "Pathology: Cost of test 50% Cover"
+            }
+          ]
+        }
+      ],
       "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
@@ -226,24 +276,8 @@
         }
       ],
       "limits_evidence": [],
-      "cost_sharing_status": "stated",
-      "cost_sharing": [
-        {
-          "kind": "excess",
-          "money": {
-            "amount": 10.0,
-            "currency": "EUR"
-          },
-          "member_pct": null,
-          "basis": "unspecified",
-          "evidence": [
-            {
-              "page": 3,
-              "quote": "Individual Day-to-day excess €10"
-            }
-          ]
-        }
-      ],
+      "cost_sharing_status": "PENDING",
+      "cost_sharing": "PENDING",
       "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
@@ -259,10 +293,52 @@
         }
       ],
       "limits_status": "stated",
-      "limits": "PENDING",
+      "limits": [
+        {
+          "money": {
+            "amount": 3450.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Home birth Covered up to €3,450"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 250.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Pre/Post natal medical expenses 50% up to €250"
+            }
+          ]
+        }
+      ],
       "limits_evidence": [],
-      "cost_sharing_status": "PENDING",
-      "cost_sharing": "PENDING",
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 50.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Pre/Post natal medical expenses 50% up to €250"
+            }
+          ]
+        }
+      ],
       "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
@@ -280,8 +356,8 @@
       "limits_status": "stated",
       "limits": "PENDING",
       "limits_evidence": [],
-      "cost_sharing_status": "not_stated",
-      "cost_sharing": [],
+      "cost_sharing_status": "PENDING",
+      "cost_sharing": "PENDING",
       "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
@@ -398,35 +474,7 @@
       ],
       "limits_evidence": [],
       "cost_sharing_status": "stated",
-      "cost_sharing": [
-        {
-          "kind": "coinsurance",
-          "money": null,
-          "member_pct": 50.0,
-          "basis": "unspecified",
-          "evidence": [
-            {
-              "page": 3,
-              "quote": "Prescriptions 50% up to €25 per annum"
-            }
-          ]
-        },
-        {
-          "kind": "excess",
-          "money": {
-            "amount": 10.0,
-            "currency": "EUR"
-          },
-          "member_pct": null,
-          "basis": "unspecified",
-          "evidence": [
-            {
-              "page": 3,
-              "quote": "Individual Day-to-day excess €10"
-            }
-          ]
-        }
-      ],
+      "cost_sharing": "PENDING",
       "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
@@ -461,7 +509,22 @@
         }
       ],
       "limits_status": "stated",
-      "limits": "PENDING",
+      "limits": [
+        {
+          "money": {
+            "amount": 100000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Hospital bill for inpatient treatment Covered up to €100,000"
+            }
+          ]
+        }
+      ],
       "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
@@ -487,7 +550,7 @@
           "quote": "Digital Doctor Unlimited."
         }
       ],
-      "cost_sharing_status": "PENDING",
+      "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
       "waiting_status": "not_stated",

@@ -1,4 +1,5 @@
-"""Apply the decisions in data/labels/disagreements.md and write validated data/gold/<id>.json.
+"""Apply the decisions in data/labels/disagreements.md and write validated data/gold/<id>.json
+(drafts of undecided documents go to data/gold/drafts/).
 
 Usage:  python scripts/merge_gold.py
 A document with an undecided or invalid field keeps its draft and is reported.
@@ -120,6 +121,7 @@ def main() -> int:
         out = ROOT / "data" / "gold" / f"{doc}.json"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(plan.model_dump_json(indent=2) + "\n", encoding="utf-8")
+        (out.parent / "drafts" / f"{doc}.json").unlink(missing_ok=True)
     print(f"{len(labels) - failed} written, {failed} skipped")
     return 1 if failed else 0
 

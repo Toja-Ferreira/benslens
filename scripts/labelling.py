@@ -124,6 +124,7 @@ def write_label(vendor_dir: Path, plan: Plan) -> None:
 
 def write_error(vendor_dir: Path, doc_id: str, error: str, raw: str) -> None:
     vendor_dir.mkdir(parents=True, exist_ok=True)
+    (vendor_dir / f"{doc_id}.json").unlink(missing_ok=True)  # an older label must not outlive a failed run
     body = json.dumps({"error": error, "raw": raw}, indent=2, ensure_ascii=False)
     (vendor_dir / f"{doc_id}.error.json").write_text(body + "\n", encoding="utf-8")
 
