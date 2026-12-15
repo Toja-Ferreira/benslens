@@ -1,0 +1,2 @@
+{"id": "pt_medis_pme", "model": "gemini-4-hydrogen", "attempt": 1, "seconds": 32.4, "prompt_tokens": 9154, "output_tokens": 3495, "thought_tokens": 5891, "total_tokens": 18540}
+{"id": "ie_irishlife_business_plan_extra", "model": "gemini-4-hydrogen", "attempt": 1, "seconds": 246.0, "prompt_tokens": 9201, "output_tokens": 9215, "thought_tokens": 18249, "total_tokens": 36665}

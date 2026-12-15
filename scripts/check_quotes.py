@@ -1,0 +1,91 @@
+"""Check that every quote in a label file appears on the page it cites.
+
+Usage:  python scripts/check_quotes.py [FILE_OR_DIR ...]   (default: data/labels and data/gold)
+Case, spacing and punctuation are ignored. Needs the pinned PDFs (make download).
+"""
+
+import json
+import re
+import sys
+import unicodedata
+from collections.abc import Iterator
+from pathlib import Path
+from typing import Any
+
+from pypdf import PdfReader
+from pypdf.errors import PyPdfError
+
+from labelling import LABELS, ROOT, pdf_path
+
+
+def normalise(text: str) -> str:
+    """Drop case, spacing and punctuation, but never change what a number says."""
+    text = unicodedata.normalize("NFKC", text).casefold()
+    text = re.sub(r"(?<!\d)[.,]|[.,](?!\d)", " ", text)  # keep separators inside numbers
+    text = re.sub(r"(?<=\d)(?:[^\w.,%]|_)+(?=\d)", "|", text)  # keep neighbouring numbers apart
+    return re.sub(r"[^\w.,%|]|_", "", text)
+
+
+def contains(page: str, quote: str) -> bool:
+    """Both normalised. A quote may not start or end in the middle of a number."""
+    if not quote:
+        return False
+    before = r"(?<![\d.,])" if quote[0].isdigit() else ""
+    after = r"(?![.,]?\d)" if quote[-1].isdigit() else ""
+    return re.search(before + re.escape(quote) + after, page) is not None
+
+
+def quotes(node: Any) -> Iterator[tuple[int, str]]:
+    if isinstance(node, dict):
+        if isinstance(node.get("quote"), str) and isinstance(node.get("page"), int):
+            yield node["page"], node["quote"]
+        node = list(node.values())
+    if isinstance(node, list):
+        for child in node:
+            yield from quotes(child)
+
+
+def missing(label: Any, pages: list[str]) -> list[tuple[int, str]]:
+    """The (page, quote) pairs that are not on their cited page."""
+    text = [normalise(p) for p in pages]
+    return [
+        (page, quote)
+        for page, quote in quotes(label)
+        if not (0 < page <= len(text) and contains(text[page - 1], normalise(quote)))
+    ]
+
+
+def page_texts(doc_id: str) -> list[str]:
+    return [page.extract_text() or "" for page in PdfReader(pdf_path(doc_id)).pages]
+
+
+def label_files(paths: list[Path]) -> list[Path]:
+    found = [f for p in paths for f in (sorted(p.rglob("*.json")) if p.is_dir() else [p])]
+    return [f for f in found if not f.name.endswith(".error.json")]
+
+
+def main(argv: list[str]) -> int:
+    defaults = [p for p in (LABELS, ROOT / "data" / "gold") if p.exists()]
+    files = label_files([Path(a) for a in argv] or defaults)
+    if not files:
+        print("No label files found: nothing was checked.")
+        return 1
+    total, bad = 0, 0
+    for file in files:
+        try:
+            label = json.loads(file.read_text(encoding="utf-8"))
+            wrong = missing(label, page_texts(file.stem))
+        except (OSError, ValueError, StopIteration, PyPdfError) as error:  # unreadable, or not the pinned PDF
+            print(f"{file}: cannot check: {error!r}")
+            bad += 1
+            continue
+        total += len(list(quotes(label)))
+        bad += len(wrong)
+        for page, quote in wrong:
+            print(f"{file}: not on page {page}: {quote!r}")
+    print(f"{len(files)} files, {total} quotes, {bad} problems")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

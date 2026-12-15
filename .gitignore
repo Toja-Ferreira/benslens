@@ -17,3 +17,6 @@ node_modules/
 *Zone.Identifier
 *.egg-info/
 data/manifest.part
+
+# Raw replies from a failed labelling run: not held to the 25-word quote limit
+data/labels/**/*.error.json

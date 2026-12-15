@@ -18,7 +18,7 @@ from typing import Any
 
 from labelling import LABELS, ROOT, Plan, sources
 
-AUDIT_SEED, AUDIT_SIZE = 20261214, 40
+AUDIT_SEED, AUDIT_SIZE = 20261214, 20  # per sample
 PENDING = "PENDING"
 PAGES = ".pages"
 UNGRADED = ("tier_count", "plan_name")
@@ -62,7 +62,8 @@ def _norm_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     for item in plain:
         if "money" in item:
             item["money"] = item["money"]["amount"]
-    return sorted(plain, key=lambda i: json.dumps(i, sort_keys=True))
+    unique = {json.dumps(i, sort_keys=True): i for i in plain}
+    return [unique[key] for key in sorted(unique)]
 
 
 def flatten(plan: dict[str, Any]) -> dict[str, Field]:
@@ -295,26 +296,41 @@ def read_marks(text: str) -> dict[str, str]:
     }
 
 
-def audit_md(results: dict[str, Result], old: dict[str, str]) -> tuple[str, set[str]]:
+def audit_md(results: dict[str, Result], old: dict[str, str]) -> tuple[str, set[str], dict[str, list[str]]]:
+    """Two independent samples of agreed fields. Returns the text, dropped marks and title -> samples."""
     pool = sorted(
         (doc, path)
         for doc, r in results.items()
         for path in r.agreed
         if not path.endswith(PAGES) and path not in UNGRADED
     )
-    sample = sorted(random.Random(AUDIT_SEED).sample(pool, min(AUDIT_SIZE, len(pool))))
-    lines = [f"# Audit of {len(sample)} agreed fields (seed {AUDIT_SEED}, from {len(pool)})",
-             "Check each against the PDF. Put x (right) or n (wrong) in the brackets."]  # fmt: skip
-    used = set()
-    for doc, path in sample:
+    filled = [(doc, path) for doc, path in pool if results[doc].agreed[path].value not in EMPTY]
+    samples: dict[tuple[str, str], list[str]] = defaultdict(list)
+    for name, population in (("filled", filled), ("all", pool)):
+        rng = random.Random(f"{AUDIT_SEED}-{name}")
+        for item in rng.sample(population, min(AUDIT_SIZE, len(population))):
+            samples[item].append(name)
+    lines = [
+        f"# Audit of {len(samples)} agreed fields (seed {AUDIT_SEED})",
+        f"Two samples of up to {AUDIT_SIZE}: `filled` ({len(filled)} fields) and `all` ({len(pool)}).",
+        "Check each against the PDF. Put x (right) or n (wrong) in the brackets.",
+    ]
+    membership = {}
+    for doc, path in sorted(samples):
         f = results[doc].agreed[path]
         title = f"{doc} :: {path} = {json.dumps(f.value, ensure_ascii=False)}"
-        used.add(title)
-        lines += ["", f"### {title}", _line("agreed", f), f"correct: [{old.get(title, ' ')}]"]
-    return "\n".join(lines) + "\n", set(old) - used
+        membership[title] = samples[(doc, path)]
+        lines += ["", f"### {title}", f"- sample: {', '.join(membership[title])}", _line("agreed", f)]
+        lines.append(f"correct: [{old.get(title, ' ')}]")
+    return "\n".join(lines) + "\n", set(old) - set(membership), membership
 
 
-def agreement_md(results: dict[str, Result], languages: dict[str, str], marks: dict[str, str]) -> str:
+def agreement_md(
+    results: dict[str, Result],
+    languages: dict[str, str],
+    marks: dict[str, str],
+    membership: dict[str, list[str]],
+) -> str:
     counts: dict[str, dict[str, list[int]]] = defaultdict(lambda: defaultdict(lambda: [0, 0]))
     for doc, result in results.items():
         for agreed, paths in ((1, result.agreed), (0, result.disagreed)):
@@ -336,8 +352,14 @@ def agreement_md(results: dict[str, Result], languages: dict[str, str], marks: d
     for group in ("overall", "language", "field type"):
         lines += ["", f"| {group} | agreed | fields | rate |", "|---|---|---|---|"]
         lines += [f"| {n} | {a} | {t} | {a / t:.0%} |" for n, (a, t) in sorted(counts[group].items())]
-    checked = [m.strip().lower() for m in marks.values() if m.strip().lower() in ("x", "n")]
-    lines += ["", f"Audit of agreed fields: {checked.count('x')} of {len(checked)} checked are correct."]
+    lines.append("")
+    for name, label in (("filled", "filled values"), ("all", "all values")):
+        titles = [t for t, names in membership.items() if name in names]
+        checked = [m for t in titles if (m := marks.get(t, "").strip().lower()) in ("x", "n")]
+        lines.append(
+            f"Audit, {label}: {checked.count('x')} of {len(checked)} checked are correct "
+            f"(sample of {len(titles)})."
+        )
     return "\n".join(lines) + "\n"
 
 
@@ -355,7 +377,7 @@ def notes_md(old: str, labels: dict[str, tuple[dict[str, Any], dict[str, Any]]])
         for who, label in zip("AB", pair, strict=True)
         for note in label["ambiguities"]
     ]
-    heading = "## Documents with several tiers (first listed tier labelled)"
+    heading = "## Documents with several tiers (one labelled: LABELLING.md §1)"
     block = "\n".join([start, heading, *rows, "", "## Ambiguities logged by the labellers", *unsure, end])
     if start in old:
         return old[: old.index(start)] + block + old[old.index(end) + len(end) :]
@@ -383,7 +405,7 @@ def main(argv: list[str]) -> int:
     results = {doc: compare(a, b) for doc, (a, b) in labels.items()}
     dis_file, audit_file = LABELS / "disagreements.md", LABELS / "audit.md"
     dis, lost = disagreements_md(results, read_decisions(_read(dis_file)))
-    audit, lost_marks = audit_md(results, read_marks(_read(audit_file)))
+    audit, lost_marks, membership = audit_md(results, read_marks(_read(audit_file)))
     if (lost or lost_marks) and "--force" not in argv:
         print(f"Stopped: {len(lost)} decisions and {len(lost_marks)} audit marks would be dropped (--force).")
         return 1
@@ -392,7 +414,7 @@ def main(argv: list[str]) -> int:
     dis_file.write_text(dis, encoding="utf-8")
     audit_file.write_text(audit, encoding="utf-8")
     languages = {doc: sources()[doc]["language"] for doc in results}
-    report = agreement_md(results, languages, read_marks(audit))
+    report = agreement_md(results, languages, read_marks(audit), membership)
     (LABELS / "agreement.md").write_text(report, encoding="utf-8")
     gold = ROOT / "data" / "gold"
     (gold / "NOTES.md").write_text(notes_md(_read(gold / "NOTES.md"), labels), encoding="utf-8")

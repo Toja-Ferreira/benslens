@@ -7,6 +7,9 @@ structured, evaluated data + gaps vs statutory baseline.
 - backend/app/schema.py is the source of truth; LABELLING.md
   defines how values are labelled. Keep them in sync.
 - Never commit PDFs, extracted text or secrets (see .gitignore).
+- Exception: data/labels/ and data/gold/ contain quotes of at most 25
+  words from source PDFs, needed for citations and eval. Re-check before
+  making the repo public.
 - Extracted text goes only in data/extracted/.
 - Repo must run with one command: `make up`.
 - Every new module gets tests; CI (ruff, mypy, pytest) must pass.

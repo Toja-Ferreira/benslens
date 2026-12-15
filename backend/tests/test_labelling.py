@@ -100,6 +100,7 @@ def test_limits_are_compared_as_sets_without_quotes() -> None:
     a = plan(dental(limit(50), limit(100)))
     b = plan(dental(limit(100.0), {**limit(50), "evidence": [{"page": 1, "quote": "other"}]}))
     assert not compare(a, b).disagreed
+    assert not compare(plan(dental(limit(50), limit(50))), plan(dental(limit(50)))).disagreed
 
 
 def test_differences_are_reported_with_pages() -> None:
@@ -189,7 +190,7 @@ def test_decisions_and_marks_survive_a_rerun() -> None:
     assert again == decided and not lost
     assert disagreements_md({}, read_decisions(decided))[1], "a vanished decision must be reported"
 
-    audit, _ = audit_md(results, {})
+    audit, _, _ = audit_md(results, {})
     assert audit_md(results, {})[0] == audit
     marked = audit.replace("correct: [ ]", "correct: [x]", 1)
     assert audit_md(results, read_marks(marked))[0] == marked
@@ -197,8 +198,12 @@ def test_decisions_and_marks_survive_a_rerun() -> None:
 
 def test_agreement_and_notes() -> None:
     a, b = plan(tier_count=2, plan_name="P (A)"), plan(tier_count=3, plan_name="P (A)")
-    report = agreement_md({"t": compare(a, b)}, {"t": "pt"}, {"one": "x", "two": "n", "three": " "})
-    assert "| pt |" in report and "1 of 2 checked are correct" in report
+    samples = {"one": ["filled", "all"], "two": ["all"], "three": ["filled"]}
+    marks = {"one": "x", "two": "n", "three": " "}
+    report = agreement_md({"t": compare(a, b)}, {"t": "pt"}, marks, samples)
+    assert "| pt |" in report
+    assert "filled values: 1 of 1 checked are correct (sample of 2)" in report
+    assert "all values: 1 of 2 checked are correct (sample of 2)" in report
     notes = notes_md("# Mine\nkeep me\n", {"t": (a, b)})
     assert "keep me" in notes and "- t: 2 tiers (A), 3 (B)" in notes
     assert notes_md(notes, {"t": (a, b)}) == notes
@@ -234,3 +239,17 @@ def test_gemini_saves_the_error_and_moves_on(tmp_path: Path) -> None:
 
     assert not label("t", SOURCE, b"%PDF-", "m", post, tmp_path)
     assert "HTTP 401: bad key" in (tmp_path / "t.error.json").read_text()
+
+
+def test_audit_has_a_filled_sample_and_an_overall_one() -> None:
+    both = plan(dental(limit(50)), network_model="network", plan_evidence={"network_model": EV})
+    _, _, membership = audit_md({"t": compare(both, both)}, {})
+    filled = [title for title, names in membership.items() if "filled" in names]
+    assert filled and not any(t.endswith(('"not_stated"', "null", "[]")) for t in filled)
+    assert any(t.endswith('"not_stated"') for t, names in membership.items() if "all" in names)
+
+
+def test_unspecified_basis() -> None:
+    value = {"money": {"amount": 10}, "basis": "unspecified", "evidence": EV}
+    result = plan(dental(value), overall_limit_status="stated", overall_annual_limit=value)
+    assert result["overall_annual_limit"]["basis"] == "unspecified"

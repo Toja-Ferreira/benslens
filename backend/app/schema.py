@@ -1,6 +1,6 @@
 """benslens: canonical schema for one health/dental insurance plan.
 
-One `Plan` = one source document. If it has several tiers, the first listed one (LABELLING.md §1).
+One `Plan` = one source document. Which tier, if several: LABELLING.md §1.
 Every extracted value carries `evidence` (page + short verbatim quote).
 
 Design choices (human rules in LABELLING.md):
@@ -75,7 +75,8 @@ class CoverageArea(StrEnum):
 
 CoverageStatus = Literal["covered", "excluded", "optional_addon", "not_stated"]
 SlotStatus = Literal["stated", "none", "not_stated"]
-Basis = Literal["per_year", "per_event", "per_visit", "per_day", "per_claim", "lifetime"]
+# "unspecified": the document gives an amount but no period or unit (LABELLING.md §5)
+Basis = Literal["per_year", "per_event", "per_visit", "per_day", "per_claim", "lifetime", "unspecified"]
 
 
 class Evidence(BaseModel):
@@ -271,8 +272,8 @@ class Plan(BaseModel):
             )
 
         _check_slot("overall_annual_limit", self.overall_limit_status, self.overall_annual_limit is not None)
-        if self.overall_annual_limit and self.overall_annual_limit.basis != "per_year":
-            raise ValueError("overall_annual_limit must have basis per_year")
+        if self.overall_annual_limit and self.overall_annual_limit.basis not in ("per_year", "unspecified"):
+            raise ValueError("overall_annual_limit must have basis per_year or unspecified")
         _check_slot("general_excess", self.general_excess_status, self.general_excess is not None)
         if self.general_excess and self.general_excess.kind != "excess":
             raise ValueError("general_excess must be kind 'excess'")

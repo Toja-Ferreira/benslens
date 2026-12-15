@@ -10,9 +10,10 @@ Silence = `not_stated`. Inventing a value is the worst error; missing one is the
 
 ## 1. Scope
 - Health and dental plans only; group/company products preferred.
-- One record per document. If a document describes several plan tiers or options, label the one it
-  **lists first**. A value shared by all tiers is labelled normally; where tiers differ, use the first
-  tier's value.
+- One record per document. If a document describes several plan tiers or options, label the **first
+  listed tier that includes outpatient cover** (`outpatient_gp`, `outpatient_specialist` or `diagnostics`
+  as standard, not as a paid add-on); if none does, label the first listed tier. A value shared by all
+  tiers is labelled normally; where tiers differ, use the labelled tier's value.
 - `tier_count`: how many tiers the document describes (1 if it has one). When it is more than 1,
   `plan_name` is the plan name with the labelled tier in parentheses, e.g. "Médis PME (Opção 1)";
   otherwise `plan_name` is null.
@@ -89,12 +90,16 @@ The same three-way status applies to the plan-level `overall_limit_status`, `gen
   "€150 excess per claim" → `excess 150, per_claim`.
 - Bases: `per_year` (calendar or policy year), `per_event` (per admission, per pregnancy, per treatment),
   `per_visit` (per consultation or session), `per_day` (per night in hospital), `per_claim` (per claim submitted),
-  `lifetime` (for the life of the policy). If none fits, use the closest and log it in `ambiguities`.
+  `lifetime` (for the life of the policy). If a period or unit is stated but none fits, use the closest and
+  log it in `ambiguities`.
+- `unspecified`: only when the document gives an amount (money, a count or a percentage) but **no period or
+  unit** it applies to, e.g. "Excess €10" or "comparticipação 80%". Never guess a basis.
 - Waiting periods in days: 1 month = 30, 1 year = 365. "9 meses" → 270.
 
 ## 6. Plan-level fields
 - `overall_annual_limit`: a single cap on everything the plan pays in a year ("capital anual €25.000",
-  "overall annual limit"). Basis is always `per_year`. Area-specific caps go on the area, not here.
+  "overall annual limit"). Basis is `per_year`; a cap the document gives for
+  the plan as a whole without naming a period also goes here, with basis `unspecified`. Area-specific caps go on the area, not here.
 - `general_excess`: an excess that applies to the whole plan, not one area. Kind is always `excess`.
 - `general_waiting_period_days`: a waiting period for all cover ("período de carência geral").
   Area-specific periods (maternity: 10 months) go on the area.
@@ -136,15 +141,17 @@ Before running any extraction model: pick 6 docs (2 per language, at least 1 Iri
 
 ## 10. How reference labels are made
 1. Two labellers from different vendors each label every document blind, with these rules as their prompt.
-2. Fields where they agree → accepted; you audit a random sample of 40 agreed fields against the PDF and
-   report the accuracy.
+2. Fields where they agree → accepted; you audit them against the PDF: 20 random agreed fields whose value
+   is filled (not `not_stated` or empty) and 20 random agreed fields overall, accuracy reported separately.
 3. Fields where they disagree → you decide, using these rules.
 
 ## 11. Eval mapping
 - Area status: accuracy per area, macro-averaged; `not_stated → covered` (invented cover) reported on its own.
 - Slot statuses: accuracy; `not_stated → stated` (invented value) reported on its own.
-- Numbers: exact match after normalisation; a wrong `basis` or `kind` counts as wrong.
+- Numbers: exact match after normalisation; a wrong `basis` or `kind` counts as wrong (`unspecified` is a
+  value of its own).
 - Waiting periods: exact days.
 - Exclusions: precision, recall and F1 over categories.
 - `tier_count` and `plan_name` are recorded, not graded.
-- Evidence: page accuracy; quotes must be substrings of the page text (checked, not graded).
+- Evidence: page accuracy; every quote must appear in the text of its cited page, ignoring case, spacing and
+  punctuation (`scripts/check_quotes.py`; checked, not graded).
