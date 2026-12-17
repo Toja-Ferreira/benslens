@@ -16,11 +16,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from labelling import LABELS, ROOT, Plan, sources
+from labelling import LABELS, ROOT, Plan, prompt_sha256, sources
 
 AUDIT_SEED, AUDIT_SIZE = 20261214, 20  # per sample
 PENDING = "PENDING"
 PAGES = ".pages"
+# trailing legal forms, after punctuation is gone ("S.A." -> "s a"); not part of an insurer's identity
+LEGAL_SUFFIX = r"(?: (?:dac|sa|s a|sau|s a u|sl|s l|slu|s l u|ltd|limited|plc|lda|ag|gmbh|inc))+$"
 UNGRADED = ("tier_count", "plan_name")
 EMPTY: tuple[Any, ...] = ("not_stated", None, [])  # False is a real answer
 TOP = ["insurer", "product_name", "plan_name", "tier_count", "is_group_product", "network_model",
@@ -96,6 +98,8 @@ def _same(path: str, a: Any, b: Any) -> bool:
         a, b = a[0], b[0]
     if isinstance(a, str) and isinstance(b, str):
         a, b = (" ".join(re.sub(r"[^\w]+", " ", v.casefold()).split()) for v in (a, b))
+        if path == "insurer":
+            a, b = (re.sub(LEGAL_SUFFIX, "", v) for v in (a, b))
     return bool(a == b)
 
 
@@ -328,9 +332,10 @@ def audit_md(results: dict[str, Result], old: dict[str, str]) -> tuple[str, set[
 
 def agreement_md(
     results: dict[str, Result],
-    languages: dict[str, str],
+    meta: dict[str, tuple[str, str]],
     marks: dict[str, str],
     membership: dict[str, list[str]],
+    usage: list[str],
 ) -> str:
     counts: dict[str, dict[str, list[int]]] = defaultdict(lambda: defaultdict(lambda: [0, 0]))
     for doc, result in results.items():
@@ -341,7 +346,11 @@ def agreement_md(
                 kind = field_type(path)
                 groups = [("field type", kind)]
                 if kind != "evidence_pages":
-                    groups += [("overall", "all values"), ("language", languages[doc])]
+                    groups += [
+                        ("overall", "all values"),
+                        ("language", meta[doc][0]),
+                        ("doc type", meta[doc][1]),
+                    ]
                     if not agreed or result.agreed[path].value not in EMPTY:
                         groups.append(("overall", "values either labeller filled"))
                 for group, name in groups:
@@ -350,10 +359,12 @@ def agreement_md(
     lines = [f"# Agreement between labellers ({len(results)} documents)",
              "Overall and per language count values only.",
              "Evidence pages agree if the two page sets overlap."]  # fmt: skip
-    for group in ("overall", "language", "field type"):
+    for group in ("overall", "language", "doc type", "field type"):
         lines += ["", f"| {group} | agreed | fields | rate |", "|---|---|---|---|"]
         lines += [f"| {n} | {a} | {t} | {a / t:.0%} |" for n, (a, t) in sorted(counts[group].items())]
-    lines.append("")
+    lines += ["", "| document | disagreements |", "|---|---|"]
+    lines += [f"| {doc} | {len(result.disagreed)} |" for doc, result in results.items()]
+    lines += ["", *usage, ""]
     for name, label in (("filled", "filled values"), ("all", "all values")):
         titles = [t for t, names in membership.items() if name in names]
         checked = [m for t in titles if (m := marks.get(t, "").strip().lower()) in ("x", "n")]
@@ -393,8 +404,44 @@ def load(vendor: str, doc: str) -> dict[str, Any] | None:
 
 
 def labelled() -> dict[str, tuple[dict[str, Any], dict[str, Any]]]:
+    """Documents with both labels, both made with the current prompt."""
     pairs = {doc: (load("claude", doc), load("gemini", doc)) for doc in sorted(sources())}
-    return {doc: (a, b) for doc, (a, b) in pairs.items() if a and b}
+    return {
+        doc: (a, b)
+        for doc, (a, b) in pairs.items()
+        if a and b and {a["prompt_sha256"], b["prompt_sha256"]} == {prompt_sha256()}
+    }
+
+
+def stale() -> list[str]:
+    """`vendor/doc` for every label made with another prompt (or none): re-run these."""
+    return [
+        f"{vendor}/{doc}"
+        for doc in sorted(sources())
+        for vendor in ("claude", "gemini")
+        if (label := load(vendor, doc)) and label["prompt_sha256"] != prompt_sha256()
+    ]
+
+
+def usage_lines() -> list[str]:
+    path = LABELS / "gemini" / "usage.jsonl"
+    records = [json.loads(line) for line in _read(path).splitlines() if line]
+    lines = []
+    for name, rows in (
+        ("all attempts, any prompt", records),
+        ("labels on the current prompt", [r for r in records if r.get("prompt_sha256") == prompt_sha256()]),
+    ):
+        tokens = {
+            k: sum(r.get(k) or 0 for r in rows)
+            for k in ("prompt_tokens", "output_tokens", "thought_tokens", "total_tokens")
+        }
+        lines.append(
+            f"Gemini, {name}: {len(rows)} calls, {tokens['total_tokens']:,} tokens "
+            f"({tokens['prompt_tokens']:,} in, {tokens['output_tokens']:,} out, "
+            f"{tokens['thought_tokens']:,} thinking), "
+            f"{sum(r.get('seconds') or 0 for r in rows):,.0f} s."
+        )
+    return lines
 
 
 def _read(path: Path) -> str:
@@ -417,11 +464,14 @@ def main(argv: list[str]) -> int:
         (ROOT / "data" / "gold" / "drafts" / f"{doc}.json").unlink(missing_ok=True)
     dis_file.write_text(dis, encoding="utf-8")
     audit_file.write_text(audit, encoding="utf-8")
-    languages = {doc: sources()[doc]["language"] for doc in results}
-    report = agreement_md(results, languages, read_marks(audit), membership)
+    meta = {doc: (sources()[doc]["language"], sources()[doc]["doc_type"]) for doc in results}
+    report = agreement_md(results, meta, read_marks(audit), membership, usage_lines())
     (LABELS / "agreement.md").write_text(report, encoding="utf-8")
     gold = ROOT / "data" / "gold"
     (gold / "NOTES.md").write_text(notes_md(_read(gold / "NOTES.md"), labels), encoding="utf-8")
+    old = stale()
+    if old:
+        print(f"{len(old)} labels were made with another prompt and were left out; re-run: {', '.join(old)}")
     missing = sorted(set(sources()) - set(labels))
     print(f"{len(results)} compared, {sum(len(r.disagreed) for r in results.values())} disagreements")
     if missing:

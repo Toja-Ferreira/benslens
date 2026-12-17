@@ -9,11 +9,13 @@
   "tier_count": 5,
   "plan_name": "Seguro Saúde Médis (Opção A)",
   "ambiguities": [
-    "coverage.day_case: 'Ambulatório (consultas, exames e tratamentos)' does not explicitly mention cirurgia de ambulatório or day-case surgery.",
-    "coverage.therapies: 'Ambulatório (consultas, exames e tratamentos)' does not explicitly mention fisioterapia or specific therapies.",
-    "coverage.mental_health.limits: no time period is stated for '20 dias' and '20 sessões', so basis is set to unspecified.",
-    "exclusions: 'Na Proteção Oncológica Reforçada excluem-se tumores benignos' omitted because Proteção Oncológica Reforçada is not included in Opção A."
+    "coverage.inpatient.limits: No period stated for €20,000.00 limit under Opção A; basis set to unspecified.",
+    "coverage.outpatient_gp.limits: Ambulatório (€1,000.00) is a grouped row (consultas, exames e tratamentos) with no period stated; basis set to unspecified and shared across outpatient_gp, outpatient_specialist, and diagnostics.",
+    "coverage.maternity.limits: No period stated for shared Hospitalização €20,000.00 limit; basis set to unspecified.",
+    "coverage.mental_health.limits: Multiple treatment rows under Saúde Mental (Internamento Psiquiátrico - 20 dias; Psicologia e Psicoterapia - 20 sessões); recorded only first row with basis unspecified, omitted second row.",
+    "exclusions: Omitted 'Na Proteção Oncológica Reforçada excluem-se tumores benignos' as Opção A does not include Proteção Oncológica Reforçada."
   ],
+  "prompt_sha256": "a4dc728c45da0a90a80fb49f77aa4d815058242a9a0ed5f6824f923bcac31984",
   "is_group_product": null,
   "network_model": "mixed",
   "territorial_scope": "national",
@@ -224,10 +226,6 @@
             {
               "page": 1,
               "quote": "Parto (incluído no capital de hospitalização);"
-            },
-            {
-              "page": 1,
-              "quote": "Hospitalização (internamento hospitalar) - € 20.000,00;"
             }
           ]
         }
@@ -246,7 +244,7 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Saúde Mental • Internamento Psiquiátrico - 20 dias; • Psicologia e Psicoterapia – 20 sessões;"
+          "quote": "Saúde Mental • Internamento Psiquiátrico - 20 dias;"
         }
       ],
       "limits_status": "stated",
@@ -259,17 +257,6 @@
             {
               "page": 1,
               "quote": "Internamento Psiquiátrico - 20 dias;"
-            }
-          ]
-        },
-        {
-          "money": null,
-          "max_count": 20,
-          "basis": "unspecified",
-          "evidence": [
-            {
-              "page": 1,
-              "quote": "Psicologia e Psicoterapia – 20 sessões;"
             }
           ]
         }

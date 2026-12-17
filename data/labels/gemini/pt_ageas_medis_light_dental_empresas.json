@@ -1,25 +1,26 @@
 {
-  "plan_id": "pt_medis_pme",
-  "source_url": "https://www.medis.pt/media/4ivp40ug/ipid-medis-pme-pt.pdf",
+  "plan_id": "pt_ageas_medis_light_dental_empresas",
+  "source_url": "https://ind.millenniumbcp.pt/pt/negocios/seguros/Documents/dips/DIPS_SC0610_SegMedisLight-DentalEmpresas.pdf",
   "doc_type": "ipid",
   "country": "PT",
   "language": "pt",
-  "insurer": "Médis - Companhia Portuguesa de Seguros de Saúde, S.A.",
-  "product_name": "Seguro Saúde Médis",
-  "tier_count": 5,
-  "plan_name": "Seguro Saúde Médis (Opção A)",
+  "insurer": "Ageas Portugal - Companhia de Seguros, S.A.",
+  "product_name": "Seguros Médis Light e Médis Dental",
+  "tier_count": 1,
+  "plan_name": null,
   "ambiguities": [
-    "tier_count: options Hospitalização, A, B, C, D; Opção Hospitalização has no outpatient cover, so Opção A is labelled",
-    "coverage.outpatient_gp: 'Ambulatório (consultas, exames e tratamentos)' does not separate GP from specialist consultations; both labelled covered with the shared €1,000 capital",
-    "coverage.maternity.limits: 'Parto (incluído no capital de hospitalização)' explicitly ties maternity to the €20,000 hospitalisation capital, recorded on maternity",
-    "coverage.inpatient.limits: capital of €20,000 has no stated period, basis unspecified",
-    "coverage.mental_health.limits: '20 dias' of psychiatric admission recorded as max_count 20 with basis unspecified",
-    "is_group_product: document id suggests PME but the PDF does not say collective or individual",
-    "general_waiting_status: document says 'Existem períodos de carência em algumas coberturas' without values",
-    "exclusions: benign tumours exclusion applies only to Proteção Oncológica Reforçada (tiers B-D), not labelled"
+    "tier_count: Document describes two named products ('Seguros Médis Light e Médis Dental') together under 'Que riscos são segurados?'; labelled as a single combined plan (tier_count=1).",
+    "coverage.inpatient: Document lists 'Subsídio diário de hospitalização: 60 dias por anuidade;', which is a daily hospital cash benefit rather than inpatient treatment cover; left as not_stated per §5 (leave out hospital cash) and §8 (less cover).",
+    "coverage.outpatient_gp: Secondary row 'Médico ao domicílio – ilimitado;' under Serviços de Assistência is also unlimited.",
+    "coverage.outpatient_specialist: Mapped from generic 'Consultas – ilimitado;' alongside 'Médico Assistente Médis – ilimitado;', though 'especialidade' is not explicitly named.",
+    "coverage.diagnostics.limits: Secondary home collection row 'Análises clínicas no domicílio – 5 recolhas por anuidade;' omitted per §5 first-row rule.",
+    "coverage.therapies.limits: Secondary home physiotherapy row 'Fisioterapia ao domicílio – 5 sessões por anuidade;' omitted per §5 first-row rule.",
+    "coverage.dental.limits: 16 subsequent dental procedure rows after 'Consultas de medicina dentaria – ilimitado;' (limits of 1 per 2 years, 1 per 6 months, 1 per year, 3 per year, 2 per year, 3 per year / 6 per contract, and unlimited extractions) omitted per §5 first-row rule.",
+    "exclusions.other: Congenital diseases/malformations exclusion grouped under 'other' alongside family-member physician exclusion."
   ],
+  "prompt_sha256": "a4dc728c45da0a90a80fb49f77aa4d815058242a9a0ed5f6824f923bcac31984",
   "is_group_product": null,
-  "network_model": "mixed",
+  "network_model": "network",
   "territorial_scope": "national",
   "overall_limit_status": "not_stated",
   "overall_annual_limit": null,
@@ -31,7 +32,7 @@
     "network_model": [
       {
         "page": 1,
-        "quote": "indemnização de despesas quando utilizados prestadores não pertencentes à Rede Médis ou prestações convencionadas quando utilizados prestadores da Rede Médis"
+        "quote": "Estes seguros funcionam através de prestações convencionadas nos prestadores da rede Médis Light e rede Médis Dental."
       }
     ],
     "territorial_scope": [
@@ -44,30 +45,10 @@
   "coverage": [
     {
       "area": "inpatient",
-      "status": "covered",
-      "evidence": [
-        {
-          "page": 1,
-          "quote": "Hospitalização (internamento hospitalar) - € 20.000,00;"
-        }
-      ],
-      "limits_status": "stated",
-      "limits": [
-        {
-          "money": {
-            "amount": 20000.0,
-            "currency": "EUR"
-          },
-          "max_count": null,
-          "basis": "unspecified",
-          "evidence": [
-            {
-              "page": 1,
-              "quote": "Hospitalização (internamento hospitalar) - € 20.000,00;"
-            }
-          ]
-        }
-      ],
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
       "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
@@ -96,27 +77,25 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Ambulatório (consultas, exames e tratamentos) - € 1.000,00;"
-        }
-      ],
-      "limits_status": "stated",
-      "limits": [
+          "quote": "Consultas – ilimitado;"
+        },
         {
-          "money": {
-            "amount": 1000.0,
-            "currency": "EUR"
-          },
-          "max_count": null,
-          "basis": "unspecified",
-          "evidence": [
-            {
-              "page": 1,
-              "quote": "Ambulatório (consultas, exames e tratamentos) - € 1.000,00;"
-            }
-          ]
+          "page": 1,
+          "quote": "Médico Assistente Médis – ilimitado;"
         }
       ],
-      "limits_evidence": [],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "Consultas – ilimitado;"
+        },
+        {
+          "page": 1,
+          "quote": "Médico Assistente Médis – ilimitado;"
+        }
+      ],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -130,27 +109,17 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Ambulatório (consultas, exames e tratamentos) - € 1.000,00;"
+          "quote": "Consultas – ilimitado;"
         }
       ],
-      "limits_status": "stated",
-      "limits": [
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
         {
-          "money": {
-            "amount": 1000.0,
-            "currency": "EUR"
-          },
-          "max_count": null,
-          "basis": "unspecified",
-          "evidence": [
-            {
-              "page": 1,
-              "quote": "Ambulatório (consultas, exames e tratamentos) - € 1.000,00;"
-            }
-          ]
+          "page": 1,
+          "quote": "Consultas – ilimitado;"
         }
       ],
-      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -164,27 +133,17 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Ambulatório (consultas, exames e tratamentos) - € 1.000,00;"
+          "quote": "Análises – ilimitado; Raio X – ilimitado; Ecografias – ilimitado; TAC – ilimitado; Ressonância Magnética – ilimitado;"
         }
       ],
-      "limits_status": "stated",
-      "limits": [
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
         {
-          "money": {
-            "amount": 1000.0,
-            "currency": "EUR"
-          },
-          "max_count": null,
-          "basis": "unspecified",
-          "evidence": [
-            {
-              "page": 1,
-              "quote": "Ambulatório (consultas, exames e tratamentos) - € 1.000,00;"
-            }
-          ]
+          "page": 1,
+          "quote": "Análises – ilimitado; Raio X – ilimitado; Ecografias – ilimitado; TAC – ilimitado; Ressonância Magnética – ilimitado;"
         }
       ],
-      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -208,34 +167,10 @@
     },
     {
       "area": "maternity",
-      "status": "covered",
-      "evidence": [
-        {
-          "page": 1,
-          "quote": "Parto (incluído no capital de hospitalização);"
-        }
-      ],
-      "limits_status": "stated",
-      "limits": [
-        {
-          "money": {
-            "amount": 20000.0,
-            "currency": "EUR"
-          },
-          "max_count": null,
-          "basis": "unspecified",
-          "evidence": [
-            {
-              "page": 1,
-              "quote": "Parto (incluído no capital de hospitalização);"
-            },
-            {
-              "page": 1,
-              "quote": "Hospitalização (internamento hospitalar) - € 20.000,00;"
-            }
-          ]
-        }
-      ],
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
       "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
@@ -246,38 +181,10 @@
     },
     {
       "area": "mental_health",
-      "status": "covered",
-      "evidence": [
-        {
-          "page": 1,
-          "quote": "Saúde Mental"
-        }
-      ],
-      "limits_status": "stated",
-      "limits": [
-        {
-          "money": null,
-          "max_count": 20,
-          "basis": "unspecified",
-          "evidence": [
-            {
-              "page": 1,
-              "quote": "Internamento Psiquiátrico - 20 dias;"
-            }
-          ]
-        },
-        {
-          "money": null,
-          "max_count": 20,
-          "basis": "unspecified",
-          "evidence": [
-            {
-              "page": 1,
-              "quote": "Psicologia e Psicoterapia – 20 sessões;"
-            }
-          ]
-        }
-      ],
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
       "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
@@ -288,11 +195,21 @@
     },
     {
       "area": "dental",
-      "status": "not_stated",
-      "evidence": [],
-      "limits_status": "not_stated",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Consultas de medicina dentaria – ilimitado;"
+        }
+      ],
+      "limits_status": "none",
       "limits": [],
-      "limits_evidence": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "Consultas de medicina dentaria – ilimitado;"
+        }
+      ],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -316,11 +233,21 @@
     },
     {
       "area": "therapies",
-      "status": "not_stated",
-      "evidence": [],
-      "limits_status": "not_stated",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Fisioterapia – ilimitado;"
+        }
+      ],
+      "limits_status": "none",
       "limits": [],
-      "limits_evidence": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "Fisioterapia – ilimitado;"
+        }
+      ],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -372,10 +299,27 @@
     },
     {
       "area": "telemedicine",
-      "status": "not_stated",
-      "evidence": [],
-      "limits_status": "not_stated",
-      "limits": [],
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Consulta médico online – 2 por anuidade."
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 2,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Consulta médico online – 2 por anuidade."
+            }
+          ]
+        }
+      ],
       "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
@@ -387,11 +331,33 @@
   ],
   "exclusions": [
     {
+      "category": "other",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Tratamentos, cirurgia e outros atos destinados á correção de doenças ou malformações congénitas"
+        },
+        {
+          "page": 1,
+          "quote": "Despesas realizadas com médicos que sejam cônjuges, pais, filhos ou irmãos da pessoa segura;"
+        }
+      ]
+    },
+    {
+      "category": "experimental",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Despesas com serviços que não sejam clinicamente necessários, assim como assistência e tratamento hospitalar por razões de caráter social;"
+        }
+      ]
+    },
+    {
       "category": "pre_existing",
       "evidence": [
         {
-          "page": 2,
-          "quote": "Doenças que tenha antes de fazer o seguro de saúde;"
+          "page": 1,
+          "quote": "Doenças do foto não estomatológico que tenha antes de fazer o seguro de saúde;"
         }
       ]
     },
@@ -399,8 +365,8 @@
       "category": "compulsory_insurance",
       "evidence": [
         {
-          "page": 2,
-          "quote": "Acidentes ou doenças que estejam abrangidas por seguros obrigatórios (acidentes de trabalho e de viação);"
+          "page": 1,
+          "quote": "Acidentes ou doenças que estejam abrangidas por seguros obrigatórios (acidentes de trabalho e viação);"
         }
       ]
     },
@@ -408,8 +374,8 @@
       "category": "hazardous_sports",
       "evidence": [
         {
-          "page": 2,
-          "quote": "Acidentes com a prática profissional de desportos e participação como amador;"
+          "page": 1,
+          "quote": "Acidentes com prática profissional de desportos e participação como amador;"
         }
       ]
     },
@@ -417,7 +383,7 @@
       "category": "epidemics",
       "evidence": [
         {
-          "page": 2,
+          "page": 1,
           "quote": "Doenças infectocontagiosas, quando declarada como epidemia pela Autoridade de Saúde."
         }
       ]

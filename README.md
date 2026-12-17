@@ -1,6 +1,8 @@
 # benslens
 
 ## Known limitations
+- Only each area's **main row** is recorded: further treatment rows in the same area are logged in
+  `ambiguities`, not evaluated.
 - Documents with several plan tiers are labelled and evaluated on **one tier only**: the first listed
   that includes outpatient cover, else the first listed (see `data/gold/NOTES.md`). Other tiers are not evaluated.
 - Labels and gold refer to the file whose sha256 is in `data/manifest.json`, not to the URL. Laya IPIDs are

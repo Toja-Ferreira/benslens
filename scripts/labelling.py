@@ -44,7 +44,7 @@ def llm_schema() -> dict[str, Any]:
     return result
 
 
-def build_prompt() -> str:
+def _prompt_body() -> str:
     guidelines = (ROOT / "LABELLING.md").read_text(encoding="utf-8")
     return f"""You are one of two independent labellers making reference labels for one health insurance
 document. Follow the labelling guidelines below exactly. Label only what the PDF states.
@@ -64,6 +64,15 @@ Where the guidelines say to log something, add one line "<field path>: <reason>"
 {json.dumps(llm_schema(), separators=(",", ":"))}
 </json_schema>
 """
+
+
+def prompt_sha256() -> str:
+    """Hash of the rules and schema a labeller is given; stamped into every label it makes."""
+    return hashlib.sha256(_prompt_body().encode()).hexdigest()
+
+
+def build_prompt() -> str:
+    return _prompt_body() + f'\nFinally, set `prompt_sha256` to exactly "{prompt_sha256()}".\n'
 
 
 def agent_file() -> str:
@@ -98,7 +107,7 @@ def pdf_path(doc_id: str) -> Path:
     return path
 
 
-def to_plan(text: str, source: dict[str, Any]) -> Plan:
+def to_plan(text: str, source: dict[str, Any], stamp: str | None = None) -> Plan:
     """Parse a labeller's reply, add provenance from sources.yaml and validate."""
     body = text.strip()
     if body.startswith("```"):
@@ -113,7 +122,7 @@ def to_plan(text: str, source: dict[str, Any]) -> Plan:
         "country": source["country"],
         "language": source["language"],
     }
-    return Plan.model_validate({**data, **provenance})
+    return Plan.model_validate({**data, **provenance, **({"prompt_sha256": stamp} if stamp else {})})
 
 
 def write_label(vendor_dir: Path, plan: Plan) -> None:
@@ -133,7 +142,10 @@ def finalize(doc_id: str, vendor_dir: Path, give_up: bool) -> int:
     path = vendor_dir / f"{doc_id}.json"
     raw = path.read_text(encoding="utf-8") if path.exists() else ""
     try:
-        write_label(vendor_dir, to_plan(raw, sources()[doc_id]))
+        plan = to_plan(raw, sources()[doc_id])
+        if plan.prompt_sha256 != prompt_sha256():
+            print(f"STALE {doc_id}: made with another prompt; re-run it")
+        write_label(vendor_dir, plan)
     except ValueError as error:  # includes JSON and Pydantic errors
         print(f"INVALID {doc_id}:\n{error}")
         if give_up:

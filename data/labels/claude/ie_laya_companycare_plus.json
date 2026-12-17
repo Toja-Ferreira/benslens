@@ -1,0 +1,674 @@
+{
+  "plan_id": "ie_laya_companycare_plus",
+  "source_url": "https://www.layahealthcare.ie/api/document/dynamic/ipid?id=39&asOnDate=2026-12-14",
+  "doc_type": "ipid",
+  "country": "IE",
+  "language": "en",
+  "insurer": "AXA Insurance dac",
+  "product_name": "CompanyCare Plus",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "is_group_product: only group cue is 'Company' inside the printed product name 'CompanyCare Plus'",
+    "network_model: participating hospitals / approved direct payment centres plus out-patient refunds ('Full refund', '% of costs'); labelled mixed",
+    "territorial_scope: 'on the island of Ireland' includes Northern Ireland; labelled national",
+    "overall_limit_status: 'Out-patient limit: €7,650' is a section limit for Everyday Medical Expenses, not an overall annual limit; not tied explicitly to individual areas",
+    "general_excess_status: 'Annual out-patient excess: €10' is section-wide; recorded as excess per_year on outpatient_gp, outpatient_specialist, emergency, dental, optical, therapies",
+    "general_waiting_status: 'Normal waiting periods apply as set out in your General Rules' gives no figure",
+    "inpatient: first private-hospital column is full cover; Hi-Tech hospitals Blackrock Clinic & Mater Private have €250 shortfall per night",
+    "outpatient_gp: also '100% cover for 3 HSE GP out of hours visits'; coinsurance basis per_visit taken from visits row",
+    "diagnostics: first row 'Direct payment MRI, CT & PET scans: Full cover'; later rows radiology/pathology fees 50% of costs (subject to out-patient excess) not recorded",
+    "emergency: used 'Hospital casualty charge' row; QuickCare minor injuries €25 excess per visit not recorded",
+    "maternity: 'Full cover for 3 nights' count recorded with basis unspecified; out-patient consultations up to €600 per pregnancy and post-natal home nursing not recorded",
+    "mental_health: other rows not recorded (Adult Counselling-Psychologists 50% up to €40 x 8 visits, Dean Clinic / Lois Bridges 75% x 12 visits, child counselling, 24/7 counselling, drug & alcohol 91 days every 5 years)",
+    "dental: emergency dental 50% up to €510 per accident not recorded; coinsurance basis unspecified",
+    "therapies: other rows (speech & language, occupational therapy, osteopath, etc.) not recorded",
+    "pharmacy: only 'Pharmacist visits' row (consultation, not prescriptions); labelled not_stated",
+    "oncology: first row is breast prosthesis/hairpiece (side benefit); slots left not_stated"
+  ],
+  "prompt_sha256": "a4dc728c45da0a90a80fb49f77aa4d815058242a9a0ed5f6824f923bcac31984",
+  "is_group_product": true,
+  "network_model": "mixed",
+  "territorial_scope": "national",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "is_group_product": [
+      {
+        "page": 1,
+        "quote": "Product: CompanyCare Plus"
+      }
+    ],
+    "network_model": [
+      {
+        "page": 3,
+        "quote": "You are covered in laya healthcare participating hospitals"
+      },
+      {
+        "page": 1,
+        "quote": "Sleeping caps: Full refund for 1 sleeping cap per membership year"
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 3,
+        "quote": "You are covered in laya healthcare participating hospitals, on the island of Ireland"
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Semi-private: Full cover, including Beacon Hospital"
+        }
+      ],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "Semi-private: Full cover, including Beacon Hospital"
+        }
+      ],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Semi-private: Full cover, including Beacon Hospital"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "day_case",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Day-case/Out-patient surgical: Full cover, including Beacon Hospital"
+        }
+      ],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "Day-case/Out-patient surgical: Full cover, including Beacon Hospital"
+        }
+      ],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Day-case/Out-patient surgical: Full cover, including Beacon Hospital"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "GP/Nurse visits: 75% of costs"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 25.0,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "GP/Nurse visits: 75% of costs"
+            }
+          ]
+        },
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 10.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Annual out-patient excess: €10"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Consultant visits: 75% of costs"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 25.0,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Consultant visits: 75% of costs"
+            }
+          ]
+        },
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 10.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Annual out-patient excess: €10"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Direct payment MRI, CT & PET scans: Full cover in approved direct payment centres"
+        }
+      ],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 2,
+          "quote": "Direct payment MRI, CT & PET scans: Full cover in approved direct payment centres"
+        }
+      ],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 2,
+          "quote": "Direct payment MRI, CT & PET scans: Full cover in approved direct payment centres"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Hospital casualty charge: 50% of costs up to €50 per visit"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 50.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Hospital casualty charge: 50% of costs up to €50 per visit"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 50.0,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Hospital casualty charge: 50% of costs up to €50 per visit"
+            }
+          ]
+        },
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 10.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Annual out-patient excess: €10"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Maternity in-patient hospital delivery/homebirth costs"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 3,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Full cover for 3 nights in a public hospital"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 3500.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Full cover for 3 nights in a public hospital or up to €3,500 per year"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Full cover for 3 nights in a public hospital"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Psychiatric treatment: Full cover up to 100 days per calendar year"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 100,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Psychiatric treatment: Full cover up to 100 days per calendar year"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Psychiatric treatment: Full cover up to 100 days per calendar year"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Routine dental: 50% of costs up to €300 per year"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 300.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Routine dental: 50% of costs up to €300 per year"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 50.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Routine dental: 50% of costs"
+            }
+          ]
+        },
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 10.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Annual out-patient excess: €10"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "optical",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Optical: 50% of costs up to €150 per year"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 150.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Optical: 50% of costs up to €150 per year"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 50.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Optical: 50% of costs"
+            }
+          ]
+        },
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 10.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Annual out-patient excess: €10"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Physiotherapy: 75% of costs - 25 visits per year"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 25,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Physiotherapy: 75% of costs - 25 visits per year"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 25.0,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Physiotherapy: 75% of costs - 25 visits per year"
+            }
+          ]
+        },
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 10.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Annual out-patient excess: €10"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "pharmacy",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "oncology",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Cancer Care Benefits - Out-patient Treatment"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Emergency hospital admission while overseas"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 100000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Up to €100,000 per episode of illness or injury"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "GPlive (online GP consultation): Full cover - unlimited consultations"
+        }
+      ],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "Full cover - unlimited consultations"
+        }
+      ],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "GPlive (online GP consultation): Full cover"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    }
+  ],
+  "exclusions": []
+}

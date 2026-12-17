@@ -1,0 +1,422 @@
+{
+  "plan_id": "es_sanitas_mas_salud_familias_plus",
+  "source_url": "https://www.sanitas.es/media/documento/archivo/notapreviainformativamassaludfamiliasplus/np_sanitas_mas_salud_familias_plus.pdf",
+  "doc_type": "ipid",
+  "country": "ES",
+  "language": "es",
+  "insurer": "Sanitas S.A. de Seguros",
+  "product_name": "Sanitas Más Salud Familias Plus",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "is_group_product: 'Familias' is neither a group cue nor an explicit individual cue; left null",
+    "cost_sharing (all areas): document says 'Este producto tiene copagos' but refers to website for amounts; left not_stated",
+    "day_case: no explicit day-case tick; covered via 'Intervenciones quirúrgicas' plus waiting period for 'Intervenciones quirúrgicas ambulatorias'",
+    "maternity: only appears in waiting periods (8 meses parto o cesárea) and newborn restriction, not in ✓ list; labelled not_stated per '! items don't change status'",
+    "mental_health: psicología/psiquiatría appear only in restrictions (20 sessions/year, 50 days/year, 6-month wait for psicología), not in ✓ list; labelled not_stated",
+    "therapies: status from 'Métodos terapéuticos' (10-month wait); waiting labelled 180 days from fisioterapia/rehabilitación 6-month row; logofoniatría limit 20 sessions/year and podología 12 sessions/year not recorded",
+    "overseas_emergency: 'máx. 90 días consecutivos en desplazamientos' is a trip-duration limit, not recorded; 12.000€ is per persona/año",
+    "network_model: not stated in document",
+    "territorial_scope: national; worldwide only for emergencies abroad (sets overseas_emergency)"
+  ],
+  "prompt_sha256": "a4dc728c45da0a90a80fb49f77aa4d815058242a9a0ed5f6824f923bcac31984",
+  "is_group_product": null,
+  "network_model": "not_stated",
+  "territorial_scope": "national",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "territorial_scope": [
+      {
+        "page": 2,
+        "quote": "Los servicios se prestan en todo el territorio español."
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Hospitalización."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 300,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "10 meses: Hospitalización e intervenciones quirúrgicas no ambulatorias o en régimen de hospitalización."
+        }
+      ]
+    },
+    {
+      "area": "day_case",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Intervenciones quirúrgicas."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 90,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "3 meses: Intervenciones quirúrgicas ambulatorias."
+        }
+      ]
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Asistencia primaria."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Especialidades médicas."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Pruebas diagnósticas."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "6 meses: Pruebas diagnósticas."
+        }
+      ]
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Urgencias."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "maternity",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "mental_health",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Cobertura dental Sanitas Dental 21."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "optical",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Métodos terapéuticos."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "6 meses: Servicios de anatomía patológica,arteriografía digital, densitometría ósea, fisioterapia, láser, litotricia, logofoniatría, rehabilitación"
+        }
+      ]
+    },
+    {
+      "area": "pharmacy",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "oncology",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Atención de urgencias en viajes al extranjero."
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 12000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Asistencia de urgencias en el extranjero: 12.000€/ persona/año"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Videoconsulta: Urgencias y Planes de Salud."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "compulsory_insurance",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Accidentes de tráfico."
+        },
+        {
+          "page": 1,
+          "quote": "Accidente laborales."
+        }
+      ]
+    },
+    {
+      "category": "hazardous_sports",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "La práctica de deportes de riesgos."
+        }
+      ]
+    },
+    {
+      "category": "pre_existing",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Cualquier condición de salud del asegurado conocida con anterioridad al alta en el contrato"
+        }
+      ]
+    },
+    {
+      "category": "alcohol_drugs",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "La asistencia sanitaria derivada de alcoholismo crónico, drogadicción, intoxicaciones debidas al abuso del alcohol"
+        }
+      ]
+    },
+    {
+      "category": "self_inflicted",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "intento de suicidio y autolesiones"
+        }
+      ]
+    },
+    {
+      "category": "cosmetic",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Cualquier tratamiento o intervención estética o cosmética."
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Asistencia prestada en centros de la Seguridad Social."
+        },
+        {
+          "page": 1,
+          "quote": "Chequeos médicos preventivos."
+        },
+        {
+          "page": 1,
+          "quote": "La interrupción voluntaria del embarazo."
+        },
+        {
+          "page": 1,
+          "quote": "Los medicamentos no comercializados en España."
+        },
+        {
+          "page": 1,
+          "quote": "Cirugía bariátrica , Radiocirugía , cirugía de parkinson y cirugía robótica."
+        }
+      ]
+    }
+  ]
+}

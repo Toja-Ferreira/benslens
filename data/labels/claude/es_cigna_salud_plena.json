@@ -1,0 +1,394 @@
+{
+  "plan_id": "es_cigna_salud_plena",
+  "source_url": "https://www.cignasalud.es/sites/default/files/2026-03/PV-IPID_Salud%20Plena_Asistencia%20Sanitaria_IPMI_2026_ES.pdf",
+  "doc_type": "ipid",
+  "country": "ES",
+  "language": "es",
+  "insurer": "Cigna Life Insurance Company of Europe, SA/NV, Sucursal en España",
+  "product_name": "SEGURO DE ASISTENCIA SANITARIA CIGNA SALUD PLENA",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "tier_count: document says the product is available 'con copago y sin copago' (contracting modalities, no amounts given); treated as one tier",
+    "network_model: Cuadro Médico concertado plus 'Reembolso en pediatría, ginecología, obstetricia y gastos farmacéuticos'; labelled mixed",
+    "territorial_scope: cover only in Spain except healthcare during temporary stays abroad under 90 days; labelled national",
+    "mental_health: first row Psiquiatría recorded; 'Psicología clínica' and 'orientación psicológica' also listed",
+    "pharmacy: 'gastos farmacéuticos' covered by reimbursement; not explicit whether outside hospital",
+    "telemedicine: only 'orientación médica telefónica 24 h.' (phone advice line) listed; labelled not_stated (less cover)",
+    "waiting periods: carencias except maternity waived if insured in previous 12 months; inpatient waiting recorded as stated 240 days",
+    "exclusions.experimental: 'tratamiento no prescrito y aprobado por un Médico' grouped with unproven treatments"
+  ],
+  "prompt_sha256": "a4dc728c45da0a90a80fb49f77aa4d815058242a9a0ed5f6824f923bcac31984",
+  "is_group_product": null,
+  "network_model": "mixed",
+  "territorial_scope": "national",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "network_model": [
+      {
+        "page": 1,
+        "quote": "Asistencia Sanitaria, con Cuadro Médico concertado"
+      },
+      {
+        "page": 2,
+        "quote": "Reembolso en pediatría, ginecología, obstetricia y gastos farmacéuticos."
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 2,
+        "quote": "Las coberturas de la póliza son válidas y se prestan únicamente en España"
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Hospitalización médico-quirúrgica, prescrita por Médico o especialista del cuadro médico."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 240,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Hospitalización y/o cirugía: carencia de ocho (8) meses."
+        }
+      ]
+    },
+    {
+      "area": "day_case",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Asistencia médica primaria."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Especialidades:"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Medios complementarios de diagnóstico: análisis clínicos, anatomía patológica, neurofisiología clínica, medicina nuclear, radiodiagnóstico."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Urgencias ambulatorias y hospitalarias."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Cobertura de la maternidad y recién nacidos."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 240,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Maternidad: carencia de ocho (8) meses."
+        }
+      ]
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Psiquiatría."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "dental",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "optical",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "fisioterapia y rehabilitación, foniatría y logopedia."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "pharmacy",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Reembolso en pediatría, ginecología, obstetricia y gastos farmacéuticos."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "oncology",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Oncología médica y oncología radioterápica."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "asistencia en viaje en el extranjero."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "alcohol_drugs",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Daños y accidentes derivados del alcoholismo, la drogadicción y del uso de psicofármacos, estupefacientes y alucinógenos"
+        }
+      ]
+    },
+    {
+      "category": "pre_existing",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Enfermedades o lesiones existentes previamente a la contratación"
+        }
+      ]
+    },
+    {
+      "category": "self_inflicted",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Daños por tentativa de suicidio o accidentes causados intencionadamente por el Asegurado"
+        }
+      ]
+    },
+    {
+      "category": "hazardous_sports",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Enfermedades o accidentes derivados de participación en actividad o deporte peligroso con carácter de aficionado"
+        },
+        {
+          "page": 1,
+          "quote": "Los accidentes sufridos como deportista profesional durante la participación en carreras o competiciones"
+        }
+      ]
+    },
+    {
+      "category": "experimental",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "pruebas diagnósticas y tratamientos cuya seguridad y eficacia no estén suficientemente probadas"
+        },
+        {
+          "page": 1,
+          "quote": "Internamiento, operación, prueba diagnóstica o tratamiento no prescrito y aprobado por un Médico"
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Asistencia sanitaria prestada en centros integrados en el Sistema Nacional de Salud"
+        },
+        {
+          "page": 1,
+          "quote": "Traslados en ambulancia relacionados con tratamientos de rehabilitación, pruebas diagnósticas o consultas en régimen ambulatorio"
+        }
+      ]
+    }
+  ]
+}

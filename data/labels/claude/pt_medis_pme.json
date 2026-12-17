@@ -9,15 +9,15 @@
   "tier_count": 5,
   "plan_name": "Seguro Saúde Médis (Opção A)",
   "ambiguities": [
-    "tier_count: options Hospitalização, A, B, C, D; Opção Hospitalização has no outpatient cover, so Opção A is labelled",
-    "coverage.outpatient_gp: 'Ambulatório (consultas, exames e tratamentos)' does not separate GP from specialist consultations; both labelled covered with the shared €1,000 capital",
-    "coverage.maternity.limits: 'Parto (incluído no capital de hospitalização)' explicitly ties maternity to the €20,000 hospitalisation capital, recorded on maternity",
-    "coverage.inpatient.limits: capital of €20,000 has no stated period, basis unspecified",
-    "coverage.mental_health.limits: '20 dias' of psychiatric admission recorded as max_count 20 with basis unspecified",
-    "is_group_product: document id suggests PME but the PDF does not say collective or individual",
-    "general_waiting_status: document says 'Existem períodos de carência em algumas coberturas' without values",
-    "exclusions: benign tumours exclusion applies only to Proteção Oncológica Reforçada (tiers B-D), not labelled"
+    "pt_medis_pme tier_count: 5 options (Opção Hospitalização, A, B, C, D); Opção Hospitalização has no outpatient cover, so Opção A is labelled",
+    "pt_medis_pme coverage.outpatient_gp: 'Ambulatório (consultas, exames e tratamentos)' names generic consultations, not GP specifically; treated as a grouped row for GP, specialist and diagnostics",
+    "pt_medis_pme coverage.therapies: 'tratamentos' in the ambulatório row is too vague to map to therapies; left not_stated",
+    "pt_medis_pme coverage.inpatient.limits: €20.000 has no stated period; basis unspecified",
+    "pt_medis_pme coverage.mental_health.limits: first row 'Internamento Psiquiátrico - 20 dias' recorded as max_count 20 with basis unspecified (days, no period); second row 'Psicologia e Psicoterapia – 20 sessões' not recorded",
+    "pt_medis_pme is_group_product: no group cue (Empresas/PME) in the document text; left null",
+    "pt_medis_pme exclusions: 'Na Proteção Oncológica Reforçada excluem-se tumores benignos' applies to tiers B-D oncology cover only; not recorded"
   ],
+  "prompt_sha256": "a4dc728c45da0a90a80fb49f77aa4d815058242a9a0ed5f6824f923bcac31984",
   "is_group_product": null,
   "network_model": "mixed",
   "territorial_scope": "national",
@@ -228,10 +228,6 @@
             {
               "page": 1,
               "quote": "Parto (incluído no capital de hospitalização);"
-            },
-            {
-              "page": 1,
-              "quote": "Hospitalização (internamento hospitalar) - € 20.000,00;"
             }
           ]
         }
@@ -263,17 +259,6 @@
             {
               "page": 1,
               "quote": "Internamento Psiquiátrico - 20 dias;"
-            }
-          ]
-        },
-        {
-          "money": null,
-          "max_count": 20,
-          "basis": "unspecified",
-          "evidence": [
-            {
-              "page": 1,
-              "quote": "Psicologia e Psicoterapia – 20 sessões;"
             }
           ]
         }

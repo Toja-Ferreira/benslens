@@ -1,0 +1,490 @@
+{
+  "plan_id": "pt_tranquilidade_saude_empresas",
+  "source_url": "https://www.generalitranquilidade.pt/-/media/files/saude-empresas/fp026---ficha-produto-dds---saude-empresas.pdf",
+  "doc_type": "ipid",
+  "country": "PT",
+  "language": "pt",
+  "insurer": "Generali Seguros, S.A.",
+  "product_name": "Saúde Empresas",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "tier_count: capitals are given as alternatives 'De acordo com a opção contratada' without named tiers; treated as one plan with variable capitals",
+    "coverage.inpatient.limits_status: capital 15.000 € or 165.000 € depending on option; treated as varying with contract, not_stated",
+    "coverage.maternity.limits_status: 'Hospitalização e Parto: 50.000 € ou 500.000 €' varies by option, not_stated",
+    "coverage.dental.limits_status: 250 €, 500 € or 1.000 € depending on option, not_stated",
+    "coverage.optical.limits_status: 250 € or 500 € depending on option, not_stated",
+    "coverage.optical.waiting_status: 60-day period names 'Próteses e Ortóteses', unclear if it includes 'Ortóteses Oculares'; left not_stated",
+    "coverage.outpatient_gp/outpatient_specialist/diagnostics: 'Ambulatório' cover (1.000/2.000/5.000 €) does not name GP, specialist consultations or exams; left not_stated",
+    "coverage.oncology.waiting_status: 90 days applies to 'Onco-Risco' risk assessment programme, not oncology treatment; left not_stated",
+    "coverage.oncology.limits: 150.000€ is for hospitalisation and oncology treatment at Fundação Champalimaud specifically",
+    "coverage.maternity.waiting_period_days: 1 year applies to Gravidez and Parto expenses",
+    "general_excess_status: document only says 'Se tiver sido estabelecida uma franquia ou um copagamento'; not_stated"
+  ],
+  "prompt_sha256": "a4dc728c45da0a90a80fb49f77aa4d815058242a9a0ed5f6824f923bcac31984",
+  "is_group_product": true,
+  "network_model": "mixed",
+  "territorial_scope": "national",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "is_group_product": [
+      {
+        "page": 1,
+        "quote": "Produto: Saúde Empresas"
+      }
+    ],
+    "network_model": [
+      {
+        "page": 1,
+        "quote": "Redes AdvanceCare: Acesso Rede Global;"
+      },
+      {
+        "page": 1,
+        "quote": "Medicamentos: 1.000 € (reembolso);"
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 2,
+        "quote": "O contrato é válido em Portugal."
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Hospitalização: 15.000 € ou 165.000 €;"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 90,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "90 dias para Hospitalização"
+        }
+      ]
+    },
+    {
+      "area": "day_case",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "emergency",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Hospitalização e Parto: 50.000 € ou 500.000 €;"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 365,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "1 ano nos casos de despesas motivadas por:"
+        },
+        {
+          "page": 2,
+          "quote": "n) Gravidez;"
+        },
+        {
+          "page": 2,
+          "quote": "p) Parto."
+        }
+      ]
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Saúde Mental;"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Estomatologia: 250 €, 500 € ou 1.000 € (reembolso);"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 60,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "período de carência de 60 dias para Ambulatório, Estomatologia, Próteses e Ortóteses e Medicamentos"
+        }
+      ]
+    },
+    {
+      "area": "optical",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Ortóteses Oculares: 250 € ou 500 € (reembolso);"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "therapies",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "pharmacy",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Medicamentos: 1.000 € (reembolso);"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 1000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Medicamentos: 1.000 € (reembolso);"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 60,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "período de carência de 60 dias para Ambulatório, Estomatologia, Próteses e Ortóteses e Medicamentos"
+        }
+      ]
+    },
+    {
+      "area": "oncology",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Assistência Oncológica;"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 150000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Hospitalização e Tratamentos Oncológicos na Fundação Champalimaud: 150.000€;"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Em caso de acidente ou doença súbita, quando a Pessoa Segura se encontrar no estrangeiro por um período não superior a 60 dias;"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Médico Online."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "pre_existing",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Doenças ou acidentes pré-existentes;"
+        },
+        {
+          "page": 1,
+          "quote": "Gravidez pré-existente;"
+        }
+      ]
+    },
+    {
+      "category": "fertility",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Consultas e/ou tratamentos de infertilidade"
+        }
+      ]
+    },
+    {
+      "category": "cosmetic",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Consultas, exames, tratamentos e/ou cirurgias de carácter estético ou plástico"
+        }
+      ]
+    },
+    {
+      "category": "alcohol_drugs",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Alcoolismo e tratamentos à toxicodependência,"
+        }
+      ]
+    },
+    {
+      "category": "epidemics",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Doenças epidémicas (oficialmente declaradas);"
+        }
+      ]
+    },
+    {
+      "category": "compulsory_insurance",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Acidentes de trabalho, doenças profissionais e lesões que devam ficar garantidas por seguro obrigatório;"
+        }
+      ]
+    },
+    {
+      "category": "hazardous_sports",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Prática de desportos perigosos"
+        }
+      ]
+    },
+    {
+      "category": "war_terrorism",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "atos de terrorismo, atos de guerra"
+        }
+      ]
+    },
+    {
+      "category": "self_inflicted",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Doença ou acidente intencionalmente provocado;"
+        }
+      ]
+    },
+    {
+      "category": "experimental",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Procedimentos médicos experimentais"
+        },
+        {
+          "page": 1,
+          "quote": "Serviços que não sejam clinicamente justificados;"
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Doenças congénitas;"
+        },
+        {
+          "page": 1,
+          "quote": "Tratamentos de Hemodiálise;"
+        },
+        {
+          "page": 1,
+          "quote": "Transplante de órgãos ou tecidos e suas implicações;"
+        }
+      ]
+    }
+  ]
+}

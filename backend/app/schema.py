@@ -234,6 +234,7 @@ class Plan(BaseModel):
     tier_count: int = Field(default=1, ge=1)  # recorded, not graded
     plan_name: str | None = Field(default=None, min_length=1)  # "Name (labelled tier)" if tier_count > 1
     ambiguities: list[str] = Field(default_factory=list)  # reference labels only; not graded
+    prompt_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")  # reference labels only
 
     # plan-level facts: evidence in plan_evidence when set
     is_group_product: bool | None = None

@@ -16,7 +16,18 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from labelling import LABELS, ROOT, Plan, build_prompt, pdf_path, sources, to_plan, write_error, write_label
+from labelling import (
+    LABELS,
+    ROOT,
+    Plan,
+    build_prompt,
+    pdf_path,
+    prompt_sha256,
+    sources,
+    to_plan,
+    write_error,
+    write_label,
+)
 
 API = "https://generativelanguage.googleapis.com/v1beta/models"
 MAX_TRIES, MAX_WAIT = 5, 300.0
@@ -50,6 +61,10 @@ class DailyQuota(Exception):
     """The daily quota is used up, or 429s persist: more waiting this session is pointless."""
 
 
+class AuthError(Exception):
+    """The API key is invalid or revoked: nothing will work until it is replaced."""
+
+
 class ApiError(Exception):
     """An HTTP error, with its code and body kept for the error file."""
 
@@ -73,11 +88,13 @@ def call(post: Post, body: dict[str, Any], sleep: Callable[[float], None] = time
             return post(body)
         except urllib.error.HTTPError as e:
             text = e.read().decode(errors="replace")
+            if e.code in (401, 403) or (e.code == 400 and "API_KEY_INVALID" in text):
+                raise AuthError(f"API key invalid or revoked (HTTP {e.code}): {text[:200]}") from e
             if e.code not in (429, 503):
                 raise ApiError(f"HTTP {e.code}: {text[:500]}") from e
             ids, delay = _quota_details(text)
             if e.code == 429 and any("PerDay" in i for i in ids):
-                raise DailyQuota(", ".join(sorted(set(ids)))) from e
+                raise DailyQuota("HTTP 429, " + ", ".join(sorted(set(ids)))) from e
             if attempt == MAX_TRIES:
                 if e.code == 429:  # a quota we cannot name: stop rather than fail every document
                     raise DailyQuota(f"429 persisted through {MAX_TRIES} tries: {text[:200]}") from e
@@ -106,8 +123,10 @@ def is_current(out: Path, doc_id: str, sha: str) -> bool:
     if not path.exists() or not log.exists():
         return False
     try:
-        Plan.model_validate_json(path.read_text(encoding="utf-8"))
+        made_with = Plan.model_validate_json(path.read_text(encoding="utf-8")).prompt_sha256
     except ValueError:
+        return False
+    if made_with != prompt_sha256():
         return False
     mine = []
     for line in log.read_text(encoding="utf-8").splitlines():
@@ -164,8 +183,9 @@ def label(
         parts = candidate.get("content", {}).get("parts", [])
         text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
         try:
-            write_label(out, to_plan(text, source))
+            write_label(out, to_plan(text, source, stamp=prompt_sha256()))
             record["prompt_sha"] = prompt_sha(model)
+            record["prompt_sha256"] = prompt_sha256()
             log_usage(out, record)
             return True
         except ValueError as e:
@@ -196,16 +216,19 @@ def main(argv: list[str]) -> int:
         print(f"Run the Claude labeller first: {len(early)} documents have no output, e.g. {early[0]}")
         return 2
     print(f"{model}: free-tier limits are per project and not available through the API; see {LIMITS_URL}.")
-    print("Daily quotas reset at midnight Pacific. Rerun the same command to resume.")
     print(f"{len(ids) - len(todo)} documents already have a current label; {len(todo)} to do.")
     failed = []
     for done, doc_id in enumerate(todo):
         pdf = pdf_path(doc_id).read_bytes()
         try:
             ok = label(doc_id, all_sources[doc_id], pdf, model, make_post(model, key), out)
+        except AuthError as auth:
+            print(f"Stopped: {auth}")
+            print("Put a working key in .env and rerun the same command to resume.")
+            return 2
         except DailyQuota as quota:
             print(f"Daily quota reached ({quota}) after {done} documents; {len(todo) - done} left.")
-            print("Rerun the same command to resume.")
+            print("Daily quotas reset at midnight Pacific. Rerun the same command to resume.")
             return 3
         print(("ok     " if ok else "FAILED ") + doc_id, flush=True)
         if not ok:

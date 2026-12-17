@@ -22,8 +22,8 @@ from compare import (
     read_decisions,
     read_marks,
 )
-from label_gemini import DailyQuota, call, is_current, label, prompt_sha
-from labelling import AGENT_FILE, agent_file, finalize, llm_schema, to_plan
+from label_gemini import AuthError, DailyQuota, call, is_current, label, prompt_sha
+from labelling import AGENT_FILE, agent_file, build_prompt, finalize, llm_schema, prompt_sha256, to_plan
 
 SOURCE = {"id": "t", "url": "https://e.org/a.pdf", "doc_type": "ipid", "country": "PT", "language": "pt"}
 EV = [{"page": 1, "quote": "q"}]
@@ -201,8 +201,8 @@ def test_agreement_and_notes() -> None:
     a, b = plan(tier_count=2, plan_name="P (A)"), plan(tier_count=3, plan_name="P (A)")
     samples = {"one": ["filled", "all"], "two": ["all"], "three": ["filled"]}
     marks = {"one": "x", "two": "n", "three": " "}
-    report = agreement_md({"t": compare(a, b)}, {"t": "pt"}, marks, samples)
-    assert "| pt |" in report
+    report = agreement_md({"t": compare(a, b)}, {"t": ("pt", "ipid")}, marks, samples, ["usage line"])
+    assert "| pt |" in report and "| ipid |" in report and "| t | 1 |" in report and "usage line" in report
     assert "filled values: 1 of 1 checked are correct (sample of 2)" in report
     assert "all values: 1 of 2 checked are correct (sample of 2)" in report
     notes = notes_md("# Mine\nkeep me\n", {"t": (a, b)})
@@ -236,10 +236,10 @@ def test_gemini_retries_once_with_the_errors(tmp_path: Path) -> None:
 
 def test_gemini_saves_the_error_and_moves_on(tmp_path: Path) -> None:
     def post(body: dict[str, Any]) -> dict[str, Any]:
-        raise urllib.error.HTTPError("u", 401, "no", Message(), io.BytesIO(b"bad key"))
+        raise http_error(400, {"error": "bad request"})
 
     assert not label("t", SOURCE, b"%PDF-", "m", post, tmp_path)
-    assert "HTTP 401: bad key" in (tmp_path / "t.error.json").read_text()
+    assert "HTTP 400" in (tmp_path / "t.error.json").read_text()
 
 
 def test_audit_has_a_filled_sample_and_an_overall_one() -> None:
@@ -317,3 +317,46 @@ def test_gemini_resumes_only_documents_with_a_current_label(tmp_path: Path) -> N
     assert not is_current(tmp_path, "other", prompt_sha("m"))
     (tmp_path / "t.json").write_text("{}", encoding="utf-8")
     assert not is_current(tmp_path, "t", prompt_sha("m"))
+
+
+def test_legal_suffixes_are_not_an_insurer_disagreement() -> None:
+    same = [
+        ("Irish Life Health", "Irish Life Health dac"),
+        ("Médis S.A.", "médis"),
+        ("Foo Ltd", "FOO Limited"),
+    ]
+    for a, b in same:
+        assert not compare(plan(insurer=a), plan(insurer=b)).disagreed, (a, b)
+    assert "insurer" in compare(plan(insurer="Irish Life"), plan(insurer="Irish Health")).disagreed
+
+
+def test_the_prompt_hash_is_in_the_prompt_and_stamped_on_labels() -> None:
+    assert f'"{prompt_sha256()}"' in build_prompt() and prompt_sha256() in agent_file()
+    assert to_plan(reply(), SOURCE, stamp=prompt_sha256()).prompt_sha256 == prompt_sha256()
+    assert to_plan(reply(), SOURCE).prompt_sha256 is None
+
+
+def test_labels_from_another_prompt_are_left_out_and_listed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(compare_module, "LABELS", tmp_path)
+    monkeypatch.setattr(compare_module, "sources", lambda: {"t": SOURCE, "u": {**SOURCE, "id": "u"}})
+    for vendor in ("claude", "gemini"):
+        (tmp_path / vendor).mkdir()
+        (tmp_path / vendor / "t.json").write_text(
+            to_plan(reply(), SOURCE, stamp=prompt_sha256()).model_dump_json()
+        )
+        (tmp_path / vendor / "u.json").write_text(to_plan(reply(), {**SOURCE, "id": "u"}).model_dump_json())
+    assert list(compare_module.labelled()) == ["t"]
+    assert compare_module.stale() == ["claude/u", "gemini/u"]
+
+
+@pytest.mark.parametrize(
+    "error", [http_error(403, {"error": {}}), http_error(400, {"error": "API_KEY_INVALID"})]
+)
+def test_a_bad_key_is_reported_as_one_not_as_a_quota(error: urllib.error.HTTPError) -> None:
+    def post(body: dict[str, Any]) -> dict[str, Any]:
+        raise error
+
+    with pytest.raises(AuthError, match="invalid or revoked"):
+        call(post, {}, lambda _: None)

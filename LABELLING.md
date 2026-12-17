@@ -104,6 +104,10 @@ The same three-way status applies to the plan-level `overall_limit_status`, `gen
   per-night allowances). If the only limits an area has are left-out side benefits, `limits_status` is
   `not_stated`. For `overseas_emergency`, record the cap on medical or hospital expenses abroad, not
   repatriation, travel or companion costs.
+- A section-wide excess ("Individual Day-to-day excess €10") is recorded as a cost share (`excess`, basis
+  `unspecified` unless a period is stated) on **every area it covers**.
+- If an area lists several treatment rows (child psychology, psycho-oncology or occupational therapy after
+  the main row), record only the **area's first row** and log the others in `ambiguities`.
 - Where an excess or cover level differs by hospital, use the **first private-hospital column** and log the
   other values in `ambiguities`.
 - A limit shared by several areas is recorded only on the areas the document **explicitly ties it to**
@@ -124,8 +128,10 @@ The same three-way status applies to the plan-level `overall_limit_status`, `gen
   `national` = only the country of sale; `europe` = EU/EEA or "Europe"; `worldwide` = anywhere, with or
   without exceptions (e.g. "except USA"). Emergency-only cover abroad doesn't widen the scope;
   it sets `overseas_emergency`.
-- `is_group_product`: true only if the document says so (collective, "Empresas", "PME", "Company", employer scheme);
-  false only if it says so (individual, "Particulares", "Individual e Familiar"); otherwise null.
+- `is_group_product`: `true` when the document text, **including the printed product name**, contains a group
+  cue: Empresas, PME, Pymes, Colectivo(s), Company, Business, Corporate, or an employer scheme. Filenames and
+  URLs do not count. `false` only if the document says individual ("Particulares", "Individual e Familiar") and
+  has no group cue; otherwise null.
 
 ## 7. Exclusions
 Only from the general exclusions list. One entry per category; several items in the same category →
