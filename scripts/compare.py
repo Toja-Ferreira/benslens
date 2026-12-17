@@ -403,9 +403,9 @@ def load(vendor: str, doc: str) -> dict[str, Any] | None:
     return Plan.model_validate_json(path.read_text(encoding="utf-8")).model_dump(mode="json")
 
 
-def labelled() -> dict[str, tuple[dict[str, Any], dict[str, Any]]]:
+def labelled(vendor: str = "gemini") -> dict[str, tuple[dict[str, Any], dict[str, Any]]]:
     """Documents with both labels, both made with the current prompt."""
-    pairs = {doc: (load("claude", doc), load("gemini", doc)) for doc in sorted(sources())}
+    pairs = {doc: (load("claude", doc), load(vendor, doc)) for doc in sorted(sources())}
     return {
         doc: (a, b)
         for doc, (a, b) in pairs.items()
@@ -413,18 +413,18 @@ def labelled() -> dict[str, tuple[dict[str, Any], dict[str, Any]]]:
     }
 
 
-def stale() -> list[str]:
+def stale(vendor: str = "gemini") -> list[str]:
     """`vendor/doc` for every label made with another prompt (or none): re-run these."""
     return [
-        f"{vendor}/{doc}"
+        f"{who}/{doc}"
         for doc in sorted(sources())
-        for vendor in ("claude", "gemini")
-        if (label := load(vendor, doc)) and label["prompt_sha256"] != prompt_sha256()
+        for who in ("claude", vendor)
+        if (label := load(who, doc)) and label["prompt_sha256"] != prompt_sha256()
     ]
 
 
-def usage_lines() -> list[str]:
-    path = LABELS / "gemini" / "usage.jsonl"
+def usage_lines(vendor: str = "gemini") -> list[str]:
+    path = LABELS / vendor / "usage.jsonl"
     records = [json.loads(line) for line in _read(path).splitlines() if line]
     lines = []
     for name, rows in (
@@ -436,7 +436,7 @@ def usage_lines() -> list[str]:
             for k in ("prompt_tokens", "output_tokens", "thought_tokens", "total_tokens")
         }
         lines.append(
-            f"Gemini, {name}: {len(rows)} calls, {tokens['total_tokens']:,} tokens "
+            f"{vendor}, {name}: {len(rows)} calls, {tokens['total_tokens']:,} tokens "
             f"({tokens['prompt_tokens']:,} in, {tokens['output_tokens']:,} out, "
             f"{tokens['thought_tokens']:,} thinking), "
             f"{sum(r.get('seconds') or 0 for r in rows):,.0f} s."
@@ -448,28 +448,49 @@ def _read(path: Path) -> str:
     return path.read_text(encoding="utf-8") if path.exists() else ""
 
 
+def vendor_option(argv: list[str]) -> str:
+    """The labeller B directory under data/labels: gemini unless --vendor=<name>."""
+    names = [a.split("=", 1)[1] for a in argv if a.startswith("--vendor=")]
+    name = names[-1] if names else "gemini"
+    if (
+        not name
+        or name in {"claude", "gold"}
+        or "/" in name
+        or name.startswith(".")
+        or name.startswith("compare-")
+    ):
+        raise SystemExit(f"--vendor must be a plain labeller directory under data/labels, not {name!r}")
+    return name
+
+
 def main(argv: list[str]) -> int:
-    labels = labelled()
+    vendor = vendor_option(argv)
+    trial = vendor != "gemini"  # a trial labeller never touches the shared reports or the gold files
+    out = LABELS / f"compare-{vendor}" if trial else LABELS
+    out.mkdir(parents=True, exist_ok=True)
+    labels = labelled(vendor)
     results = {doc: compare(a, b) for doc, (a, b) in labels.items()}
-    dis_file, audit_file = LABELS / "disagreements.md", LABELS / "audit.md"
+    dis_file, audit_file = out / "disagreements.md", out / "audit.md"
     dis, lost = disagreements_md(results, read_decisions(_read(dis_file)))
     audit, lost_marks, membership = audit_md(results, read_marks(_read(audit_file)))
     if (lost or lost_marks) and "--force" not in argv:
         print(f"Stopped: {len(lost)} decisions and {len(lost_marks)} audit marks would be dropped (--force).")
         return 1
-    for doc, result in results.items():
-        write_draft(doc, labels[doc][0], result)  # merge_gold.py turns these into final gold
-    for doc in set(sources()) - set(labels):  # a label went away: its gold is stale
-        (ROOT / "data" / "gold" / f"{doc}.json").unlink(missing_ok=True)
-        (ROOT / "data" / "gold" / "drafts" / f"{doc}.json").unlink(missing_ok=True)
+    if not trial:
+        for doc, result in results.items():
+            write_draft(doc, labels[doc][0], result)  # merge_gold.py turns these into final gold
+        for doc in set(sources()) - set(labels):  # a label went away: its gold is stale
+            (ROOT / "data" / "gold" / f"{doc}.json").unlink(missing_ok=True)
+            (ROOT / "data" / "gold" / "drafts" / f"{doc}.json").unlink(missing_ok=True)
     dis_file.write_text(dis, encoding="utf-8")
     audit_file.write_text(audit, encoding="utf-8")
     meta = {doc: (sources()[doc]["language"], sources()[doc]["doc_type"]) for doc in results}
-    report = agreement_md(results, meta, read_marks(audit), membership, usage_lines())
-    (LABELS / "agreement.md").write_text(report, encoding="utf-8")
+    report = agreement_md(results, meta, read_marks(audit), membership, usage_lines(vendor))
+    (out / "agreement.md").write_text(report, encoding="utf-8")
     gold = ROOT / "data" / "gold"
-    (gold / "NOTES.md").write_text(notes_md(_read(gold / "NOTES.md"), labels), encoding="utf-8")
-    old = stale()
+    if not trial:
+        (gold / "NOTES.md").write_text(notes_md(_read(gold / "NOTES.md"), labels), encoding="utf-8")
+    old = stale(vendor)
     if old:
         print(f"{len(old)} labels were made with another prompt and were left out; re-run: {', '.join(old)}")
     missing = sorted(set(sources()) - set(labels))

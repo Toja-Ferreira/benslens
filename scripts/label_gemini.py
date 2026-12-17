@@ -199,13 +199,22 @@ def label(
     return False
 
 
+def out_dir(argv: list[str]) -> Path:
+    """data/labels/gemini, or data/labels/<name> with --out=<name>, so another model keeps its own labels."""
+    names = [a.split("=", 1)[1] for a in argv if a.startswith("--out=")]
+    name = names[-1] if names else "gemini"
+    if not name or name in {"claude", "gold"} or "/" in name or name.startswith("."):
+        raise SystemExit(f"--out must be a plain directory name under data/labels, not {name!r}")
+    return LABELS / name
+
+
 def main(argv: list[str]) -> int:
     load_env(ROOT / ".env")
     key, model = os.environ.get("GEMINI_API_KEY"), os.environ.get("GEMINI_MODEL")
     if not key or not model:
         print("Set GEMINI_API_KEY and GEMINI_MODEL in .env (see .env.example).")
         return 2
-    out = LABELS / "gemini"
+    out = out_dir(argv)
     all_sources = sources()
     sha = prompt_sha(model)
     ids = [a for a in argv if not a.startswith("--")] or list(all_sources)

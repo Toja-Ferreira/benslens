@@ -8,6 +8,7 @@ from typing import Any
 import pytest
 
 import compare as compare_module
+import label_chat
 import merge_gold
 from app.schema import CoverageArea, Plan
 from compare import (
@@ -22,8 +23,17 @@ from compare import (
     read_decisions,
     read_marks,
 )
-from label_gemini import AuthError, DailyQuota, call, is_current, label, prompt_sha
-from labelling import AGENT_FILE, agent_file, build_prompt, finalize, llm_schema, prompt_sha256, to_plan
+from label_gemini import AuthError, DailyQuota, call, is_current, label, out_dir, prompt_sha
+from labelling import (
+    AGENT_FILE,
+    LABELS,
+    agent_file,
+    build_prompt,
+    finalize,
+    llm_schema,
+    prompt_sha256,
+    to_plan,
+)
 
 SOURCE = {"id": "t", "url": "https://e.org/a.pdf", "doc_type": "ipid", "country": "PT", "language": "pt"}
 EV = [{"page": 1, "quote": "q"}]
@@ -360,3 +370,52 @@ def test_a_bad_key_is_reported_as_one_not_as_a_quota(error: urllib.error.HTTPErr
 
     with pytest.raises(AuthError, match="invalid or revoked"):
         call(post, {}, lambda _: None)
+
+
+def test_out_option_keeps_another_models_labels_apart() -> None:
+    assert out_dir([]) == LABELS / "gemini"
+    assert out_dir(["--out=gemini-flash-lite", "x"]) == LABELS / "gemini-flash-lite"
+    for bad in ("--out=", "--out=claude", "--out=../x", "--out=a/b"):
+        with pytest.raises(SystemExit):
+            out_dir([bad])
+
+
+def test_a_trial_vendor_reports_on_its_own_and_leaves_gold_alone(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    gold = tmp_path / "data" / "gold"
+    (gold / "drafts").mkdir(parents=True)
+    (gold / "kept.json").write_text("{}")
+    (gold / "NOTES.md").write_text("notes")
+    labels = tmp_path / "labels"
+    monkeypatch.setattr(compare_module, "ROOT", tmp_path)
+    monkeypatch.setattr(compare_module, "LABELS", labels)
+    monkeypatch.setattr(compare_module, "sources", lambda: {"t": SOURCE, "kept": {**SOURCE, "id": "kept"}})
+    for vendor in ("claude", "trial"):
+        (labels / vendor).mkdir(parents=True)
+        (labels / vendor / "t.json").write_text(
+            to_plan(reply(), SOURCE, stamp=prompt_sha256()).model_dump_json()
+        )
+    assert compare_module.main(["--vendor=trial"]) == 0
+    assert (labels / "compare-trial" / "agreement.md").exists()
+    assert not (labels / "agreement.md").exists() and not (labels / "audit.md").exists()
+    assert (gold / "kept.json").exists() and (gold / "NOTES.md").read_text() == "notes"
+    assert not (gold / "drafts" / "t.json").exists()
+    for bad in ("--vendor=", "--vendor=claude", "--vendor=compare-x", "--vendor=a/b"):
+        with pytest.raises(SystemExit):
+            compare_module.vendor_option([bad])
+
+
+def test_a_chat_reply_is_validated_and_saved_like_an_api_label(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(label_chat, "sources", lambda: {"t": SOURCE})
+    assert not label_chat.has_label(tmp_path, "t")
+    assert label_chat.add("t", "not json", "gemini-x", tmp_path)
+    assert not (tmp_path / "t.json").exists() and not (tmp_path / "usage.jsonl").exists()
+    assert label_chat.add("t", reply(), "gemini-x", tmp_path) is None
+    assert label_chat.has_label(tmp_path, "t")
+    assert '"model": "gemini-x"' in (tmp_path / "usage.jsonl").read_text()
+    assert label_chat.main(["add", "t", str(tmp_path / "t.json")]) == 2, "the model must be named"
+    with pytest.raises(SystemExit):
+        label_chat.out_dir(["--out=claude"])
