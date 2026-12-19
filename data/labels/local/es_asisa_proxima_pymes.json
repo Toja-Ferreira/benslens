@@ -1,0 +1,388 @@
+{
+  "plan_id": "es_asisa_proxima_pymes",
+  "source_url": "https://www.asisa.es/content/dam/wasisa/documentos-web/autonomos-pymes/salud-proxima-pymes/2026/DIP_ASISA_Proxima_Pymes_2026_AIG12302.pdf",
+  "doc_type": "ipid",
+  "country": "ES",
+  "language": "es",
+  "insurer": "ASISA, Asistencia Sanitaria Interprovincial de Seguros, S.A.U.",
+  "product_name": "ASISA Próxima Pymes",
+  "tier_count": 2,
+  "plan_name": "ASISA Próxima Pymes",
+  "ambiguities": [
+    "tier_count: Document describes two tiers (ASISA Próxima Pymes and ASISA Próxima Pymes Plus); first listed tier labelled.",
+    "mental_health: Psicoterapia has a second limit of 20 sessions/year for remaining pathologies; only the first row (40 sessions) recorded.",
+    "therapies: 'Técnicas especiales de tratamiento' is a broad category; mapped to therapies as closest match.",
+    "maternity: Only 'Preparación al parto' listed under covered services; no explicit childbirth/delivery cover stated.",
+    "overseas_emergency: Limit basis set to per_event (per trip); document says 'por asegurado y viaje' which is per-trip per-insured."
+  ],
+  "prompt_sha256": "a4dc728c45da0a90a80fb49f77aa4d815058242a9a0ed5f6824f923bcac31984",
+  "is_group_product": true,
+  "network_model": "network",
+  "territorial_scope": "national",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "is_group_product": [
+      {
+        "page": 1,
+        "quote": "Está dirigido a pymes y trabajadores autónomos."
+      }
+    ],
+    "network_model": [
+      {
+        "page": 1,
+        "quote": "da acceso a los profesionales y centros del cuadro médico de ASISA asignados a este producto"
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 2,
+        "quote": "En España, salvo cobertura de Asistencia en Viaje"
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "day_case",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Medicina primaria. - Medicina general y familiar."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Medicina especializada."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Medios de diagnóstico."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Servicio de urgencias domiciliarias y ambulatorias."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Planificación familiar. - Preparación al parto."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Psicoterapia."
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 40,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Psicoterapia: Hasta 40 sesiones/anualidad de seguro"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Estomatología y odontología."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "optical",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Técnicas especiales de tratamiento."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "pharmacy",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "oncology",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Asistencia en viaje."
+        },
+        {
+          "page": 2,
+          "quote": "salvo cobertura de Asistencia en Viaje (desplazamientos no superiores a 90 días), que se extiende a todo el mundo"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 14000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Asistencia en viaje: gastos médicos hasta 14.000 € por asegurado y viaje."
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Doctor virtual."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "pre_existing",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "patologías, situaciones o procesos anteriores a la contratación del seguro o presentes en el momento de dicha contratación"
+        }
+      ]
+    },
+    {
+      "category": "hazardous_sports",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "patologías producidas por la participación del Asegurado en actividades profesionales o deportivas que impliquen elevada peligrosidad"
+        }
+      ]
+    },
+    {
+      "category": "cosmetic",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Cualquier asistencia, técnica diagnóstica o terapéutica realizada con fines estéticos o cosméticos."
+        }
+      ]
+    },
+    {
+      "category": "experimental",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "medios, procedimientos y técnicas de diagnóstico o tratamiento no reconocidos o no universalizados en la práctica médica habitual"
+        }
+      ]
+    },
+    {
+      "category": "compulsory_insurance",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Accidentes laborales y del seguro obligatorio de vehículos a motor."
+        }
+      ]
+    }
+  ]
+}

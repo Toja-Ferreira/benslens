@@ -1,0 +1,458 @@
+{
+  "plan_id": "ie_vhi_publicplus_care",
+  "source_url": "https://www1.vhi.ie/content/dam/vhi/tob/TOB_PublicPlus%20Care_V20_Oct2026.pdf",
+  "doc_type": "table_of_cover",
+  "country": "IE",
+  "language": "en",
+  "insurer": "Vhi Healthcare",
+  "product_name": "PublicPlus Care",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "outpatient_specialist: The €100 excess per renewal year appears as a section-wide excess for the Consultant & Diagnostic Benefits Section; applied to both outpatient_specialist and diagnostics.",
+    "diagnostics: MRI and PET-CT scans (page 3) have separate limits (100% cover public, 66% private) and a €125 excess per scan for pay-and-claim-back; these are not recorded as they are distinct from the Diagnostic Benefits sub-section limits.",
+    "diagnostics: Vhi 360 Health Centre Diagnostics (page 4) offers direct-pay X-ray & ultrasound with a €75 excess per visit; not recorded as it is a separate clinical services section.",
+    "mental_health: Substance Abuse & Addiction Services section (91 in-patient days per 5-year period) is a second row; only the first row (100 days per calendar year) is recorded.",
+    "inpatient: Convalescent care (€30 per night, 14 nights) is a side benefit and not recorded as a limit.",
+    "maternity: In-patient maternity consultant fees (100% cover) is a second row; only the first row (€400 per pregnancy) is recorded.",
+    "oncology: Oncotype DX profiling (100% cover) and Medical & Surgical Appliances (€1,000 per renewal year, 50% cover) are cancer support benefits; not recorded as oncology treatment limits.",
+    "emergency: Vhi 360 Urgent Care (page 4, 2 visits per renewal year, €75 excess per visit) is a separate clinical services section; not recorded as emergency cover."
+  ],
+  "prompt_sha256": "a4dc728c45da0a90a80fb49f77aa4d815058242a9a0ed5f6824f923bcac31984",
+  "is_group_product": null,
+  "network_model": "network",
+  "territorial_scope": "national",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "network_model": [
+      {
+        "page": 1,
+        "quote": "Directory of Approved Medical Facilities"
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 2,
+        "quote": "Cover Outside Ireland Section"
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Benefits Public Hospitals included in your plan Day care; Side room; Semi-private accommodation; Private accommodation 100% cover"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "day_case",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Day care"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Consultant Benefit Consultant consultation up to €60 per visit"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 60.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Consultant consultation up to €60 per visit"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 100.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "€100 excess per renewal year"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Diagnostic Benefits"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 60.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Pathology / Blood tests - Consultant Pathologist fees up to €60 per referral"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 40.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Pathology / Blood tests - technical charges up to €40 per referral"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 60.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Radiology / X-rays & scans - Consultant Radiologist fees up to €60 per procedure"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 40.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Radiology / X-rays & scans - technical charges up to €40 per procedure"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 40.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Specified diagnostic tests up to €40 per test"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 100.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "€100 excess per renewal year"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "emergency",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "In-patient maternity hospital stay (for normal confinement) up to €400 per pregnancy"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 400.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "In-patient maternity hospital stay (for normal confinement) up to €400 per pregnancy"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Mental Health Treatment not related to Substance Abuse or Addiction Services Benefits Public Hospitals included in your plan In-patient 100% cover"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 100,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "100 in-patient days per calendar year"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "dental",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "optical",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "therapies",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "pharmacy",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "oncology",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Radiotherapy & Chemotherapy Benefits Public Hospitals included in your plan"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Emergency treatment abroad up to €65,000 per calendar year"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 65000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Emergency treatment abroad up to €65,000 per calendar year"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    }
+  ],
+  "exclusions": []
+}

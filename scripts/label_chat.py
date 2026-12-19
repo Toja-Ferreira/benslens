@@ -12,6 +12,7 @@ if the reply is invalid it prints the errors so you can paste them back into the
 import sys
 import time
 from pathlib import Path
+from typing import Any
 
 from label_gemini import log_usage, prompt_sha
 from labelling import LABELS, Plan, build_prompt, pdf_path, prompt_sha256, sources, to_plan, write_label
@@ -43,8 +44,22 @@ def has_label(out: Path, doc_id: str) -> bool:
         return False
 
 
-def add(doc_id: str, text: str, model: str, out: Path) -> str | None:
-    """Save a valid reply as the label for doc_id and return None; otherwise return the error to send back."""
+def usage_record(doc_id: str, model: str, via: str = "chat", attempt: int = 1) -> dict[str, Any]:
+    return {
+        "id": doc_id,
+        "model": model,
+        "attempt": attempt,
+        "via": via,
+        "at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+        "prompt_sha": prompt_sha(model),
+        "prompt_sha256": prompt_sha256(),
+    }
+
+
+def add(doc_id: str, text: str, model: str, out: Path, log: bool = True) -> str | None:
+    """Save a valid reply as the label for doc_id and return None; otherwise return the error to send back.
+
+    log=False leaves the usage record to the caller (label_local logs once, after its own checks)."""
     source = sources()[doc_id]
     try:
         plan = to_plan(text, source, stamp=prompt_sha256())
@@ -53,16 +68,8 @@ def add(doc_id: str, text: str, model: str, out: Path) -> str | None:
     if plan.prompt_sha256 != prompt_sha256():
         return f"prompt_sha256 must be exactly {prompt_sha256()}"
     write_label(out, plan)
-    record = {
-        "id": doc_id,
-        "model": model,
-        "attempt": 1,
-        "via": "chat",
-        "at": time.strftime("%Y-%m-%dT%H:%M:%S"),
-        "prompt_sha": prompt_sha(model),
-        "prompt_sha256": prompt_sha256(),
-    }
-    log_usage(out, record)
+    if log:
+        log_usage(out, usage_record(doc_id, model))
     return None
 
 

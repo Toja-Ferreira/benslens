@@ -1,0 +1,491 @@
+{
+  "plan_id": "pt_novobanco_saude_negocios",
+  "source_url": "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/DIPS_Seguro%20Sa%C3%BAde%20Neg%C3%B3cios.pdf.coredownload.inline.pdf",
+  "doc_type": "ipid",
+  "country": "PT",
+  "language": "pt",
+  "insurer": "Mudum-Companhia de Seguros, S.A.",
+  "product_name": "Seguro Saúde Negócios",
+  "tier_count": 4,
+  "plan_name": "Seguro Saúde Negócios (Fórmula S)",
+  "ambiguities": [
+    "plan_id: 4 tiers (Fórmula S, S+, M, L); first listed tier with outpatient cover is Fórmula S (Assistência Médica); Fórmula S+ also has Ambulatório but is listed second",
+    "inpatient.limits_status: Internamento limit of 20.000 € stated without explicit period; assumed per_year as annual policy",
+    "dental.limits_status: dental limits vary by policy year (1st, 2nd, 3rd+); recorded as three per_year limits",
+    "dental.limits_status: Fórmula M (250 €) and Fórmula L (1.000 €) have different dental limits; used Fórmula S optional_addon values",
+    "inpatient.waiting_status: 3-month waiting period for Internamento Hospitalar; assumed 90 days",
+    "dental.waiting_status: 2-month waiting period for Estomatologia e Próteses Dentárias; assumed 60 days",
+    "territorial_scope: cover valid in Portugal with limited overseas emergency; set to national",
+    "network_model: document mentions both prestações convencionadas and prestações indemnizatórias; set to mixed",
+    "outpatient_gp: Assistência Médica mapped to outpatient_gp; no explicit GP or medicina geral cue in document",
+    "overseas_emergency: overseas medical expenses covered for trips under 60 days or by specialist recommendation; no monetary cap stated",
+    "exclusions.other: many specific exclusions (malformations, hemodiálise, transplante, HIV, check-up, alternative medicine, convalescença, roncopatia, refrativa surgery, disforia de género) grouped under other"
+  ],
+  "prompt_sha256": "a4dc728c45da0a90a80fb49f77aa4d815058242a9a0ed5f6824f923bcac31984",
+  "is_group_product": true,
+  "network_model": "network",
+  "territorial_scope": "national",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "is_group_product": [
+      {
+        "page": 1,
+        "quote": "Produto: Seguro Saúde Negócios"
+      }
+    ],
+    "network_model": [
+      {
+        "page": 1,
+        "quote": "prestações convencionadas e as prestações indemnizatórias"
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 2,
+        "quote": "As garantias são válidas em Portugal"
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Internamento (Limite 20.000 €)"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 20000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Internamento (Limite 20.000 €)"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 90,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Três meses para a garantia de: Internamento Hospitalar"
+        }
+      ]
+    },
+    {
+      "area": "day_case",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Assistência Médica (envio de médico ao domicílio e o transporte em ambulância)"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "emergency",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "maternity",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "mental_health",
+      "status": "excluded",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Doenças crónicas do foro psíquico"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "dental",
+      "status": "optional_addon",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Estomatologia e Próteses dentárias (limite 1ª anuidade 50 €, 2ª anuidade 75€, 3ª anuidade e seguintes 100 €) – Cobertura Opcional"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 50.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "limite 1ª anuidade 50 €"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 75.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "2ª anuidade 75€"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 100.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "3ª anuidade e seguintes 100 €"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 60,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Dois meses para a garantia de: Ambulatório; Estomatologia e Próteses Dentárias"
+        }
+      ]
+    },
+    {
+      "area": "optical",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "therapies",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "pharmacy",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "oncology",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "abrangem as despesas médicas realizadas no estrangeiro nos seguintes casos"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Serviço Médico Online"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "pre_existing",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Doenças ou acidentes pré-existentes"
+        }
+      ]
+    },
+    {
+      "category": "cosmetic",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Cirurgia estética ou plástica, exceto quando consequência de acidente ocorrido ou doença manifestada durante a vigência deste contrato"
+        }
+      ]
+    },
+    {
+      "category": "fertility",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Consultas, testes e tratamentos relativos a Infertilidade ou Inseminação artificial"
+        }
+      ]
+    },
+    {
+      "category": "alcohol_drugs",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Alcoolismo, tratamentos à toxicodependência, doenças ou lesões adquiridas pela Pessoa Segura"
+        }
+      ]
+    },
+    {
+      "category": "hazardous_sports",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Prática profissional de desportos"
+        },
+        {
+          "page": 1,
+          "quote": "Acidentes ocorridos durante a participação em competições desportivas com veículos a motor ou nos respetivos treinos"
+        }
+      ]
+    },
+    {
+      "category": "compulsory_insurance",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Doenças profissionais e acidentes de trabalho"
+        }
+      ]
+    },
+    {
+      "category": "war_terrorism",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Acidentes ocorridos e doenças contraídas por força de calamidades naturais de tipo catastrófico, durante revoluções ou devido à existência de um estado de guerra"
+        }
+      ]
+    },
+    {
+      "category": "experimental",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Despesas com outros serviços que não são clinicamente necessários"
+        },
+        {
+          "page": 2,
+          "quote": "Novas técnicas e/ou tecnologias, cuja evidência de eficácia clínica, não esteja ainda devidamente comprovada"
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Cirurgias e/ou tratamentos destinadas à correção de malformações congénitas"
+        },
+        {
+          "page": 1,
+          "quote": "Hemodiálise"
+        },
+        {
+          "page": 1,
+          "quote": "Transplante de órgãos e tecidos"
+        },
+        {
+          "page": 1,
+          "quote": "Infeção por HIV e suas implicações"
+        },
+        {
+          "page": 1,
+          "quote": "Check-up e exames gerais de saúde"
+        },
+        {
+          "page": 1,
+          "quote": "Despesas com Acupunctura, Homeopatia, Naturopatia ou outras medicinas alternativas"
+        },
+        {
+          "page": 2,
+          "quote": "Despesas de saúde e internamento, quando os tratamentos a realizar tenham finalidade clínica de convalescença, reabilitação psicomotora, recuperação ou motivos sociais"
+        },
+        {
+          "page": 2,
+          "quote": "Cirurgia destinada ao tratamento de roncopatia"
+        },
+        {
+          "page": 2,
+          "quote": "Cirurgia e/ou tratamentos refrativos, exceto para situações superiores a 4 dioptrias"
+        },
+        {
+          "page": 2,
+          "quote": "Disforia de género – Consultas, Exames, Tratamentos e Cirurgias relacionadas com a Disforia de Género e suas complicações"
+        }
+      ]
+    }
+  ]
+}

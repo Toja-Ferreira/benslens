@@ -1,0 +1,948 @@
+{
+  "plan_id": "ie_laya_companyhealth",
+  "source_url": "https://www.layahealthcare.ie/api/document/dynamic/ipid?id=23&asOnDate=2026-12-14",
+  "doc_type": "ipid",
+  "country": "IE",
+  "language": "en",
+  "insurer": "AXA Insurance dac",
+  "product_name": "CompanyHealth",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "inpatient: Document lists three hospital categories (Public, Private, Hi-Tech). First private-hospital column used per guidelines. Public hospital private-room shortfall (€55/night) and Hi-Tech shortfalls (€600/night) also recorded as limits/cost shares.",
+    "day_case: Document lists three hospital categories. First private-hospital column used. Public hospital day-case is full cover; Hi-Tech day-case shortfall (€600/day) also recorded.",
+    "mental_health: Additional rows beyond first (Dean Clinic out-patient mental health consultations: Up to €50 per visit - 12 visits per year; Lois Bridges out-patient mental health consultations: Up to €50 per visit - 12 visits per year) not recorded per guidelines.",
+    "therapies: Additional rows beyond first (Speech & language therapy, Acupuncture, Osteopath, Chiropractor, Physical therapy/Athletic Rehabilitation, Reflexology, Homeopathy, Dietician, Occupational therapy, Chiropody/Podiatry) not recorded per guidelines.",
+    "oncology: Breast prosthesis/hairpiece (full cover), cancer accommodation benefit (€100/night), sleeping caps (full refund) are side benefits not recorded as limits per guidelines.",
+    "overseas_emergency: Medical evacuation (€2 million) and companion evacuation (€1,000) are side benefits not recorded per guidelines.",
+    "emergency: Hospital casualty charge (€20/visit) recorded as the emergency limit; QuickCare consultations (€75 excess per visit) in approved minor injuries centres not separately recorded.",
+    "pharmacy: Pharmacist visits at 50% of costs up to €20 per visit — interpreted as member pays 50% coinsurance with a €20 per-visit cap on the insurer's payment.",
+    "outpatient_gp: GP/Nurse visits limit of €20 per visit recorded; the annual out-patient excess of €150 applies as a general cost share.",
+    "general_waiting: Document states 'Normal waiting periods apply as set out in your General Rules policy booklet' but gives no specific number of days.",
+    "exclusions: Document states general exclusions are in the General Rules policy booklet but does not list them; no exclusions recorded.",
+    "is_group_product: Product name 'CompanyHealth' contains 'Company' group cue; set to true.",
+    "overall_limit: 'Out-patient limit: €6,400' is an out-patient cap; recorded as overall_annual_limit as the only plan-wide annual cap stated."
+  ],
+  "prompt_sha256": "a4dc728c45da0a90a80fb49f77aa4d815058242a9a0ed5f6824f923bcac31984",
+  "is_group_product": true,
+  "network_model": "network",
+  "territorial_scope": "national",
+  "overall_limit_status": "stated",
+  "overall_annual_limit": {
+    "money": {
+      "amount": 6400.0,
+      "currency": "EUR"
+    },
+    "max_count": null,
+    "basis": "per_year",
+    "evidence": [
+      {
+        "page": 2,
+        "quote": "Out-patient limit: €6,400"
+      }
+    ]
+  },
+  "general_excess_status": "stated",
+  "general_excess": {
+    "kind": "excess",
+    "money": {
+      "amount": 150.0,
+      "currency": "EUR"
+    },
+    "member_pct": null,
+    "basis": "per_year",
+    "evidence": [
+      {
+        "page": 2,
+        "quote": "Annual out-patient excess: €150"
+      }
+    ]
+  },
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "is_group_product": [
+      {
+        "page": 1,
+        "quote": "Company: AXA Insurance dac Product: CompanyHealth"
+      }
+    ],
+    "network_model": [
+      {
+        "page": 3,
+        "quote": "covered in laya healthcare participating hospitals, on the island of Ireland"
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 3,
+        "quote": "on the island of Ireland, in accordance with the level of cover on your chosen scheme"
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Hospital Cover - Public Hospitals"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 55.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_day",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Private: €55 shortfall per night"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 255.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_day",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Private: €255 shortfall per night"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 600.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_day",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Private: €600 shortfall per night"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 55.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_day",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Private: €55 shortfall per night"
+            }
+          ]
+        },
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 255.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_day",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Private: €255 shortfall per night"
+            }
+          ]
+        },
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 600.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_day",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Private: €600 shortfall per night"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "day_case",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Day-case/Out-patient surgical: Full cover"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 255.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_day",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Day-case/Out-patient surgical: €255 shortfall per day"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 600.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_day",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Day-case/Out-patient surgical: €600 shortfall per day"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 255.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_day",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Day-case/Out-patient surgical: €255 shortfall per day"
+            }
+          ]
+        },
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 600.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_day",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Day-case/Out-patient surgical: €600 shortfall per day"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "GP/Nurse visits: Up to €20 per visit"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 20.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "GP/Nurse visits: Up to €20 per visit"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 150.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Annual out-patient excess: €150"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Consultant visits: Up to €51 per visit"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 51.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Consultant visits: Up to €51 per visit"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 150.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Annual out-patient excess: €150"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Radiologist fees (professional fees): Full cover in hospitals & approved diagnostic centres"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 20.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Pathologist fees (professional fees): Up to €20 per test in hospitals & approved diagnostic centres"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 150.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Annual out-patient excess: €150"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Hospital casualty charge: Up to €20 per visit"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 20.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Hospital casualty charge: Up to €20 per visit"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 150.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Annual out-patient excess: €150"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Maternity in-patient hospital delivery/homebirth costs: Full cover for 3 nights"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 3000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "up to €3,000 per year towards homebirth costs"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 250.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Maternity out-patient consultations (subject to annual out-patient excess): Up to €250 per pregnancy"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 150.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Annual out-patient excess: €150"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Psychiatric treatment: Full cover up to 100 days per calendar year"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 100,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Psychiatric treatment: Full cover up to 100 days per calendar year"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 20.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Adult Counselling-Psychologists : Up to €20 per visit - 8 visits per year"
+            }
+          ]
+        },
+        {
+          "money": null,
+          "max_count": 8,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Adult Counselling-Psychologists : Up to €20 per visit - 8 visits per year"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 150.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Annual out-patient excess: €150"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Routine dental: Up to €25 per year"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 25.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Routine dental: Up to €25 per year"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 510.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Emergency dental: Up to €510 per accident"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 150.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Annual out-patient excess: €150"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "optical",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Optical: Up to €60 combined per year"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 60.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Optical: Up to €60 combined per year"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 150.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Annual out-patient excess: €150"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Physiotherapy: Up to €20 per visit - 25 visits per year"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 20.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Physiotherapy: Up to €20 per visit - 25 visits per year"
+            }
+          ]
+        },
+        {
+          "money": null,
+          "max_count": 25,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Physiotherapy: Up to €20 per visit - 25 visits per year"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 150.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Annual out-patient excess: €150"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "pharmacy",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Pharmacist visits: 50% of costs up to €20 per visit"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 20.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Pharmacist visits: 50% of costs up to €20 per visit"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 50.0,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Pharmacist visits: 50% of costs up to €20 per visit"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "oncology",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Cancer Care Benefits - Out-patient Treatment"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 500.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Manual lymph drainage: Up to €500 per year"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 60.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Medical tattooing : Up to €60 per year"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 150.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Annual out-patient excess: €150"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Emergency hospital admission while overseas (+353 21 422 2204): Up to €100,000 per episode of illness or injury"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 100000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Emergency hospital admission while overseas (+353 21 422 2204): Up to €100,000 per episode of illness or injury"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "GPlive (online GP consultation): Full cover - unlimited consultations"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    }
+  ],
+  "exclusions": []
+}
