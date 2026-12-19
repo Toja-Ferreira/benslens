@@ -183,6 +183,8 @@ def test_stale_decisions_are_not_applied(tmp_path: Path, monkeypatch: pytest.Mon
     pair = {"t": (plan(dental(limit(50))), plan(dental(limit(60))))}
     monkeypatch.setattr(merge_gold, "labelled", lambda: pair)
     text, _ = disagreements_md({"t": compare(*pair["t"])}, {})
+    assert text.startswith("# Disagreements: A = Claude, B = Gemini\n")
+    assert disagreements_md({}, {}, "local")[0].startswith("# Disagreements: A = Claude, B = Local\n")
     (labels / "disagreements.md").write_text(text.replace("decision:\n", "decision: b\n"), encoding="utf-8")
     assert merge_gold.main() == 0
     assert '"amount": 60.0' in (gold / "t.json").read_text()

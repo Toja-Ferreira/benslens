@@ -276,9 +276,11 @@ def decision_keys(doc: str, result: Result) -> dict[str, Key]:
     return {p: (doc, p, _line("A", x), _line("B", y)) for p, (x, y) in result.disagreed.items()}
 
 
-def disagreements_md(results: dict[str, Result], old: dict[Key, str]) -> tuple[str, set[Key]]:
+def disagreements_md(
+    results: dict[str, Result], old: dict[Key, str], vendor: str = "gemini"
+) -> tuple[str, set[Key]]:
     lines = [
-        "# Disagreements: A = Claude, B = Gemini",
+        f"# Disagreements: A = Claude, B = {vendor.capitalize()}",
         'After each `decision:` write `a`, `b`, or on one line {"value": <as in the schema>, "page": 1,',
         '"quote": "..."}. A `status` decision on an excluded or not stated area takes that whole area.',
     ]
@@ -471,7 +473,7 @@ def main(argv: list[str]) -> int:
     labels = labelled(vendor)
     results = {doc: compare(a, b) for doc, (a, b) in labels.items()}
     dis_file, audit_file = out / "disagreements.md", out / "audit.md"
-    dis, lost = disagreements_md(results, read_decisions(_read(dis_file)))
+    dis, lost = disagreements_md(results, read_decisions(_read(dis_file)), vendor)
     audit, lost_marks, membership = audit_md(results, read_marks(_read(audit_file)))
     if (lost or lost_marks) and "--force" not in argv:
         print(f"Stopped: {len(lost)} decisions and {len(lost_marks)} audit marks would be dropped (--force).")
