@@ -5,8 +5,8 @@
     label_chat.py add ID REPLY_FILE --model=NAME [--out=NAME]
                                                      validate a pasted reply and save it as the label
 
-Labels go to data/labels/NAME (default gemini-chat). `add` runs the same validation as label_gemini.py;
-if the reply is invalid it prints the errors so you can paste them back into the chat.
+Labels go to data/labels/NAME (--out is required for todo and add). `add` runs the same validation as
+label_gemini.py; if the reply is invalid it prints the errors so you can paste them back into the chat.
 """
 
 import sys
@@ -26,8 +26,10 @@ def option(argv: list[str], name: str, default: str) -> str:
 
 
 def out_dir(argv: list[str]) -> Path:
-    name = option(argv, "out", "gemini-chat")
-    if not name or name in {"claude", "gold"} or "/" in name or name.startswith("."):
+    name = option(argv, "out", "")
+    if not name:
+        raise SystemExit("--out=NAME is required (a folder under data/labels, e.g. --out=local).")
+    if name in {"claude", "gold"} or "/" in name or name.startswith("."):
         raise SystemExit(f"--out must be a plain directory name under data/labels, not {name!r}")
     return LABELS / name
 
@@ -76,13 +78,16 @@ def add(doc_id: str, text: str, model: str, out: Path, log: bool = True) -> str 
 def main(argv: list[str]) -> int:
     args = [a for a in argv if not a.startswith("--")]
     command = args[0] if args else ""
-    out = out_dir(argv)
     if command == "prompt":
         target = Path(args[1]).expanduser() if len(args) > 1 else DEFAULT_PROMPT
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(build_prompt(), encoding="utf-8")
         print(f"Wrote {target} ({len(build_prompt()):,} characters). Attach it to the chat with the PDF.")
         return 0
+    if command not in {"todo", "add"}:
+        print(__doc__)
+        return 2
+    out = out_dir(argv)
     if command == "todo":
         for doc_id in sources():
             if not has_label(out, doc_id):

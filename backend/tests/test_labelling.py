@@ -418,6 +418,31 @@ def test_a_chat_reply_is_validated_and_saved_like_an_api_label(
     assert label_chat.add("t", reply(), "gemini-x", tmp_path) is None
     assert label_chat.has_label(tmp_path, "t")
     assert '"model": "gemini-x"' in (tmp_path / "usage.jsonl").read_text()
-    assert label_chat.main(["add", "t", str(tmp_path / "t.json")]) == 2, "the model must be named"
+    assert label_chat.main(["add", "t", str(tmp_path / "t.json"), "--out=x"]) == 2, "the model must be named"
     with pytest.raises(SystemExit):
         label_chat.out_dir(["--out=claude"])
+    for argv in ([], ["--out="]):  # no default folder: a forgotten --out must not land in another labeller's
+        with pytest.raises(SystemExit, match="--out=NAME is required"):
+            label_chat.out_dir(argv)
+    with pytest.raises(SystemExit):
+        label_chat.main(["todo"])
+    with pytest.raises(SystemExit):
+        label_chat.main(["add", "t", str(tmp_path / "t.json"), "--model=m"])
+    assert label_chat.main(["prompt", str(tmp_path / "prompt.txt")]) == 0, "prompt needs no --out"
+
+
+def test_usage_lines_say_not_recorded_not_zero(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(compare_module, "LABELS", tmp_path)
+
+    def log(vendor: str, rows: list[dict[str, Any]]) -> None:
+        (tmp_path / vendor).mkdir()
+        lines = "".join(json.dumps(r) + "\n" for r in rows)
+        (tmp_path / vendor / "usage.jsonl").write_text(lines, encoding="utf-8")
+
+    log("local", [{"id": "a", "via": "local"}, {"id": "b", "via": "local"}])
+    expected = "local, all attempts, any prompt: 2 calls, tokens and time not recorded."
+    assert compare_module.usage_lines("local")[0] == expected
+    row = {"id": "a", "total_tokens": 1500, "prompt_tokens": 1000, "output_tokens": 500, "seconds": 2.4}
+    log("api", [row])
+    assert compare_module.usage_lines("api")[0].startswith("api, all attempts, any prompt: 1 calls, 1,500")
+    assert compare_module.usage_lines("nobody")[0].endswith("0 calls, tokens and time not recorded.")

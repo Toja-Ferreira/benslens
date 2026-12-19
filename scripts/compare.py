@@ -433,15 +433,17 @@ def usage_lines(vendor: str = "gemini") -> list[str]:
         ("all attempts, any prompt", records),
         ("labels on the current prompt", [r for r in records if r.get("prompt_sha256") == prompt_sha256()]),
     ):
-        tokens = {
-            k: sum(r.get(k) or 0 for r in rows)
-            for k in ("prompt_tokens", "output_tokens", "thought_tokens", "total_tokens")
-        }
+        keys = ("prompt_tokens", "output_tokens", "thought_tokens", "total_tokens")
+        tokens = {k: sum(r.get(k) or 0 for r in rows) for k in keys}
+        seconds = sum(r.get("seconds") or 0 for r in rows)
+        # a run that logged no usage (a local model) must not read as "0 tokens, 0 s"
+        if not any(r.get(k) for r in rows for k in (*keys, "seconds")):
+            lines.append(f"{vendor}, {name}: {len(rows)} calls, tokens and time not recorded.")
+            continue
         lines.append(
             f"{vendor}, {name}: {len(rows)} calls, {tokens['total_tokens']:,} tokens "
             f"({tokens['prompt_tokens']:,} in, {tokens['output_tokens']:,} out, "
-            f"{tokens['thought_tokens']:,} thinking), "
-            f"{sum(r.get('seconds') or 0 for r in rows):,.0f} s."
+            f"{tokens['thought_tokens']:,} thinking), {seconds:,.0f} s."
         )
     return lines
 
