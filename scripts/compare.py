@@ -237,6 +237,14 @@ def draft(a: dict[str, Any], result: Result) -> dict[str, Any]:
     return out
 
 
+def gold_vendor() -> str | None:
+    """Which labeller B the final gold was built with. Gold without the marker is from gemini."""
+    gold = ROOT / "data" / "gold"
+    if (gold / "VENDOR").exists():
+        return (gold / "VENDOR").read_text(encoding="utf-8").strip()
+    return "gemini" if any(gold.glob("*.json")) else None
+
+
 def write_draft(doc: str, a: dict[str, Any], result: Result) -> None:
     drafts = ROOT / "data" / "gold" / "drafts"
     drafts.mkdir(parents=True, exist_ok=True)
@@ -472,6 +480,10 @@ def main(argv: list[str]) -> int:
     trial = vendor != "gemini"  # a trial labeller never touches the shared reports or the gold files
     out = LABELS / f"compare-{vendor}" if trial else LABELS
     out.mkdir(parents=True, exist_ok=True)
+    owner = gold_vendor()
+    keep_gold = trial or owner not in (None, "gemini")
+    if owner not in (None, "gemini") and not trial:
+        print(f"data/gold was built with --vendor={owner}: reports only, gold left untouched.")
     labels = labelled(vendor)
     results = {doc: compare(a, b) for doc, (a, b) in labels.items()}
     dis_file, audit_file = out / "disagreements.md", out / "audit.md"
@@ -480,7 +492,7 @@ def main(argv: list[str]) -> int:
     if (lost or lost_marks) and "--force" not in argv:
         print(f"Stopped: {len(lost)} decisions and {len(lost_marks)} audit marks would be dropped (--force).")
         return 1
-    if not trial:
+    if not keep_gold:
         for doc, result in results.items():
             write_draft(doc, labels[doc][0], result)  # merge_gold.py turns these into final gold
         for doc in set(sources()) - set(labels):  # a label went away: its gold is stale
@@ -492,7 +504,7 @@ def main(argv: list[str]) -> int:
     report = agreement_md(results, meta, read_marks(audit), membership, usage_lines(vendor))
     (out / "agreement.md").write_text(report, encoding="utf-8")
     gold = ROOT / "data" / "gold"
-    if not trial:
+    if not keep_gold:
         (gold / "NOTES.md").write_text(notes_md(_read(gold / "NOTES.md"), labels), encoding="utf-8")
     old = stale(vendor)
     if old:

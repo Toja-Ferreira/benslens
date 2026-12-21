@@ -6,10 +6,11 @@ Static React + TypeScript + Tailwind app that reads the **Claude reference label
 cd frontend
 npm install
 npm run dev      # http://localhost:5173
+npm test         # formatting rules
 npm run build    # type-check + production build into dist/
 ```
 
-Screens: plan list, benefits by area (with the source page and quote behind each value), "against the baseline", and gap flags.
+Screens: plan list, compare (up to 3 plans), benefits by area (source page and quote, linked to the PDF page), "against the baseline", and gap flags.
 
 ## What is real and what is mocked
 - **Real:** every value on "Benefits by area" and every quote. They come straight from the labels. These are labeller A's labels, not gold: gold is not finished.
@@ -18,5 +19,5 @@ Screens: plan list, benefits by area (with the source page and quote behind each
 ## Known gaps
 - Types in `src/data.ts` are written by hand from `backend/app/schema.py`; generate them when the schema settles.
 - Only the labelled tier of each document is shown.
-- Not run in CI. `make up` does not start it.
+- CI runs `npm test` and the build. `make up` does not start it.
 - Design notes: `../notes/overnight/frontend-design.md`.

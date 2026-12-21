@@ -1,4 +1,6 @@
-# How decisions reach `data/gold/` (and why the Qwen ones do not yet)
+# How decisions reach `data/gold/`
+
+> **Update (second night): `merge_gold.py --vendor=local` now exists** (option P1, without the `--promote` step). After filling `compare-local/disagreements.md`, run `python scripts/merge_gold.py --vendor=local`. It writes `data/gold/VENDOR`; after that the Gemini flow refuses to overwrite or delete that gold (`compare.py` writes reports only). `data/gold/NOTES.md` is **not** regenerated for Qwen and still needs doing before it is cited. The text below describes the state before the change.
 
 Read from `scripts/compare.py` and `scripts/merge_gold.py`. I did not run `merge_gold.py` and nothing was written to `data/gold/`.
 

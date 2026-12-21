@@ -66,7 +66,7 @@ function PlanList() {
   return (
     <>
       <h1 className="max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">What does each plan say it covers, and where does it say so?</h1>
-      <p className="mt-3 max-w-2xl text-muted">{plans.length} health and dental benefit documents from Portugal, Spain and Ireland. Open a plan to see the page and words behind each value. Sample data: Claude's reference labels, not yet verified. Prices are not included.</p>
+      <p className="mt-3 max-w-2xl text-muted">{plans.length} health and dental benefit documents from Portugal, Spain and Ireland. Open a plan to see the page and words behind its benefits. Sample data: Claude's reference labels, not yet verified. Prices are not included.</p>
       <div className="mt-8 flex flex-wrap items-center gap-3" role="group" aria-label="Filter plans">
         {["all", "PT", "ES", "IE"].map((c) => (
           <button key={c} onClick={() => setCountry(c)} aria-pressed={country === c}
@@ -83,7 +83,7 @@ function PlanList() {
         {(Object.keys(STATUS_LABEL) as Status[]).map((s) => (
           <span key={s} className="flex items-center gap-2"><span className="h-3 w-3 rounded-[1px]" style={{ background: STATUS_COLOR[s] }} />{STATUS_LABEL[s]}</span>
         ))}
-        <span>One bar per area, in the order of the table of cover.</span>
+        <span>One bar per area, always in the same order.</span>
       </p>
       <ul className="mt-3 border-t border-rule">
         {shown.map((p) => (
@@ -129,7 +129,7 @@ function PlanView({ plan, tab }: { plan: Plan; tab: string }) {
 }
 
 function Quotes({ items, url }: { items: Evidence[]; url: string }) {
-  if (!items.length) return <p className="text-sm text-muted">The document says nothing about this.</p>;
+  if (!items.length) return <p className="text-sm text-muted">No quote: not stated in this document.</p>;
   return (
     <ul className="space-y-2">
       {items.map((e, i) => (

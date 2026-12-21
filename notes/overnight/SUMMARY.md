@@ -2,6 +2,13 @@
 
 Branch `overnight-review` (from `wip`). Nothing was pushed to `wip`. No decision lines filled, `audit.md` not marked, `merge_gold.py` not run, `data/gold/` untouched.
 
+## Second night (read this first)
+- **Quote-check entries, all 55 checked** (`quote-check.md`): keep Claude 42, keep Qwen 8, needs you 5. It also lists errors found in Claude's own labels.
+- **Blind check** of 40 "keep Claude" calls (`blind-check.md`): 37 agree. 3 Irish Life entries move to "needs you" (bare "Covered").
+- **`merge_gold.py --vendor=local`** added, so your decisions can now reach gold. A code review found it could delete gold files; fixed with a `data/gold/VENDOR` marker and tests. `NOTES.md` is still not regenerated for Qwen.
+- **Frontend rethink** (`user-needs.md`): new compare view, waiting periods, plan-wide excess, page links to the PDF, frontend tests and a CI job.
+- Decision 1 and the "quote check" caveat below are now done or superseded.
+
 ## Done
 | # | Item | Where |
 |---|---|---|

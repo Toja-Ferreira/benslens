@@ -5,5 +5,5 @@ import { defineConfig } from "vite";
 // The sample data is read straight from ../data/labels/claude, outside this folder.
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  server: { fs: { allow: [".."] } },
+  server: { fs: { allow: [".", "../data/labels/claude"] } },
 });

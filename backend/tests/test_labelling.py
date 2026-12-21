@@ -474,3 +474,17 @@ def test_merge_gold_reads_another_vendors_decisions(tmp_path: Path, monkeypatch:
     (labels / "compare-local" / "disagreements.md").write_text(text.replace("decision:", "decision: b"))
     assert merge_gold.main(["--vendor=local"]) == 0
     assert gold.exists() and set(seen) == {"local"}
+    assert (tmp_path / "data" / "gold" / "VENDOR").read_text() == "local\n"
+
+    before = gold.read_text()
+    with pytest.raises(SystemExit, match="built with local"):
+        merge_gold.main([])  # the gemini flow must not delete or overwrite it
+    monkeypatch.setattr(compare_module, "labelled", lambda vendor: {})
+    monkeypatch.setattr(compare_module, "sources", lambda: {"t": SOURCE})
+    monkeypatch.setattr(compare_module, "stale", lambda vendor: [])
+    assert compare_module.main([]) == 0
+    assert gold.read_text() == before
+    (tmp_path / "data" / "gold" / "VENDOR").unlink()  # unmarked gold counts as gemini's
+    with pytest.raises(SystemExit, match="built with gemini"):
+        merge_gold.main(["--vendor=local"])
+    assert gold.read_text() == before

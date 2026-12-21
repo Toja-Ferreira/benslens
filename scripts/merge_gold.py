@@ -4,6 +4,7 @@
 Usage:  python scripts/merge_gold.py [--vendor=NAME]
 With --vendor, labeller B is data/labels/NAME and the decisions are read from
 data/labels/compare-NAME/disagreements.md. data/gold/NOTES.md is not updated in that case.
+data/gold/VENDOR records which labeller B built the gold; the other one then refuses to touch it.
 A document with an undecided or invalid field keeps its draft and is reported.
 """
 
@@ -20,6 +21,7 @@ from compare import (
     apply,
     compare,
     decision_keys,
+    gold_vendor,
     labelled,
     read_decisions,
     vendor_option,
@@ -114,6 +116,9 @@ def main(argv: list[str]) -> int:
     path = folder / "disagreements.md"
     if vendor != "gemini" and not path.exists():
         raise SystemExit(f"{path} not found; run compare.py --vendor={vendor} first.")
+    owner = gold_vendor()
+    if owner not in (None, vendor):  # merging would delete or overwrite the other labeller's gold
+        raise SystemExit(f"data/gold was built with {owner}, not {vendor}. Move it aside first.")
     old = read_decisions(path.read_text(encoding="utf-8") if path.exists() else "")
     failed = 0
     labels = labelled(vendor)
@@ -131,6 +136,7 @@ def main(argv: list[str]) -> int:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(plan.model_dump_json(indent=2) + "\n", encoding="utf-8")
         (out.parent / "drafts" / f"{doc}.json").unlink(missing_ok=True)
+        (out.parent / "VENDOR").write_text(vendor + "\n", encoding="utf-8")
     print(f"{len(labels) - failed} written, {failed} skipped")
     return 1 if failed else 0
 
