@@ -181,16 +181,16 @@ def test_stale_decisions_are_not_applied(tmp_path: Path, monkeypatch: pytest.Mon
         monkeypatch.setattr(module, "ROOT", tmp_path)
         monkeypatch.setattr(module, "LABELS", labels)
     pair = {"t": (plan(dental(limit(50))), plan(dental(limit(60))))}
-    monkeypatch.setattr(merge_gold, "labelled", lambda: pair)
+    monkeypatch.setattr(merge_gold, "labelled", lambda vendor: pair)
     text, _ = disagreements_md({"t": compare(*pair["t"])}, {})
     assert text.startswith("# Disagreements: A = Claude, B = Gemini\n")
     assert disagreements_md({}, {}, "local")[0].startswith("# Disagreements: A = Claude, B = Local\n")
     (labels / "disagreements.md").write_text(text.replace("decision:\n", "decision: b\n"), encoding="utf-8")
-    assert merge_gold.main() == 0
+    assert merge_gold.main([]) == 0
     assert '"amount": 60.0' in (gold / "t.json").read_text()
 
     pair["t"] = (pair["t"][0], plan(dental(limit(70))))  # B re-run: the old "b" must not pick up 70
-    assert merge_gold.main() == 1
+    assert merge_gold.main([]) == 1
     assert PENDING in (gold / "drafts" / "t.json").read_text()
     assert not (gold / "t.json").exists(), "an old final file must not survive"
 
@@ -446,3 +446,31 @@ def test_usage_lines_say_not_recorded_not_zero(tmp_path: Path, monkeypatch: pyte
     log("api", [row])
     assert compare_module.usage_lines("api")[0].startswith("api, all attempts, any prompt: 1 calls, 1,500")
     assert compare_module.usage_lines("nobody")[0].endswith("0 calls, tokens and time not recorded.")
+
+
+def test_merge_gold_reads_another_vendors_decisions(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    labels = tmp_path / "data" / "labels"
+    for module in (compare_module, merge_gold):
+        monkeypatch.setattr(module, "ROOT", tmp_path)
+        monkeypatch.setattr(module, "LABELS", labels)
+    a, b = plan(), plan({"dental": {"status": "excluded", "evidence": [{"page": 1, "quote": "x"}]}})
+    seen = []
+
+    def pairs(vendor: str) -> dict[str, tuple[dict[str, Any], dict[str, Any]]]:
+        seen.append(vendor)
+        return {"t": (a, b)}
+
+    monkeypatch.setattr(merge_gold, "labelled", pairs)
+    with pytest.raises(SystemExit, match="--vendor=local"):
+        merge_gold.main(["--vendor=local"])
+    with pytest.raises(SystemExit, match="Usage"):
+        merge_gold.main(["--vendor", "local"])
+    text, _ = compare_module.disagreements_md({"t": compare(a, b)}, {}, "local")
+    (labels / "compare-local").mkdir(parents=True)
+    gold = tmp_path / "data" / "gold" / "t.json"
+    (labels / "compare-local" / "disagreements.md").write_text(text)
+    assert merge_gold.main(["--vendor=local"]) == 1  # nothing decided yet
+    assert not gold.exists()
+    (labels / "compare-local" / "disagreements.md").write_text(text.replace("decision:", "decision: b"))
+    assert merge_gold.main(["--vendor=local"]) == 0
+    assert gold.exists() and set(seen) == {"local"}

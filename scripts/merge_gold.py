@@ -1,7 +1,9 @@
 """Apply the decisions in data/labels/disagreements.md and write validated data/gold/<id>.json
 (drafts of undecided documents go to data/gold/drafts/).
 
-Usage:  python scripts/merge_gold.py
+Usage:  python scripts/merge_gold.py [--vendor=NAME]
+With --vendor, labeller B is data/labels/NAME and the decisions are read from
+data/labels/compare-NAME/disagreements.md. data/gold/NOTES.md is not updated in that case.
 A document with an undecided or invalid field keeps its draft and is reported.
 """
 
@@ -20,6 +22,7 @@ from compare import (
     decision_keys,
     labelled,
     read_decisions,
+    vendor_option,
     write_draft,
 )
 from labelling import LABELS, ROOT, Plan
@@ -103,11 +106,17 @@ def merge(a: dict[str, Any], b: dict[str, Any], decisions: dict[str, str]) -> Pl
     return Plan.model_validate(out)
 
 
-def main() -> int:
-    path = LABELS / "disagreements.md"
+def main(argv: list[str]) -> int:
+    if any(not a.startswith("--vendor=") for a in argv):
+        raise SystemExit("Usage: python scripts/merge_gold.py [--vendor=NAME]")  # it writes gold: no guessing
+    vendor = vendor_option(argv)
+    folder = LABELS if vendor == "gemini" else LABELS / f"compare-{vendor}"
+    path = folder / "disagreements.md"
+    if vendor != "gemini" and not path.exists():
+        raise SystemExit(f"{path} not found; run compare.py --vendor={vendor} first.")
     old = read_decisions(path.read_text(encoding="utf-8") if path.exists() else "")
     failed = 0
-    labels = labelled()
+    labels = labelled(vendor)
     for doc, (a, b) in labels.items():
         result = compare(a, b)
         keys = decision_keys(doc, result)
@@ -127,4 +136,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))
