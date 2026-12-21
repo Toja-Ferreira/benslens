@@ -1,0 +1,392 @@
+{
+  "plan_id": "pt_ageas_medis_light_dental_empresas",
+  "source_url": "https://ind.millenniumbcp.pt/pt/negocios/seguros/Documents/dips/DIPS_SC0610_SegMedisLight-DentalEmpresas.pdf",
+  "doc_type": "ipid",
+  "country": "PT",
+  "language": "pt",
+  "insurer": "Ageas Portugal - Companhia de Seguros, S.A.",
+  "product_name": "Seguros Médis Light e Médis Dental",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "coverage.inpatient: only 'Subsídio diário de hospitalização: 60 dias por anuidade' (hospital cash, a side benefit) is stated; no hospital treatment cover, so labelled not_stated (less cover)",
+    "is_group_product: no group cue in document text ('Empresas' only in filename); left null",
+    "coverage.outpatient_gp: 'Médico Assistente Médis – ilimitado' read as GP; 'Médico ao domicílio – ilimitado' home visit not labelled",
+    "coverage.therapies: further row 'Fisioterapia ao domicílio – 5 sessões por anuidade' not recorded (first row only)",
+    "coverage.diagnostics: further rows Raio X, Ecografias, TAC, Ressonância Magnética (all ilimitado) not recorded separately; first row Análises used",
+    "coverage.dental: many further rows with counts (e.g. Restauração 3 por anuidade, Ortopantomografia 1 por anuidade) not recorded; first row 'Consultas de medicina dentaria – ilimitado' used",
+    "coverage.telemedicine: 'Consulta médico online – 2 por anuidade' is listed under the Médis Dental block; labelled as telemedicine",
+    "coverage.*.cost_sharing: network with agreed provider prices ('valores acordados') but no copay amounts stated; not_stated",
+    "is_group_product: Document title and product name contain no group cue (Empresas, PME, etc.); no individual cue either; set to null.",
+    "inpatient: Only a daily hospitalization benefit (subsídio diário) is listed; no explicit hospital expense cover is stated; labelled as covered based on the hospitalization benefit.",
+    "outpatient_gp: 'Consultas – ilimitado' may refer to GP or general consultations; labelled as outpatient_gp as the closest match.",
+    "outpatient_specialist: 'Médico Assistente Médis – ilimitado' may refer to a designated GP rather than a specialist; labelled as outpatient_specialist as the closest match.",
+    "dental: 'Consulta médico online – 2 por anuidade' appears under the Médis Dental section but is labelled as telemedicine per area cues.",
+    "diagnostics: Multiple diagnostic items listed (Análises, Raio X, Ecografias, TAC, Ressonância Magnética); only the first (Análises) recorded as the area's first row per guidelines.",
+    "exclusions/cosmetic: 'correção de doenças ou malformações congénitas' may refer to congenital defect correction rather than cosmetic surgery; mapped to cosmetic as the closest category.",
+    "outpatient_gp, outpatient_specialist, diagnostics, dental, therapies: limits_status set to 'none' because 'ilimitado' (unlimited) explicitly states no limit; evidence in limits_evidence."
+  ],
+  "prompt_sha256": "a4dc728c45da0a90a80fb49f77aa4d815058242a9a0ed5f6824f923bcac31984",
+  "is_group_product": null,
+  "network_model": "network",
+  "territorial_scope": "national",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "network_model": [
+      {
+        "page": 1,
+        "quote": "Estes seguros funcionam através de prestações convencionadas nos prestadores da rede Médis Light e rede Médis Dental."
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 2,
+        "quote": "Portugal Continental e Ilhas."
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "day_case",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Médico Assistente Médis – ilimitado;"
+        }
+      ],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "Médico Assistente Médis – ilimitado;"
+        }
+      ],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Consultas – ilimitado;"
+        }
+      ],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "Consultas – ilimitado;"
+        }
+      ],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Análises – ilimitado;"
+        }
+      ],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "Análises – ilimitado;"
+        }
+      ],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "emergency",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "maternity",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "mental_health",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Consultas de medicina dentaria – ilimitado;"
+        }
+      ],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "Consultas de medicina dentaria – ilimitado;"
+        }
+      ],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "optical",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Fisioterapia – ilimitado;"
+        }
+      ],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "Fisioterapia – ilimitado;"
+        }
+      ],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "pharmacy",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "oncology",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Consulta médico online – 2 por anuidade."
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 2,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Consulta médico online – 2 por anuidade."
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "experimental",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Despesas com serviços que não sejam clinicamente necessários"
+        }
+      ]
+    },
+    {
+      "category": "pre_existing",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Doenças do foto não estomatológico que tenha antes de fazer o seguro de saúde"
+        }
+      ]
+    },
+    {
+      "category": "compulsory_insurance",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Acidentes ou doenças que estejam abrangidas por seguros obrigatórios (acidentes de trabalho e viação)"
+        }
+      ]
+    },
+    {
+      "category": "hazardous_sports",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Acidentes com prática profissional de desportos e participação como amador"
+        }
+      ]
+    },
+    {
+      "category": "epidemics",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Doenças infectocontagiosas, quando declarada como epidemia pela Autoridade de Saúde."
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Tratamentos, cirurgia e outros atos destinados á correção de doenças ou malformações congénitas"
+        },
+        {
+          "page": 1,
+          "quote": "Despesas realizadas com médicos que sejam cônjuges, pais, filhos ou irmãos da pessoa segura"
+        }
+      ]
+    }
+  ]
+}

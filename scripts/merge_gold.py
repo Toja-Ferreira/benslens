@@ -54,6 +54,7 @@ def _custom(
         area[leaf] = value
         if leaf == "status":
             area["evidence"] = evidence
+            area.update(spec.get("area", {}))  # correct slots inside an area taken from a labeller
         elif leaf in SLOTS:
             area[SLOTS[leaf][1]] = evidence if value == "none" else []
         elif leaf == "waiting_period_days":

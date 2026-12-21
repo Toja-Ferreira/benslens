@@ -492,3 +492,12 @@ def test_merge_gold_reads_another_vendors_decisions(tmp_path: Path, monkeypatch:
 
 def test_adjudication_rulings_stay_out_of_the_labelling_prompt() -> None:
     assert "Adjudication rulings" not in build_prompt()
+
+
+def test_hand_written_status_can_correct_a_slot() -> None:
+    a, b = plan(), plan(dental(limit(50)))
+    slot = {"limits_status": "not_stated", "limits": []}
+    fixed = json.dumps({"value": "covered", "page": 2, "quote": "q2", "area": slot})
+    merged = merge_gold.merge(a, b, {"coverage.dental.status": fixed})
+    area = next(c for c in merged.coverage if c.area == "dental")
+    assert (area.status, area.limits) == ("covered", [])

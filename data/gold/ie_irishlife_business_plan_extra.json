@@ -24,11 +24,24 @@
     "coverage.overseas_emergency.limits: €100,000 inpatient hospital bill abroad has no stated period; basis unspecified",
     "coverage.pharmacy.cost_sharing: '50% up to €25 per annum' - period read as attaching to the cap; coinsurance basis unspecified",
     "coverage.dental: Emergency dental care 'Up to €250' not recorded (first row Dentist Visits used)",
-    "coverage.*.cost_sharing: Day-to-day excess €10 applied to all day-to-day areas (GP, dentist, physio, consultant, optical, prescriptions, A&E)"
+    "coverage.*.cost_sharing: Day-to-day excess €10 applied to all day-to-day areas (GP, dentist, physio, consultant, optical, prescriptions, A&E)",
+    "overall_annual_limit: The €4000 'Maximum limits per policy' appears under the Day to Day Benefits section header; it may be a section-level cap rather than a plan-wide annual limit. Recorded as overall limit per the document's broad wording.",
+    "inpatient: Multiple excess amounts are stated for different hospital tiers (€75 per claim for Public Hospital, €500 per claim for Mater Private/Blackrock Clinic, €50 per claim for Listed Cardiac/Special Procedures). First private-hospital column values used; others logged here.",
+    "day_case: Multiple excess amounts stated (€75 per claim for Public Hospital, €50 per claim for Listed Cardiac/Special Procedures). First column value used; others logged here.",
+    "mental_health: Psychiatric treatment limit is 150 days (not related to substance abuse) and 91 days per 5 years (related to substance abuse). First row recorded; second row logged here.",
+    "maternity: Maternity benefits appear in both the Inpatient section (grant-in-aid €3,450) and Day-to-Day section (pre/post natal medical expenses 50% up to €250). Both recorded as limits on the maternity area.",
+    "diagnostics: MRI, CT, and PET-CT scans are listed as 'Covered' under Out-patient Benefits; Pathology and Radiology costs are listed under Day-to-Day at 50%. The 50% coinsurance is recorded from the Day-to-Day section.",
+    "oncology: Oncotype DX is listed as Covered but no specific limit or cost-sharing is stated for oncology as a coverage area. Psycho-oncology counselling (50% up to €25 x 8 visits) is a separate benefit row under Day-to-Day.",
+    "outpatient_specialist: Irish Life Health ExpressCare Clinic Cover (75% up to €400 per visit) and Minor Injury Clinic Cover (75% up to €400 per visit) are additional outpatient rows. First row (Consultant fees 50% up to €70 per visit) recorded; others logged here.",
+    "therapies: Allied Health Professionals and Alternative Practitioners (acupuncturist, chiropodist, chiropractor, etc.) are listed at 50% up to €30 x 24 combined visits. Physiotherapist row recorded as first; combined visits cap logged here.",
+    "emergency: Public A&E Cover (€66 x 2 visits) is under Day-to-Day Benefits. No separate emergency cost-sharing is stated.",
+    "dental: Emergency dental care (Up to €250) is listed separately from Dentist Visits. First row (Dentist Visits) recorded; emergency dental logged here.",
+    "inpatient: Listed Cardiac Procedures and Listed Special Procedures have separate excess amounts (€50 per claim). These are additional rows under inpatient; first row values used.",
+    "day_case: Listed Cardiac Procedures and Listed Special Procedures appear under inpatient benefits with day-case relevance. Recorded under inpatient excess."
   ],
   "prompt_sha256": "a4dc728c45da0a90a80fb49f77aa4d815058242a9a0ed5f6824f923bcac31984",
   "is_group_product": true,
-  "network_model": "PENDING",
+  "network_model": "network",
   "territorial_scope": "not_stated",
   "overall_limit_status": "not_stated",
   "overall_annual_limit": null,
@@ -42,6 +55,12 @@
         "page": 1,
         "quote": "Business Plan Extra"
       }
+    ],
+    "network_model": [
+      {
+        "page": 1,
+        "quote": "The hospitals and treatment centres covered on this plan are set out in List 1"
+      }
     ]
   },
   "coverage": [
@@ -54,11 +73,57 @@
           "quote": "Inpatient Consultant fees and Inpatient Scans are fully covered"
         }
       ],
-      "limits_status": "PENDING",
-      "limits": [],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 100000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Hospital bill for inpatient treatment Covered up to €100,000"
+            }
+          ]
+        }
+      ],
       "limits_evidence": [],
       "cost_sharing_status": "stated",
-      "cost_sharing": "PENDING",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 75.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_claim",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Covered subject to €75 excess per claim"
+            }
+          ]
+        },
+        {
+          "kind": "copay_fixed",
+          "money": {
+            "amount": 500.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "€500 co-payment on certain orthopaedic procedures"
+            }
+          ]
+        }
+      ],
       "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
@@ -73,7 +138,7 @@
           "quote": "Day Case Covered"
         }
       ],
-      "limits_status": "PENDING",
+      "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
       "cost_sharing_status": "stated",
@@ -243,7 +308,7 @@
           "quote": "MRI Scan: approved centre Covered"
         }
       ],
-      "limits_status": "PENDING",
+      "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
       "cost_sharing_status": "none",
@@ -328,8 +393,20 @@
           "quote": "Public hospital cover for maternity 3 nights accommodation"
         }
       ],
-      "limits_status": "PENDING",
-      "limits": "PENDING",
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 3,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "maternity 3 nights accommodation"
+            }
+          ]
+        }
+      ],
       "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
@@ -659,7 +736,7 @@
           "quote": "Oncotype DX Covered"
         }
       ],
-      "limits_status": "PENDING",
+      "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
       "cost_sharing_status": "not_stated",
