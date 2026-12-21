@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import {
-  AREA_LABEL, COUNTRY_LABEL, STATUS_LABEL, costText, covered, evidenceOf, limitText, plans,
+  AREA_LABEL, COUNTRY_LABEL, STATUS_LABEL, costText, covered, evidenceOf, limitText, plans, slotText, waitingText,
   type Area, type Evidence, type Plan, type Status,
 } from "./data";
+import Compare from "./Compare";
 import { EXPECT_LABEL, MOCK_BASELINE, mockFlag, type Flag } from "./baseline.mock";
 
 const STATUS_COLOR: Record<Status, string> = {
@@ -32,11 +33,14 @@ export default function App() {
       <header className="border-b border-rule">
         <div className="mx-auto flex max-w-6xl items-baseline justify-between px-5 py-4">
           <a href="#/" className="text-lg font-semibold tracking-tight">benslens</a>
-          <p className="hidden text-sm text-muted sm:block">Health and dental plans from Portugal, Spain and Ireland, read into data. Sample: Claude's reference labels.</p>
+          <nav className="flex gap-5 text-sm" aria-label="Main">
+            <a className="py-2.5" href="#/" aria-current={route !== "compare" ? "page" : undefined}>All plans</a>
+            <a className="py-2.5" href="#/compare" aria-current={route === "compare" ? "page" : undefined}>Compare plans</a>
+          </nav>
         </div>
       </header>
       <main id="main" className="mx-auto max-w-6xl px-5 pb-24 pt-8">
-        {plan ? <PlanView plan={plan} tab={tab || "benefits"} /> : <PlanList />}
+        {route === "compare" ? <Compare ids={id} /> : plan ? <PlanView plan={plan} tab={tab || "benefits"} /> : <PlanList />}
       </main>
     </>
   );
@@ -62,7 +66,7 @@ function PlanList() {
   return (
     <>
       <h1 className="max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">What does each plan say it covers, and where does it say so?</h1>
-      <p className="mt-3 max-w-2xl text-muted">{plans.length} benefit documents. Every value below carries the page and the exact words it came from.</p>
+      <p className="mt-3 max-w-2xl text-muted">{plans.length} health and dental benefit documents from Portugal, Spain and Ireland. Open a plan to see the page and words behind each value. Sample data: Claude's reference labels, not yet verified. Prices are not included.</p>
       <div className="mt-8 flex flex-wrap items-center gap-3" role="group" aria-label="Filter plans">
         {["all", "PT", "ES", "IE"].map((c) => (
           <button key={c} onClick={() => setCountry(c)} aria-pressed={country === c}
@@ -124,47 +128,46 @@ function PlanView({ plan, tab }: { plan: Plan; tab: string }) {
   );
 }
 
-function Quotes({ items }: { items: Evidence[] }) {
+function Quotes({ items, url }: { items: Evidence[]; url: string }) {
   if (!items.length) return <p className="text-sm text-muted">The document says nothing about this.</p>;
   return (
     <ul className="space-y-2">
       {items.map((e, i) => (
-        <li key={i} className="text-sm"><span className="mr-2 inline-block rounded bg-accent-soft px-1.5 font-mono text-xs">p.{e.page}</span><q className="italic">{e.quote}</q></li>
+        <li key={i} className="text-sm"><a href={`${url}#page=${e.page}`} target="_blank" rel="noreferrer" aria-label={`Open the source document at page ${e.page}`} className="mr-2 inline-block rounded bg-accent-soft px-1.5 font-mono text-xs underline">p.{e.page}</a><q className="italic">{e.quote}</q></li>
       ))}
     </ul>
   );
 }
 
-const slotText = (status: string, items: string[]) =>
-  status === "none" ? "None: the document says so" : status === "stated" ? items.join("; ") : "Not stated";
-
 function Benefits({ plan }: { plan: Plan }) {
   const [open, setOpen] = useState<string | null>(null);
   return (
     <>
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-3 border-b border-rule pb-6 text-sm sm:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-3 border-b border-rule pb-6 text-sm sm:grid-cols-5">
         <Fact k="How care is accessed" v={NETWORK[plan.network_model] ?? "Not stated"} />
         <Fact k="Where covered" v={SCOPE[plan.territorial_scope] ?? "Not stated"} />
         <Fact k="Overall annual limit" v={plan.overall_annual_limit ? limitText(plan.overall_annual_limit) : plan.overall_limit_status === "none" ? "None" : "Not stated"} />
+        <Fact k="Plan-wide excess" v={plan.general_excess ? costText(plan.general_excess) : plan.general_excess_status === "none" ? "None" : "Not stated"} />
         <Fact k="General waiting" v={plan.general_waiting_period_days ? `${plan.general_waiting_period_days} days` : plan.general_waiting_status === "none" ? "None" : "Not stated"} />
       </dl>
-      <div className="hidden grid-cols-[1.2fr_1fr_1.6fr_1.4fr_auto] gap-4 border-b border-rule py-2 text-xs uppercase tracking-wide text-muted md:grid">
-        <span>Area</span><span>Status</span><span>Limits</span><span>You pay</span><span aria-hidden="true">Source</span>
+      <div className="hidden grid-cols-[1.1fr_1fr_1.5fr_1.3fr_0.8fr_6.5rem] gap-4 border-b border-rule py-2 text-xs uppercase tracking-wide text-muted md:grid">
+        <span>Area</span><span>Status</span><span>Limits</span><span>You pay</span><span>Waiting</span><span aria-hidden="true">Source</span>
       </div>
       <ul>
         {plan.coverage.map((a) => (
           <li key={a.area} className="border-b border-rule">
-            <div className="grid grid-cols-1 items-start gap-x-4 gap-y-1 py-3 md:grid-cols-[1.2fr_1fr_1.6fr_1.4fr_auto]">
+            <div className="grid grid-cols-1 items-start gap-x-4 gap-y-1 py-3 md:grid-cols-[1.1fr_1fr_1.5fr_1.3fr_0.8fr_6.5rem]">
               <span className="font-medium">{AREA_LABEL[a.area]}</span>
               <span className="flex items-center gap-2 text-sm"><span className="h-2.5 w-2.5 rounded-full" style={{ background: STATUS_COLOR[a.status] }} />{STATUS_LABEL[a.status]}</span>
-              <span className="text-sm">{a.status === "not_stated" || a.status === "excluded" ? <span className="text-muted">–</span> : slotText(a.limits_status, a.limits.map(limitText))}</span>
-              <span className="text-sm">{a.status === "not_stated" || a.status === "excluded" ? <span className="text-muted">–</span> : slotText(a.cost_sharing_status, a.cost_sharing.map(costText))}</span>
-              <button className="min-h-11 text-left text-sm text-accent underline underline-offset-4 disabled:text-muted disabled:no-underline" disabled={!evidenceOf(a).length}
+              <span className="text-sm">{a.status === "not_stated" || a.status === "excluded" ? <span className="text-muted">–</span> : <><span className="text-muted md:hidden">Limits: </span>{slotText(a.limits_status, a.limits.map(limitText))}</>}</span>
+              <span className="text-sm">{a.status === "not_stated" || a.status === "excluded" ? <span className="text-muted">–</span> : <><span className="text-muted md:hidden">You pay: </span>{slotText(a.cost_sharing_status, a.cost_sharing.map(costText))}</>}</span>
+              <span className="text-sm">{a.status === "not_stated" || a.status === "excluded" ? <span className="text-muted">–</span> : <><span className="text-muted md:hidden">Waiting: </span>{waitingText(a.waiting_status, a.waiting_period_days)}</>}</span>
+              <button className="min-h-11 self-start text-left align-top text-sm text-accent md:-mt-2.5 underline underline-offset-4 disabled:text-muted disabled:no-underline" disabled={!evidenceOf(a).length}
                 aria-expanded={open === a.area} onClick={() => setOpen(open === a.area ? null : a.area)}>
                 {evidenceOf(a).length ? (open === a.area ? "Hide source" : "Show source") : "No source"}
               </button>
             </div>
-            {open === a.area && <div className="mb-3 bg-card px-4 py-3"><Quotes items={evidenceOf(a)} /></div>}
+            {open === a.area && <div className="mb-3 bg-card px-4 py-3"><Quotes items={evidenceOf(a)} url={plan.source_url} /></div>}
           </li>
         ))}
       </ul>
@@ -173,7 +176,7 @@ function Benefits({ plan }: { plan: Plan }) {
           <h2 className="text-lg font-semibold">General exclusions</h2>
           <ul className="mt-3 space-y-4">
             {plan.exclusions.map((x) => (
-              <li key={x.category}><span className="font-medium">{x.category.replaceAll("_", " ")}</span><div className="mt-1"><Quotes items={x.evidence} /></div></li>
+              <li key={x.category}><span className="font-medium">{x.category.replaceAll("_", " ")}</span><div className="mt-1"><Quotes items={x.evidence} url={plan.source_url} /></div></li>
             ))}
           </ul>
         </section>
@@ -240,7 +243,7 @@ function Gaps({ plan }: { plan: Plan }) {
             <li key={f.area} className="border-b border-rule pb-5">
               <div className="flex items-center gap-3"><FlagChip level={f.level} /><h2 className="font-semibold">{AREA_LABEL[f.area]}</h2></div>
               <p className="mt-1 text-sm">{f.text} <span className="text-muted">({EXPECT_LABEL[MOCK_BASELINE[f.area].expect].toLowerCase()})</span></p>
-              <div className="mt-2"><Quotes items={ev.length ? ev.slice(0, 2) : []} /></div>
+              <div className="mt-2"><Quotes items={ev.slice(0, 2)} url={plan.source_url} /></div>
             </li>
           );
         })}

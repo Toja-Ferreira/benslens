@@ -58,6 +58,8 @@ export const plans: Plan[] = Object.entries(files)
   .map(([, plan]) => plan)
   .sort((a, b) => a.country.localeCompare(b.country) || a.insurer.localeCompare(b.insurer) || a.plan_id.localeCompare(b.plan_id));
 
+export * from "./format";
+
 export const AREA_LABEL: Record<string, string> = {
   inpatient: "In-patient",
   day_case: "Day case",
@@ -75,30 +77,7 @@ export const AREA_LABEL: Record<string, string> = {
   overseas_emergency: "Overseas emergency",
   telemedicine: "Telemedicine",
 };
-export const STATUS_LABEL: Record<Status, string> = {
-  covered: "Covered",
-  optional_addon: "Optional add-on",
-  excluded: "Excluded",
-  not_stated: "Not stated",
-};
 export const COUNTRY_LABEL = { PT: "Portugal", ES: "Spain", IE: "Ireland" } as const;
-const BASIS: Record<Basis, string> = {
-  per_year: "per year",
-  per_event: "per event",
-  per_visit: "per visit",
-  per_day: "per day",
-  per_claim: "per claim",
-  lifetime: "lifetime",
-  unspecified: "no period stated",
-};
-const eur = (n: number) => `€${n.toLocaleString("en-IE", { maximumFractionDigits: 2 })}`;
-export const limitText = (l: Limit) =>
-  `${l.money ? eur(l.money.amount) : `${l.max_count} ${l.max_count === 1 ? "unit" : "units"}`} · ${BASIS[l.basis]}`;
-export const costText = (c: CostShare) => {
-  const what =
-    c.kind === "coinsurance" ? `${c.member_pct}% you pay` : `${c.money ? eur(c.money.amount) : "?"} ${c.kind === "excess" ? "excess" : "co-pay"}`;
-  return `${what} · ${BASIS[c.basis]}`;
-};
 export const covered = (p: Plan) => p.coverage.filter((a) => a.status === "covered").length;
 export const evidenceOf = (a: Area): Evidence[] => [
   ...a.evidence,

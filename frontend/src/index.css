@@ -10,12 +10,12 @@
   --color-rule: #ddd7ca;
   --color-accent: #0e5a5a;
   --color-accent-soft: #dcebe8;
-  --color-covered: #2c7a4b;
-  --color-optional: #9a6a10;
+  --color-covered: #246b40;
+  --color-optional: #7d5508;
   --color-excluded: #b0372f;
   --color-unstated: #8c887d;
   --color-gap: #b0372f;
-  --color-check: #9a6a10;
+  --color-check: #7d5508;
 }
 
 html { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.5; }
