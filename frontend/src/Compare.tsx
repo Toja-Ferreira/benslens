@@ -24,9 +24,10 @@ export default function Compare({ ids }: { ids?: string }) {
     else next.splice(slot, 1);
     location.hash = `#/compare/${next.join(",")}`;
   };
+  const filtering = onlyDiff && chosen.length > 1; // one plan has nothing to differ from
   const rows = Object.keys(AREA_LABEL)
     .map((area) => ({ area, cells: chosen.map((p) => p.coverage.find((c) => c.area === area)!) }))
-    .filter((r) => !onlyDiff || new Set(r.cells.map((c) => JSON.stringify([c.status, lines(c)]))).size > 1);
+    .filter((r) => !filtering || new Set(r.cells.map((c) => JSON.stringify([c.status, lines(c)]))).size > 1);
 
   return (
     <>
@@ -49,9 +50,12 @@ export default function Compare({ ids }: { ids?: string }) {
           </label>
         ))}
         <label className="flex min-h-11 items-center gap-2 text-sm">
-          <input type="checkbox" className="h-5 w-5" checked={onlyDiff} onChange={(e) => setOnlyDiff(e.target.checked)} /> Only show differences
+          <input type="checkbox" className="h-5 w-5" checked={filtering} disabled={chosen.length < 2} onChange={(e) => setOnlyDiff(e.target.checked)} /> Only show differences
         </label>
       </div>
+      {filtering && (
+        <p role="status" className="mt-3 text-sm text-muted">{Object.keys(AREA_LABEL).length - rows.length} areas that read the same are hidden.</p>
+      )}
       {new Set(chosen.map((p) => p.country)).size > 1 && (
         <p role="note" className="mt-4 border-l-4 border-check bg-card px-4 py-3 text-sm">These plans are from different countries, with different public systems. The same words may not mean the same cover.</p>
       )}

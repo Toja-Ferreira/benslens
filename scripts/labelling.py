@@ -46,6 +46,8 @@ def llm_schema() -> dict[str, Any]:
 
 def _prompt_body() -> str:
     guidelines = (ROOT / "LABELLING.md").read_text(encoding="utf-8")
+    # Rulings made after the blind labelling bind adjudication only; keep them out of the prompt hash.
+    guidelines = guidelines.split("\n<!-- adjudication-rulings -->")[0]
     return f"""You are one of two independent labellers making reference labels for one health insurance
 document. Follow the labelling guidelines below exactly. Label only what the PDF states.
 

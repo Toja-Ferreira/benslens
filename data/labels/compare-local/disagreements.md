@@ -203,7 +203,7 @@ decision:
 ### overall_limit_status
 - A: "not_stated" | pages [] | 
 - B: "stated" | pages [] | 
-decision:
+decision: a
 
 ### general_excess_status
 - A: "not_stated" | pages [] | 
@@ -213,7 +213,7 @@ decision:
 ### overall_annual_limit
 - A: null | pages [] | 
 - B: {"money": 4000.0, "basis": "per_year"} | pages [3] | "Maximum amount of outpatient benefits per member per policy year €4,000"
-decision:
+decision: a
 
 ### general_excess
 - A: null | pages [] | 
@@ -238,22 +238,22 @@ decision:
 ### coverage.day_case.limits_status
 - A: "none" | pages [1] | "Day case Covered"
 - B: "not_stated" | pages [] | 
-decision:
+decision: b
 
 ### coverage.day_case.cost_sharing_status
 - A: "none" | pages [1] | "Day case Covered"
 - B: "not_stated" | pages [] | 
-decision:
+decision: b
 
 ### coverage.outpatient_specialist.limits
 - A: [{"money": 190.0, "basis": "per_visit"}, {"money": 4000.0, "basis": "per_year"}] | pages [3] | "Consultant fees 75% up to €190 per visit" / "Maximum amount of outpatient benefits per member per policy year €4,000"
 - B: [{"money": 190.0, "basis": "per_visit"}] | pages [3] | "Consultant fees 75% up to €190 per visit"
-decision:
+decision: b
 
 ### coverage.diagnostics.limits_status
 - A: "none" | pages [1] | "Inpatient scans Covered"
 - B: "not_stated" | pages [] | 
-decision:
+decision: b
 
 ### coverage.diagnostics.cost_sharing_status
 - A: "none" | pages [1] | "Inpatient scans Covered"
@@ -268,12 +268,12 @@ decision:
 ### coverage.emergency.limits
 - A: [{"money": 50.0, "basis": "per_visit"}, {"money": 4000.0, "basis": "per_year"}] | pages [3] | "Public A & E cover 50% up to €50 per visit" / "Maximum amount of outpatient benefits per member per policy year €4,000"
 - B: [{"money": 50.0, "basis": "per_visit"}] | pages [3] | "Public A & E cover 50% up to €50 per visit"
-decision:
+decision: b
 
 ### coverage.maternity.limits
 - A: [{"max_count": 3, "basis": "per_event"}] | pages [1] | "Public hospital cover for maternity 3 nights accommodation"
 - B: [{"money": 4000.0, "basis": "per_event"}] | pages [1] | "Home birth Covered up to €4,000"
-decision:
+decision: a
 
 ### coverage.mental_health.status.pages
 - A: [2] | pages [2] | "Not related to substance abuse 120 days"
@@ -370,7 +370,7 @@ decision:
 ### overall_limit_status
 - A: "not_stated" | pages [] | 
 - B: "stated" | pages [] | 
-decision:
+decision: a
 
 ### general_excess_status
 - A: "not_stated" | pages [] | 
@@ -380,7 +380,7 @@ decision:
 ### overall_annual_limit
 - A: null | pages [] | 
 - B: {"money": 4000.0, "basis": "per_year"} | pages [3] | "Maximum limits per policy €4000"
-decision:
+decision: a
 
 ### general_excess
 - A: null | pages [] | 
@@ -537,7 +537,7 @@ decision:
 ### coverage.outpatient_specialist.limits
 - A: [{"money": 50.0, "basis": "per_visit"}] | pages [2] | "Consultant fees €50 per visit"
 - B: [{"money": 1000.0, "basis": "per_year"}] | pages [2] | "Maximum amount of outpatient benefits per member per policy year €1000"
-decision:
+decision: a
 
 ### coverage.outpatient_specialist.cost_sharing
 - A: [{"kind": "excess", "money": 200.0, "basis": "unspecified"}] | pages [2] | "Outpatient excess per person €200"
@@ -547,12 +547,12 @@ decision:
 ### coverage.diagnostics.limits_status
 - A: "not_stated" | pages [] | 
 - B: "stated" | pages [] | 
-decision:
+decision: a
 
 ### coverage.diagnostics.limits
 - A: [] | pages [] | 
 - B: [{"money": 1000.0, "basis": "per_year"}] | pages [2] | "Maximum amount of outpatient benefits per member per policy year €1000"
-decision:
+decision: a
 
 ### coverage.diagnostics.cost_sharing
 - A: [{"kind": "coinsurance", "member_pct": 50.0, "basis": "unspecified"}] | pages [2] | "Pathology: Cost of test 50% Cover"
@@ -614,7 +614,7 @@ decision:
 ### overall_limit_status
 - A: "not_stated" | pages [] | 
 - B: "stated" | pages [] | 
-decision:
+decision: a
 
 ### general_excess_status
 - A: "not_stated" | pages [] | 
@@ -624,7 +624,7 @@ decision:
 ### overall_annual_limit
 - A: null | pages [] | 
 - B: {"money": 7650.0, "basis": "per_year"} | pages [2] | "Out-patient limit: €7,650"
-decision:
+decision: a
 
 ### general_excess
 - A: null | pages [] | 
@@ -694,7 +694,7 @@ decision:
 ### coverage.maternity.limits
 - A: [{"money": 3750.0, "basis": "per_year"}] | pages [1] | "up to €3,750 per year towards homebirth costs"
 - B: [{"money": 2500.0, "basis": "per_event"}, {"money": 3750.0, "basis": "per_year"}] | pages [1] | "up to €3,750 per year towards homebirth costs" / "Maternity out-patient consultations (subject to annual out-patient excess): Up to €2,500 per pregnancy"
-decision:
+decision: {"value": [{"money": {"amount": 3750}, "basis": "per_year"}, {"max_count": 3, "basis": "unspecified"}], "page": 1, "quote": "cover for 3 nights in a public hospital or up to €3,750 per year"}
 
 ### coverage.maternity.cost_sharing
 - A: [] | pages [] | 
@@ -776,7 +776,7 @@ decision:
 ### overall_limit_status
 - A: "not_stated" | pages [] | 
 - B: "stated" | pages [] | 
-decision:
+decision: a
 
 ### general_excess_status
 - A: "not_stated" | pages [] | 
@@ -786,7 +786,7 @@ decision:
 ### overall_annual_limit
 - A: null | pages [] | 
 - B: {"money": 7650.0, "basis": "per_year"} | pages [2] | "Out-patient limit: €7,650"
-decision:
+decision: a
 
 ### general_excess
 - A: null | pages [] | 
@@ -866,7 +866,7 @@ decision:
 ### coverage.maternity.limits
 - A: [{"money": 3500.0, "basis": "per_year"}, {"max_count": 3, "basis": "unspecified"}] | pages [1] | "Full cover for 3 nights in a public hospital" / "Full cover for 3 nights in a public hospital or up to €3,500 per year"
 - B: [{"money": 600.0, "basis": "per_event"}, {"money": 3500.0, "basis": "per_year"}] | pages [1] | "up to €3,500 per year" / "Maternity out-patient consultations (subject to annual out-patient excess): Up to €600 per pregnancy"
-decision:
+decision: a
 
 ### coverage.mental_health.cost_sharing_status
 - A: "none" | pages [1] | "Psychiatric treatment: Full cover up to 100 days per calendar year"
@@ -918,7 +918,7 @@ decision:
 ### overall_limit_status
 - A: "not_stated" | pages [] | 
 - B: "stated" | pages [] | 
-decision:
+decision: a
 
 ### general_excess_status
 - A: "not_stated" | pages [] | 
@@ -928,7 +928,7 @@ decision:
 ### overall_annual_limit
 - A: null | pages [] | 
 - B: {"money": 6400.0, "basis": "per_year"} | pages [2] | "Out-patient limit: €6,400"
-decision:
+decision: a
 
 ### general_excess
 - A: null | pages [] | 
@@ -998,7 +998,7 @@ decision:
 ### coverage.maternity.limits
 - A: [{"max_count": 3, "basis": "per_event"}, {"money": 3000.0, "basis": "per_year"}] | pages [1] | "Full cover for 3 nights in a public hospital" / "up to €3,000 per year towards homebirth costs"
 - B: [{"money": 250.0, "basis": "per_event"}, {"money": 3000.0, "basis": "per_year"}] | pages [1] | "up to €3,000 per year towards homebirth costs" / "Maternity out-patient consultations (subject to annual out-patient excess): Up to €250 per pregnancy"
-decision:
+decision: a
 
 ### coverage.maternity.cost_sharing
 - A: [] | pages [] | 
@@ -1192,7 +1192,7 @@ decision:
 ### coverage.outpatient_gp.limits
 - A: [{"money": 60.0, "basis": "per_visit"}, {"money": 4000.0, "basis": "per_year"}] | pages [7] | "General practitioner 75% cover, up to €60 per visit" / "€4,000 per renewal year; €10 excess per renewal year"
 - B: [{"money": 60.0, "basis": "per_visit"}] | pages [7] | "General practitioner 75% cover, up to €60 per visit"
-decision:
+decision: b
 
 ### coverage.diagnostics.limits_status
 - A: "none" | pages [6] | "Direct pay MRI scan 100% cover 100% cover"
@@ -1212,7 +1212,7 @@ decision:
 ### coverage.emergency.limits
 - A: [{"money": 75.0, "basis": "per_visit"}, {"max_count": 2, "basis": "per_year"}, {"money": 4000.0, "basis": "per_year"}] | pages [7] | "Accident & emergency cover (Public Hospitals only) up to €75 per visit" / "up to €75 per visit; 2 visits per renewal year" / "€4,000 per renewal year; €10 excess per renewal year"
 - B: [{"money": 75.0, "basis": "per_visit"}, {"max_count": 2, "basis": "per_year"}] | pages [7] | "Accident & emergency cover (Public Hospitals only) up to €75 per visit; 2 visits per renewal year" / "Accident & emergency cover (Public Hospitals only) up to €75 per visit; 2 visits per renewal year"
-decision:
+decision: b
 
 ### coverage.maternity.cost_sharing_status
 - A: "none" | pages [4] | "100% cover, 3 in-patient days per pregnancy"
@@ -1222,7 +1222,7 @@ decision:
 ### coverage.maternity.limits
 - A: [{"max_count": 3, "basis": "per_event"}] | pages [4] | "100% cover, 3 in-patient days per pregnancy"
 - B: [{"money": 3500.0, "basis": "per_event"}, {"money": 500.0, "basis": "per_event"}] | pages [4] | "Home birth benefit up to €3,500 per pregnancy" / "Pre- & post-natal care (combined visits) up to €500 per pregnancy"
-decision:
+decision: a
 
 ### coverage.maternity.cost_sharing
 - A: [] | pages [] | 
@@ -1237,7 +1237,7 @@ decision:
 ### coverage.dental.limits
 - A: [{"money": 40.0, "basis": "per_visit"}, {"max_count": 12, "basis": "per_year"}, {"money": 4000.0, "basis": "per_year"}] | pages [7] | "Dental practitioner up to €40 per visit" / "Dental practitioner up to €40 per visit; 12 visits per renewal year" / "€4,000 per renewal year; €10 excess per renewal year"
 - B: [{"money": 40.0, "basis": "per_visit"}, {"max_count": 12, "basis": "per_year"}] | pages [7] | "Dental practitioner up to €40 per visit; 12 visits per renewal year" / "Dental practitioner up to €40 per visit; 12 visits per renewal year"
-decision:
+decision: b
 
 ### coverage.optical.limits
 - A: [{"money": 150.0, "basis": "per_year"}, {"money": 4000.0, "basis": "per_year"}] | pages [7, 8] | "Glasses & Contact lenses 75% cover, up to €150 per 24 month period" / "€4,000 per renewal year; €10 excess per renewal year"
@@ -1252,7 +1252,7 @@ decision:
 ### coverage.therapies.limits
 - A: [{"money": 40.0, "basis": "per_visit"}, {"max_count": 12, "basis": "per_year"}, {"money": 4000.0, "basis": "per_year"}] | pages [7] | "Physiotherapist / Physical therapist up to €40 per visit" / "Physiotherapist / Physical therapist up to €40 per visit; 12 visits per renewal year" / "€4,000 per renewal year; €10 excess per renewal year"
 - B: [{"money": 40.0, "basis": "per_visit"}, {"max_count": 12, "basis": "per_year"}] | pages [7] | "Physiotherapist / Physical therapist up to €40 per visit; 12 visits per renewal year" / "Physiotherapist / Physical therapist up to €40 per visit; 12 visits per renewal year"
-decision:
+decision: b
 
 ### coverage.oncology.status.pages
 - A: [1] | pages [1] | "Radiotherapy & Chemotherapy"
@@ -1344,7 +1344,7 @@ decision:
 ### coverage.maternity.limits
 - A: [{"max_count": 3, "basis": "per_event"}] | pages [3] | "100% cover, 3 in-patient days per pregnancy"
 - B: [{"max_count": 3, "basis": "per_event"}, {"money": 250.0, "basis": "per_event"}, {"money": 2500.0, "basis": "per_event"}, {"money": 300.0, "basis": "per_event"}, {"money": 600.0, "basis": "per_event"}, {"money": 100.0, "basis": "per_year"}, {"money": 500.0, "basis": "per_year"}] | pages [3] | "In-patient maternity hospital stay (for normal confinement) 100% cover, 3 in-patient days per pregnancy" / "Home birth benefit up to €2,500 per pregnancy" / "Post-natal home nursing following 1 nights stay up to €600 per pregnancy"
-decision:
+decision: a
 
 ### coverage.mental_health.cost_sharing
 - A: [{"kind": "excess", "money": 175.0, "basis": "per_claim"}] | pages [2] | "Approved day-care programmes2 - 100% cover, €175 excess per claim"

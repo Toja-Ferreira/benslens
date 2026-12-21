@@ -176,3 +176,16 @@ Before running any extraction model: pick 6 docs (2 per language, at least 1 Iri
 - `tier_count` and `plan_name` are recorded, not graded.
 - Evidence: page accuracy; every quote must appear in the text of its cited page, ignoring case, spacing and
   punctuation (`scripts/check_quotes.py`; checked, not graded).
+
+<!-- adjudication-rulings -->
+## 12. Adjudication rulings
+Made after both labellers had finished (2026-12-21), so they are not part of the labelling prompt. They
+bind every `decision:` and the audit. Add them to the sections above before any relabelling.
+
+- **A bare "Covered" (§4)** states cover, not the absence of a limit or cost: the slot is `not_stated`.
+  "Full cover" stays `none`.
+- **A cap on a block of benefits (§5, §6)**, such as "maximum amount of outpatient benefits €4,000", is
+  neither an area limit nor `overall_annual_limit`, unless the document names the areas it applies to. Log it
+  in `ambiguities`.
+- **Home birth (§5)** follows the first-row rule: an amount in the maternity area's first row is recorded;
+  a flat grant or an amount in a later row is not.

@@ -2,6 +2,16 @@
 
 Branch `overnight-review` (from `wip`). Nothing was pushed to `wip`. No decision lines filled, `audit.md` not marked, `merge_gold.py` not run, `data/gold/` untouched.
 
+## Rulings applied (2026-12-21)
+You approved: bare "Covered" = `not_stated`; shared block cap = C2; home birth = H3. They are in LABELLING.md §12, kept out of the labelling prompt so the existing labels stay current. **28 `decision:` lines** are filled in `data/labels/compare-local/disagreements.md`; `merge_gold.py` was not run.
+
+Left blank on purpose:
+- `ie_irishlife_4d_health_5` dental limits and `ie_vhi_company_plan_extra_l2` optical limits: need a hand value.
+- `ie_irishlife_business_plan_extra` maternity: whether the grant-in-aid row is a flat grant.
+- `ie_irishlife_4d_health_5` `inpatient.limits_status`, `diagnostics.cost_sharing_status`, both oncology slots: also quote a bare "Covered", but the other labeller says `stated`, so each needs a look.
+- The Laya inpatient home-birth amounts (area rule, not one of the three rulings).
+- Claude's labels are unchanged, so the frontend still shows "None" for the bare-"Covered" slots.
+
 ## Second night (read this first)
 - **Quote-check entries, all 55 checked** (`quote-check.md`): keep Claude 42, keep Qwen 8, needs you 5. It also lists errors found in Claude's own labels.
 - **Blind check** of 40 "keep Claude" calls (`blind-check.md`): 37 agree. 3 Irish Life entries move to "needs you" (bare "Covered").

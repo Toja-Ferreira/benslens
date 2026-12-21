@@ -488,3 +488,7 @@ def test_merge_gold_reads_another_vendors_decisions(tmp_path: Path, monkeypatch:
     with pytest.raises(SystemExit, match="built with gemini"):
         merge_gold.main(["--vendor=local"])
     assert gold.read_text() == before
+
+
+def test_adjudication_rulings_stay_out_of_the_labelling_prompt() -> None:
+    assert "Adjudication rulings" not in build_prompt()
