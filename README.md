@@ -88,8 +88,18 @@ written by `scripts/errors.py`, which lists each one with the reference and the 
 | Other (area status, insurer name, network model) | 4 | "ASISA" for the full insurer name |
 
 No single cause dominates, and the largest group comes mostly from one document, so there is no cheap
-fix aimed at one pattern. The five misses in "exact limits and charges" are wrong row (3) and wrong period
-(2), both cases where the rules ask for a judgment between plausible readings. A planned step that sends
+fix aimed at one pattern. I checked the PDF page of each of the 5 misses in "exact limits and charges"
+against LABELLING.md. One is a clear Gemini error and four are ambiguous (the reference answers are unchanged):
+- Clear error: the 4D maternity row. The table lists "3 nights" first and "Home birth up to €4,000" second,
+  and the rules take the first row.
+- Ambiguous: Asisa mental health. The page lists "Hospitalización psiquiátrica: 50 días" before
+  "Psicoterapia: 20 sesiones"; the reference took the psychotherapy row, Gemini the first row.
+- Ambiguous: VHI optical. The reference took the eye test (€30), but the rules file puts eye consultations under
+  specialist and defines optical as glasses and lenses, which is the €150 row Gemini took.
+- Ambiguous: 4D optical. "50% up to €150 per policy year": the year can belong to the cap or to the percentage.
+- Ambiguous: 4D pharmacy. "€20 x 5 prescriptions": a prescription is neither a "visit" nor a "claim" in the rules.
+
+A planned step that sends
 fields failing the schema or the quote check back to the model was not run: the baseline already retries
 on schema errors, and only 1 quote in the 6 documents failed the check (`docs/repair-experiment.md`).
 The test documents have now been read for this analysis, so a fix designed from it would need fresh

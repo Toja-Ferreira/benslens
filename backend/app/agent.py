@@ -18,8 +18,8 @@ Message = dict[str, Any]
 Ask = Callable[[list[Message]], Message]
 MAX_STEPS = 6
 NOTICE = (
-    "Figures come from reference answers that are not fully audited: about 1 in 8 exact amounts may be "
-    "wrong. Check the quote and the insurer's PDF before relying on one."
+    "Figures come from reference data that is only partly audited: 39 sampled fields were checked by hand, "
+    "the rest were not. Check the quote and the insurer's PDF before relying on one."
 )
 
 SYSTEM = """You help people read health insurance documents from Portugal, Spain and Ireland.
