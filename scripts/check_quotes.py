@@ -67,6 +67,8 @@ def label_files(paths: list[Path]) -> list[Path]:
 def main(argv: list[str]) -> int:
     defaults = [p for p in (LABELS, ROOT / "data" / "gold") if p.exists()]
     files = label_files([Path(a) for a in argv] or defaults)
+    if not argv:  # a model's test output is scored, not gated; name its folder to check it
+        files = [f for f in files if not f.parent.name.endswith("-eval")]
     if not files:
         print("No label files found: nothing was checked.")
         return 1

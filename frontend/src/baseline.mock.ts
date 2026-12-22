@@ -1,4 +1,4 @@
-// MOCK. There is no statutory Baseline in this repo yet (see notes/overnight/evening3-scope.md).
+// MOCK. There is no statutory Baseline in this repo yet.
 // These expectations are placeholders so the screens have something to compare against. They are not
 // facts about any country's public system and must not be shown as such.
 import type { Status } from "./data";

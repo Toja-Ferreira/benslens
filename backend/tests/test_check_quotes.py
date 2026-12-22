@@ -52,3 +52,18 @@ def test_main_fails_on_a_bad_quote_or_a_missing_pdf(tmp_path: Path, monkeypatch:
 
     monkeypatch.setattr(check_quotes, "page_texts", no_pdf)
     assert check_quotes.main([str(tmp_path)]) == 1
+
+
+def test_default_run_skips_model_test_outputs_but_an_explicit_folder_is_checked(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    for name in ("claude", "m-eval"):
+        (tmp_path / name).mkdir()
+        (tmp_path / name / "t.json").write_text(json.dumps(label(1, "Seguro")), encoding="utf-8")
+    monkeypatch.setattr(check_quotes, "LABELS", tmp_path)
+    monkeypatch.setattr(check_quotes, "ROOT", tmp_path / "none")
+    monkeypatch.setattr(check_quotes, "page_texts", lambda _: ["other"])
+    assert check_quotes.main([str(tmp_path / "claude")]) == 1
+    assert check_quotes.main([str(tmp_path / "m-eval")]) == 1
+    (tmp_path / "claude" / "t.json").write_text(json.dumps(label(1, "other")), encoding="utf-8")
+    assert check_quotes.main([]) == 0  # the bad quote is only in m-eval

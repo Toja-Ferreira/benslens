@@ -20,4 +20,3 @@ Screens: plan list, compare (up to 3 plans), benefits by area (source page and q
 - Types in `src/data.ts` are written by hand from `backend/app/schema.py`; generate them when the schema settles.
 - Only the labelled tier of each document is shown.
 - CI runs `npm test` and the build. `make up` does not start it.
-- Design notes: `../notes/overnight/frontend-design.md`.

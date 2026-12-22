@@ -2,8 +2,161 @@
 
 <!-- tiers:start -->
 ## Documents with several tiers (one labelled: LABELLING.md §1)
+- es_asisa_proxima_pymes: 2 tiers (A), 2 (B); labelled: ASISA Próxima Pymes (ASISA Próxima Pymes)
+- pt_ageas_medis_light_dental_empresas: 1 tiers (A), 2 (B); labelled: Médis Light
+- pt_caravela_medis_pme: 5 tiers (A), 5 (B); labelled: CARAVELA Saúde Empresas Médis (Opção A)
+- pt_mapfre_saude_empresas: 5 tiers (A), 4 (B); labelled: MAPFRE Saúde – Empresas (Opção A)
+- pt_mapfre_saude_individual: 3 tiers (A), 3 (B); labelled: MAPFRE Saúde – Individual e Familiar (Opção 2)
+- pt_medis_pme: 5 tiers (A), 5 (B); labelled: Seguro Saúde Médis (Opção A)
+- pt_novobanco_saude_negocios: 4 tiers (A), 4 (B); labelled: Seguro Saúde Negócios (Fórmula S+)
 
 ## Ambiguities logged by the labellers
+A is Claude, B is Qwen (`data/gold/VENDOR`). Where gold departs from a note, the decision in
+`data/labels/compare-local/disagreements.md` applies.
+- es_asisa_completa_pymes (A): coverage.*.cost_sharing_status: document says the plan works 'con copagos' but gives no amounts; left not_stated
+- es_asisa_completa_pymes (A): coverage.*.waiting_status: 'existen periodos de carencia' for certain benefits without durations; left not_stated
+- es_asisa_completa_pymes (A): coverage.inpatient.cost_sharing: 'Cirugía Da Vinci con franquicia de 7.000 euros' is a special treatment technique, not tied to a single area; not recorded
+- es_asisa_completa_pymes (A): coverage.mental_health.limits: psicoterapia 40 sessions/year for eating disorders, cyberbullying, bullying and gender violence; recorded the 20 sessions/year for other conditions (less cover); psychiatric hospitalisation up to 50 days/year not recorded (second row)
+- es_asisa_completa_pymes (A): coverage.dental.status: 'estomatología' listed under mandatory cover; separate optional Seguro Dental add-on also exists; labelled covered
+- es_asisa_completa_pymes (A): coverage.therapies.status: only podología (up to 12 sessions/year) and 'técnicas especiales de tratamiento' mentioned; not mapped to therapies
+- es_asisa_completa_pymes (A): exclusions.alcohol_drugs: alcohol/drug exclusion applies only to the optional accident indemnity cover; not recorded
+- es_asisa_completa_pymes (B): therapies: therapies mapped to técnicas especiales de tratamiento and podología; no explicit physiotherapy or rehabilitation term found in the document.
+- es_asisa_completa_pymes (B): mental_health: mental_health mapped to psicoterapia; no explicit psychiatry or psychology term found.
+- es_asisa_completa_pymes (B): inpatient: Hospitalización psiquiátrica limit of 50 días/anualidad de seguro not recorded as inpatient limit because it pertains to psychiatric hospitalisation, mapped under mental_health.
+- es_asisa_completa_pymes (B): mental_health: Psicoterapia limit of 20 sesiones/anualidad de seguro for remaining covered pathologies not recorded; only the first row (40 sessions) recorded per guidelines.
+- es_asisa_completa_pymes (B): overseas_emergency: Asistencia en viaje limit basis set to per_event (per insured and trip); no exact basis match available.
+- es_asisa_completa_pymes (B): general_waiting: Períodos de carencia mentioned for Garantía Obligatoria but no specific duration given; status set to not_stated.
+- es_asisa_completa_pymes (B): inpatient: Cirugía Da Vinci franquicia de 7.000 euros not recorded as inpatient cost share because it pertains to técnicas especiales de tratamiento, not hospitalisation directly.
+- es_asisa_proxima_pymes (A): general_waiting_status: labelled tier is 'sin carencias' but the shared restrictions box says 'Existen periodos de carencia' (applies to Plus tier); set general none, area waiting slots left not_stated
+- es_asisa_proxima_pymes (A): coverage.inpatient/day_case: product described as 'cobertura ambulatoria (asistencia extrahospitalaria)' but hospitalisation not listed under ¿Qué no está asegurado?; left not_stated
+- es_asisa_proxima_pymes (A): coverage.therapies: 'Técnicas especiales de tratamiento' does not name physiotherapy/rehabilitation; left not_stated
+- es_asisa_proxima_pymes (A): coverage.maternity: only 'Preparación al parto' (and 'Planificación familiar') listed; labelled covered
+- es_asisa_proxima_pymes (A): coverage.mental_health.limits: first row 40 sesiones/anualidad (eating disorders, bullying etc.) recorded; second row 'hasta 20 sesiones/anualidad' for remaining pathologies not recorded
+- es_asisa_proxima_pymes (A): coverage.*.cost_sharing: labelled tier is 'con copagos' but no amounts stated; left not_stated
+- es_asisa_proxima_pymes (A): coverage.overseas_emergency.limits: 'por asegurado y viaje' mapped to per_event
+- es_asisa_proxima_pymes (B): tier_count: Document describes two tiers (ASISA Próxima Pymes and ASISA Próxima Pymes Plus); first listed tier labelled.
+- es_asisa_proxima_pymes (B): mental_health: Psicoterapia has a second limit of 20 sessions/year for remaining pathologies; only the first row (40 sessions) recorded.
+- es_asisa_proxima_pymes (B): therapies: 'Técnicas especiales de tratamiento' is a broad category; mapped to therapies as closest match.
+- es_asisa_proxima_pymes (B): maternity: Only 'Preparación al parto' listed under covered services; no explicit childbirth/delivery cover stated.
+- es_asisa_proxima_pymes (B): overseas_emergency: Limit basis set to per_event (per trip); document says 'por asegurado y viaje' which is per-trip per-insured.
+- es_axa_complet_colectivos (A): is_group_product: no group cue in the document text (only the filename says colectivos), set null
+- es_axa_complet_colectivos (A): territorial_scope: '¿Dónde estoy cubierto?' says validez mundial, though the intro says cover is a nivel nacional and the worldwide cap of 15.000€ resembles travel assistance; labelled worldwide per the section rule
+- es_axa_complet_colectivos (A): overall_limit_status: 'Sumas aseguradas Total Anual: Reembolso de gastos hasta 30.480,50 €' appears to cap reimbursement only, not the whole plan; left not_stated
+- es_axa_complet_colectivos (A): general_excess_status: 'sin copagos' refers to copays, not an excess; left not_stated and applied as cost_sharing none on covered areas
+- es_axa_complet_colectivos (A): coverage.mental_health.limits: first row is 'Asistencia psicológica telefónica' (no limit); recorded the 20-session limit from 'Sesión Psicología'
+- es_axa_complet_colectivos (A): coverage.diagnostics.waiting_period_days: 6-month wait applies only to listed tests (TAC, RMN, PET, etc.), not all diagnostics
+- es_axa_complet_colectivos (A): coverage.telemedicine: only 'Orientación médica telefónica' (phone) and a Telemedicina tele-rehabilitation programme with 12-month wait; waiting left not_stated since it covers only that programme
+- es_axa_complet_colectivos (A): coverage.overseas_emergency.limits: 15.000€ per insured per year stated under territorial scope, tied to Asistencia en viaje
+- es_axa_complet_colectivos (B): is_group_product: Document header says 'Empresa: AXA Seguros Generales' (insurer name) but no explicit group cue (Empresas, PME, Colectivos) appears in the document text or product name; set to true based on document id 'complet_colectivos' but this is not verifiable from the text alone.
+- es_axa_complet_colectivos (B): general_waiting_status: No single general waiting period is stated; the 180-day (6-month) period applies to inpatient, diagnostics and therapies specifically. Set as general_waiting because it is the longest-waiting core coverage and the first listed period.
+- es_axa_complet_colectivos (B): mental_health limits: 'Sesión Psicología (con un límite de 20 sesiones)*' — no period stated for the 20-session cap; basis set to per_year as the closest fit.
+- es_axa_complet_colectivos (B): mental_health additional row: 'Asistencia psicológica telefónica' is a second mental-health row; only the first row (Sesión Psicología) was recorded.
+- es_axa_complet_colectivos (B): oncology: No explicit 'oncología' or 'cancer' coverage listed; status set to covered based on poliquimioterapia and quimioterapia/radioterapia in the waiting-period section.
+- es_axa_complet_colectivos (B): pharmacy: Marked excluded based on general exclusion of pharmaceutical supply, despite in-hospital and poliquimioterapia exceptions noted in the same sentence.
+- es_axa_complet_colectivos (B): telemedicine: 'Orientación médica telefónica' is telephone-based medical orientation, not strictly video consultation; status set to covered as the closest match.
+- es_axa_complet_colectivos (B): optical: No mention of optical, dental-optical or lenses coverage anywhere in the document.
+- es_axa_complet_colectivos (B): day_case: No explicit day-case or day-patient coverage mentioned in the document.
+- es_axa_complet_colectivos (B): overseas_emergency limit: '15.000 €' cap stated on page 1 without explicit period; page 2 confirms '15.000€ por asegurado y año' (per year).
+- es_axa_complet_colectivos (B): exclusions: 'Diálisis y hemodiálisis en afecciones crónicas', 'Interrupción voluntaria del embarazo' and 'La asistencia en centros privados no concertados' each recorded as 'other' as they do not fit standard exclusion categories.
+- es_axa_premier_colectivos (A): coverage.day_case.status: no day-case row; exclusion of acts needing anesthesia or operating theatre read as excluding day-case surgery
+- es_axa_premier_colectivos (A): coverage.oncology.status: only cancer screening covered; chemotherapy/radiotherapy excluded, labelled excluded (less cover)
+- es_axa_premier_colectivos (A): coverage.diagnostics.waiting_period_days: 6-month wait applies only to listed tests (MRI, CT, etc.), not all diagnostics
+- es_axa_premier_colectivos (A): coverage.mental_health.status: covered via 'Asistencia psicológica telefónica' and psychology sessions (6-month wait)
+- es_axa_premier_colectivos (A): coverage.*.cost_sharing_status: 'modalidad sin copagos' is a product-wide statement applied as none to every covered area
+- es_axa_premier_colectivos (A): coverage.therapies.waiting_period_days: 6-month wait also applies to aerosolterapia
+- es_axa_premier_colectivos (B): mental_health: covered based on 'Asistencia psicológica telefónica' (telephone-based psychological assistance); no in-person mental health coverage is explicitly listed.
+- es_axa_premier_colectivos (B): telemedicine: covered based on 'Orientación médica on line' (online medical guidance); classified as telemedicine rather than a separate non-area item.
+- es_axa_premier_colectivos (B): diagnostics: waiting period of 180 days applies only to specific listed diagnostic tests (densitometría ósea, ergometría, ecocardiografía, etc.), not to all diagnostics.
+- es_axa_premier_colectivos (B): therapies: waiting period of 180 days applies to fisioterapia and aerosolterapia; other therapy types are not subject to this waiting period.
+- es_axa_premier_colectivos (B): mental_health: waiting period of 180 days applies to 'Sesión de psicología'; other mental health services (e.g. telephone assistance) may not be subject to this waiting period.
+- es_axa_premier_colectivos (B): maternity: 'Programa de salud dental para embarazadas' is listed but no explicit maternity/pregnancy coverage (e.g. childbirth) is stated; status set to not_stated.
+- es_axa_premier_colectivos (B): oncology: early cancer diagnosis screenings (próstata, mama, colon) are listed but no oncology treatment coverage is stated; status set to not_stated.
+- es_axa_premier_colectivos (B): day_case: excluded based on the general exclusion of acts requiring anaesthesia or operating room; no explicit day-case exclusion is stated.
+- es_cigna_salud_plena (A): tier_count: document says the product is available 'con copago y sin copago' (contracting modalities, no amounts given); treated as one tier
+- es_cigna_salud_plena (A): network_model: Cuadro Médico concertado plus 'Reembolso en pediatría, ginecología, obstetricia y gastos farmacéuticos'; labelled mixed
+- es_cigna_salud_plena (A): territorial_scope: cover only in Spain except healthcare during temporary stays abroad under 90 days; labelled national
+- es_cigna_salud_plena (A): mental_health: first row Psiquiatría recorded; 'Psicología clínica' and 'orientación psicológica' also listed
+- es_cigna_salud_plena (A): pharmacy: 'gastos farmacéuticos' covered by reimbursement; not explicit whether outside hospital
+- es_cigna_salud_plena (A): telemedicine: only 'orientación médica telefónica 24 h.' (phone advice line) listed; labelled not_stated (less cover)
+- es_cigna_salud_plena (A): waiting periods: carencias except maternity waived if insured in previous 12 months; inpatient waiting recorded as stated 240 days
+- es_cigna_salud_plena (A): exclusions.experimental: 'tratamiento no prescrito y aprobado por un Médico' grouped with unproven treatments
+- es_cigna_salud_plena (B): is_group_product: no group cue (Empresas, PME, etc.) and no individual cue (Particulares, Individual) found in the document text; left null.
+- es_cigna_salud_plena (B): mental_health: document lists both Psiquiatría (p.1) and Psicología clínica (p.2); both treated as evidence for the same mental_health area.
+- es_cigna_salud_plena (B): telemedicine: 'orientación médica telefónica 24 h.' is telephone-based medical guidance, not a video consultation or digital GP; mapped to telemedicine as the closest area.
+- es_cigna_salud_plena (B): pharmacy: 'Reembolso en pediatría, ginecología, obstetricia y gastos farmacéuticos' groups pharmacy reimbursement with other areas; pharmacy status set to covered based on the explicit mention of 'gastos farmacéuticos'.
+- es_cigna_salud_plena (B): exclusions 'other': three items (non-prescribed treatment, rehabilitation ambulance transfers, Sistema Nacional de Salud) do not fit a standard exclusion category and are grouped under 'other'.
+- es_cigna_salud_plena (B): experimental: 'procedimientos diagnósticos y terapéuticos no utilizados de forma habitual y generalizada' may also reflect a general-use/necessity criterion rather than strictly experimental treatment; mapped to experimental as the closest category.
+- es_imq_azul (A): is_group_product: no group or individual cue in the document; left null
+- es_imq_azul (A): general_waiting_status: '6, 8, 12 o 18 meses ... en caso de estar sujeto a ellos' names no services and is conditional; not_stated
+- es_imq_azul (A): general_excess_status: copagos y franquicias only 'si su póliza está sujeta'; no amount; not_stated
+- es_imq_azul (A): coverage.inpatient.limits: 50 days per year applies only to medical/paediatric/ICU hospitalisation without surgery, not surgical hospitalisation
+- es_imq_azul (A): coverage.mental_health.limits: first row is psychiatric hospitalisation (50 days per year); psicoterapia limited to 20 sessions per year not recorded
+- es_imq_azul (A): coverage.therapies.limits: first row is fisioterapia (no limit stated); logofoniatría 90 sessions per year and podología 2 sessions per year not recorded
+- es_imq_azul (A): coverage.dental.limits: 'una limpieza de boca anual' is a cap on cleanings only, recorded as max_count 1 per_year
+- es_imq_azul (A): exclusions.other: correction of myopia/refraction is refractive treatment, not optical lenses; optical left not_stated
+- es_imq_azul (B): general_waiting_status: Document lists 6, 8, 12 or 18 months for 'algunos servicios sanitarios' (some services), not a single general waiting period; chose 180 days (6 months, the shortest) as the most conservative reading; logged as ambiguity.
+- es_imq_azul (B): inpatient limits: The 50-day limit explicitly covers medical, paediatric, coronary, intensive and psychiatric hospitalisation (without surgery); surgical hospitalisation is not named as sharing it, so the limit is recorded only on inpatient with the sharing quote.
+- es_imq_azul (B): mental_health limits: The 20-session limit is recorded on mental_health; the document also mentions 'Hospitalización médica en unidad coronaria, intensivos y psiquiátrica' which shares the 50-day inpatient limit.
+- es_imq_azul (B): dental limits: 'una limpieza de boca anual' gives a count of 1 per year for dental cleaning only; other dental services (extractions, curas, radiografías) have no stated limit.
+- es_imq_azul (B): optical: 'Corrección de la miopía, el astigmatismo, la hipermetropía y otras alteraciones de la refracción' appears in exclusions but is not clearly an optical (glasses/lenses) exclusion; optical status left as not_stated.
+- es_imq_azul (B): fertility exclusion: 'Planificación familiar (ej: estudio de esterilidad…)' is listed as covered while 'Interrupción voluntaria del embarazo' is excluded; no explicit fertility/IVF exclusion category identified.
+- es_imq_azul (B): overseas_emergency limits: Document says limits are 'limitados tanto temporal como económicamente' but gives no specific amounts; limits_status left as not_stated.
+- es_imq_azul (B): is_group_product: No group cue (Empresas, PME, Company, etc.) and no individual cue (Particulares, Individual) found in the document text; left as null.
+- es_mgc_as_ideal (A): es_mgc_as_ideal is_group_product: no group or individual cue in the document; left null
+- es_mgc_as_ideal (A): es_mgc_as_ideal network_model: authorised network (Cuadro Facultativo); indemnities for self-paid prostheses and out-of-network caps exist but labelled network
+- es_mgc_as_ideal (A): es_mgc_as_ideal coverage.outpatient_gp / outpatient_specialist: generic 'Asistencia médica en consultorio' applied to both areas
+- es_mgc_as_ideal (A): es_mgc_as_ideal coverage.inpatient.limits: 42.000 euros por proceso applies only to interventions/hospitalisations not doable by authorised services
+- es_mgc_as_ideal (A): es_mgc_as_ideal coverage.emergency.limits: 12.000 euros applies to emergencies not provided by authorised services; no period stated
+- es_mgc_as_ideal (A): es_mgc_as_ideal coverage.mental_health.limits: 90 days/year is for psychiatric hospitalisation, first listed row is psychology visits
+- es_mgc_as_ideal (A): es_mgc_as_ideal coverage.therapies.waiting: 3-year waiting only for outpatient tecarterapia, not main rehabilitation row; left not_stated
+- es_mgc_as_ideal (A): es_mgc_as_ideal coverage.optical: exclusion of glasses/contact lenses reads as tied to presbyopia correction; labelled excluded (less cover)
+- es_mgc_as_ideal (A): es_mgc_as_ideal cost_sharing: document mentions 'copagos acordados' without amounts; left not_stated
+- es_mgc_as_ideal (A): es_mgc_as_ideal general_waiting: cover from start date except listed items; set none, area waiting slots without listed periods left not_stated
+- es_mgc_as_ideal (B): optical: covered based on macular degeneration treatment (page 1); glasses and contact lenses excluded (page 2). No explicit optical coverage stated.
+- es_mgc_as_ideal (B): pharmacy: covered based on in-hospital medication costs (page 1); outpatient pharmacy excluded (page 1). No explicit outpatient pharmacy coverage stated.
+- es_mgc_as_ideal (B): outpatient_specialist: covered based on 'honorarios médicos' in hospital context (page 1); no explicit outpatient specialist consultations listed.
+- es_mgc_as_ideal (B): inpatient: 42.000 EUR per process limit applies to interventions/hospitalizations not practicable by Mutua's authorized services; recorded as per_event.
+- es_mgc_as_ideal (B): emergency: 12.000 EUR limit applies to urgencies not practicable by authorized services; basis unspecified as no period stated.
+- es_mgc_as_ideal (B): overseas_emergency: 18.000 EUR limit for travel medical expenses; basis unspecified as no period stated.
+- es_mgc_as_ideal (B): territorial_scope: national cover stated; overseas cover via travel assistance guarantee does not widen scope per guidelines.
+- es_mgc_as_ideal (B): is_group_product: no group cue in document text or product name; no individual cue either; set to null.
+- es_mgc_as_ideal (B): mental_health: 90 días naturales al año listed under restrictions for Hospitalización psiquiátrica; interpreted as a limit on psychiatric hospitalization (inpatient), not a waiting period.
+- es_mgc_as_ideal (B): exclusions: 'other' category used for voluntary interruption of pregnancy, genetic map, presbyopia surgery, outpatient pharmacy, robotic surgery, dental prosthetics/orthodontics, and glasses/lenses.
+- es_sanitas_mas_salud_familias_plus (A): is_group_product: 'Familias' is neither a group cue nor an explicit individual cue; left null
+- es_sanitas_mas_salud_familias_plus (A): cost_sharing (all areas): document says 'Este producto tiene copagos' but refers to website for amounts; left not_stated
+- es_sanitas_mas_salud_familias_plus (A): day_case: no explicit day-case tick; covered via 'Intervenciones quirúrgicas' plus waiting period for 'Intervenciones quirúrgicas ambulatorias'
+- es_sanitas_mas_salud_familias_plus (A): maternity: only appears in waiting periods (8 meses parto o cesárea) and newborn restriction, not in ✓ list; labelled not_stated per '! items don't change status'
+- es_sanitas_mas_salud_familias_plus (A): mental_health: psicología/psiquiatría appear only in restrictions (20 sessions/year, 50 days/year, 6-month wait for psicología), not in ✓ list; labelled not_stated
+- es_sanitas_mas_salud_familias_plus (A): therapies: status from 'Métodos terapéuticos' (10-month wait); waiting labelled 180 days from fisioterapia/rehabilitación 6-month row; logofoniatría limit 20 sessions/year and podología 12 sessions/year not recorded
+- es_sanitas_mas_salud_familias_plus (A): overseas_emergency: 'máx. 90 días consecutivos en desplazamientos' is a trip-duration limit, not recorded; 12.000€ is per persona/año
+- es_sanitas_mas_salud_familias_plus (A): network_model: not stated in document
+- es_sanitas_mas_salud_familias_plus (A): territorial_scope: national; worldwide only for emergencies abroad (sets overseas_emergency)
+- es_sanitas_mas_salud_familias_plus (B): mental_health: additional rows beyond first (Psicología) — Psiquiatría: máx. 50 días/asegurado/año; Podología: máx. 12 sesiones/asegurado/año; Logofonitaría: máx. 20 sesiones/asegurado/año
+- es_sanitas_mas_salud_familias_plus (B): therapies: additional rows beyond first (Métodos terapéuticos) — waiting period for fisioterapia, logofoniatría, rehabilitación listed under 6-month carencia
+- es_sanitas_mas_salud_familias_plus (B): mental_health: Psicología limit 'máx. 4 consultas/mes' uses per_visit basis; no per_month basis available in schema
+- es_sanitas_mas_salud_familias_plus (B): exclusions: 'enfermedades o accidentes sufridos por culpa grave o negligencia del Asegurado' and 'deportes de riesgos' (ambiguous whether professional or dangerous) categorised as other and hazardous_sports respectively
+- ie_irishlife_4d_health_5 (A): is_group_product: no group or individual cue in the document; left null
+- ie_irishlife_4d_health_5 (A): network_model: document refers to hospital List A, approved centres and provider partners but never states network vs refund; left not_stated
+- ie_irishlife_4d_health_5 (A): overall_limit_status: the €4,000 'Maximum amount of outpatient benefits per member per policy year' covers only the outpatient-subject-to-excess section, so it is recorded on those areas, not as the overall limit
+- ie_irishlife_4d_health_5 (A): coverage.inpatient.cost_sharing: €1,500 co-payment applies only to 'certain orthopaedic procedures' in private hospital semi-private room (first private-hospital column); private room adds €50 excess per claim; high-tech Mater Private/Blackrock 50% cover not recorded
+- ie_irishlife_4d_health_5 (A): coverage.inpatient.limits_status: 'Covered' read as full cover (none)
+- ie_irishlife_4d_health_5 (A): coverage.diagnostics: first row is 'Inpatient scans Covered'; outpatient MRI/CT/PET-CT also 'Covered'; pathology/radiology 50% rows (subject to excess) not recorded
+- ie_irishlife_4d_health_5 (A): coverage.maternity.limits: '3 nights accommodation' in public hospital recorded as max_count 3 per_event; home birth €4,000 and outpatient maternity consultant fees €600 not recorded
+- ie_irishlife_4d_health_5 (A): coverage.mental_health: recorded first row (psychiatric treatment not related to substance abuse, 120 days, basis unspecified); substance abuse 91 days per 5 years, Healthy Minds 6 sessions, psychotherapy 50% up to 12 visits/€1,000 per year, psychologist €25 x 10 visits not recorded
+- ie_irishlife_4d_health_5 (A): coverage.dental: first row is 'Emergency dental care Up to €250' (outpatient, subject to €1 excess and €4,000 outpatient max); routine dentist 50% up to €50 per policy year and non-routine 50% up to €250 per policy year not recorded
+- ie_irishlife_4d_health_5 (A): coverage.outpatient_specialist/emergency/dental.limits: €4,000 outpatient section maximum per policy year recorded on areas in the 'OUTPATIENT BENEFITS – subject to excess' section
+- ie_irishlife_4d_health_5 (A): coverage.therapies: recorded physiotherapist row only; occupational/speech therapist and other practitioners 50% up to €35 x 12 combined visits not recorded
+- ie_irishlife_4d_health_5 (A): coverage.pharmacy.limits: '€20 x 5 prescriptions' - per prescription has no exact basis, used per_visit as closest
+- ie_irishlife_4d_health_5 (A): coverage.optical.cost_sharing: 50% coinsurance basis unspecified (period applies to the cap)
+- ie_irishlife_4d_health_5 (A): coverage.oncology: status from 'Oncotype DX Covered'; 'Covered' read as no limit/cost share; psycho-oncology counselling 50% up to €25 x 8 visits and cancer support accommodation benefit not recorded
+- ie_irishlife_4d_health_5 (A): coverage.overseas_emergency.limits: €100,000 hospital bill cap has no stated period; repatriation and companion costs left out
+- ie_irishlife_4d_health_5 (B): overall_annual_limit: The €4,000 cap is stated as 'Maximum amount of outpatient benefits per member per policy year' — it applies to the outpatient section rather than the entire plan; used as the closest plan-level annual cap.
+- ie_irishlife_4d_health_5 (B): inpatient: The €100,000 cap appears under 'Emergency Inpatient Treatment Abroad' but is also the general inpatient hospital bill cap; recorded on both inpatient and overseas_emergency.
+- ie_irishlife_4d_health_5 (B): mental_health: Psychotherapy and counselling benefit (50% up to 12 visits capped at €1,000 per policy year, page 3) is a second row under mental health; only the first row (Psychologist €25 x 10 visits, page 4) was recorded.
+- ie_irishlife_4d_health_5 (B): oncology: Psycho-oncology counselling (page 3) is the first oncology-specific row; other oncology items (Oncotype DX, Cancer Support Benefit, etc.) were not recorded as separate rows.
+- ie_irishlife_4d_health_5 (B): dental: Emergency dental care (€250, page 3, outpatient section) is a second dental row; only the first row (Dentist Visits Routine Treatment, page 4, day-to-day section) was recorded.
+- ie_irishlife_4d_health_5 (B): diagnostics: Pathology and radiology costs are at 50% coinsurance (pages 3–4); inpatient scans are listed as fully covered (page 1). The 50% coinsurance was recorded as the primary outpatient diagnostics cost share.
+- ie_irishlife_4d_health_5 (B): outpatient_specialist: Inpatient consultant fees are 'As per schedule of benefits' (page 1) with no stated amount; outpatient consultant fees (75% up to €190 per visit, page 3) were used as the primary specialist limit.
 - ie_irishlife_business_plan_extra (A): network_model: hospitals 'set out in List 1' and 'approved centre' wording suggest a network, and 'Pay & Claim' suggests refunds; neither is explicit, so left not_stated
 - ie_irishlife_business_plan_extra (A): overall_limit_status: 'Maximum limits per policy €4000' applies only to the Day to Day Benefits section, not the whole plan; left not_stated
 - ie_irishlife_business_plan_extra (A): coverage.inpatient.cost_sharing: used the first private-hospital column (Semi Private Room); public hospital 'Covered'; high-tech: Beacon €75 excess, Mater Private/Blackrock 45% cover with €500 excess per claim
@@ -20,16 +173,388 @@
 - ie_irishlife_business_plan_extra (A): coverage.pharmacy.cost_sharing: '50% up to €25 per annum' - period read as attaching to the cap; coinsurance basis unspecified
 - ie_irishlife_business_plan_extra (A): coverage.dental: Emergency dental care 'Up to €250' not recorded (first row Dentist Visits used)
 - ie_irishlife_business_plan_extra (A): coverage.*.cost_sharing: Day-to-day excess €10 applied to all day-to-day areas (GP, dentist, physio, consultant, optical, prescriptions, A&E)
-- ie_irishlife_business_plan_extra (B): territorial_scope: Document is an Irish table of cover with emergency inpatient treatment abroad and elective overseas referral, but does not state an overall territorial scope.
-- ie_irishlife_business_plan_extra (B): overall_limit_status: Page 3 lists 'Maximum limits per policy €4000' specifically under 'Day to Day Benefits subject to excess', not as an overall plan cap.
-- ie_irishlife_business_plan_extra (B): coverage.inpatient: Other hospital columns/rows differ: Public Hospital is Covered; High-tech Hospital Beacon is €75 excess, Mater Private/Blackrock Clinic 45% (Semi-Private) or 35% (Private) with €500 excess; Listed Cardiac/Special Procedures €50 excess in High-tech Hospital; Private Room in Private Hospital is Semi-Private Rate; €500 co-payment on certain orthopaedic procedures has no stated period/unit so basis is unspecified.
-- ie_irishlife_business_plan_extra (B): coverage.day_case: Public Hospital is Covered without excess; High-tech Hospital is Covered subject to €75 excess per claim.
-- ie_irishlife_business_plan_extra (B): coverage.outpatient_specialist: Other specialist/consultation rows exist: Female Health Consultation (50% cover x 4 consultations per year, page 2) and Pathology/Radiology Consultant fees (50% as per schedule of benefits, page 4).
-- ie_irishlife_business_plan_extra (B): coverage.diagnostics: Additional diagnostic rows exist: CT Scan and PET-CT Scan at approved centre (Covered, page 3), Hearing Test (50% up to €25 x 1 visit, page 3), Pathology and Radiology Cost of test (50% Cover, subject to €10 day-to-day excess, page 4).
-- ie_irishlife_business_plan_extra (B): coverage.emergency: Also lists ExpressCare Clinic Cover and Minor Injury Clinic Cover (Pay & Claim) at 75% up to €400 per visit (page 2).
-- ie_irishlife_business_plan_extra (B): coverage.maternity: First row is Public hospital cover for maternity (3 nights accommodation, basis unspecified); also lists Grant-in-aid amount Covered up to €3,450, Home birth Covered up to €3,450 (page 1), and Pre/Post natal medical expenses 50% up to €250 (page 3).
-- ie_irishlife_business_plan_extra (B): coverage.mental_health: Cross-references Hospital Cover level; additional rows list Related to substance abuse (91 days per 5 years, page 2), Healthy Minds (up to 6 sessions, page 2), Maternity Mental Health Support (€40 x 10 sessions, page 3), Child psychology (50% up to €30 x 8 visits, page 3), and Psycho-oncology counselling (50% up to €25 x 8 visits, page 3).
-- ie_irishlife_business_plan_extra (B): coverage.dental: Also lists Emergency dental care Up to €250 (page 3).
-- ie_irishlife_business_plan_extra (B): coverage.therapies: Additional rows list Allied Health Professionals and Alternative Practitioners including Occupational therapist (50% up to €30 x 24 combined visits per policy year, page 3), Child speech and language therapist (50% up to €30 x 8 visits, page 3), and Manual lymph drainage (50% up to €25 x 8 visits, page 3).
-- ie_irishlife_business_plan_extra (B): coverage.oncology: Also lists Cancer Support Benefit (accommodation side benefit up to €100/day, max €1,500/year, page 2), Foundation One CDx (Covered, page 2), and Psycho-oncology counselling (50% up to €25 x 8 visits, page 3).
+- ie_irishlife_business_plan_extra (B): overall_annual_limit: The €4000 'Maximum limits per policy' appears under the Day to Day Benefits section header; it may be a section-level cap rather than a plan-wide annual limit. Recorded as overall limit per the document's broad wording.
+- ie_irishlife_business_plan_extra (B): inpatient: Multiple excess amounts are stated for different hospital tiers (€75 per claim for Public Hospital, €500 per claim for Mater Private/Blackrock Clinic, €50 per claim for Listed Cardiac/Special Procedures). First private-hospital column values used; others logged here.
+- ie_irishlife_business_plan_extra (B): day_case: Multiple excess amounts stated (€75 per claim for Public Hospital, €50 per claim for Listed Cardiac/Special Procedures). First column value used; others logged here.
+- ie_irishlife_business_plan_extra (B): mental_health: Psychiatric treatment limit is 150 days (not related to substance abuse) and 91 days per 5 years (related to substance abuse). First row recorded; second row logged here.
+- ie_irishlife_business_plan_extra (B): maternity: Maternity benefits appear in both the Inpatient section (grant-in-aid €3,450) and Day-to-Day section (pre/post natal medical expenses 50% up to €250). Both recorded as limits on the maternity area.
+- ie_irishlife_business_plan_extra (B): diagnostics: MRI, CT, and PET-CT scans are listed as 'Covered' under Out-patient Benefits; Pathology and Radiology costs are listed under Day-to-Day at 50%. The 50% coinsurance is recorded from the Day-to-Day section.
+- ie_irishlife_business_plan_extra (B): oncology: Oncotype DX is listed as Covered but no specific limit or cost-sharing is stated for oncology as a coverage area. Psycho-oncology counselling (50% up to €25 x 8 visits) is a separate benefit row under Day-to-Day.
+- ie_irishlife_business_plan_extra (B): outpatient_specialist: Irish Life Health ExpressCare Clinic Cover (75% up to €400 per visit) and Minor Injury Clinic Cover (75% up to €400 per visit) are additional outpatient rows. First row (Consultant fees 50% up to €70 per visit) recorded; others logged here.
+- ie_irishlife_business_plan_extra (B): therapies: Allied Health Professionals and Alternative Practitioners (acupuncturist, chiropodist, chiropractor, etc.) are listed at 50% up to €30 x 24 combined visits. Physiotherapist row recorded as first; combined visits cap logged here.
+- ie_irishlife_business_plan_extra (B): emergency: Public A&E Cover (€66 x 2 visits) is under Day-to-Day Benefits. No separate emergency cost-sharing is stated.
+- ie_irishlife_business_plan_extra (B): dental: Emergency dental care (Up to €250) is listed separately from Dentist Visits. First row (Dentist Visits) recorded; emergency dental logged here.
+- ie_irishlife_business_plan_extra (B): inpatient: Listed Cardiac Procedures and Listed Special Procedures have separate excess amounts (€50 per claim). These are additional rows under inpatient; first row values used.
+- ie_irishlife_business_plan_extra (B): day_case: Listed Cardiac Procedures and Listed Special Procedures appear under inpatient benefits with day-case relevance. Recorded under inpatient excess.
+- ie_irishlife_first_cover (A): is_group_product: no group or individual cue in the document; left null
+- ie_irishlife_first_cover (A): network_model: hospital List 1 and 'preferred provider' wording, but no explicit network/refund statement; left not_stated
+- ie_irishlife_first_cover (A): overall_annual_limit: 'Maximum amount of outpatient benefits per member per policy year €1000' is outpatient-only, not plan-wide; not recorded at plan level or copied to areas
+- ie_irishlife_first_cover (A): inpatient: covered in public hospital only; private and high-tech hospital columns say 'Not covered on this plan'; limits/cost sharing left not_stated
+- ie_irishlife_first_cover (A): day_case: covered in public hospital only; private hospital column 'Not covered on this plan'
+- ie_irishlife_first_cover (A): outpatient_gp: only GP assessment/check-ins under Specialist Weight Loss Support (50% cover x 6); treated as niche programme, left not_stated
+- ie_irishlife_first_cover (A): outpatient_specialist: outpatient excess €200 per person recorded with basis unspecified (no period stated); €1000 outpatient annual maximum not recorded
+- ie_irishlife_first_cover (A): diagnostics: first row Pathology cost of test 50% recorded; other rows: pathology/radiology consultant fees 50%, radiology 50%, MRI/CT/PET-CT covered at approved centre; private/high-tech hospital outpatient scans capped at 66% of cost
+- ie_irishlife_first_cover (A): emergency: ExpressCare Clinic / Minor Injury Clinic (50% up to €100 per visit) and Medicall ambulance could be emergency; chose less cover, not_stated
+- ie_irishlife_first_cover (A): maternity: first row €400 public hospital cover recorded, basis unspecified; other row inpatient maternity consultant fees up to €300
+- ie_irishlife_first_cover (A): mental_health: 100 days has no stated period, basis unspecified; other rows: substance abuse 91 days per 5 years; Healthy Minds up to 6 counselling sessions
+- ie_irishlife_first_cover (A): therapies: Manual Lymph Drainage €50 x 5 visits not clearly physiotherapy; left not_stated
+- ie_irishlife_first_cover (A): oncology: only Oncotype DX (cancer test) listed as covered; labelled covered
+- ie_irishlife_first_cover (A): overseas_emergency: €55,000 hospital bill cap has no stated period, basis unspecified
+- ie_irishlife_first_cover (A): dental: Emergency Dental Care €250 no period stated, basis unspecified; outpatient excess €200 applies
+- ie_irishlife_first_cover (B): network_model: inferred as network from hospital list reference; no explicit network/reimbursement label in document
+- ie_irishlife_first_cover (B): outpatient_gp: mapped to 'Nurse on call Covered' as closest outpatient primary-care benefit; no explicit GP line
+- ie_irishlife_first_cover (B): emergency: mapped to 'Nurse on call Covered' as closest domestic emergency benefit; no explicit emergency department line
+- ie_irishlife_first_cover (B): mental_health: mapped to 'Psychiatric Treatment' section; 'Healthy Minds' counselling sessions also present under Other Benefits
+- ie_irishlife_first_cover (B): oncology: mapped to 'Oncotype DX Covered' under Other Benefits; no dedicated oncology treatment section
+- ie_irishlife_first_cover (B): maternity: 'Inpatient maternity consultant fees Covered up to €300' recorded as additional cost share but not included in cost_sharing due to ambiguity
+- ie_irishlife_first_cover (B): diagnostics: 50% coinsurance recorded as per_visit basis; document does not explicitly state a per-visit period
+- ie_irishlife_first_cover (B): outpatient_specialist: 'Consultant fees €50 per visit' under subject-to-excess section recorded as copay_fixed; could alternatively be a coinsurance
+- ie_irishlife_first_cover (B): mental_health: second row 'Related to substance abuse 91 days per 5 years' not recorded per first-row-only rule
+- ie_irishlife_first_cover (B): therapies: 'Home Recovery Benefit €80 x 10 days' under subject-to-excess section not recorded; may be a separate therapy benefit
+- ie_irishlife_first_cover (B): dental: 'Emergency Dental Care €250' basis set to per_event; document does not specify a period or unit
+- ie_irishlife_first_cover (B): overseas_emergency: repatriation (€1 million), companion (€1,000) and companion repatriation (€1,000) excluded as side benefits per guidelines
+- ie_laya_companycare_advanced (A): network_model: participating hospitals / approved direct payment centres (network) plus refunds for out-patient and appliance benefits (reimbursement); labelled mixed
+- ie_laya_companycare_advanced (A): territorial_scope: 'on the island of Ireland' includes Northern Ireland; labelled national, overseas cover only via overseas_emergency
+- ie_laya_companycare_advanced (A): coverage.inpatient.cost_sharing: 'Specified Orthopaedic & Ophthalmic Procedures: 20% shortfall' applies only to specified procedures in private/hi-tech hospitals; not recorded as area-wide coinsurance
+- ie_laya_companycare_advanced (A): coverage.*: 'Out-patient limit: €7,650' applies to Everyday Medical Expenses but does not name areas; not recorded on any area nor as overall limit
+- ie_laya_companycare_advanced (A): coverage.*.cost_sharing: 'Annual out-patient excess: €1' treated as section-wide excess for Everyday Medical Expenses areas (GP, specialist, emergency, optical, therapies, pharmacy), basis per_year
+- ie_laya_companycare_advanced (A): coverage.outpatient_gp: other rows (QuickCare, GPlive, Pharmacist visits 75% up to €30) not recorded
+- ie_laya_companycare_advanced (A): coverage.diagnostics: first row taken as 'Direct payment MRI, CT & PET scans: Full cover'; Radiology/Pathology technical fees €1,000 combined per year, radiologist/pathologist €150 per scan/test, HeartBeat screening not recorded
+- ie_laya_companycare_advanced (A): coverage.emergency: Hospital casualty charge used; QuickCare minor injuries centres (Full cover) not recorded
+- ie_laya_companycare_advanced (A): coverage.maternity.limits: 'Full cover for 3 nights in a public hospital or up to €3,750 per year towards homebirth costs'; only €3,750 per_year recorded; out-patient consultations €2,500 per pregnancy and post-natal nursing not recorded
+- ie_laya_companycare_advanced (A): coverage.mental_health: first row psychiatric treatment (100 days per calendar year); addiction 91 days every 5 years, counselling, Dean Clinic, Lois Bridges rows not recorded
+- ie_laya_companycare_advanced (A): coverage.therapies: other rows (speech & language, occupational therapy, osteopath, physical therapy, etc.) not recorded
+- ie_laya_companycare_advanced (A): coverage.pharmacy.limits: 'Up to €80 per month' - monthly period has no basis; closest per_year used with amount 80
+- ie_laya_companycare_advanced (A): coverage.oncology: first row is breast prosthesis/hairpiece (side benefit); limits and cost sharing left not_stated; manual lymph drainage €500 per year etc. not recorded
+- ie_laya_companycare_advanced (A): general_waiting: 'Normal waiting periods apply as set out in your General Rules' gives no duration; not_stated
+- ie_laya_companycare_advanced (A): exclusions: general exclusions only referenced to General Rules booklet; none labelled
+- ie_laya_companycare_advanced (B): pharmacy: Prescription costs 'Up to €80 per month' uses basis per_day as closest fit for a monthly period; no per_month basis exists in the schema.
+- ie_laya_companycare_advanced (B): mental_health: Drug, Alcohol, Gambling & substance abuse limit '91 days every 5 years' uses basis per_year as closest fit; no per_5_years basis exists in the schema.
+- ie_laya_companycare_advanced (B): mental_health: Additional rows recorded beyond first row: Drug, Alcohol, Gambling & substance abuse (91 days every 5 years), 24/7 Mental Wellbeing Support Programme, Adult Counselling-Psychologists (€150/visit, 20 visits/year), Adult Counselling-Counsellors and Therapists (€150/visit, 20 visits/year), Dean Clinic out-patient mental health consultations (€100/visit, 12 visits/year), Lois Bridges out-patient mental health consultations (€100/visit, 12 visits/year).
+- ie_laya_companycare_advanced (B): therapies: Additional rows recorded beyond first row: Speech & language therapy (€80/visit), Osteopath (€80/visit, 25 visits/year), Physical therapy/Athletic Rehabilitation (€80/visit, 25 visits/year), Reflexology (€80/visit, 25 visits/year), Dietician (€80/visit, 25 visits/year), Occupational therapy (€80/visit).
+- ie_laya_companycare_advanced (B): diagnostics: Additional rows recorded beyond first row: Pathologist fees (€150/test), Radiology diagnostic test technical fees (€1,000/year combined), Pathology diagnostic test technical fees (€1,000/year combined).
+- ie_laya_companycare_advanced (B): oncology: Additional rows recorded beyond first row: Breast prosthesis or hairpiece (full cover), Cancer accommodation benefit (€100/night), Medical tattooing (€450/year), Genetic screening for cancer risk (full cover), Genetic testing consultation (€100), Sleeping caps (full refund).
+- ie_laya_companycare_advanced (B): maternity: Additional rows recorded beyond first row: Maternity out-patient consultations (€2,500/pregnancy), Post natal home nursing (€1,400/2 nights, €700/1 night).
+- ie_laya_companycare_advanced (B): optical: Laser Eye Surgery limit (€200/eye, lifetime) recorded as additional row beyond first row (Optical €500/year).
+- ie_laya_companycare_advanced (B): emergency: Hospital casualty charge (€150/visit) recorded as the emergency limit; QuickCare consultations & treatment (full cover in approved centres) also listed under Minor Injuries & Illnesses.
+- ie_laya_companycare_advanced (B): inpatient: Maternity homebirth cost limit (€3,750/year) recorded under inpatient as it appears under Maternity Benefits but relates to inpatient-equivalent delivery costs.
+- ie_laya_companycare_advanced (B): territorial_scope: 'island of Ireland' mapped to national as the country of sale is Ireland (IE); island of Ireland includes Northern Ireland but national is the closest available value.
+- ie_laya_companycare_advanced (B): general_waiting: Document states 'Normal waiting periods apply as set out in your General Rules policy booklet' without specifying a number of days; status set to not_stated.
+- ie_laya_companycare_advanced (B): exclusions: General exclusions are referenced in the General Rules policy booklet but not listed in this IPID; no exclusions recorded.
+- ie_laya_companycare_advanced (B): fertility: Fertility Benefit (First Steps fertility package: 75% of costs up to €1,500 per year) listed under What is insured? but has no matching coverage area in the schema; not recorded.
+- ie_laya_companycare_advanced (B): hearing: Hearing Benefit (€500/year) listed under What is insured? but has no matching coverage area in the schema; not recorded.
+- ie_laya_companycare_plus (A): is_group_product: only group cue is 'Company' inside the printed product name 'CompanyCare Plus'
+- ie_laya_companycare_plus (A): network_model: participating hospitals / approved direct payment centres plus out-patient refunds ('Full refund', '% of costs'); labelled mixed
+- ie_laya_companycare_plus (A): territorial_scope: 'on the island of Ireland' includes Northern Ireland; labelled national
+- ie_laya_companycare_plus (A): overall_limit_status: 'Out-patient limit: €7,650' is a section limit for Everyday Medical Expenses, not an overall annual limit; not tied explicitly to individual areas
+- ie_laya_companycare_plus (A): general_excess_status: 'Annual out-patient excess: €10' is section-wide; recorded as excess per_year on outpatient_gp, outpatient_specialist, emergency, dental, optical, therapies
+- ie_laya_companycare_plus (A): general_waiting_status: 'Normal waiting periods apply as set out in your General Rules' gives no figure
+- ie_laya_companycare_plus (A): inpatient: first private-hospital column is full cover; Hi-Tech hospitals Blackrock Clinic & Mater Private have €250 shortfall per night
+- ie_laya_companycare_plus (A): outpatient_gp: also '100% cover for 3 HSE GP out of hours visits'; coinsurance basis per_visit taken from visits row
+- ie_laya_companycare_plus (A): diagnostics: first row 'Direct payment MRI, CT & PET scans: Full cover'; later rows radiology/pathology fees 50% of costs (subject to out-patient excess) not recorded
+- ie_laya_companycare_plus (A): emergency: used 'Hospital casualty charge' row; QuickCare minor injuries €25 excess per visit not recorded
+- ie_laya_companycare_plus (A): maternity: 'Full cover for 3 nights' count recorded with basis unspecified; out-patient consultations up to €600 per pregnancy and post-natal home nursing not recorded
+- ie_laya_companycare_plus (A): mental_health: other rows not recorded (Adult Counselling-Psychologists 50% up to €40 x 8 visits, Dean Clinic / Lois Bridges 75% x 12 visits, child counselling, 24/7 counselling, drug & alcohol 91 days every 5 years)
+- ie_laya_companycare_plus (A): dental: emergency dental 50% up to €510 per accident not recorded; coinsurance basis unspecified
+- ie_laya_companycare_plus (A): therapies: other rows (speech & language, occupational therapy, osteopath, etc.) not recorded
+- ie_laya_companycare_plus (A): pharmacy: only 'Pharmacist visits' row (consultation, not prescriptions); labelled not_stated
+- ie_laya_companycare_plus (A): oncology: first row is breast prosthesis/hairpiece (side benefit); slots left not_stated
+- ie_laya_companycare_plus (B): is_group_product: Product name 'CompanyCare Plus' contains 'Company' as a group cue; set to true.
+- ie_laya_companycare_plus (B): territorial_scope: 'island of Ireland' is not exactly 'national' (Ireland) nor 'europe' nor 'worldwide'; closest match is national; logged.
+- ie_laya_companycare_plus (B): inpatient limits: Maternity in-patient delivery limit of €3,500 per year is recorded under inpatient because the document ties it to 'Maternity in-patient hospital delivery/homebirth costs'.
+- ie_laya_companycare_plus (B): inpatient cost_sharing: €250 shortfall per night applies only to Blackrock Clinic & Mater Private Dublin (Hi-Tech hospitals); first private-hospital column used per guidelines.
+- ie_laya_companycare_plus (B): day_case cost_sharing: Same €250 shortfall per night applies to day-case at Hi-Tech hospitals; recorded on day_case as well.
+- ie_laya_companycare_plus (B): outpatient_gp cost_sharing: 75% of costs means member pays 25%; recorded as coinsurance member_pct 25.
+- ie_laya_companycare_plus (B): outpatient_specialist cost_sharing: 75% of costs means member pays 25%; recorded as coinsurance member_pct 25.
+- ie_laya_companycare_plus (B): diagnostics cost_sharing: 50% of costs for radiology/pathology diagnostic tests; recorded as coinsurance member_pct 50.
+- ie_laya_companycare_plus (B): emergency cost_sharing: Hospital casualty charge 50% of costs; recorded as coinsurance member_pct 50.
+- ie_laya_companycare_plus (B): mental_health limits: 100 days per calendar year is a count limit on psychiatric treatment days.
+- ie_laya_companycare_plus (B): therapies limits: 25 visits per year is a count limit on physiotherapy; other therapy rows (speech & language, occupational, etc.) not recorded per guidelines (first row only).
+- ie_laya_companycare_plus (B): oncology limits: Manual lymph drainage €500 per year recorded; other cancer benefit limits (accommodation, medical tattooing, sleeping caps) not recorded as they are side benefits.
+- ie_laya_companycare_plus (B): overall_limit: Out-patient limit €7,650 per year recorded as overall annual limit; this is the only plan-wide annual cap stated.
+- ie_laya_companycare_plus (B): general_excess: Annual out-patient excess €10 recorded as general excess; applies to out-patient treatments plan-wide.
+- ie_laya_companycare_plus (B): general_waiting: 'Normal waiting periods apply as set out in your General Rules policy booklet' — no specific number given; status not_stated.
+- ie_laya_companycare_plus (B): exclusions: Document states 'General exclusions are listed in the General Rules policy booklet' but does not list them; no exclusions recorded.
+- ie_laya_companycare_plus (B): maternity cost_sharing: Maternity out-patient consultations are 'subject to annual out-patient excess' (€10) but no specific maternity cost share is stated separately; left not_stated.
+- ie_laya_companycare_plus (B): pharmacy cost_sharing: 75% of costs means member pays 25%; recorded as coinsurance member_pct 25.
+- ie_laya_companycare_plus (B): optical cost_sharing: 50% of costs; recorded as coinsurance member_pct 50.
+- ie_laya_companycare_plus (B): dental cost_sharing: 50% of costs; recorded as coinsurance member_pct 50.
+- ie_laya_companyhealth (A): network_model: participating hospitals and approved direct payment centres suggest network; out-patient benefits are refunds (e.g. 'Refund for the amount shown for approved appliances'), so mixed is also plausible
+- ie_laya_companyhealth (A): territorial_scope: cover is 'on the island of Ireland' (includes Northern Ireland); labelled national, overseas cover only via overseas_emergency
+- ie_laya_companyhealth (A): inpatient: cover differs by hospital; used private hospital column (EUR 255 shortfall per night); public hospital semi-private is Full cover, Hi-Tech hospitals EUR 600 shortfall per night
+- ie_laya_companyhealth (A): inpatient/day_case: 'shortfall per night/day' labelled as copay_fixed per_day
+- ie_laya_companyhealth (A): day_case: public hospital Full cover; Hi-Tech hospitals EUR 600 shortfall per day
+- ie_laya_companyhealth (A): maternity: 'Full cover for 3 nights' labelled max_count 3 per_event; homebirth EUR 3,000 per year recorded from same row; out-patient consultations up to EUR 250 per pregnancy (subject to out-patient excess) is a later row, not recorded
+- ie_laya_companyhealth (A): mental_health: later rows not recorded: drug/alcohol 91 days every 5 years, counselling 6 visits per presenting issue, adult counselling-psychologists EUR 20 x 8, Dean Clinic / Lois Bridges EUR 50 x 12
+- ie_laya_companyhealth (A): dental: emergency dental up to EUR 510 per accident is a later row, not recorded
+- ie_laya_companyhealth (A): therapies: later rows (speech & language, occupational therapy, osteopath, chiropractor etc., EUR 20 per visit with various counts) not recorded
+- ie_laya_companyhealth (A): diagnostics: first row used (direct payment MRI/CT/PET Full cover); later rows: radiology/pathology full cover, pathologist fees EUR 20 per test, subject to out-patient excess
+- ie_laya_companyhealth (A): emergency: hospital casualty charge row used; QuickCare minor injuries EUR 75 excess per visit not treated as emergency
+- ie_laya_companyhealth (A): pharmacy: 'Pharmacist visits: 50% of costs up to EUR 20 per visit' is a pharmacist consultation, not medicines; labelled not_stated
+- ie_laya_companyhealth (A): oncology: Cancer Care out-patient benefits are support items (prosthesis, hairpiece, lymph drainage); first row 'Full cover for both' used as limits none
+- ie_laya_companyhealth (A): overall_limit: 'Out-patient limit: EUR 6,400' applies only to everyday medical expenses, not whole plan; not recorded
+- ie_laya_companyhealth (A): general_excess: 'Annual out-patient excess: EUR 150' treated as section-wide excess on out-patient areas (GP, specialist, emergency casualty, dental, optical, therapies), not plan-level
+- ie_laya_companyhealth (A): general_waiting: 'Normal waiting periods apply as set out in your General Rules' gives no number; not_stated
+- ie_laya_companyhealth (B): inpatient: Document lists three hospital categories (Public, Private, Hi-Tech). First private-hospital column used per guidelines. Public hospital private-room shortfall (€55/night) and Hi-Tech shortfalls (€600/night) also recorded as limits/cost shares.
+- ie_laya_companyhealth (B): day_case: Document lists three hospital categories. First private-hospital column used. Public hospital day-case is full cover; Hi-Tech day-case shortfall (€600/day) also recorded.
+- ie_laya_companyhealth (B): mental_health: Additional rows beyond first (Dean Clinic out-patient mental health consultations: Up to €50 per visit - 12 visits per year; Lois Bridges out-patient mental health consultations: Up to €50 per visit - 12 visits per year) not recorded per guidelines.
+- ie_laya_companyhealth (B): therapies: Additional rows beyond first (Speech & language therapy, Acupuncture, Osteopath, Chiropractor, Physical therapy/Athletic Rehabilitation, Reflexology, Homeopathy, Dietician, Occupational therapy, Chiropody/Podiatry) not recorded per guidelines.
+- ie_laya_companyhealth (B): oncology: Breast prosthesis/hairpiece (full cover), cancer accommodation benefit (€100/night), sleeping caps (full refund) are side benefits not recorded as limits per guidelines.
+- ie_laya_companyhealth (B): overseas_emergency: Medical evacuation (€2 million) and companion evacuation (€1,000) are side benefits not recorded per guidelines.
+- ie_laya_companyhealth (B): emergency: Hospital casualty charge (€20/visit) recorded as the emergency limit; QuickCare consultations (€75 excess per visit) in approved minor injuries centres not separately recorded.
+- ie_laya_companyhealth (B): pharmacy: Pharmacist visits at 50% of costs up to €20 per visit — interpreted as member pays 50% coinsurance with a €20 per-visit cap on the insurer's payment.
+- ie_laya_companyhealth (B): outpatient_gp: GP/Nurse visits limit of €20 per visit recorded; the annual out-patient excess of €150 applies as a general cost share.
+- ie_laya_companyhealth (B): general_waiting: Document states 'Normal waiting periods apply as set out in your General Rules policy booklet' but gives no specific number of days.
+- ie_laya_companyhealth (B): exclusions: Document states general exclusions are in the General Rules policy booklet but does not list them; no exclusions recorded.
+- ie_laya_companyhealth (B): is_group_product: Product name 'CompanyHealth' contains 'Company' group cue; set to true.
+- ie_laya_companyhealth (B): overall_limit: 'Out-patient limit: €6,400' is an out-patient cap; recorded as overall_annual_limit as the only plan-wide annual cap stated.
+- ie_vhi_company_plan (A): network_model: 'Directory of Approved Medical Facilities' and direct pay rows plus 'Pay & claim back' rows read as mixed
+- ie_vhi_company_plan (A): territorial_scope: no 'where am I covered' statement; elective treatment abroad listed but scope not stated
+- ie_vhi_company_plan (A): inpatient: public hospital column is 100% cover with no excess; labelled private column (€75 excess per claim); orthopaedic/ophthalmic rows 80% cover not recorded
+- ie_vhi_company_plan (A): day_case: Day care shares the General Cover row with inpatient; Day Hospitals Level 2 centres 75% cover not recorded
+- ie_vhi_company_plan (A): outpatient_gp: only 'Vhi 360 - Primary care practitioners' (follow-on visits) read as GP; €25 excess per visit
+- ie_vhi_company_plan (A): outpatient_specialist: Vhi 360 Consultant & Specialist led care (100% cover, €75 excess per visit) not recorded; first row Consultant consultation used
+- ie_vhi_company_plan (A): outpatient_specialist: section-wide €125 excess per renewal year recorded as cost share
+- ie_vhi_company_plan (A): diagnostics: first row Direct pay MRI used; Pay & claim back MRI €125 excess per scan, everyday diagnostics 50% cover with €125 section excess, Vhi 360 diagnostics €75 excess not recorded
+- ie_vhi_company_plan (A): emergency: only 'Vhi 360 Urgent care' (100% cover, €75 excess per visit) exists; not treated as A&E/emergency, labelled not_stated (less cover)
+- ie_vhi_company_plan (A): mental_health: first row is approved day-care (footnote 2: not subject to section limit); section limit 100 in-patient days per calendar year recorded; outpatient talk therapy, EAP and substance abuse rows not recorded
+- ie_vhi_company_plan (A): maternity: only public hospital column given; additional maternity benefits not recorded
+- ie_vhi_company_plan (A): therapies: only Vhi Online Physiotherapy (digital) found; manual lymph drainage row not recorded
+- ie_vhi_company_plan (A): telemedicine: Vhi Digital Health Services online physiotherapy/dietitian/speech therapy read as virtual consultations
+- ie_vhi_company_plan (A): oncology: radiotherapy & chemotherapy row used; genetic testing, cancer support, appliances rows not recorded
+- ie_vhi_company_plan (B): territorial_scope: Cover Outside Ireland Section provides emergency and elective treatment abroad but no general worldwide cover statement; national chosen as conservative reading.
+- ie_vhi_company_plan (B): emergency: No domestic emergency section found; emergency status based on emergency treatment abroad only.
+- ie_vhi_company_plan (B): oncology: No dedicated oncology treatment section; status based on Cancer Support Benefits Section.
+- ie_vhi_company_plan (B): diagnostics: Multiple cost-sharing types found (excess €125 per scan for pay-and-claim MRI, 50% coinsurance for pathology/radiology); both recorded.
+- ie_vhi_company_plan (B): outpatient_specialist: Section-wide excess €125 per renewal year recorded alongside per-visit coinsurance.
+- ie_vhi_company_plan (B): mental_health: Substance Abuse & Addiction Services section (91 in-patient days per 5-year period) not recorded; first mental health section used.
+- ie_vhi_company_plan (B): inpatient: Cost-sharing excess €75 per claim applies to private hospitals only; public hospitals have no excess.
+- ie_vhi_company_plan_extra_l2 (A): network_model: 'Directory of Approved Medical Facilities' and 'Direct pay' suggest a network, while 'Pay & claim back MRI scan' and everyday expenses suggest refunds, so labelled mixed
+- ie_vhi_company_plan_extra_l2 (A): territorial_scope: there is no 'where am I covered' statement; elective treatment abroad up to €100,000 is listed but the scope is not stated
+- ie_vhi_company_plan_extra_l2 (A): coverage.inpatient: the first row (Day care; Side room) is used; private accommodation has a €50 excess per night, and High-Tech hospitals pay 50%/40% for semi-private/private rooms; orthopaedic/ophthalmic procedures 80% cover
+- ie_vhi_company_plan_extra_l2 (A): coverage.diagnostics: the first row is used (Direct pay MRI, Private Hospitals 100% cover); Pay & claim back MRI has a €125 excess per scan; Everyday diagnostic benefits 75% cover (specified tests up to €190 per test); Vhi 360 diagnostics €75 excess per visit
+- ie_vhi_company_plan_extra_l2 (A): coverage.*: the Everyday Medical Expenses section limit of €4,000 per renewal year and the €10 excess per renewal year are applied to GP, dental, physiotherapy, A&E and optical; the specialist (footnote 2) is not subject to the Section Limit
+- ie_vhi_company_plan_extra_l2 (A): coverage.optical: the Optical Benefits table (p8) is assumed to belong to the Everyday Medical Expenses section (no new section header); the 24-month period is mapped to per_year as the closest basis; the eye test is up to €30 per 24 months
+- ie_vhi_company_plan_extra_l2 (A): coverage.emergency: the first row is A&E (Public Hospitals only); Vhi 360 Urgent care is 100% cover with a €75 excess per visit
+- ie_vhi_company_plan_extra_l2 (A): coverage.mental_health: the first row is used (day-care, Private 100% cover, 100 in-patient days per calendar year); substance abuse 91 days per 5 years; talk therapy up to €45 per visit x15; mental health therapy up to €125 per visit x12; EAP 6 sessions
+- ie_vhi_company_plan_extra_l2 (A): coverage.maternity: the first row is used (public hospital stay, 3 days per pregnancy); other rows: home birth €3,500, pre/post-natal €500 per pregnancy, bundle €600 at 75%
+- ie_vhi_company_plan_extra_l2 (A): coverage.therapies: the first row is physiotherapy; alternative therapies (75% up to €55 x12) and complementary therapies (75% up to €65 per visit) are not recorded
+- ie_vhi_company_plan_extra_l2 (A): coverage.telemedicine: Vhi Online Physiotherapy/Dietitian/Speech therapy are treated as telemedicine; Vhi NurseLine 100% cover
+- ie_vhi_company_plan_extra_l2 (A): coverage.oncology: the first row is used (Radiotherapy & Chemotherapy 100% cover); the appliances limit is €6,500 with a €300 excess per renewal year
+- ie_vhi_company_plan_extra_l2 (B): inpatient: Hospital excesses are payable by the member except for certain cancer treatments — no amount stated, so cost_sharing_status set to not_stated
+- ie_vhi_company_plan_extra_l2 (B): day_case: Hospital excesses are payable by the member except for certain cancer treatments — no amount stated, so cost_sharing_status set to not_stated
+- ie_vhi_company_plan_extra_l2 (B): outpatient_gp: €10 excess per renewal year applies to the Everyday Medical Expenses section; recorded as excess on all areas in that section
+- ie_vhi_company_plan_extra_l2 (B): outpatient_specialist: €10 excess per renewal year applies to the Everyday Medical Expenses section; recorded as excess on all areas in that section
+- ie_vhi_company_plan_extra_l2 (B): diagnostics: €10 excess per renewal year applies to the Everyday Medical Expenses section; recorded as excess on all areas in that section
+- ie_vhi_company_plan_extra_l2 (B): emergency: €10 excess per renewal year applies to the Everyday Medical Expenses section; recorded as excess on all areas in that section
+- ie_vhi_company_plan_extra_l2 (B): maternity: €10 excess per renewal year applies to the Everyday Medical Expenses section; recorded as excess on all areas in that section
+- ie_vhi_company_plan_extra_l2 (B): dental: €10 excess per renewal year applies to the Everyday Medical Expenses section; recorded as excess on all areas in that section
+- ie_vhi_company_plan_extra_l2 (B): optical: €10 excess per renewal year applies to the Everyday Medical Expenses section; recorded as excess on all areas in that section
+- ie_vhi_company_plan_extra_l2 (B): therapies: €10 excess per renewal year applies to the Everyday Medical Expenses section; recorded as excess on all areas in that section
+- ie_vhi_company_plan_extra_l2 (B): oncology: Hospital excesses are payable by the member except for certain cancer treatments — cancer treatments are exempt, so no cost sharing recorded for oncology
+- ie_vhi_company_plan_extra_l2 (B): overseas_emergency: Cover Outside Ireland Section includes elective treatment abroad up to €100,000 per calendar year in addition to emergency; only emergency cap recorded per guidelines
+- ie_vhi_company_plan_extra_l2 (B): territorial_scope: Cover Outside Ireland Section provides emergency and elective treatment abroad; emergency-only abroad cover does not widen scope per guidelines, so national
+- ie_vhi_company_plan_extra_l2 (B): mental_health: Mental Health Treatment Section has two sub-sections (excluding and including Substance Abuse & Addiction Services); first sub-section labelled
+- ie_vhi_company_plan_extra_l2 (B): mental_health: Out-patient Mental Health & Wellbeing Section and Out-patient Mental Health Supports are separate sections; not labelled as they are distinct from inpatient mental health
+- ie_vhi_company_plan_extra_l2 (B): maternity: Maternity & Baby Section includes Public Hospital Benefits and Additional Maternity Benefits; first listed (Public Hospital) used for limits
+- ie_vhi_company_plan_extra_l2 (B): maternity: Maternity & Baby Bundle has 75% cover coinsurance; recorded as cost sharing for maternity
+- ie_vhi_company_plan_extra_l2 (B): optical: Eye test limit basis is per 24 month period; mapped to per_year as closest basis
+- ie_vhi_company_plan_extra_l2 (B): optical: Glasses & Contact lenses limit basis is per 24 month period; mapped to per_year as closest basis
+- ie_vhi_company_plan_extra_l2 (B): diagnostics: Diagnostics & Scans Section (page 6) and Diagnostic Benefits in Everyday Medical Expenses (page 7) both cover diagnostics; first listed section used
+- ie_vhi_company_plan_extra_l2 (B): diagnostics: Specified diagnostic tests up to €190 per test in Everyday Medical Expenses section; additional limit not recorded as first-listed section (Diagnostics & Scans) used
+- ie_vhi_company_plan_extra_l2 (B): therapies: Complementary Therapies (Chiropodist, Dietitian, Occupational therapist, Speech therapist, Orthoptist) are additional therapy rows; only first row (Physiotherapist) recorded
+- ie_vhi_company_plan_extra_l2 (B): telemedicine: Vhi Digital Health Services Section includes Online Physiotherapy, Online Dietitian, Online Speech & Language Therapy; no clear telemedicine/GP equivalent, so status based on section presence
+- ie_vhi_company_plan_extra_l2 (B): inpatient: Multiple hospital sections (General, Radiotherapy, Specified Orthopaedic, Specified Ophthalmic, FPPs) all cover inpatient; first listed (General Cover) used
+- ie_vhi_company_plan_extra_l2 (B): day_case: Multiple sections cover day care; first listed (General Cover) used
+- ie_vhi_company_plan_extra_l2 (B): outpatient_specialist: Vhi 360 Follow on Visits (page 9) includes Consultant & Specialist led care; additional specialist coverage not separately labelled
+- ie_vhi_company_plan_extra_l2 (B): emergency: Vhi 360 Urgent care (page 8) provides urgent care; additional emergency coverage not separately labelled
+- ie_vhi_company_plan_extra_l2 (B): optical: Eye test is listed under Optical Benefits but could be considered a specialist consultation; labelled as optical per section heading
+- ie_vhi_enhancedcare_350 (A): network_model: 'Directory of Approved Medical Facilities' and 'Direct pay' suggest a network, while 'Pay & claim back' and the per-visit consultant benefits are refunds, so labelled mixed
+- ie_vhi_enhancedcare_350 (A): territorial_scope: there is no 'where am I covered' statement; treatment abroad is a benefit row only, so labelled not_stated
+- ie_vhi_enhancedcare_350 (A): inpatient: Public Hospitals column is 100% cover with no excess; the first private column also has private accommodation at 100% semi-private rate with a €350 excess
+- ie_vhi_enhancedcare_350 (A): day_case: Day Hospitals Level 1 Centres side room is also €175 excess per claim; public hospitals are 100% cover
+- ie_vhi_enhancedcare_350 (A): outpatient_gp: the only GP-type row is 'Vhi 360 - Primary care practitioners' under Follow on Visits; Vhi 360 Health Clinics and Urgent care (€75 excess per visit) are not recorded
+- ie_vhi_enhancedcare_350 (A): outpatient_specialist: Vhi 360 Consultant & Specialist led care, 100% cover with €75 excess per visit, is not recorded
+- ie_vhi_enhancedcare_350 (A): diagnostics: first row is Direct pay MRI; other rows are not recorded: Pay & claim back MRI (€125 excess per scan), Consultant & Diagnostic section (€60/€40 per referral or procedure, €100 excess per renewal year), Dexa 50% cover, Vhi 360 diagnostics (€75 excess per visit)
+- ie_vhi_enhancedcare_350 (A): emergency: Vhi 360 Urgent care (100% cover, €75 excess per visit) is not recorded
+- ie_vhi_enhancedcare_350 (A): maternity: 3 in-patient days per pregnancy recorded as max_count per_event; Additional Maternity Benefits and Bundle rows (e.g. €250 per pregnancy for pre- & post-natal care) are not recorded
+- ie_vhi_enhancedcare_350 (A): mental_health: limit is the section header (100 in-patient days per calendar year), but footnote 2 says the first row (day-care programmes) is not subject to the section limit; excess is from the day-care row (€175); in-patient row is €350 excess per claim; the addiction section (91 days per 5 years) and Meditation App are not recorded
+- ie_vhi_enhancedcare_350 (A): therapies: recorded Vhi Online Physiotherapy/Speech & Language (12 combined visits); Manual lymph drainage (€50 per visit, 10 visits per renewal year) and Alternative therapies (acupuncturist, dietitian) are not recorded
+- ie_vhi_enhancedcare_350 (A): oncology: Radiotherapy & Chemotherapy first row; header says excesses don't apply to 'certain cancer treatments'; other cancer support rows are not recorded
+- ie_vhi_enhancedcare_350 (B): inpatient: first private-hospital column used (€175 side room, €350 semi-private); public hospitals have no excess
+- ie_vhi_enhancedcare_350 (B): inpatient: Specified Orthopaedic Procedures (60% cover) and Specified Ophthalmic Procedures (60% cover) are additional treatment rows not recorded
+- ie_vhi_enhancedcare_350 (B): day_case: first private-hospital column used (€175 side room); public hospitals have no excess
+- ie_vhi_enhancedcare_350 (B): outpatient_gp: Vhi 360 section includes Urgent care, Paediatric Clinic, Health Clinics, Follow-on Visits (all €75 excess per visit) in addition to Primary care practitioners (€25 excess per visit); only the first row recorded
+- ie_vhi_enhancedcare_350 (B): outpatient_specialist: Vhi 360 Follow on Visits (€75 excess per visit) not recorded as additional row
+- ie_vhi_enhancedcare_350 (B): diagnostics: Vhi 360 Direct pay diagnostics (X-ray & ultrasound, €75 excess per visit) not recorded as additional row
+- ie_vhi_enhancedcare_350 (B): diagnostics: PET-CT, Oncology CT, CT other than Oncology & Cardiac, and Dexa scan rows not recorded as additional rows
+- ie_vhi_enhancedcare_350 (B): mental_health: Substance Abuse & Addiction Services section (91 in-patient days per 5-year period, same excesses) not recorded as additional row
+- ie_vhi_enhancedcare_350 (B): maternity: Maternity & Baby Bundle items (75% cover, 1 scan per renewal year) not separately recorded
+- ie_vhi_enhancedcare_350 (B): oncology: Cancer care support limit (€100 per treatment) includes accommodation, travel & parking costs; recorded as treatment-related
+- ie_vhi_enhancedcare_350 (B): oncology: Direct pay Mammogram (1 scan per renewal year) and Oncotype DX profiling not recorded as additional rows
+- ie_vhi_enhancedcare_350 (B): therapies: Online Physiotherapy, Online Dietitian, Online Speech & Language Therapy (under Digital Health Services) not recorded as additional rows
+- ie_vhi_enhancedcare_350 (B): overseas_emergency: Elective treatment abroad (€100,000 per calendar year) not recorded as additional row
+- ie_vhi_enhancedcare_350 (B): territorial_scope: set to national; Cover Outside Ireland Section sets overseas_emergency but does not widen scope
+- ie_vhi_enhancedcare_350 (B): network_model: inferred from Directory of Approved Medical Facilities reference; no explicit network/reimbursement label
+- ie_vhi_enhancedcare_350 (B): is_group_product: no group or individual cue found in document text
+- ie_vhi_publicplus_care (A): coverage.emergency: 'Vhi 360 Urgent care' (2 visits per renewal year, €75 excess per visit) could be emergency cover; labelled not_stated (less cover)
+- ie_vhi_publicplus_care (A): network_model: 'Directory of Approved Medical Facilities' / 'Public Hospitals included in your plan' (network) plus 'Pay & claim back MRI scan' (reimbursement); labelled mixed
+- ie_vhi_publicplus_care (A): coverage.diagnostics: first row Direct pay MRI scan; public hospitals column 100% cover, private hospitals column 66% used; other rows (pay & claim back MRI €125 excess per scan, PET-CT, CT, pathology/radiology up to €40/€60, Vhi 360 diagnostics €75 excess per visit) not recorded
+- ie_vhi_publicplus_care (A): coverage.mental_health: substance abuse row (91 in-patient days per 5 year period) and Meditation App (up to €30 per renewal year) not recorded
+- ie_vhi_publicplus_care (A): coverage.maternity: in-patient maternity consultant fees row (100% cover) not recorded
+- ie_vhi_publicplus_care (A): coverage.oncology: out-patient procedures (100% technical charges), Oncotype DX and cancer appliances (50% cover, €1,000 per renewal year) not recorded
+- ie_vhi_publicplus_care (A): territorial_scope: document only implies Ireland via 'Cover Outside Ireland Section'; left not_stated
+- ie_vhi_publicplus_care (B): outpatient_specialist: The €100 excess per renewal year appears as a section-wide excess for the Consultant & Diagnostic Benefits Section; applied to both outpatient_specialist and diagnostics.
+- ie_vhi_publicplus_care (B): diagnostics: MRI and PET-CT scans (page 3) have separate limits (100% cover public, 66% private) and a €125 excess per scan for pay-and-claim-back; these are not recorded as they are distinct from the Diagnostic Benefits sub-section limits.
+- ie_vhi_publicplus_care (B): diagnostics: Vhi 360 Health Centre Diagnostics (page 4) offers direct-pay X-ray & ultrasound with a €75 excess per visit; not recorded as it is a separate clinical services section.
+- ie_vhi_publicplus_care (B): mental_health: Substance Abuse & Addiction Services section (91 in-patient days per 5-year period) is a second row; only the first row (100 days per calendar year) is recorded.
+- ie_vhi_publicplus_care (B): inpatient: Convalescent care (€30 per night, 14 nights) is a side benefit and not recorded as a limit.
+- ie_vhi_publicplus_care (B): maternity: In-patient maternity consultant fees (100% cover) is a second row; only the first row (€400 per pregnancy) is recorded.
+- ie_vhi_publicplus_care (B): oncology: Oncotype DX profiling (100% cover) and Medical & Surgical Appliances (€1,000 per renewal year, 50% cover) are cancer support benefits; not recorded as oncology treatment limits.
+- ie_vhi_publicplus_care (B): emergency: Vhi 360 Urgent Care (page 4, 2 visits per renewal year, €75 excess per visit) is a separate clinical services section; not recorded as emergency cover.
+- pt_ageas_medis_light_dental_empresas (A): coverage.inpatient: only 'Subsídio diário de hospitalização: 60 dias por anuidade' (hospital cash, a side benefit) is stated; no hospital treatment cover, so labelled not_stated (less cover)
+- pt_ageas_medis_light_dental_empresas (A): is_group_product: no group cue in document text ('Empresas' only in filename); left null
+- pt_ageas_medis_light_dental_empresas (A): coverage.outpatient_gp: 'Médico Assistente Médis – ilimitado' read as GP; 'Médico ao domicílio – ilimitado' home visit not labelled
+- pt_ageas_medis_light_dental_empresas (A): coverage.therapies: further row 'Fisioterapia ao domicílio – 5 sessões por anuidade' not recorded (first row only)
+- pt_ageas_medis_light_dental_empresas (A): coverage.diagnostics: further rows Raio X, Ecografias, TAC, Ressonância Magnética (all ilimitado) not recorded separately; first row Análises used
+- pt_ageas_medis_light_dental_empresas (A): coverage.dental: many further rows with counts (e.g. Restauração 3 por anuidade, Ortopantomografia 1 por anuidade) not recorded; first row 'Consultas de medicina dentaria – ilimitado' used
+- pt_ageas_medis_light_dental_empresas (A): coverage.telemedicine: 'Consulta médico online – 2 por anuidade' is listed under the Médis Dental block; labelled as telemedicine
+- pt_ageas_medis_light_dental_empresas (A): coverage.*.cost_sharing: network with agreed provider prices ('valores acordados') but no copay amounts stated; not_stated
+- pt_ageas_medis_light_dental_empresas (B): is_group_product: Document title and product name contain no group cue (Empresas, PME, etc.); no individual cue either; set to null.
+- pt_ageas_medis_light_dental_empresas (B): inpatient: Only a daily hospitalization benefit (subsídio diário) is listed; no explicit hospital expense cover is stated; labelled as covered based on the hospitalization benefit.
+- pt_ageas_medis_light_dental_empresas (B): outpatient_gp: 'Consultas – ilimitado' may refer to GP or general consultations; labelled as outpatient_gp as the closest match.
+- pt_ageas_medis_light_dental_empresas (B): outpatient_specialist: 'Médico Assistente Médis – ilimitado' may refer to a designated GP rather than a specialist; labelled as outpatient_specialist as the closest match.
+- pt_ageas_medis_light_dental_empresas (B): dental: 'Consulta médico online – 2 por anuidade' appears under the Médis Dental section but is labelled as telemedicine per area cues.
+- pt_ageas_medis_light_dental_empresas (B): diagnostics: Multiple diagnostic items listed (Análises, Raio X, Ecografias, TAC, Ressonância Magnética); only the first (Análises) recorded as the area's first row per guidelines.
+- pt_ageas_medis_light_dental_empresas (B): exclusions/cosmetic: 'correção de doenças ou malformações congénitas' may refer to congenital defect correction rather than cosmetic surgery; mapped to cosmetic as the closest category.
+- pt_ageas_medis_light_dental_empresas (B): outpatient_gp, outpatient_specialist, diagnostics, dental, therapies: limits_status set to 'none' because 'ilimitado' (unlimited) explicitly states no limit; evidence in limits_evidence.
+- pt_allianz_saude_empresas (A): coverage.*.limits: capitals are listed as a menu of options per insured person (e.g. 5.000€ ... 150.000€), no single value, so limits_status not_stated for inpatient, optical, pharmacy, dental
+- pt_allianz_saude_empresas (A): coverage.outpatient_gp/outpatient_specialist: 'Assistência Ambulatória' with sublimit 'consulta 50€/ato' does not say GP or specialist; both labelled covered with the same evidence
+- pt_allianz_saude_empresas (A): coverage.diagnostics: Assistência Ambulatória probably includes exams but the document does not say so; left not_stated
+- pt_allianz_saude_empresas (A): coverage.therapies.limits: Fisioterapia 350€ sublimit has no period stated (the section header mentions 'capitais anuais'); basis unspecified
+- pt_allianz_saude_empresas (A): coverage.inpatient.waiting: 90 days for most hospitalisations, 365 days for specific surgeries; labelled 90
+- pt_allianz_saude_empresas (A): coverage.maternity.limits: 'Parto: 10% do capital de Hospitalização e Cirurgia' is a percentage of a variable capital, not representable; not_stated
+- pt_allianz_saude_empresas (A): coverage.oncology.limits: 'Quimioterapia/Radioterapia: 100% do capital' ties to a variable capital; not_stated
+- pt_allianz_saude_empresas (A): coverage.optical.waiting: 180 days applies to 'Próteses e Ortóteses'; taken to include Ortóteses Oculares (lenses/frames), labelled 180
+- pt_allianz_saude_empresas (A): coverage.dental: both 'Estomatologia (Opcional)' and 'Dental (Opcional)' listed; optional_addon
+- pt_allianz_saude_empresas (A): territorial_scope: Portugal plus Spain (reimbursement only) and Italy (dental network only); worldwide only for emergencies; labelled national (less cover)
+- pt_allianz_saude_empresas (A): general_excess_status: 'Se tiver sido estabelecida uma franquia ou copagamento' is conditional; not_stated
+- pt_allianz_saude_empresas (B): inpatient: limits_status set to stated with lowest option (5000) as document lists multiple capital options (5.000€–150.000€) without specifying a single tier; logged as ambiguity.
+- pt_allianz_saude_empresas (B): inpatient: Subsídio Diário por Hospitalização (50€/dia) excluded as per-night allowance (side benefit).
+- pt_allianz_saude_empresas (B): outpatient_gp: limits_status set to stated with lowest option (1000) as document lists multiple Assistência Ambulatória capital options (1.000€–7.500€); logged as ambiguity.
+- pt_allianz_saude_empresas (B): outpatient_specialist: limits_status set to stated with lowest option (1000) as document lists multiple Assistência Ambulatória capital options (1.000€–7.500€); logged as ambiguity.
+- pt_allianz_saude_empresas (B): maternity: limit recorded as 10% of lowest inpatient capital (500€); actual amount depends on chosen inpatient capital option; logged as ambiguity.
+- pt_allianz_saude_empresas (B): optical: limits_status set to stated with lowest options for each sub-item (Ortóteses Oculares 250€, Aros 100€, Lentes 150€, Lentes de Contacto 150€); document lists multiple options per sub-item; logged as ambiguity.
+- pt_allianz_saude_empresas (B): oncology: limit recorded as 100% of lowest inpatient capital (5000€); actual amount depends on chosen inpatient capital option; logged as ambiguity.
+- pt_allianz_saude_empresas (B): pharmacy: limits_status set to stated with lowest option (150€) as document lists multiple options (150€–350€); logged as ambiguity.
+- pt_allianz_saude_empresas (B): dental: limits_status set to stated with lowest option (250€) as document lists multiple options (250€–1.000€); logged as ambiguity.
+- pt_allianz_saude_empresas (B): territorial_scope: set to national (Portugal) as primary scope; Spain, Italy and worldwide emergency cover are secondary extensions; logged as ambiguity.
+- pt_allianz_saude_empresas (B): general_waiting_status: set to not_stated because waiting periods differ by area (90, 180, 365 days) with no single plan-wide period; logged as ambiguity.
+- pt_allianz_saude_empresas (B): exclusions: congenital diseases, obesity, mental health, sclerose de varizes, and refractive surgery grouped under 'other' as no dedicated category exists; logged as ambiguity.
+- pt_allianz_saude_empresas (B): exclusions: mental health exclusion noted with exception for psiquiatria by express agreement; logged as ambiguity.
+- pt_allianz_saude_empresas (B): cost_sharing: document states franquia/copagamento may apply but gives no specific amounts; cost_sharing_status left as not_stated for all areas; logged as ambiguity.
+- pt_caravela_medis_pme (A): plan_name: five options (Hospitalização, A, B, C, D); Opção Hospitalização has no outpatient cover, so Opção A is labelled
+- pt_caravela_medis_pme (A): coverage.outpatient_gp: grouped row 'Ambulatório (consultas, exames e tratamentos)' does not say GP or specialist; applied to both consultation areas
+- pt_caravela_medis_pme (A): coverage.outpatient_specialist: grouped row 'consultas' not specific to specialists
+- pt_caravela_medis_pme (A): coverage.therapies: 'tratamentos' in the ambulatório row too vague to map to therapies; left not_stated
+- pt_caravela_medis_pme (A): coverage.*.limits: capitals give no period, so basis is unspecified
+- pt_caravela_medis_pme (A): coverage.mental_health.limits: only the first row (Internamento Psiquiátrico 20 dias) recorded; also 'Psicologia e Psicoterapia - 20 sessões'
+- pt_caravela_medis_pme (A): coverage.mental_health.limits: '20 dias' is a count of days with no period; recorded as max_count 20 unspecified
+- pt_caravela_medis_pme (A): coverage.dental: Estomatologia is an optional add-on only in Opções B/C and covered in D; not mentioned for Opção A
+- pt_caravela_medis_pme (B): emergency: 'Também estão garantidos serviços de assistência' - assistance services with no area cue; read as not emergency (less cover).
+- pt_caravela_medis_pme (B): therapies: 'Ambulatório(consultas, exames e tratamentos)' - generic 'tratamentos' not mapped to therapies; claimed less cover.
+- pt_caravela_medis_pme (B): mental_health: 'Internamento Psiquiátrico - 20 dias' - cap stated in days, no period; basis per_day as closest fit.
+- pt_caravela_medis_pme (B): mental_health: 'Psicologia e Psicoterapia - 20 sessões' is the area's second row; logged only, per first-row rule.
+- pt_caravela_medis_pme (B): general_waiting: '! Existem períodos de carência em algumas coberturas' - periods for some coverages, no days given; not a general period.
+- pt_mapfre_saude_empresas (A): tier_count: 5 options (Hospitalização, A, B, C, D); Opção A is the first with outpatient cover
+- pt_mapfre_saude_empresas (A): coverage.outpatient_gp: 'Ambulatório (Consultas, Exames e Tratamentos)' does not name general practice; labelled not_stated (less cover); specialist taken as covered by 'Consultas'
+- pt_mapfre_saude_empresas (A): coverage.therapies: 'Tratamentos' in the ambulatory row is not specific to physiotherapy/rehabilitation; labelled not_stated
+- pt_mapfre_saude_empresas (A): coverage.mental_health.limits: only first row (Internamento Psiquiátrico – 20 dias) recorded; 'Psicologia e Psicoterapia – 20 sessões' omitted; no period stated so basis unspecified
+- pt_mapfre_saude_empresas (A): coverage.*.limits: capitals (€15.000, €1.500, €1.000) given without period; basis unspecified
+- pt_mapfre_saude_empresas (A): waiting: document says 'Existem Períodos de carência em algumas coberturas' without values; all waiting slots not_stated
+- pt_mapfre_saude_empresas (B): plan_id: pt_mapfre_saude_empresas – Document has 4 tiers (Opção A, B, C, D); labelled Opção A as first tier with outpatient cover (Ambulatório).
+- pt_mapfre_saude_empresas (B): inpatient.limits_status: No period stated for the €15.000 hospitalisation cap; assumed per_year as annual policy limit.
+- pt_mapfre_saude_empresas (B): outpatient_gp.limits_status: No period stated for the €1.000 ambulatório cap; assumed per_year as annual policy limit.
+- pt_mapfre_saude_empresas (B): outpatient_specialist.limits_status: No period stated for the €1.000 ambulatório cap; assumed per_year as annual policy limit.
+- pt_mapfre_saude_empresas (B): diagnostics.limits_status: No period stated for the €1.000 ambulatório cap; assumed per_year as annual policy limit.
+- pt_mapfre_saude_empresas (B): maternity.limits_status: No period stated for the €1.500 parto cap; assumed per_year as annual policy limit.
+- pt_mapfre_saude_empresas (B): mental_health.limits_status: No period stated for the 20-session cap; assumed per_year as annual policy limit.
+- pt_mapfre_saude_empresas (B): mental_health.limits_status: Second row 'Internamento Psiquiátrico – 20 dias' not recorded; only first row (Psicologia e Psicoterapia – 20 sessões) recorded per guidelines.
+- pt_mapfre_saude_empresas (B): dental.limits_status: No period stated for the €250 estomatologia cap; assumed per_year as annual policy limit.
+- pt_mapfre_saude_empresas (B): territorial_scope: 'Em Portugal Continental e Ilhas' does not explicitly mention Madeira; interpreted as national.
+- pt_mapfre_saude_empresas (B): general_waiting_status: 'Existem Períodos de carência em algumas coberturas' is area-specific, not a general waiting period; left as not_stated.
+- pt_mapfre_saude_individual (A): plan_name: Opção 1 has outpatient (Ambulatório) only as optional cover, so Opção 2 is labelled as the first tier with standard outpatient cover
+- pt_mapfre_saude_individual (A): coverage.outpatient_gp: 'Ambulatório (Consultas, Exames e Tratamentos)' does not say which consultations; generic 'Consultas' read as GP and specialist both
+- pt_mapfre_saude_individual (A): coverage.therapies: 'Tratamentos' in the Ambulatório row is unspecific; left not_stated
+- pt_mapfre_saude_individual (A): coverage.mental_health: first row 'Internamento Psiquiátrico – 20 dias' recorded as max_count 20, basis unspecified (unit is days, no period); second row 'Psicologia e Psicoterapia – 20 sessões' not recorded
+- pt_mapfre_saude_individual (A): coverage.oncology: first oncology row is 'Proteção oncológica reforçada: € 50.000,00 adicional' under Hospitalização; others not recorded: ambulatory reinforced € 2.500,00 adicional, Próteses e Ortóteses and Serviços de Assistência 'limite por garantia acionada'
+- pt_mapfre_saude_individual (A): coverage.inpatient: €50.000 capital has no period stated; basis unspecified
+- pt_mapfre_saude_individual (B): plan_id: Document has 3 tiers (Opção 1, Opção 2, Opção 3); labelled Opção 1 as first listed tier with outpatient cover (via optional Ambulatório add-on).
+- pt_mapfre_saude_individual (B): inpatient: Limits basis set to per_year; document states €15.000,00 without explicitly naming a period.
+- pt_mapfre_saude_individual (B): outpatient_gp: Ambulatório is listed under Coberturas Opcionais, so status is optional_addon rather than covered; limits basis set to per_year without explicit period.
+- pt_mapfre_saude_individual (B): outpatient_specialist: Ambulatório is listed under Coberturas Opcionais, so status is optional_addon rather than covered; limits basis set to per_year without explicit period.
+- pt_mapfre_saude_individual (B): diagnostics: Ambulatório is listed under Coberturas Opcionais, so status is optional_addon rather than covered; limits basis set to per_year without explicit period.
+- pt_mapfre_saude_individual (B): mental_health: Listed under Opção 1 with note 'quando contratada a cobertura opcional de Ambulatório', suggesting it may be conditional on the Ambulatório add-on; labelled as covered since it appears in the main insured risks list.
+- pt_mapfre_saude_individual (B): mental_health: Internamento Psiquiátrico – 20 dias recorded as max_count 20 with basis per_day; '20 dias' is a day-count limit on psychiatric hospitalisation.
+- pt_mapfre_saude_individual (B): mental_health: Second row 'Psicologia e Psicoterapia – 20 sessões' not recorded per guidelines (only first row recorded).
+- pt_mapfre_saude_individual (B): dental: Estomatologia listed under Coberturas Opcionais in Opção 1; limits basis set to per_year without explicit period.
+- pt_mapfre_saude_individual (B): oncology: Not listed in Opção 1; appears only in Opção 2 and Opção 3, so status is not_stated for the labelled tier.
+- pt_mapfre_saude_individual (B): maternity: Parto listed only in Opção 2 and Opção 3, not in Opção 1, so status is not_stated for the labelled tier.
+- pt_mapfre_saude_individual (B): overseas_emergency: Internacional section appears only in Opção 3, not in Opção 1, so status is not_stated for the labelled tier.
+- pt_medis_pme (A): pt_medis_pme tier_count: 5 options (Opção Hospitalização, A, B, C, D); Opção Hospitalização has no outpatient cover, so Opção A is labelled
+- pt_medis_pme (A): pt_medis_pme coverage.outpatient_gp: 'Ambulatório (consultas, exames e tratamentos)' names generic consultations, not GP specifically; treated as a grouped row for GP, specialist and diagnostics
+- pt_medis_pme (A): pt_medis_pme coverage.therapies: 'tratamentos' in the ambulatório row is too vague to map to therapies; left not_stated
+- pt_medis_pme (A): pt_medis_pme coverage.inpatient.limits: €20.000 has no stated period; basis unspecified
+- pt_medis_pme (A): pt_medis_pme coverage.mental_health.limits: first row 'Internamento Psiquiátrico - 20 dias' recorded as max_count 20 with basis unspecified (days, no period); second row 'Psicologia e Psicoterapia – 20 sessões' not recorded
+- pt_medis_pme (A): pt_medis_pme is_group_product: no group cue (Empresas/PME) in the document text; left null
+- pt_medis_pme (A): pt_medis_pme exclusions: 'Na Proteção Oncológica Reforçada excluem-se tumores benignos' applies to tiers B-D oncology cover only; not recorded
+- pt_medis_pme (B): is_group_product: Document id contains 'pme' but no group cue (Empresas, PME, etc.) appears in the document text or printed product name; no individual cue either, so set to null.
+- pt_medis_pme (B): inpatient limits basis: The €20.000 capital has no explicit period stated; 'per_year' assumed from the annual policy context.
+- pt_medis_pme (B): maternity limits: Parto is 'incluído no capital de hospitalização', so the €20.000 inpatient capital is shared; the sharing wording is the evidence.
+- pt_medis_pme (B): mental_health limits: Two rows listed (Internamento Psiquiátrico - 20 dias; Psicologia e Psicoterapia – 20 sessões); both recorded as they are distinct sub-areas of mental health.
+- pt_medis_pme (B): general_waiting_status: 'Existem períodos de carência em algumas coberturas' is vague and area-specific; no day count given, so set to not_stated.
+- pt_medis_pme (B): oncology: Oncology items (próteses e ortóteses, serviços de assistência) appear only in Opção B, C and D, not in the labelled tier (Opção A); status set to not_stated.
+- pt_medis_pme (B): dental limits basis: Estomatologia €250 has no explicit period; 'per_year' assumed from annual policy context.
+- pt_novobanco_saude_negocios (A): plan_name: Fórmula S has no Ambulatório (only Serviço Médico Online), so Fórmula S+ is labelled as the first tier with outpatient cover
+- pt_novobanco_saude_negocios (A): coverage.outpatient_gp/outpatient_specialist/diagnostics: generic 'Ambulatório (Limite 1.000 €)' row read as covering consultations and exams; not itemised in the document
+- pt_novobanco_saude_negocios (A): coverage.emergency: 'Assistência Médica (envio de médico ao domicílio e o transporte em ambulância)' is home doctor/ambulance, not labelled as emergency
+- pt_novobanco_saude_negocios (A): coverage.dental: limit escalates by policy year (50 € 1st, 75 € 2nd, 100 € 3rd+); only the 1st-year 50 € recorded, basis per_year
+- pt_novobanco_saude_negocios (A): coverage.maternity: waiting period not stated for Parto specifically, though it is a sublimit of Internamento (90 days)
+- pt_novobanco_saude_negocios (A): is_group_product: 'Negócios' (Business) in product name taken as group cue
+- pt_novobanco_saude_negocios (A): coverage.mental_health: general exclusion 'Doenças crónicas do foro psíquico' is partial; area left not_stated, exclusion recorded as other
+- pt_novobanco_saude_negocios (A): coverage.overseas_emergency: medical expenses abroad covered for accident/sudden illness on trips under 60 days; no cap stated
+- pt_novobanco_saude_negocios (B): plan_id: 4 tiers (Fórmula S, S+, M, L); first listed tier with outpatient cover is Fórmula S (Assistência Médica); Fórmula S+ also has Ambulatório but is listed second
+- pt_novobanco_saude_negocios (B): inpatient.limits_status: Internamento limit of 20.000 € stated without explicit period; assumed per_year as annual policy
+- pt_novobanco_saude_negocios (B): dental.limits_status: dental limits vary by policy year (1st, 2nd, 3rd+); recorded as three per_year limits
+- pt_novobanco_saude_negocios (B): dental.limits_status: Fórmula M (250 €) and Fórmula L (1.000 €) have different dental limits; used Fórmula S optional_addon values
+- pt_novobanco_saude_negocios (B): inpatient.waiting_status: 3-month waiting period for Internamento Hospitalar; assumed 90 days
+- pt_novobanco_saude_negocios (B): dental.waiting_status: 2-month waiting period for Estomatologia e Próteses Dentárias; assumed 60 days
+- pt_novobanco_saude_negocios (B): territorial_scope: cover valid in Portugal with limited overseas emergency; set to national
+- pt_novobanco_saude_negocios (B): network_model: document mentions both prestações convencionadas and prestações indemnizatórias; set to mixed
+- pt_novobanco_saude_negocios (B): outpatient_gp: Assistência Médica mapped to outpatient_gp; no explicit GP or medicina geral cue in document
+- pt_novobanco_saude_negocios (B): overseas_emergency: overseas medical expenses covered for trips under 60 days or by specialist recommendation; no monetary cap stated
+- pt_novobanco_saude_negocios (B): exclusions.other: many specific exclusions (malformations, hemodiálise, transplante, HIV, check-up, alternative medicine, convalescença, roncopatia, refrativa surgery, disforia de género) grouped under other
+- pt_tranquilidade_saude_empresas (A): tier_count: capitals are given as alternatives 'De acordo com a opção contratada' without named tiers; treated as one plan with variable capitals
+- pt_tranquilidade_saude_empresas (A): coverage.inpatient.limits_status: capital 15.000 € or 165.000 € depending on option; treated as varying with contract, not_stated
+- pt_tranquilidade_saude_empresas (A): coverage.maternity.limits_status: 'Hospitalização e Parto: 50.000 € ou 500.000 €' varies by option, not_stated
+- pt_tranquilidade_saude_empresas (A): coverage.dental.limits_status: 250 €, 500 € or 1.000 € depending on option, not_stated
+- pt_tranquilidade_saude_empresas (A): coverage.optical.limits_status: 250 € or 500 € depending on option, not_stated
+- pt_tranquilidade_saude_empresas (A): coverage.optical.waiting_status: 60-day period names 'Próteses e Ortóteses', unclear if it includes 'Ortóteses Oculares'; left not_stated
+- pt_tranquilidade_saude_empresas (A): coverage.outpatient_gp/outpatient_specialist/diagnostics: 'Ambulatório' cover (1.000/2.000/5.000 €) does not name GP, specialist consultations or exams; left not_stated
+- pt_tranquilidade_saude_empresas (A): coverage.oncology.waiting_status: 90 days applies to 'Onco-Risco' risk assessment programme, not oncology treatment; left not_stated
+- pt_tranquilidade_saude_empresas (A): coverage.oncology.limits: 150.000€ is for hospitalisation and oncology treatment at Fundação Champalimaud specifically
+- pt_tranquilidade_saude_empresas (A): coverage.maternity.waiting_period_days: 1 year applies to Gravidez and Parto expenses
+- pt_tranquilidade_saude_empresas (A): general_excess_status: document only says 'Se tiver sido estabelecida uma franquia ou um copagamento'; not_stated
+- pt_tranquilidade_saude_empresas (B): inpatient: multiple capital options listed (15.000 € or 165.000 €); chose lower value per §8 (less cover)
+- pt_tranquilidade_saude_empresas (B): maternity: multiple capital options listed (50.000 € or 500.000 €); chose lower value per §8
+- pt_tranquilidade_saude_empresas (B): outpatient_specialist: multiple capital options listed (1.000 €, 2.000 € or 5.000 €); chose lower value per §8
+- pt_tranquilidade_saude_empresas (B): dental: multiple capital options listed (250 €, 500 € or 1.000 €); chose lower value per §8
+- pt_tranquilidade_saude_empresas (B): optical: multiple capital options listed (250 € or 500 €); chose lower value per §8
+- pt_tranquilidade_saude_empresas (B): oncology: multiple oncology-related coverages listed (Onco-Risco, Champalimaud 150.000 €, Assistência Oncológica); chose Champalimaud capital as the only stated monetary limit
+- pt_tranquilidade_saude_empresas (B): inpatient and maternity: limits may be shared under 'Hospitalização e Parto' option; recorded separately per area as document does not explicitly tie them
+- pt_tranquilidade_saude_empresas (B): optical: 'Ortóteses Oculares' may cover only orthotic devices (glasses/orthotics) rather than full optical cover including lenses and frames
+- pt_tranquilidade_saude_empresas (B): overseas_emergency: no monetary cap stated for medical expenses abroad; only 60-day stay limit noted
+- pt_tranquilidade_saude_empresas (B): territorial_scope: set to national because 'O contrato é válido em Portugal'; foreign cover is conditional (accident/sudden illness, 60 days, or contracted extension) rather than a general territorial scope
+- pt_tranquilidade_saude_empresas (B): network_model: set to mixed because document mentions both networks (AdvanceCare, Dentinet) and reimbursement for several coverages
+- pt_tranquilidade_saude_empresas (B): general_waiting_status: set to not_stated because waiting periods are area-specific (60, 90, 180, 365 days) with no single general waiting period stated
 <!-- tiers:end -->
