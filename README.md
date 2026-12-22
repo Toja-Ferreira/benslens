@@ -75,6 +75,26 @@ Gemini is the fairer figure, as it had no part in the reference answers. The tot
 because a field counts when either the reference or the model has a value. From `data/eval/`, written by
 `scripts/score.py`. Six documents is a small sample, so treat every figure as indicative.
 
+### Where Gemini misses
+All 17 graded misses on the 6 test documents, by cause (`data/eval/gemini-flash-eval-test-errors.md`,
+written by `scripts/errors.py`, which lists each one with the reference and the model's value):
+
+| Cause | Misses | Example |
+|---|---|---|
+| Missed (reference says no limit or no charge, model says not stated) | 5 | 4 of them in one document: "100% cover" cells that mean no limit |
+| Invented (reference says not stated, model gives a value or status) | 3 | an area marked covered or excluded that the document does not mention |
+| Wrong row (another row of the same area) | 3 | picked "Home birth up to €4,000" where the reference takes the first row |
+| Wrong period (right amount, other basis) | 2 | "per claim" where the reference says "per visit"; "per year" on a percentage with no period |
+| Other (area status, insurer name, network model) | 4 | "ASISA" for the full insurer name |
+
+No single cause dominates, and the largest group comes mostly from one document, so there is no cheap
+fix aimed at one pattern. The five misses in "exact limits and charges" are wrong row (3) and wrong period
+(2), both cases where the rules ask for a judgment between plausible readings. A planned step that sends
+fields failing the schema or the quote check back to the model was not run: the baseline already retries
+on schema errors, and only 1 quote in the 6 documents failed the check (`docs/repair-experiment.md`).
+The test documents have now been read for this analysis, so a fix designed from it would need fresh
+documents to be measured fairly.
+
 One of Gemini's 188 quotes is not word for word (it wrote "correcção" for "correção"). The default quote check
 skips model test outputs, so run `scripts/check_quotes.py data/labels/gemini-flash-eval` to see it.
 
