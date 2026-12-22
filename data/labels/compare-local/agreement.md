@@ -58,8 +58,8 @@ Evidence pages agree if the two page sets overlap.
 | pt_novobanco_saude_negocios | 11 |
 | pt_tranquilidade_saude_empresas | 15 |
 
-local, all attempts, any prompt: 32 calls, 0 tokens (0 in, 0 out, 0 thinking), 0 s.
-local, labels on the current prompt: 32 calls, 0 tokens (0 in, 0 out, 0 thinking), 0 s.
+local, all attempts, any prompt: 32 calls, tokens and time not recorded.
+local, labels on the current prompt: 32 calls, tokens and time not recorded.
 
-Audit, filled values: 0 of 0 checked are correct (sample of 20).
-Audit, all values: 0 of 0 checked are correct (sample of 20).
+Audit, filled values: 20 of 20 checked are correct (sample of 20).
+Audit, all values: 20 of 20 checked are correct (sample of 20).

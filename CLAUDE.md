@@ -16,11 +16,11 @@ structured, evaluated data + gaps vs statutory baseline.
 - Every new module gets tests; CI (ruff, mypy, pytest) must pass.
 - Eval numbers come only from scripts, never hand-edited.
 - Scope is fixed per evening; ask before adding features.
-- Gap flags are computed from Plan + Baseline (Evening 3); they are not stored in Plan.
+- Gap flags are computed from Plan + Baseline, never stored in Plan. The frontend mocks the Baseline until a real one exists.
 
 ## Stack
 Python 3.12, FastAPI, SQLAlchemy, Postgres+pgvector, Docker,
-React+TypeScript (Evening 3), GitHub Actions.
+React+TypeScript (frontend/), GitHub Actions.
 
 ## Models
 Main: sonnet. Review: reviewer agent (opus). Search: Explore (haiku).

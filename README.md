@@ -104,7 +104,9 @@ They are **model-assisted, not hand-labelled ground truth**:
 - Claude wrote the recommendations for the disagreements and a person approved them, mostly in groups.
   Most went Claude's way, so Claude models are not scored against these answers.
 - Qwen's scores are not independent, because it helped write them.
-- Fields where both labellers agreed have not been audited, so shared mistakes may remain.
+- Fields where both labellers agreed were spot-checked by hand against the PDFs: 39 sampled fields (20 filled
+  values and 20 of all values, one in both), all correct (`data/labels/compare-local/agreement.md`). The other
+  ~1,370 agreed fields are unchecked, so shared mistakes may remain.
 
 ## Run it
 ```bash
