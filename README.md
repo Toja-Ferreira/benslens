@@ -94,7 +94,9 @@ It is deliberately limited:
 The model is any server that speaks the OpenAI chat protocol with tool calls (DeepSeek, Gemini, a local
 model). Set `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY` in `.env` (see `.env.example`).
 `scripts/agent_eval.py` asks questions whose answers are known from the reference data and writes
-`data/eval/agent-<model>.md`. Its checks are mechanical and blunt, and it does not score advice-refusal.
+`data/eval/agent-<model>.md`. On 13 questions, DeepSeek and a local Qwen each passed 12; both failed the same
+one, where the answer included a count of documents that the tools had not returned (DeepSeek said 25, there
+are 26). Its checks are mechanical and blunt, and it does not score advice-refusal.
 There is no rate limit on `/chat` yet, so do not expose it publicly with a paid key.
 
 ## How far to trust the reference answers
