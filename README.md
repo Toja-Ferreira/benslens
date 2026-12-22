@@ -6,7 +6,7 @@ value carries the page and quote it came from**, and measures how well a model c
 
 A portfolio project, still in progress.
 
-![The agent answering with sources](docs/chat.png)
+![Asking the agent: a lookup with sources, a request for advice it declines, a plan it does not have](docs/demo.gif)
 
 ![Comparing plans](docs/compare.png)
 

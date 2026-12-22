@@ -118,3 +118,13 @@ def test_chat_returns_the_answer_and_rejects_bad_input(monkeypatch: pytest.Monke
     assert client.post("/chat", json={"messages": [{"role": "system", "content": "x"}]}).status_code == 422
     monkeypatch.setattr(agent, "http_ask", lambda _m: (_ for _ in ()).throw(OSError("down")))
     assert client.post("/chat", json={"messages": [{"role": "user", "content": "hi"}]}).status_code == 502
+
+
+def test_numbers_from_an_earlier_answer_are_not_flagged_again() -> None:
+    earlier = [
+        {"role": "user", "content": "q"},
+        {"role": "assistant", "content": "The limit is €150."},
+        {"role": "user", "content": "and which is best?"},
+    ]
+    assert agent.run(earlier, scripted({"content": "As said, €150."})).unverified == []
+    assert agent.run(earlier, scripted({"content": "It is €999."})).unverified == ["999"]

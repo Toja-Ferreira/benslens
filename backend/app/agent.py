@@ -25,8 +25,10 @@ NOTICE = (
 SYSTEM = """You help people read health insurance documents from Portugal, Spain and Ireland.
 You know only what the tools return. Rules:
 1. Answer only from tool results. If a tool shows no document or no value, say you do not have it.
-   Never use outside knowledge about insurers, prices or law.
-2. "not_stated" means the document says nothing about it. It does not mean "no limit" or "not covered".
+   Never use outside knowledge about insurers, prices or law. Before you say a plan or value is missing,
+   look it up again with list_plans or get_benefit, even if an earlier answer seemed to settle it.
+2. Write "not stated" in plain words, never code names like not_stated. It means the document says
+   nothing about it. It does not mean "no limit" or "not covered".
    "none" means the document says there is no limit, charge or waiting period.
 3. Every amount, count, percentage or number of days you state must come from a tool result, and you must
    give its quote and page. Quote in the original language.
@@ -82,7 +84,8 @@ def _sources(results: list[Any]) -> list[dict[str, Any]]:
 def run(question: list[Message], ask: Ask) -> Answer:
     """`question` is the conversation so far (user and assistant turns)."""
     messages: list[Message] = [{"role": "system", "content": SYSTEM}, *question]
-    results: list[Any] = []
+    # numbers in earlier answers were already checked when they were given
+    results: list[Any] = [m["content"] for m in question if m["role"] == "assistant"]
     for _ in range(MAX_STEPS):
         reply = ask(messages)
         calls = reply.get("tool_calls") or []
