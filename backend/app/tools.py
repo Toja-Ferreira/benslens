@@ -1,0 +1,170 @@
+"""The agent's tools: plain lookups over the reference answers in data/gold. No model is involved.
+
+Every fact is returned with the page and quote it came from, and a link to the insurer's own PDF at that
+page, so an answer can always be checked against the source.
+"""
+
+import json
+import os
+from functools import lru_cache
+from pathlib import Path
+from typing import Any
+
+from app.schema import CoverageArea
+
+Plan = dict[str, Any]
+AREAS = [a.value for a in CoverageArea]
+NOTE = (
+    "Only the first row of each area and one plan tier per document are recorded; "
+    "other rows and tiers may differ."
+)
+
+
+def gold_dir() -> Path:
+    return Path(os.environ.get("GOLD_DIR") or Path(__file__).resolve().parents[2] / "data" / "gold")
+
+
+@lru_cache
+def plans() -> dict[str, Plan]:
+    files = sorted(gold_dir().glob("*.json"))
+    return {p["plan_id"]: p for p in (json.loads(f.read_text(encoding="utf-8")) for f in files)}
+
+
+def _evidence(plan: Plan, items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    url = plan["source_url"]
+    return [{"page": e["page"], "quote": e["quote"], "link": f"{url}#page={e['page']}"} for e in items]
+
+
+def _limit(plan: Plan, item: dict[str, Any]) -> dict[str, Any]:
+    amount = (item["money"] or {}).get("amount")
+    what = {"amount_eur": amount} if amount is not None else {"max_count": item["max_count"]}
+    return {**what, "period": item["basis"], "evidence": _evidence(plan, item["evidence"])}
+
+
+def _cost(plan: Plan, item: dict[str, Any]) -> dict[str, Any]:
+    amount = (item["money"] or {}).get("amount")
+    what = {"member_pays_eur": amount} if amount is not None else {"member_pays_percent": item["member_pct"]}
+    evidence = _evidence(plan, item["evidence"])
+    return {"kind": item["kind"], **what, "period": item["basis"], "evidence": evidence}
+
+
+def _unknown(plan_id: str) -> dict[str, Any]:
+    return {"error": f"no document with plan_id {plan_id!r}", "plan_ids": sorted(plans())}
+
+
+def list_plans(country: str | None = None, group_only: bool = False, query: str | None = None) -> Any:
+    """Documents in the data set, optionally filtered by country (PT, ES, IE), group plans, or a name."""
+    out = []
+    for p in plans().values():
+        text = f"{p['insurer']} {p['product_name']} {p['plan_id']}".lower()
+        if (country and p["country"] != country.upper()) or (group_only and not p["is_group_product"]):
+            continue
+        if query and query.lower() not in text:
+            continue
+        keys = ("plan_id", "insurer", "product_name", "plan_name", "country", "language")
+        out.append({k: p[k] for k in keys})
+    return out
+
+
+def get_plan(plan_id: str) -> Any:
+    """Plan-wide facts and the status of each of the 15 benefit areas."""
+    p = plans().get(plan_id)
+    if not p:
+        return _unknown(plan_id)
+    ev = p["plan_evidence"]
+    facts = {k: p[k] for k in ("network_model", "territorial_scope", "is_group_product")}
+    if p["general_waiting_period_days"]:
+        facts["general_waiting_days"] = p["general_waiting_period_days"]
+    if p["overall_annual_limit"]:
+        facts["overall_annual_limit"] = _limit(p, p["overall_annual_limit"])
+    if p["general_excess"]:
+        facts["general_excess"] = _cost(p, p["general_excess"])
+    return {
+        "plan_id": plan_id,
+        "insurer": p["insurer"],
+        "product": p["plan_name"] or p["product_name"],
+        "source_pdf": p["source_url"],
+        "facts": facts,
+        "fact_evidence": {k: _evidence(p, v) for k, v in ev.items()},
+        "areas": {c["area"]: c["status"] for c in p["coverage"]},
+        "exclusions": [e["category"] for e in p["exclusions"]],
+        "note": NOTE,
+    }
+
+
+def get_benefit(plan_id: str, area: str) -> Any:
+    """Cover, limits, what the member pays and waiting period for one area of one plan."""
+    p = plans().get(plan_id)
+    if not p:
+        return _unknown(plan_id)
+    c = next((c for c in p["coverage"] if c["area"] == area), None)
+    if not c:
+        return {"error": f"unknown area {area!r}", "areas": AREAS}
+    out: dict[str, Any] = {
+        "plan_id": plan_id,
+        "plan": p["plan_name"] or p["product_name"],
+        "area": area,
+        "status": c["status"],
+        "evidence": _evidence(p, c["evidence"]),
+        "limits": c["limits_status"],
+        "cost_sharing": c["cost_sharing_status"],
+        "waiting": c["waiting_status"],
+        "note": NOTE,
+    }
+    if c["limits_status"] == "stated":
+        out["limits"] = [_limit(p, x) for x in c["limits"]]
+    if c["cost_sharing_status"] == "stated":
+        out["cost_sharing"] = [_cost(p, x) for x in c["cost_sharing"]]
+    if c["waiting_status"] == "stated":
+        out["waiting"] = {"days": c["waiting_period_days"], "evidence": _evidence(p, c["waiting_evidence"])}
+    return out
+
+
+def compare(plan_ids: list[str], area: str) -> Any:
+    """The same area for several plans, side by side."""
+    return [get_benefit(i, area) for i in plan_ids[:4]]
+
+
+TOOLS: dict[str, Any] = {
+    "list_plans": list_plans,
+    "get_plan": get_plan,
+    "get_benefit": get_benefit,
+    "compare": compare,
+}
+
+
+def _fn(name: str, text: str, props: dict[str, Any], required: list[str]) -> dict[str, Any]:
+    schema = {"type": "object", "properties": props, "required": required}
+    return {"type": "function", "function": {"name": name, "description": text, "parameters": schema}}
+
+
+_ID = {"type": "string", "description": "plan_id from list_plans"}
+_AREA = {"type": "string", "enum": AREAS}
+SCHEMAS = [
+    _fn(
+        "list_plans",
+        list_plans.__doc__ or "",
+        {
+            "country": {"type": "string", "enum": ["PT", "ES", "IE"]},
+            "group_only": {"type": "boolean"},
+            "query": {"type": "string", "description": "part of an insurer or product name"},
+        },
+        [],
+    ),
+    _fn("get_plan", get_plan.__doc__ or "", {"plan_id": _ID}, ["plan_id"]),
+    _fn("get_benefit", get_benefit.__doc__ or "", {"plan_id": _ID, "area": _AREA}, ["plan_id", "area"]),
+    _fn(
+        "compare",
+        compare.__doc__ or "",
+        {"plan_ids": {"type": "array", "items": _ID, "maxItems": 4}, "area": _AREA},
+        ["plan_ids", "area"],
+    ),
+]
+
+
+def call(name: str, arguments: str) -> Any:
+    """Run a tool the model asked for. Bad names or arguments come back as an error the model can read."""
+    try:
+        return TOOLS[name](**json.loads(arguments or "{}"))
+    except (KeyError, TypeError, ValueError) as e:
+        return {"error": f"bad tool call {name}: {e!r}"}

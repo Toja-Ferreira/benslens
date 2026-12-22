@@ -3,6 +3,7 @@ import {
   AREA_LABEL, COUNTRY_LABEL, STATUS_LABEL, costText, covered, evidenceOf, limitText, plans, slotText, waitingText,
   type Area, type Evidence, type Plan, type Status,
 } from "./data";
+import Chat from "./Chat";
 import Compare from "./Compare";
 import { EXPECT_LABEL, MOCK_BASELINE, mockFlag, type Flag } from "./baseline.mock";
 
@@ -34,13 +35,14 @@ export default function App() {
         <div className="mx-auto flex max-w-6xl items-baseline justify-between px-5 py-4">
           <a href="#/" className="text-lg font-semibold tracking-tight">benslens</a>
           <nav className="flex gap-5 text-sm" aria-label="Main">
-            <a className="py-2.5" href="#/" aria-current={route !== "compare" ? "page" : undefined}>All plans</a>
+            <a className="py-2.5" href="#/" aria-current={route === "" ? "page" : undefined}>Ask</a>
+            <a className="py-2.5" href="#/plans" aria-current={route === "plans" || route === "plan" ? "page" : undefined}>All plans</a>
             <a className="py-2.5" href="#/compare" aria-current={route === "compare" ? "page" : undefined}>Compare plans</a>
           </nav>
         </div>
       </header>
       <main id="main" className="mx-auto max-w-6xl px-5 pb-24 pt-8">
-        {route === "compare" ? <Compare ids={id} /> : plan ? <PlanView plan={plan} tab={tab || "benefits"} /> : <PlanList />}
+        {route === "compare" ? <Compare ids={id} /> : plan ? <PlanView plan={plan} tab={tab || "benefits"} /> : route === "plans" ? <PlanList /> : <Chat />}
       </main>
     </>
   );
@@ -109,7 +111,7 @@ const TABS = [["benefits", "Benefits by area"], ["baseline", "Against the baseli
 function PlanView({ plan, tab }: { plan: Plan; tab: string }) {
   return (
     <>
-      <a href="#/" className="text-sm text-accent underline underline-offset-4">← All plans</a>
+      <a href="#/plans" className="text-sm text-accent underline underline-offset-4">← All plans</a>
       <h1 className="mt-3 text-3xl font-semibold tracking-tight">{plan.insurer}</h1>
       <p className="text-muted">{plan.plan_name ?? plan.product_name} · {COUNTRY_LABEL[plan.country]} · <a className="text-accent underline underline-offset-4" href={plan.source_url} target="_blank" rel="noreferrer">source document</a></p>
       {plan.tier_count > 1 && <p className="mt-2 max-w-2xl text-sm text-muted">The document describes {plan.tier_count} tiers. Only the labelled tier is shown.</p>}

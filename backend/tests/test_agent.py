@@ -1,0 +1,120 @@
+import json
+from collections.abc import Iterator
+from typing import Any
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app import agent, tools
+from app.main import app
+
+PLAN = "ie_laya_companycare_plus"
+
+
+@pytest.fixture(autouse=True)
+def reset() -> Iterator[None]:
+    yield
+    app.dependency_overrides.clear()
+
+
+def test_every_plan_loads_and_is_listed() -> None:
+    assert len(tools.plans()) == 26
+    assert {p["country"] for p in tools.list_plans()} == {"PT", "ES", "IE"}
+    assert [p["plan_id"] for p in tools.list_plans(country="IE", query="laya")] == [
+        "ie_laya_companycare_advanced",
+        "ie_laya_companycare_plus",
+        "ie_laya_companyhealth",
+    ]
+
+
+def test_a_benefit_carries_its_quote_page_and_a_link_to_the_pdf() -> None:
+    result = tools.get_benefit(PLAN, "emergency")
+    limit = result["limits"][0]
+    assert limit["amount_eur"] == 50 and limit["period"] == "per_visit"
+    evidence = limit["evidence"][0]
+    assert evidence["page"] == 2 and "€50" in evidence["quote"]
+    assert evidence["link"].endswith("#page=2") and evidence["link"].startswith("https://")
+
+
+def test_not_stated_is_kept_apart_from_none() -> None:
+    result = tools.get_benefit(PLAN, "emergency")
+    assert result["waiting"] == "not_stated"
+    assert tools.get_benefit(PLAN, "diagnostics")["limits"] == "none"
+
+
+def test_unknown_ids_and_areas_return_errors_the_model_can_read() -> None:
+    assert "plan_ids" in tools.get_plan("nope")
+    assert "areas" in tools.get_benefit(PLAN, "hair")
+    assert "error" in tools.call("get_benefit", "not json")
+    assert "error" in tools.call("drop_tables", "{}")
+
+
+def test_compare_is_limited_to_four_plans() -> None:
+    assert len(tools.compare(list(tools.plans())[:6], "dental")) == 4
+
+
+def scripted(*replies: dict[str, Any]) -> agent.Ask:
+    queue = iter(replies)
+    return lambda _messages: next(queue)
+
+
+def tool_call(name: str, **arguments: Any) -> dict[str, Any]:
+    call = {"id": "c1", "type": "function", "function": {"name": name, "arguments": json.dumps(arguments)}}
+    return {"content": None, "tool_calls": [call]}
+
+
+def test_the_agent_looks_things_up_and_reports_sources() -> None:
+    ask = scripted(
+        tool_call("get_benefit", plan_id=PLAN, area="emergency"),
+        {"content": "Casualty: €50 per visit (page 2)."},
+    )
+    answer = agent.run([{"role": "user", "content": "A&E limit?"}], ask)
+    assert answer.text.startswith("Casualty")
+    assert answer.unverified == []
+    assert {s["page"] for s in answer.sources} == {2} and answer.sources[0]["plan_id"] == PLAN
+
+
+def test_a_number_the_tools_never_returned_is_flagged() -> None:
+    ask = scripted(
+        tool_call("get_benefit", plan_id=PLAN, area="emergency"),
+        {"content": "The limit is €50 per visit and €5.000 per year."},
+    )
+    assert agent.run([{"role": "user", "content": "q"}], ask).unverified == ["5.000"]
+
+
+def test_the_agent_stops_after_a_few_steps() -> None:
+    def ask(_messages: list[dict[str, Any]]) -> dict[str, Any]:
+        return tool_call("list_plans")
+
+    assert "could not finish" in agent.run([{"role": "user", "content": "q"}], ask).text
+
+
+def test_the_model_sees_tool_results_and_the_rules() -> None:
+    seen: list[list[dict[str, Any]]] = []
+
+    def ask(messages: list[dict[str, Any]]) -> dict[str, Any]:
+        seen.append(list(messages))
+        return tool_call("get_plan", plan_id=PLAN) if len(seen) == 1 else {"content": "ok"}
+
+    agent.run([{"role": "user", "content": "q"}], ask)
+    assert seen[0][0]["role"] == "system" and "Never recommend" in seen[0][0]["content"]
+    assert seen[1][-1]["role"] == "tool" and PLAN in seen[1][-1]["content"]
+
+
+def test_chat_needs_a_configured_model(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("LLM_BASE_URL", raising=False)
+    response = TestClient(app).post("/chat", json={"messages": [{"role": "user", "content": "hi"}]})
+    assert response.status_code == 503
+
+
+def test_chat_returns_the_answer_and_rejects_bad_input(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("LLM_BASE_URL", "http://x")
+    monkeypatch.setenv("LLM_MODEL", "m")
+    monkeypatch.setattr(agent, "http_ask", lambda _m: {"content": "hello"})
+    client = TestClient(app)
+    good = client.post("/chat", json={"messages": [{"role": "user", "content": "hi"}]})
+    assert good.status_code == 200 and good.json()["text"] == "hello" and good.json()["notice"]
+    assert client.post("/chat", json={"messages": []}).status_code == 422
+    assert client.post("/chat", json={"messages": [{"role": "system", "content": "x"}]}).status_code == 422
+    monkeypatch.setattr(agent, "http_ask", lambda _m: (_ for _ in ()).throw(OSError("down")))
+    assert client.post("/chat", json={"messages": [{"role": "user", "content": "hi"}]}).status_code == 502

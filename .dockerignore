@@ -2,4 +2,5 @@
 *
 !pyproject.toml
 !backend/app
+!data/gold
 **/__pycache__

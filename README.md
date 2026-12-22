@@ -6,6 +6,8 @@ value carries the page and quote it came from**, and measures how well a model c
 
 A portfolio project, still in progress.
 
+![The agent answering with sources](docs/chat.png)
+
 ![Comparing plans](docs/compare.png)
 
 ## What the data looks like
@@ -40,7 +42,10 @@ insurer PDFs ──> two models label each one blind ──> agreements accepted
   so a label made with older rules is not silently reused.
 - **Quote check** (`scripts/check_quotes.py`): each quote must appear on the page it cites.
 - **Test split** (`data/splits/`): 6 of the 26 documents, fixed before any extraction prompt existed.
-- **Frontend** (`frontend/`, React and TypeScript): plan list, comparison, and the source of each value.
+- **Agent** (`backend/app/agent.py`, `tools.py`, endpoint `POST /chat`): answers questions in plain words
+  using four lookup tools over the reference answers. See below.
+- **Frontend** (`frontend/`, React and TypeScript): the chat as the home page, then the plan list,
+  comparison, and the source of each value.
 
 ## What I found
 The two labellers (Claude, and Qwen running locally) agreed on most questions but not on the numbers
@@ -73,6 +78,25 @@ because a field counts when either the reference or the model has a value. From 
 One of Gemini's 188 quotes is not word for word (it wrote "correcção" for "correção"). The default quote check
 skips model test outputs, so run `scripts/check_quotes.py data/labels/gemini-flash-eval` to see it.
 
+## The agent
+Ask "which Laya plans cover emergency visits, and how much?" and it looks the answer up, then replies with
+the amounts, the quotes and a link to the insurer's PDF at that page.
+
+It is deliberately limited:
+- **It can only read the 26 reference documents**, through four tools: `list_plans`, `get_plan`,
+  `get_benefit`, `compare`. No PDFs, no web, no outside knowledge. Asked about a plan it does not have, it
+  says so.
+- **It keeps "not stated" apart from "no limit"**, and an amount with no period stays "no period stated".
+- **It gives no advice.** It sets facts side by side and never says which plan to buy.
+- **Numbers are checked after the fact:** any number in an answer that the tools did not return is
+  flagged on screen.
+
+The model is any server that speaks the OpenAI chat protocol with tool calls (DeepSeek, Gemini, a local
+model). Set `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY` in `.env` (see `.env.example`).
+`scripts/agent_eval.py` asks questions whose answers are known from the reference data and writes
+`data/eval/agent-<model>.md`. Its checks are mechanical and blunt, and it does not score advice-refusal.
+There is no rate limit on `/chat` yet, so do not expose it publicly with a paid key.
+
 ## How far to trust the reference answers
 They are **model-assisted, not hand-labelled ground truth**:
 - Claude wrote the recommendations for the disagreements and a person approved them, mostly in groups.
@@ -86,7 +110,8 @@ make up                  # API (health check only) and Postgres
 make test                # ruff, mypy, pytest
 make download check-quotes
 .venv/bin/python scripts/score.py gemini-flash-eval
-cd frontend && npm install && npm run dev
+cp .env.example .env   # add LLM_* to enable the chat
+cd frontend && npm install && npm run dev   # chat needs the backend: make up
 ```
 
 ## Limitations
@@ -94,9 +119,10 @@ cd frontend && npm install && npm run dev
   can keep the less useful number, such as emergency dental instead of routine visits.
 - Only **one tier** per document: the first that includes outpatient cover.
 - No "per month" or "per 24 months" period in the format.
-- The frontend shows Claude's labels, not the reference answers. Its "public healthcare baseline" and gap
-  flags are placeholders, marked as such on screen.
-- The database is not used yet, and there is no extraction service or agent.
+- The plan list and comparison views show Claude's labels, not the reference answers; the agent uses the
+  reference answers. The "public healthcare baseline" and gap flags are placeholders, marked as such on
+  screen.
+- The database is not used yet, and there is no extraction service. The agent reads the reference files directly.
 - Labels refer to the file whose sha256 is in `data/manifest.json`, not to the URL. Some insurers generate
   PDFs on request, so downloads can differ in bytes.
 - CI does not download insurer PDFs, so quotes are checked locally.

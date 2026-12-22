@@ -15,6 +15,9 @@ services:
 
   backend:
     build: .
+    env_file:
+      - path: .env
+        required: false
     environment:
       DATABASE_URL: postgresql+psycopg://benslens:${POSTGRES_PASSWORD:-benslens}@db:5432/benslens
     ports:
