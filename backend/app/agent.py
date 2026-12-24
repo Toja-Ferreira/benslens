@@ -25,15 +25,20 @@ COUNTED = (
 # A backstop behind rule 4 of the prompt, one clause at a time.
 # shortcut: a word list, so it misses advice phrased another way; use a classifier if the evals show that.
 ADVICE = re.compile(
-    r"\b(?:i|we)(?:['\u2019]d| would)? (?:recommend|suggest|advise)|\brecommended (?:plan|choice|option)"
-    r"|\byou should (?:choose|buy|pick|take|get|go)|\b(?:best|better) (?:choice|option|plan|value|pick)\b"
-    r"|\brecomendo\b|\baconselho\b|\bsugiro\b|\bdeve(?:ria)? (?:escolher|contratar|optar)"
-    r"|\brecomiendo\b|\baconsejo\b|\bsugiero\b|\bdebe(?:ría)?s? (?:elegir|contratar|optar)|\bte conviene\b"
+    r"\bi(?:['\u2019]d| would)? (?:recommend|suggest|advise)\b"
+    r"(?! (?:you )?(?:check|read|confirm|contact|ask|verify))"
+    r"|\bi(?:['\u2019]d| would) (?:go (?:with|for)|choose|pick)\b|^\W*go with\b|\bmy (?:pick|choice)\b"
+    r"|\brecommended (?:plan|choice|option)|\byou should (?:choose|buy|pick|go (?:with|for))\b"
+    r"|\bchoose (?:that|this) one\b|\bis (?:the )?best\b"
+    r"|\b(?:best|better) (?:choice|option|plan|value|pick)\b"
+    r"|\brecom(?:endo|iendo|endar[ií]a)\b|\baconse(?:lho|jo)\b|\bsugi(?:ro|ero)\b"
+    r"|\bde(?:ve(?:ria)?|be(?:r[ií]a)?s?) (?:escolher|elegir|optar)\b|\bte conviene\b"
     r"|\b(?:melhor|mejor) (?:opção|escolha|plano|opción|elección|plan)\b",
     re.I,
 )
 NOT_ADVICE = re.compile(
-    r"\b(?:not|cannot|never|no|unable|which|whether|what|não|nem|nunca|qual|se|ni|cuál|qué)\b|n['\u2019]t\b",
+    r"\b(?:not|cannot|never|no(?! doubt)|unable|which|whether|what|asked|finding"
+    r"|não|nem|nunca|qual|se|pediu|ni|cuál|qué|pediste)\b|n['\u2019]t\b",
     re.I,
 )
 CLAUSE = re.compile(r"[.!?;:,\n]|\b(?:but|however|so|mas|porém|portanto|pero|así que)\b", re.I)

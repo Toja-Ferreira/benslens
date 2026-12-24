@@ -141,7 +141,7 @@ def compare(plan_ids: list[str], area: str) -> Any:
     """The same area for two to four plans, side by side."""
     if len(plan_ids) > 4:
         return {"error": f"compare takes at most 4 plans, got {len(plan_ids)}: call it again for the rest"}
-    return [get_benefit(i, area) for i in plan_ids]
+    return {"count": len(plan_ids), "plans": [get_benefit(i, area) for i in plan_ids]}
 
 
 TOOLS: dict[str, Any] = {

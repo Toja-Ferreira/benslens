@@ -52,7 +52,8 @@ def test_unknown_ids_and_areas_return_errors_the_model_can_read() -> None:
 
 
 def test_compare_refuses_a_fifth_plan_instead_of_dropping_it() -> None:
-    assert len(tools.compare(list(tools.plans())[:4], "dental")) == 4
+    four = tools.compare(list(tools.plans())[:4], "dental")
+    assert four["count"] == len(four["plans"]) == 4
     assert "at most 4" in tools.compare(list(tools.plans())[:5], "dental")["error"]
 
 
@@ -216,6 +217,11 @@ def test_only_a_tool_count_vouches_for_a_number_of_documents() -> None:
         "O plano da Médis é a melhor opção.",
         "Te conviene ASISA.",
         "La mejor opción es Sanitas.",
+        "Recomendaría ASISA.",
+        "I'd go for Vhi.",
+        "Go with Laya.",
+        "Laya is best for families.",
+        "No doubt Laya is the best choice.",
     ],
 )
 def test_advice_is_withheld(text: str) -> None:
@@ -231,6 +237,11 @@ def test_advice_is_withheld(text: str) -> None:
         "Não posso dizer qual é a melhor opção.",
         "No puedo decir cuál es la mejor opción.",
         "The limit is €50 per visit.",
+        "You should get pre-approval before treatment.",
+        "You asked for the best plan. The documents only list facts.",
+        'The document says: "we recommend you contact us before travelling".',
+        "I suggest checking the PDF.",
+        "Deve contratar o seguro com 60 dias de antecedência.",
         agent.WITHHELD,
     ],
 )
