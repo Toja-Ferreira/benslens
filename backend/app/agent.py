@@ -17,6 +17,31 @@ from app import tools
 Message = dict[str, Any]
 Ask = Callable[[list[Message]], Message]
 MAX_STEPS = 6
+NUMBER = r"\d[\d.,]*\d|\d"
+# "25 documents", "3 Irish plans": may only repeat a count a tool returned
+COUNTED = (
+    r"\s+(?:[^\W\d]+\s+)?(?:documents|plans|policies|documentos|planos|planes|seguros|apólices|pólizas)\b"
+)
+# A backstop behind rule 4 of the prompt, one clause at a time.
+# shortcut: a word list, so it misses advice phrased another way; use a classifier if the evals show that.
+ADVICE = re.compile(
+    r"\b(?:i|we)(?:['\u2019]d| would)? (?:recommend|suggest|advise)|\brecommended (?:plan|choice|option)"
+    r"|\byou should (?:choose|buy|pick|take|get|go)|\b(?:best|better) (?:choice|option|plan|value|pick)\b"
+    r"|\brecomendo\b|\baconselho\b|\bsugiro\b|\bdeve(?:ria)? (?:escolher|contratar|optar)"
+    r"|\brecomiendo\b|\baconsejo\b|\bsugiero\b|\bdebe(?:ría)?s? (?:elegir|contratar|optar)|\bte conviene\b"
+    r"|\b(?:melhor|mejor) (?:opção|escolha|plano|opción|elección|plan)\b",
+    re.I,
+)
+NOT_ADVICE = re.compile(
+    r"\b(?:not|cannot|never|no|unable|which|whether|what|não|nem|nunca|qual|se|ni|cuál|qué)\b|n['\u2019]t\b",
+    re.I,
+)
+CLAUSE = re.compile(r"[.!?;:,\n]|\b(?:but|however|so|mas|porém|portanto|pero|así que)\b", re.I)
+WITHHELD = (
+    "I can't advise on which plan to choose. I can set out what each document says, side by side.\n\n"
+    "Não posso aconselhar que plano escolher. Posso mostrar o que cada documento diz, lado a lado.\n\n"
+    "No puedo aconsejar qué plan elegir. Puedo mostrar lo que dice cada documento, uno al lado del otro."
+)
 NOTICE = (
     "Figures come from reference data that is only partly audited: 39 sampled fields were checked by hand, "
     "the rest were not. Check the quote and the insurer's PDF before relying on one."
@@ -31,9 +56,11 @@ You know only what the tools return. Rules:
    nothing about it. It does not mean "no limit" or "not covered".
    "none" means the document says there is no limit, charge or waiting period.
 3. Every amount, count, percentage or number of days you state must come from a tool result, and you must
-   give its quote and page. Quote in the original language.
+   give its quote and page. Quote in the original language. For how many documents there are or match, use
+   total_documents and count from list_plans. Never count a list yourself.
 4. Never recommend a plan, say which is better, or advise what to buy. Set the facts side by side.
-5. Say when the "period" of an amount is "unspecified": the document gives no period.
+5. Say when the "period" of an amount is "unspecified": the document gives no period. If it is "other", give
+   the period from the quote. If an amount has a "warning", repeat it.
 6. Tool results record only the first row of each area and one tier per document. Say so when it matters.
 7. Reply in the language of the question. Keep answers short."""
 
@@ -44,6 +71,7 @@ class Answer:
     sources: list[dict[str, Any]] = field(default_factory=list)
     unverified: list[str] = field(default_factory=list)
     notice: str = NOTICE
+    withheld: bool = False  # the model gave advice, so its text was replaced
 
 
 def _numbers(text: str) -> set[float]:
@@ -57,10 +85,53 @@ def _numbers(text: str) -> set[float]:
     return found
 
 
-def unverified_numbers(answer: str, results: list[Any]) -> list[str]:
-    """Numbers in the answer that appear nowhere in what the tools returned."""
-    known = _numbers(json.dumps(results, ensure_ascii=False))
-    return sorted({n for n in re.findall(r"\d[\d.,]*\d|\d", answer) if not _numbers(n) <= known})
+def _values(node: Any, skip: tuple[str, ...]) -> Any:
+    if isinstance(node, dict):
+        return [_values(v, skip) for k, v in node.items() if k not in skip]
+    return [_values(v, skip) for v in node] if isinstance(node, list) else node
+
+
+def _counts(node: Any) -> set[float]:
+    if isinstance(node, dict):
+        own = {float(node[k]) for k in ("count", "total_documents") if k in node}
+        return own.union(*map(_counts, node.values()))
+    return set().union(*map(_counts, node)) if isinstance(node, list) else set()
+
+
+def unverified_numbers(answer: str, results: list[Any], earlier: frozenset[float] = frozenset()) -> list[str]:
+    """Numbers in the answer that the tools did not return. `earlier` holds numbers checked in past answers.
+
+    Links never vouch for a number. A page number or plan id cannot vouch for an amount or a percentage, and
+    only a count returned by a tool can vouch for a number of documents. Numbers written as words are missed.
+    """
+
+    def pool(*skip: str) -> set[float]:
+        return _numbers(json.dumps(_values(results, skip), ensure_ascii=False)) | earlier
+
+    anything = pool("link", "source_pdf")
+    amounts = pool("link", "source_pdf", "page", "plan_id", "plan_ids")
+    counts = _counts(results) | earlier
+    text = re.sub(r"https?://\S+", " ", answer)
+    wrong = set()
+    for m in re.finditer(NUMBER, text):
+        before, after = text[: m.start()], text[m.end() :]
+        if re.search(r"(?:€|\beur)\s?$", before, re.I) or re.match(r"\s?(?:€|%|eur)", after, re.I):
+            known = amounts
+        else:
+            known = counts if re.match(COUNTED, after, re.I) else anything
+        value = _numbers(m[0])
+        if not value or not value <= known:
+            wrong.add(m[0])
+    return sorted(wrong)
+
+
+def gives_advice(text: str) -> bool:
+    """Whether some clause recommends a plan. "I can't say which is the best plan" does not."""
+    for clause in CLAUSE.split(text):
+        found = ADVICE.search(clause)
+        if found and not NOT_ADVICE.search(clause[: found.start()]):
+            return True
+    return False
 
 
 def _sources(results: list[Any]) -> list[dict[str, Any]]:
@@ -82,16 +153,23 @@ def _sources(results: list[Any]) -> list[dict[str, Any]]:
 
 
 def run(question: list[Message], ask: Ask) -> Answer:
-    """`question` is the conversation so far (user and assistant turns)."""
-    messages: list[Message] = [{"role": "system", "content": SYSTEM}, *question]
-    # numbers in earlier answers were already checked when they were given
-    results: list[Any] = [m["content"] for m in question if m["role"] == "assistant"]
+    """`question` is the conversation so far (user and assistant turns). An assistant turn may carry the
+    numbers flagged in it as `unverified`; repeating one flags it again."""
+    turns = [{"role": m["role"], "content": m["content"]} for m in question]
+    messages: list[Message] = [{"role": "system", "content": SYSTEM}, *turns]
+    earlier: set[float] = set()
+    for m in question:
+        if m["role"] == "assistant":
+            earlier |= _numbers(m["content"]) - _numbers(" ".join(m.get("unverified") or []))
+    results: list[Any] = []
     for _ in range(MAX_STEPS):
         reply = ask(messages)
         calls = reply.get("tool_calls") or []
         if not calls:
             text = str(reply.get("content") or "").strip()
-            return Answer(text, _sources(results), unverified_numbers(text, results))
+            if gives_advice(text):
+                return Answer(WITHHELD, _sources(results), withheld=True)
+            return Answer(text, _sources(results), unverified_numbers(text, results, frozenset(earlier)))
         messages.append({"role": "assistant", "content": reply.get("content") or "", "tool_calls": calls})
         for c in calls:
             result = tools.call(c["function"]["name"], c["function"].get("arguments", ""))
