@@ -27,6 +27,7 @@ from label_gemini import AuthError, DailyQuota, call, is_current, label, out_dir
 from labelling import (
     AGENT_FILE,
     LABELS,
+    RULES,
     agent_file,
     build_prompt,
     finalize,
@@ -501,3 +502,29 @@ def test_hand_written_status_can_correct_a_slot() -> None:
     merged = merge_gold.merge(a, b, {"coverage.dental.status": fixed})
     area = next(c for c in merged.coverage if c.area == "dental")
     assert (area.status, area.limits) == ("covered", [])
+
+
+def test_the_current_rules_are_the_newest_registered_version() -> None:
+    """Changed LABELLING.md or the schema on purpose? Add the new hash to RULES as a new version."""
+    assert prompt_sha256() == list(RULES)[-1]
+
+
+def test_the_labeller_is_not_sent_the_project_owners_instructions() -> None:
+    prompt = build_prompt()
+    assert "## 8. Ambiguity" in prompt
+    assert "Held-out test split" not in prompt and "you decide" not in prompt
+
+
+def test_labels_made_with_the_same_older_rules_still_compare(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    v2, v3 = list(RULES)[:2]
+    monkeypatch.setattr(compare_module, "LABELS", tmp_path)
+    monkeypatch.setattr(compare_module, "sources", lambda: {d: {**SOURCE, "id": d} for d in ("t", "u")})
+    for vendor, stamps in (("claude", {"t": v2, "u": v2}), ("gemini", {"t": v2, "u": v3})):
+        (tmp_path / vendor).mkdir()
+        for doc, stamp in stamps.items():
+            text = to_plan(reply(), {**SOURCE, "id": doc}, stamp=stamp).model_dump_json()
+            (tmp_path / vendor / f"{doc}.json").write_text(text)
+    assert list(compare_module.labelled()) == ["t"]  # u was labelled under two different sets of rules
+    assert compare_module.stale() == ["claude/u"]

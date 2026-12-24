@@ -1,4 +1,4 @@
-# Labelling guidelines (gold set v2)
+# Labelling guidelines (rules v3)
 
 Schema: `backend/app/schema.py` (the source of truth; this file explains how to fill it).
 One JSON file per document in `data/gold/<id>.json`. Reference labels come from two blind
@@ -69,8 +69,12 @@ Every covered or optional area has three slots, each `stated`, `none` or `not_st
 | Document says | Slot status | Value |
 |---|---|---|
 | a number ("€2,000 per year", "copago 5 €", "9 meses") | `stated` | filled in |
-| explicitly nothing ("Full cover", "sem copagamento", "no waiting period") | `none` | empty, with evidence |
+| explicitly nothing ("Full cover", "100% cover", "sem limite", "sem copagamento", "no waiting period") | `none` | empty, with evidence |
+| a bare "Covered", "Included" or ✓ | `not_stated` | empty |
 | nothing, or "capitais variam conforme contratado", "see policy conditions" | `not_stated` | empty |
+
+"Full cover" or "100% cover" with an amount in the same row ("100% cover up to €500") is `stated`, not `none`.
+A bare "Covered" says the area is covered (§3); it does not say there is no limit or no charge.
 
 Evidence for `none` goes in `limits_evidence`, `cost_sharing_evidence` or `waiting_evidence`. A `stated`
 limit or cost share carries its own evidence, so `limits_evidence` and `cost_sharing_evidence` stay empty.
@@ -88,14 +92,18 @@ The same three-way status applies to the plan-level `overall_limit_status`, `gen
 - **Cost sharing is what the member pays.** "comparticipação 80%" or "insurer pays 80%" →
   `coinsurance, member_pct 20`. "copago 5 € por consulta" → `copay_fixed 5, per_visit`.
   "€150 excess per claim" → `excess 150, per_claim`.
-- Bases: `per_year` (calendar or policy year), `per_event` (per admission, per pregnancy, per treatment),
+- Bases: `per_year` (calendar or policy year), `per_month`, `per_24_months` (also "every two years"), `per_event` (per admission, per pregnancy, per treatment),
   `per_visit` (per consultation or session), `per_day` (per night in hospital, as a cap on treatment cost), `per_claim` (per claim submitted),
-  `lifetime` (for the life of the policy). If a period or unit is stated but none fits, use the closest and
-  log it in `ambiguities`.
+  `per_prescription`, `lifetime` (for the life of the policy). If the document states a period or unit that
+  none of these expresses ("91 days every 5 years"), use `other` and log it in `ambiguities`. Never use the
+  closest one: "€30 per 24 months" is not €30 per year.
+- "€20 x 5 prescriptions" → `{money 20, per_prescription}` and `{max_count 5, unspecified}`.
+- A period belongs to the figure it directly follows: "50% up to €150 per policy year" → limit
+  `{money 150, per_year}` and coinsurance 50 with basis `unspecified`.
 - A percentage on a visits row ("50% up to €30 x 25 visits", "50% per visit") has basis `per_visit`. The
   count in the same row (`max_count 25`) is `unspecified` unless the document gives a period.
 - `unspecified`: only when the document gives an amount (money, a count or a **percentage**) but **no period
-  or unit** it applies to, e.g. "Excess €10" or "comparticipação 80%". Never guess a basis.
+  or unit** at all, e.g. "Excess €10" or "comparticipação 80%". Never guess a basis.
 - Waiting periods in days: 1 month = 30, 1 year = 365. "9 meses" → 270.
 
 ### What to record
@@ -107,7 +115,13 @@ The same three-way status applies to the plan-level `overall_limit_status`, `gen
 - A section-wide excess ("Individual Day-to-day excess €10") is recorded as a cost share (`excess`, basis
   `unspecified` unless a period is stated) on **every area it covers**.
 - If an area lists several treatment rows (child psychology, psycho-oncology or occupational therapy after
-  the main row), record only the **area's first row** and log the others in `ambiguities`.
+  the main row), record only the **area's first row**, in the order the document prints them, and quote each
+  later row in the area's `other_rows` (`[]` if there is none; `null` is only for areas without cover). A
+  row that §3 gives to another area (an eye test in an optical table) is not one of this area's rows.
+- Home birth follows the same rule: an amount in the maternity area's first row is recorded; a flat grant or
+  an amount in a later row is not.
+- A cap on a block of benefits ("maximum amount of outpatient benefits €4,000") is neither an area limit nor
+  `overall_annual_limit`, unless the document names the areas it applies to. Log it in `ambiguities`.
 - Where an excess or cover level differs by hospital, use the **first private-hospital column** and log the
   other values in `ambiguities`.
 - A limit shared by several areas is recorded only on the areas the document **explicitly ties it to**
@@ -152,15 +166,24 @@ one entry with several evidences. Area-level exclusions ("dental not covered") g
 | `other` | anything else (use sparingly) |
 
 ## 8. Ambiguity
-If two readings are plausible, choose the one that claims **less** cover, and log `plan_id`, field and
+If two readings are plausible, choose the one that claims **less** cover, and log the field path and
 reason in `ambiguities` (`scripts/compare.py` copies these into `data/gold/NOTES.md`). Logged fields are
 reported separately in error analysis.
 
-## 9. Held-out test split
+<!-- end of the labelling prompt -->
+Everything below is for the people running the project. It is not sent to a labeller.
+
+## 9. Held-out test splits
+The v2 test split was drawn as follows. It has since been read for error analysis, so v3 is measured only on
+fresh documents: `docs/holdout-v3.md`.
+
 Before running any extraction model: pick 6 docs (2 per language, at least 1 Irish table), write their ids to
 `data/splits/test.txt` and commit. Never look at extraction outputs on them while iterating prompts.
 
 ## 10. How reference labels are made
+Every label carries the sha256 of the rules and schema it was made with; `RULES` in `scripts/labelling.py` names
+each version. Changing a rule above the end-of-prompt marker, or the schema, makes a new version.
+
 1. Two labellers from different vendors each label every document blind, with these rules as their prompt.
 2. Fields where they agree → accepted; you audit them against the PDF: 20 random agreed fields whose value
    is filled (not `not_stated` or empty) and 20 random agreed fields overall, accuracy reported separately.
@@ -174,18 +197,16 @@ Before running any extraction model: pick 6 docs (2 per language, at least 1 Iri
 - Waiting periods: exact days.
 - Exclusions: precision, recall and F1 over categories.
 - `tier_count` and `plan_name` are recorded, not graded.
-- Evidence: page accuracy; every quote must appear in the text of its cited page, ignoring case, spacing and
-  punctuation (`scripts/check_quotes.py`; checked, not graded).
+- Evidence: page accuracy; every quote must appear in the text of its cited page (`scripts/check_quotes.py`;
+  checked, not graded). Case, spacing and punctuation are ignored. Spelling, accents and numbers are not: a
+  model that writes "correcção" for "correção" did not quote the document.
 
-<!-- adjudication-rulings -->
-## 12. Adjudication rulings
-Made after both labellers had finished (2026-12-21), so they are not part of the labelling prompt. They
-bind every `decision:` and the audit. Add them to the sections above before any relabelling.
-
-- **A bare "Covered" (§4)** states cover, not the absence of a limit or cost: the slot is `not_stated`.
-  "Full cover" stays `none`.
-- **A cap on a block of benefits (§5, §6)**, such as "maximum amount of outpatient benefits €4,000", is
-  neither an area limit nor `overall_annual_limit`, unless the document names the areas it applies to. Log it
-  in `ambiguities`.
-- **Home birth (§5)** follows the first-row rule: an amount in the maternity area's first row is recorded;
-  a flat grant or an amount in a later row is not.
+## 12. Rule versions
+- **v2** (`git show f4c9698:LABELLING.md`): all 26 documents in `data/gold/`, and every score so far. After
+  both labellers had finished (2026-12-21) three rulings settled the disagreements: a bare "Covered" is
+  `not_stated`, a cap on a block of benefits is not an area limit, and home birth follows the first-row rule.
+- **v3** (2026-12-24): those rulings moved into §4 and §5; new bases `per_month`, `per_24_months`,
+  `per_prescription` and `other` instead of "use the closest"; `other_rows`; which figure a period belongs to.
+  Some of these came from reading the v2 test documents, so a v3 score on those six would mean nothing.
+  No label uses v3 yet, and v2 gold is not rewritten. Where a v2 period is known to be wrong,
+  `data/caveats.json` says so and the app shows the document's own period.
