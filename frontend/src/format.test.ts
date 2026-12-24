@@ -12,7 +12,6 @@ test("silence is never shown as none", () => {
 test("a known error shows the document's own period, not the recorded one", () => {
   const l = { money: { amount: 30 }, max_count: null, basis: "per_year" as const, evidence: [], period: "per 24 months" };
   assert.equal(limitText(l), "€30 · per 24 months");
-  assert.equal(limitText({ ...l, note: "Check." }), "€30 · per 24 months (Check.)");
 });
 
 test("amounts keep their basis and who pays", () => {

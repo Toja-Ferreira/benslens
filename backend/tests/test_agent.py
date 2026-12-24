@@ -79,8 +79,17 @@ def test_caveats_match_the_gold_they_correct_and_reach_the_answer() -> None:
         item = next(a for a in gold["coverage"] if a["area"] == c["area"])[c["slot"]][c["index"]]
         assert item["basis"] == c["recorded"], c["plan_id"]  # gold was fixed: drop the caveat
         assert any(c["quote_has"] in e["quote"] for e in item["evidence"]), c["plan_id"]
-        shown = tools.get_benefit(c["plan_id"], c["area"])[c["slot"]][c["index"]]
-        assert shown["period"] == c["period"] and shown.get("warning") == c.get("note")
+        shown = tools.get_benefit(c["plan_id"], c["area"])[c["slot"]]
+        if c.get("remove"):
+            assert shown == "not_stated"
+        else:
+            assert shown[c["index"]]["period"] == c["period"]
+
+
+def test_the_cap_for_treatment_abroad_is_only_shown_there() -> None:
+    plan_id = "ie_irishlife_business_plan_extra"
+    assert tools.get_benefit(plan_id, "inpatient")["limits"] == "not_stated"
+    assert tools.get_benefit(plan_id, "overseas_emergency")["limits"][0]["amount_eur"] == 100000
 
 
 def scripted(*replies: dict[str, Any]) -> agent.Ask:

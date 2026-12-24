@@ -6,8 +6,8 @@ export type Evidence = { page: number; quote: string };
 export type Basis =
   | "per_year" | "per_month" | "per_24_months" | "per_event" | "per_visit" | "per_day" | "per_claim"
   | "per_prescription" | "lifetime" | "other" | "unspecified";
-// Set from data/caveats.json where the recorded period or row is known to be wrong.
-type Caveat = { period?: string; note?: string };
+// Set from data/caveats.json where the recorded period is known to be wrong.
+type Caveat = { period?: string };
 export type Slot = "stated" | "none" | "not_stated";
 export type Status = "covered" | "excluded" | "optional_addon" | "not_stated";
 export type Limit = { money: { amount: number } | null; max_count: number | null; basis: Basis; evidence: Evidence[] } & Caveat;
@@ -64,7 +64,11 @@ export const plans: Plan[] = Object.values(files)
 
 for (const c of caveats) {
   const area = plans.find((p) => p.plan_id === c.plan_id)!.coverage.find((a) => a.area === c.area)!;
-  Object.assign(area[c.slot as "limits" | "cost_sharing"][c.index], { period: c.period, note: c.note });
+  const slot = c.slot as "limits" | "cost_sharing";
+  if (c.remove) {
+    area[slot].splice(c.index, 1); // the figure belongs to another area
+    area[`${slot}_status`] = area[slot].length ? "stated" : "not_stated";
+  } else area[slot][c.index].period = c.period;
 }
 
 export * from "./format";

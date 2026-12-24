@@ -6,7 +6,8 @@
     "index": 0,
     "recorded": "per_year",
     "period": "per 24 months",
-    "quote_has": "24 month"
+    "quote_has": "24 month",
+    "checked": "2026-12-24"
   },
   {
     "plan_id": "ie_laya_companycare_advanced",
@@ -15,7 +16,8 @@
     "index": 0,
     "recorded": "unspecified",
     "period": "per month",
-    "quote_has": "per month"
+    "quote_has": "per month",
+    "checked": "2026-12-24"
   },
   {
     "plan_id": "es_sanitas_mas_salud_familias_plus",
@@ -24,7 +26,8 @@
     "index": 0,
     "recorded": "unspecified",
     "period": "per month",
-    "quote_has": "consultas/mes"
+    "quote_has": "consultas/mes",
+    "checked": "2026-12-24"
   },
   {
     "plan_id": "ie_irishlife_4d_health_5",
@@ -33,7 +36,8 @@
     "index": 0,
     "recorded": "per_visit",
     "period": "per prescription",
-    "quote_has": "x 5 prescriptions"
+    "quote_has": "x 5 prescriptions",
+    "checked": "2026-12-24"
   },
   {
     "plan_id": "pt_mapfre_saude_empresas",
@@ -42,7 +46,8 @@
     "index": 0,
     "recorded": "per_year",
     "period": "no period stated",
-    "quote_has": "Ambulatório"
+    "quote_has": "Ambulatório",
+    "checked": "2026-12-24"
   },
   {
     "plan_id": "ie_irishlife_business_plan_extra",
@@ -50,8 +55,8 @@
     "slot": "limits",
     "index": 0,
     "recorded": "per_event",
-    "period": "no period stated",
-    "note": "The document prints this cap under emergency in-patient treatment abroad, so it may not apply to in-patient care at home.",
-    "quote_has": "Covered up to €100,000"
+    "quote_has": "Covered up to €100,000",
+    "remove": true,
+    "checked": "2026-12-24"
   }
 ]
