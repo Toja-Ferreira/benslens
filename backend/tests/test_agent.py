@@ -19,8 +19,8 @@ def reset() -> Iterator[None]:
 
 def test_every_plan_loads_and_is_listed() -> None:
     assert len(tools.plans()) == 26
-    assert {p["country"] for p in tools.list_plans()} == {"PT", "ES", "IE"}
-    assert [p["plan_id"] for p in tools.list_plans(country="IE", query="laya")] == [
+    assert {p["country"] for p in tools.list_plans()["plans"]} == {"PT", "ES", "IE"}
+    assert [p["plan_id"] for p in tools.list_plans(country="IE", query="laya")["plans"]] == [
         "ie_laya_companycare_advanced",
         "ie_laya_companycare_plus",
         "ie_laya_companyhealth",
@@ -49,8 +49,35 @@ def test_unknown_ids_and_areas_return_errors_the_model_can_read() -> None:
     assert "error" in tools.call("drop_tables", "{}")
 
 
-def test_compare_is_limited_to_four_plans() -> None:
-    assert len(tools.compare(list(tools.plans())[:6], "dental")) == 4
+def test_compare_refuses_a_fifth_plan_instead_of_dropping_it() -> None:
+    assert len(tools.compare(list(tools.plans())[:4], "dental")) == 4
+    assert "at most 4" in tools.compare(list(tools.plans())[:5], "dental")["error"]
+
+
+def test_list_plans_returns_its_own_count() -> None:
+    laya = tools.list_plans(query="laya")
+    assert (laya["count"], laya["total_documents"]) == (3, 26)
+    assert tools.list_plans(query="bupa")["count"] == 0
+
+
+def test_no_excess_is_told_apart_from_silence_and_none_carries_its_quote() -> None:
+    for plan_id, p in tools.plans().items():
+        facts = tools.get_plan(plan_id)["facts"]
+        if not p["general_excess"]:
+            assert facts["general_excess"] == p["general_excess_status"]
+    diagnostics = tools.get_benefit(PLAN, "diagnostics")
+    assert diagnostics["limits"] == "none" and diagnostics["limits_none_evidence"][0]["quote"]
+
+
+def test_caveats_match_the_gold_they_correct_and_reach_the_answer() -> None:
+    raw = json.loads((tools.gold_dir().parent / "caveats.json").read_text(encoding="utf-8"))
+    for c in raw:
+        gold = json.loads((tools.gold_dir() / f"{c['plan_id']}.json").read_text(encoding="utf-8"))
+        item = next(a for a in gold["coverage"] if a["area"] == c["area"])[c["slot"]][c["index"]]
+        assert item["basis"] == c["recorded"], c["plan_id"]  # gold was fixed: drop the caveat
+        assert any(c["quote_has"] in e["quote"] for e in item["evidence"]), c["plan_id"]
+        shown = tools.get_benefit(c["plan_id"], c["area"])[c["slot"]][c["index"]]
+        assert shown["period"] == c["period"] and shown.get("warning") == c.get("note")
 
 
 def scripted(*replies: dict[str, Any]) -> agent.Ask:

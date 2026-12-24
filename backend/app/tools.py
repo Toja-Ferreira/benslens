@@ -27,7 +27,12 @@ def gold_dir() -> Path:
 @lru_cache
 def plans() -> dict[str, Plan]:
     files = sorted(gold_dir().glob("*.json"))
-    return {p["plan_id"]: p for p in (json.loads(f.read_text(encoding="utf-8")) for f in files)}
+    found = {p["plan_id"]: p for p in (json.loads(f.read_text(encoding="utf-8")) for f in files)}
+    # Known errors in the reference answers. Shown, not fixed: the gold files stay as they were scored.
+    for c in json.loads((gold_dir().parent / "caveats.json").read_text(encoding="utf-8")):
+        area = next(a for a in found[c["plan_id"]]["coverage"] if a["area"] == c["area"])
+        area[c["slot"]][c["index"]] |= {k: c[k] for k in ("period", "note") if k in c}
+    return found
 
 
 def _evidence(plan: Plan, items: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -35,17 +40,22 @@ def _evidence(plan: Plan, items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return [{"page": e["page"], "quote": e["quote"], "link": f"{url}#page={e['page']}"} for e in items]
 
 
+def _period(item: dict[str, Any]) -> dict[str, Any]:
+    note = {"warning": item["note"]} if "note" in item else {}
+    return {"period": item.get("period", item["basis"]), **note}
+
+
 def _limit(plan: Plan, item: dict[str, Any]) -> dict[str, Any]:
     amount = (item["money"] or {}).get("amount")
     what = {"amount_eur": amount} if amount is not None else {"max_count": item["max_count"]}
-    return {**what, "period": item["basis"], "evidence": _evidence(plan, item["evidence"])}
+    return {**what, **_period(item), "evidence": _evidence(plan, item["evidence"])}
 
 
 def _cost(plan: Plan, item: dict[str, Any]) -> dict[str, Any]:
     amount = (item["money"] or {}).get("amount")
     what = {"member_pays_eur": amount} if amount is not None else {"member_pays_percent": item["member_pct"]}
     evidence = _evidence(plan, item["evidence"])
-    return {"kind": item["kind"], **what, "period": item["basis"], "evidence": evidence}
+    return {"kind": item["kind"], **what, **_period(item), "evidence": evidence}
 
 
 def _unknown(plan_id: str) -> dict[str, Any]:
@@ -53,7 +63,8 @@ def _unknown(plan_id: str) -> dict[str, Any]:
 
 
 def list_plans(country: str | None = None, group_only: bool = False, query: str | None = None) -> Any:
-    """Documents in the data set, optionally filtered by country (PT, ES, IE), group plans, or a name."""
+    """Documents in the data set, optionally filtered by country (PT, ES, IE), group plans, or a name.
+    `count` is how many match; `total_documents` is how many there are in all."""
     out = []
     for p in plans().values():
         text = f"{p['insurer']} {p['product_name']} {p['plan_id']}".lower()
@@ -63,7 +74,7 @@ def list_plans(country: str | None = None, group_only: bool = False, query: str 
             continue
         keys = ("plan_id", "insurer", "product_name", "plan_name", "country", "language")
         out.append({k: p[k] for k in keys})
-    return out
+    return {"count": len(out), "total_documents": len(plans()), "plans": out}
 
 
 def get_plan(plan_id: str) -> Any:
@@ -73,12 +84,11 @@ def get_plan(plan_id: str) -> Any:
         return _unknown(plan_id)
     ev = p["plan_evidence"]
     facts = {k: p[k] for k in ("network_model", "territorial_scope", "is_group_product")}
-    if p["general_waiting_period_days"]:
-        facts["general_waiting_days"] = p["general_waiting_period_days"]
-    if p["overall_annual_limit"]:
-        facts["overall_annual_limit"] = _limit(p, p["overall_annual_limit"])
-    if p["general_excess"]:
-        facts["general_excess"] = _cost(p, p["general_excess"])
+    # a status ("none", "not_stated") where there is no value, so silence never looks like "no excess"
+    facts["general_waiting_days"] = p["general_waiting_period_days"] or p["general_waiting_status"]
+    limit, excess = p["overall_annual_limit"], p["general_excess"]
+    facts["overall_annual_limit"] = _limit(p, limit) if limit else p["overall_limit_status"]
+    facts["general_excess"] = _cost(p, excess) if excess else p["general_excess_status"]
     return {
         "plan_id": plan_id,
         "insurer": p["insurer"],
@@ -87,7 +97,9 @@ def get_plan(plan_id: str) -> Any:
         "facts": facts,
         "fact_evidence": {k: _evidence(p, v) for k, v in ev.items()},
         "areas": {c["area"]: c["status"] for c in p["coverage"]},
-        "exclusions": [e["category"] for e in p["exclusions"]],
+        "exclusions": [
+            {"category": e["category"], "evidence": _evidence(p, e["evidence"])} for e in p["exclusions"]
+        ],
         "note": NOTE,
     }
 
@@ -117,12 +129,19 @@ def get_benefit(plan_id: str, area: str) -> Any:
         out["cost_sharing"] = [_cost(p, x) for x in c["cost_sharing"]]
     if c["waiting_status"] == "stated":
         out["waiting"] = {"days": c["waiting_period_days"], "evidence": _evidence(p, c["waiting_evidence"])}
+    for slot in ("limits", "cost_sharing", "waiting"):
+        if c[f"{slot}_status"] == "none":  # the document says so: show where
+            out[f"{slot}_none_evidence"] = _evidence(p, c[f"{slot}_evidence"])
+    if c.get("other_rows") is not None:
+        out["other_rows"] = _evidence(p, c["other_rows"])
     return out
 
 
 def compare(plan_ids: list[str], area: str) -> Any:
-    """The same area for several plans, side by side."""
-    return [get_benefit(i, area) for i in plan_ids[:4]]
+    """The same area for two to four plans, side by side."""
+    if len(plan_ids) > 4:
+        return {"error": f"compare takes at most 4 plans, got {len(plan_ids)}: call it again for the rest"}
+    return [get_benefit(i, area) for i in plan_ids]
 
 
 TOOLS: dict[str, Any] = {

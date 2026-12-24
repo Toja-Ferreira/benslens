@@ -9,20 +9,24 @@ export const STATUS_LABEL: Record<Status, string> = {
 };
 const BASIS: Record<Basis, string> = {
   per_year: "per year",
+  per_month: "per month",
+  per_24_months: "per 24 months",
   per_event: "per event",
   per_visit: "per visit",
   per_day: "per day",
   per_claim: "per claim",
+  per_prescription: "per prescription",
   lifetime: "lifetime",
+  other: "period in the quote",
   unspecified: "no period stated",
 };
 const eur = (n: number) => `€${n.toLocaleString("en-IE", { maximumFractionDigits: 2 })}`;
-export const limitText = (l: Limit) =>
-  `${l.money ? eur(l.money.amount) : `max ${l.max_count}`} · ${BASIS[l.basis]}`;
+const period = (x: Limit | CostShare) => `${x.period ?? BASIS[x.basis]}${x.note ? ` (${x.note})` : ""}`;
+export const limitText = (l: Limit) => `${l.money ? eur(l.money.amount) : `max ${l.max_count}`} · ${period(l)}`;
 export const costText = (c: CostShare) => {
   const what =
     c.kind === "coinsurance" ? `${c.member_pct}% you pay` : `${c.money ? eur(c.money.amount) : "?"} ${c.kind === "excess" ? "excess" : "co-pay"}`;
-  return `${what} · ${BASIS[c.basis]}`;
+  return `${what} · ${period(c)}`;
 };
 // "none" is something the document says; "not_stated" is silence. Never merge the two.
 export const slotText = (status: Slot, items: string[]) =>

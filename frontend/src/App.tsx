@@ -68,7 +68,7 @@ function PlanList() {
   return (
     <>
       <h1 className="max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">What does each plan say it covers, and where does it say so?</h1>
-      <p className="mt-3 max-w-2xl text-muted">{plans.length} health and dental benefit documents from Portugal, Spain and Ireland. Open a plan to see the page and words behind its benefits. Sample data: Claude's reference labels, not yet verified. Prices are not included.</p>
+      <p className="mt-3 max-w-2xl text-muted">{plans.length} health and dental benefit documents from Portugal, Spain and Ireland. Open a plan to see the page and words behind its benefits. These are the reference answers the chat uses. They were made with the help of models and only partly checked by hand, so check the quote. Prices are not included.</p>
       <div className="mt-8 flex flex-wrap items-center gap-3" role="group" aria-label="Filter plans">
         {["all", "PT", "ES", "IE"].map((c) => (
           <button key={c} onClick={() => setCountry(c)} aria-pressed={country === c}

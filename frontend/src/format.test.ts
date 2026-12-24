@@ -9,6 +9,12 @@ test("silence is never shown as none", () => {
   assert.equal(waitingText("stated", 240), "240 days");
 });
 
+test("a known error shows the document's own period, not the recorded one", () => {
+  const l = { money: { amount: 30 }, max_count: null, basis: "per_year" as const, evidence: [], period: "per 24 months" };
+  assert.equal(limitText(l), "€30 · per 24 months");
+  assert.equal(limitText({ ...l, note: "Check." }), "€30 · per 24 months (Check.)");
+});
+
 test("amounts keep their basis and who pays", () => {
   assert.equal(limitText({ money: { amount: 20000 }, max_count: null, basis: "per_event", evidence: [] }), "€20,000 · per event");
   assert.equal(limitText({ money: null, max_count: 1, basis: "unspecified", evidence: [] }), "max 1 · no period stated");
