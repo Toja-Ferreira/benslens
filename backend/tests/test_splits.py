@@ -13,11 +13,18 @@ def read_split(name: str) -> list[str]:
 def test_splits_match_sources() -> None:
     test, dev = read_split("test.txt"), read_split("dev.txt")
     sources = {e["id"] for e in yaml.safe_load((DATA / "sources.yaml").read_text(encoding="utf-8"))}
+    sources -= {i for p in (DATA / "splits").glob("holdout-*.txt") for i in read_split(p.name)}
     assert not set(test) & set(dev), "ids in both splits"
     assert not set(test + dev) - sources, "ids missing from sources.yaml"
     assert not sources - set(test + dev), "sources in no split"
     assert len(test + dev) == len(set(test + dev)), "duplicate ids"
     assert len(test) == 6
+
+
+def test_a_holdout_is_never_a_document_already_seen() -> None:
+    seen = set(read_split("test.txt") + read_split("dev.txt"))
+    for path in (DATA / "splits").glob("holdout-*.txt"):
+        assert not seen & set(read_split(path.name)), path.name
 
 
 def test_irish_test_pair_is_two_tables_from_different_insurers() -> None:

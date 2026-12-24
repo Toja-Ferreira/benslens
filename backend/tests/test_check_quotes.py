@@ -54,7 +54,7 @@ def test_main_fails_on_a_bad_quote_or_a_missing_pdf(tmp_path: Path, monkeypatch:
     assert check_quotes.main([str(tmp_path)]) == 1
 
 
-def test_default_run_skips_model_test_outputs_but_an_explicit_folder_is_checked(
+def test_default_run_reports_bad_quotes_in_model_outputs_without_failing(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     for name in ("claude", "m-eval"):
@@ -67,3 +67,20 @@ def test_default_run_skips_model_test_outputs_but_an_explicit_folder_is_checked(
     assert check_quotes.main([str(tmp_path / "m-eval")]) == 1
     (tmp_path / "claude" / "t.json").write_text(json.dumps(label(1, "other")), encoding="utf-8")
     assert check_quotes.main([]) == 0  # the bad quote is only in m-eval
+    text = (tmp_path / "none" / "data" / "eval" / "quote-check.md").read_text(encoding="utf-8")
+    assert "| `m-eval` | 1 | 1 | 1 |" in text and "| `claude` | 1 | 1 | 0 |" in text
+
+    def no_pdf(_: str) -> list[str]:
+        raise FileNotFoundError("t.pdf")
+
+    monkeypatch.setattr(check_quotes, "page_texts", no_pdf)
+    assert check_quotes.main([str(tmp_path / "m-eval")]) == 1
+
+
+def test_accents_and_spelling_must_match_but_accents_are_named() -> None:
+    pages = ["correção de malformações"]
+    assert not check_quotes.missing(label(1, "Correc\u0327a\u0303o de malformações"), pages)  # same letters
+    assert check_quotes.missing(label(1, "correcao de malformações"), pages)
+    assert check_quotes.reason(1, "correcao de malformações", pages) == "accents differ on"
+    assert check_quotes.missing(label(1, "correcção de malformações"), pages)
+    assert check_quotes.reason(1, "correcção de malformações", pages) == "not on"

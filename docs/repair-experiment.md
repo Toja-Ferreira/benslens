@@ -1,5 +1,8 @@
 # Experiment: validate-and-repair after single-pass extraction
 
+**Status: not run.** The test split has since been read for error analysis, so it could no longer decide this
+fairly: it would need the fresh documents in `docs/holdout-v3.md`.
+
 Fixed before any code is written. Time cap: two days. One change, one measurement, one CV line.
 Out of scope: new features, layout parsing, OCR, multi-pass architectures.
 

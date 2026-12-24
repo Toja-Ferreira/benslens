@@ -38,10 +38,12 @@ insurer PDFs ──> two models label each one blind ──> agreements accepted
 ```
 
 - **Schema** (`backend/app/schema.py`, Pydantic): rejects contradictions such as "no limit" with an amount.
-- **Rules** (`LABELLING.md`): the labelling prompt is built from them, and each label records its hash,
-  so a label made with older rules is not silently reused.
+- **Rules** (`LABELLING.md`): the labelling prompt is built from them, and each label records its hash.
+  Everything here was made with v2 of the rules. v3 is written but **no label uses it yet**. The scorer refuses
+  to compare labels made with different versions.
 - **Quote check** (`scripts/check_quotes.py`): each quote must appear on the page it cites.
-- **Test split** (`data/splits/`): 6 of the 26 documents, fixed before any extraction prompt existed.
+- **Test split** (`data/splits/`): 6 of the 26 documents, fixed before any extraction prompt existed, and since
+  read for error analysis. New claims need fresh documents, which are not chosen yet (`docs/holdout-v3.md`).
 - **Agent** (`backend/app/agent.py`, `tools.py`, endpoint `POST /chat`): answers questions in plain words
   using four lookup tools over the reference answers. See below.
 - **Frontend** (`frontend/`, React and TypeScript): the chat as the home page, then the plan list,
@@ -73,7 +75,8 @@ to be decided in writing before any model could be scored on it.
 
 Gemini is the fairer figure, as it had no part in the reference answers. The totals differ between models
 because a field counts when either the reference or the model has a value. From `data/eval/`, written by
-`scripts/score.py`. Six documents is a small sample, so treat every figure as indicative.
+`scripts/score.py`. Six documents are too few for a general claim: Gemini's
+"exact limits and charges" runs from 50% to 100% between single documents.
 
 ### Where Gemini misses
 All 17 graded misses on the 6 test documents, by cause (`data/eval/gemini-flash-eval-test-errors.md`,
@@ -97,7 +100,9 @@ against LABELLING.md. One is a clear Gemini error and four are ambiguous (the re
 - Ambiguous: VHI optical. The reference took the eye test (€30), but the rules file puts eye consultations under
   specialist and defines optical as glasses and lenses, which is the €150 row Gemini took.
 - Ambiguous: 4D optical. "50% up to €150 per policy year": the year can belong to the cap or to the percentage.
-- Ambiguous: 4D pharmacy. "€20 x 5 prescriptions": a prescription is neither a "visit" nor a "claim" in the rules.
+- Ambiguous: 4D pharmacy. "€20 x 5 prescriptions": a prescription is neither a "visit" nor a "claim" in the v2 rules.
+
+Rules v3 settle the last two. That was learned from these documents, so it cannot be measured on them.
 
 A planned step that sends
 fields failing the schema or the quote check back to the model was not run: the baseline already retries
@@ -105,8 +110,9 @@ on schema errors, and only 1 quote in the 6 documents failed the check (`docs/re
 The test documents have now been read for this analysis, so a fix designed from it would need fresh
 documents to be measured fairly.
 
-One of Gemini's 188 quotes is not word for word (it wrote "correcção" for "correção"). The default quote check
-skips model test outputs, so run `scripts/check_quotes.py data/labels/gemini-flash-eval` to see it.
+One of Gemini's 188 quotes is not word for word: it wrote "correcção" for "correção". The quote check ignores
+case, spacing and punctuation but not spelling or accents, so this counts as a failure. It is reported in
+`data/eval/quote-check.md` and does not stop the check, because a model's scored output is not corrected.
 
 ## The agent
 Ask "which Laya plans cover emergency visits, and how much?" and it looks the answer up, then replies with
@@ -117,17 +123,23 @@ It is deliberately limited:
   `get_benefit`, `compare`. No PDFs, no web, no outside knowledge. Asked about a plan it does not have, it
   says so.
 - **It keeps "not stated" apart from "no limit"**, and an amount with no period stays "no period stated".
-- **It gives no advice.** It sets facts side by side and never says which plan to buy.
-- **Numbers are checked after the fact:** any number in an answer that the tools did not return is
-  flagged on screen.
+- **It is told to give no advice.** If a reply recommends a plan anyway, a word list in three languages
+  catches common phrasings and the reply is replaced. Advice worded another way can get through.
+- **Numbers are checked after the fact:** a number in an answer that the tools did not return is flagged on
+  screen, not removed. A page number cannot vouch for an amount, and only a count returned by a tool can vouch
+  for a number of documents. The check does not know which plan a number belongs to, and misses numbers
+  written as words.
 
 The model is any server that speaks the OpenAI chat protocol with tool calls (DeepSeek, Gemini, a local
 model). Set `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY` in `.env` (see `.env.example`).
 `scripts/agent_eval.py` asks questions whose answers are known from the reference data and writes
 `data/eval/agent-<model>.md`. On 13 questions, DeepSeek and a local Qwen each passed 12; both failed the same
 one, where the answer included a count of documents that the tools had not returned (DeepSeek said 25, there
-are 26). Its checks are mechanical and blunt, and it does not score advice-refusal.
-There is no rate limit on `/chat` yet, so do not expose it publicly with a paid key.
+are 26). **Those runs are older than the current agent.** The tools now return the count, and the check now also
+asks for counts and for advice, but no model has been run against it since. Its checks are mechanical and blunt.
+
+`/chat` takes 10 questions a minute and 200 a day, from everyone together, counted in memory. That caps the
+cost of a mistake. It is not enough to expose the endpoint publicly with a paid key.
 
 ## How far to trust the reference answers
 They are **model-assisted, not hand-labelled ground truth**:
@@ -137,10 +149,13 @@ They are **model-assisted, not hand-labelled ground truth**:
 - Fields where both labellers agreed were spot-checked by hand against the PDFs: 39 sampled fields (20 filled
   values and 20 of all values, one in both), all correct (`data/labels/compare-local/agreement.md`). The other
   ~1,370 agreed fields are unchecked, so shared mistakes may remain.
+- Six recorded limits have a period known to be wrong, mostly because the v2 rules had no better option. They
+  are listed in `data/caveats.json`. The app and the chat show the document's own period; the reference files
+  and the scores are unchanged. The list is what turned up, not the result of a full check.
 
 ## Run it
 ```bash
-make up                  # API (health check only) and Postgres
+make up                  # API and Postgres
 make test                # ruff, mypy, pytest
 make download check-quotes
 .venv/bin/python scripts/score.py gemini-flash-eval
@@ -149,14 +164,12 @@ cd frontend && npm install && npm run dev   # chat needs the backend: make up
 ```
 
 ## Limitations
-- Only each area's **first row** is recorded; other rows are noted in `ambiguities`, not evaluated. This
+- Only each area's **first row** is recorded; other rows are noted in `ambiguities`, not evaluated. Rules v3
+  add a place for them (`other_rows`), still empty for every document. This
   can keep the less useful number, such as emergency dental instead of routine visits.
 - Only **one tier** per document: the first that includes outpatient cover.
-- No "per month" or "per 24 months" period in the format.
-- The plan list and comparison views show Claude's labels, not the reference answers; the agent uses the
-  reference answers. The "public healthcare baseline" and gap flags are placeholders, marked as such on
-  screen.
+- The "public healthcare baseline" and gap flags are placeholders, marked as such on screen.
 - The database is not used yet, and there is no extraction service. The agent reads the reference files directly.
 - Labels refer to the file whose sha256 is in `data/manifest.json`, not to the URL. Some insurers generate
   PDFs on request, so downloads can differ in bytes.
-- CI does not download insurer PDFs, so quotes are checked locally.
+- CI does not download insurer PDFs, so quotes are checked locally. `data/eval/quote-check.md` is the last run.
