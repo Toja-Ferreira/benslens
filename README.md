@@ -150,9 +150,10 @@ They are **model-assisted, not hand-labelled ground truth**:
 - Fields where both labellers agreed were spot-checked by hand against the PDFs: 39 sampled fields (20 filled
   values and 20 of all values, one in both), all correct (`data/labels/compare-local/agreement.md`). The other
   ~1,370 agreed fields are unchecked, so shared mistakes may remain.
-- Six recorded limits have a period known to be wrong, mostly because the v2 rules had no better option. They
-  are listed in `data/caveats.json`. The app and the chat show the document's own period; the reference files
-  and the scores are unchanged. The list is what turned up, not the result of a full check.
+- Six recorded limits are known to be wrong and are listed in `data/caveats.json`. Five have the wrong period,
+  mostly because the v2 rules had no better option. The sixth is a cap on treatment abroad recorded as the
+  in-patient limit too. A person checked all six against the PDFs on 2026-12-24. The app and the chat show them
+  corrected; the reference files and the scores are unchanged. The list is what turned up, not a full check.
 
 ## Run it
 ```bash

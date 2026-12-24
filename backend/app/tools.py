@@ -31,7 +31,11 @@ def plans() -> dict[str, Plan]:
     # Known errors in the reference answers. Shown, not fixed: the gold files stay as they were scored.
     for c in json.loads((gold_dir().parent / "caveats.json").read_text(encoding="utf-8")):
         area = next(a for a in found[c["plan_id"]]["coverage"] if a["area"] == c["area"])
-        area[c["slot"]][c["index"]] |= {k: c[k] for k in ("period", "note") if k in c}
+        if c.get("remove"):  # the figure belongs to another area
+            del area[c["slot"]][c["index"]]
+            area[f"{c['slot']}_status"] = "stated" if area[c["slot"]] else "not_stated"
+        else:
+            area[c["slot"]][c["index"]]["period"] = c["period"]
     return found
 
 
@@ -40,22 +44,19 @@ def _evidence(plan: Plan, items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return [{"page": e["page"], "quote": e["quote"], "link": f"{url}#page={e['page']}"} for e in items]
 
 
-def _period(item: dict[str, Any]) -> dict[str, Any]:
-    note = {"warning": item["note"]} if "note" in item else {}
-    return {"period": item.get("period", item["basis"]), **note}
-
-
 def _limit(plan: Plan, item: dict[str, Any]) -> dict[str, Any]:
     amount = (item["money"] or {}).get("amount")
     what = {"amount_eur": amount} if amount is not None else {"max_count": item["max_count"]}
-    return {**what, **_period(item), "evidence": _evidence(plan, item["evidence"])}
+    period = item.get("period", item["basis"])
+    return {**what, "period": period, "evidence": _evidence(plan, item["evidence"])}
 
 
 def _cost(plan: Plan, item: dict[str, Any]) -> dict[str, Any]:
     amount = (item["money"] or {}).get("amount")
     what = {"member_pays_eur": amount} if amount is not None else {"member_pays_percent": item["member_pct"]}
     evidence = _evidence(plan, item["evidence"])
-    return {"kind": item["kind"], **what, **_period(item), "evidence": evidence}
+    period = item.get("period", item["basis"])
+    return {"kind": item["kind"], **what, "period": period, "evidence": evidence}
 
 
 def _unknown(plan_id: str) -> dict[str, Any]:

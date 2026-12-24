@@ -21,7 +21,7 @@ const BASIS: Record<Basis, string> = {
   unspecified: "no period stated",
 };
 const eur = (n: number) => `€${n.toLocaleString("en-IE", { maximumFractionDigits: 2 })}`;
-const period = (x: Limit | CostShare) => `${x.period ?? BASIS[x.basis]}${x.note ? ` (${x.note})` : ""}`;
+const period = (x: Limit | CostShare) => x.period ?? BASIS[x.basis];
 export const limitText = (l: Limit) => `${l.money ? eur(l.money.amount) : `max ${l.max_count}`} · ${period(l)}`;
 export const costText = (c: CostShare) => {
   const what =
