@@ -22,4 +22,4 @@ Python 3.12, FastAPI, SQLAlchemy, Postgres+pgvector, Docker,
 React+TypeScript (frontend/), GitHub Actions.
 
 ## Models
-Main: sonnet. Review: reviewer agent (opus). Search: Explore (haiku).
+Main: claude-opus-5-6. Review: reviewer agent (claude-opus-5-6). Search: Explore (haiku).
