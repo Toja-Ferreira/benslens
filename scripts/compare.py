@@ -16,7 +16,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from labelling import LABELS, ROOT, Plan, prompt_sha256, sources
+from labelling import LABELS, ROOT, RULES, Plan, prompt_sha256, sources
 
 AUDIT_SEED, AUDIT_SIZE = 20261214, 20  # per sample
 PENDING = "PENDING"
@@ -414,22 +414,24 @@ def load(vendor: str, doc: str) -> dict[str, Any] | None:
 
 
 def labelled(vendor: str = "gemini") -> dict[str, tuple[dict[str, Any], dict[str, Any]]]:
-    """Documents with both labels, both made with the current prompt."""
+    """Documents with both labels, both made with the same known version of the rules."""
     pairs = {doc: (load("claude", doc), load(vendor, doc)) for doc in sorted(sources())}
     return {
         doc: (a, b)
         for doc, (a, b) in pairs.items()
-        if a and b and {a["prompt_sha256"], b["prompt_sha256"]} == {prompt_sha256()}
+        if a and b and a["prompt_sha256"] == b["prompt_sha256"] and a["prompt_sha256"] in RULES
     }
 
 
 def stale(vendor: str = "gemini") -> list[str]:
-    """`vendor/doc` for every label made with another prompt (or none): re-run these."""
+    """`vendor/doc` for every label left out by `labelled` and not made with the current prompt."""
+    done = labelled(vendor)
     return [
         f"{who}/{doc}"
         for doc in sorted(sources())
         for who in ("claude", vendor)
-        if (label := load(who, doc)) and label["prompt_sha256"] != prompt_sha256()
+        if doc not in done
+        and (label := load(who, doc)) and label["prompt_sha256"] != prompt_sha256()
     ]
 
 

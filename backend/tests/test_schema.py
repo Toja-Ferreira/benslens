@@ -4,7 +4,7 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from app.schema import LLM_FIELDS, CoverageArea, Plan
+from app.schema import LLM_FIELDS, AreaCover, CoverageArea, Limit, Plan
 
 
 def ev(quote: str = "Hospitalização e Cirurgia", page: int = 1) -> list[dict[str, Any]]:
@@ -371,3 +371,23 @@ def test_accepts_plan_slot(fields: dict[str, Any]) -> None:
 def test_rejects(name: str, message: str, kwargs: dict[str, Any]) -> None:
     with pytest.raises(ValidationError, match=re.escape(message)):
         make_plan(**kwargs)
+
+
+@pytest.mark.parametrize("basis", ["per_month", "per_24_months", "per_prescription", "other"])
+def test_periods_added_in_rules_v3(basis: str) -> None:
+    item = {"money": {"amount": 30}, "basis": basis, "evidence": [{"page": 1, "quote": "q"}]}
+    assert Limit.model_validate(item).basis == basis
+
+
+def test_a_missing_period_is_an_error_not_a_guess() -> None:
+    with pytest.raises(ValidationError, match="basis"):
+        Limit.model_validate({"money": {"amount": 30}, "evidence": [{"page": 1, "quote": "q"}]})
+
+
+def test_other_rows_need_cover_and_default_to_not_recorded() -> None:
+    row = {"page": 1, "quote": "Psychotherapy: 20 sessions"}
+    covered = {"area": "dental", "status": "covered", "evidence": [row]}
+    assert AreaCover.model_validate(covered).other_rows is None
+    assert AreaCover.model_validate({**covered, "other_rows": []}).other_rows == []
+    with pytest.raises(ValidationError, match="other_rows"):
+        AreaCover.model_validate({"area": "dental", "status": "not_stated", "other_rows": [row]})

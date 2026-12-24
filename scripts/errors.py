@@ -3,6 +3,7 @@
 Usage:  python scripts/errors.py NAME [--split=test|dev]
 Reads data/labels/NAME/<id>.json and writes data/eval/NAME-<split>-errors.md. Same fields and the same
 matching as scripts/score.py; causes are assigned by rule, so the counts can be reproduced.
+It has no holdout option on purpose: listing the misses of a split is what uses it up.
 """
 
 import json
@@ -12,6 +13,7 @@ from typing import Any
 
 from compare import TOP, TOP_VALUES, UNGRADED, Field, _same, flatten, load
 from labelling import LABELS, ROOT
+from score import rules_problems, split_ids
 
 CAUSES = ("wrong row", "wrong period", "wrong amount", "missed", "invented", "other")
 LISTS = ("limits", "cost_sharing")
@@ -114,15 +116,18 @@ def main(argv: list[str]) -> int:
     if len(names) != 1 or split not in ("test", "dev"):
         print(__doc__)
         return 2
-    text = (ROOT / "data" / "splits" / f"{split}.txt").read_text(encoding="utf-8").splitlines()
-    ids = [line.strip() for line in text if line.strip() and not line.startswith("#")]
+    ids = split_ids(split)
     rows = []
     for doc in ids:
         path, pred = ROOT / "data" / "gold" / f"{doc}.json", load(names[0], doc)
         if not path.exists() or not pred:
             print(f"No gold or no output in {LABELS / names[0]} for {doc}")
             return 1
-        rows += find(doc, json.loads(path.read_text(encoding="utf-8")), pred)
+        gold = json.loads(path.read_text(encoding="utf-8"))
+        if problems := rules_problems([(gold, pred)]):
+            print("Gold and output must be made with the same rules:", *problems)
+            return 1
+        rows += find(doc, gold, pred)
     out = ROOT / "data" / "eval" / f"{names[0]}-{split}-errors.md"
     out.write_text(report(names[0], split, ids, rows), encoding="utf-8")
     print(out.read_text(encoding="utf-8"))

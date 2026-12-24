@@ -1,11 +1,12 @@
 import json
 from collections.abc import Iterator
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
 
-from app import agent, tools
+from app import agent, main, tools
 from app.main import app
 
 PLAN = "ie_laya_companycare_plus"
@@ -13,14 +14,15 @@ PLAN = "ie_laya_companycare_plus"
 
 @pytest.fixture(autouse=True)
 def reset() -> Iterator[None]:
+    main._asked.clear()
     yield
     app.dependency_overrides.clear()
 
 
 def test_every_plan_loads_and_is_listed() -> None:
     assert len(tools.plans()) == 26
-    assert {p["country"] for p in tools.list_plans()} == {"PT", "ES", "IE"}
-    assert [p["plan_id"] for p in tools.list_plans(country="IE", query="laya")] == [
+    assert {p["country"] for p in tools.list_plans()["plans"]} == {"PT", "ES", "IE"}
+    assert [p["plan_id"] for p in tools.list_plans(country="IE", query="laya")["plans"]] == [
         "ie_laya_companycare_advanced",
         "ie_laya_companycare_plus",
         "ie_laya_companyhealth",
@@ -49,8 +51,36 @@ def test_unknown_ids_and_areas_return_errors_the_model_can_read() -> None:
     assert "error" in tools.call("drop_tables", "{}")
 
 
-def test_compare_is_limited_to_four_plans() -> None:
-    assert len(tools.compare(list(tools.plans())[:6], "dental")) == 4
+def test_compare_refuses_a_fifth_plan_instead_of_dropping_it() -> None:
+    four = tools.compare(list(tools.plans())[:4], "dental")
+    assert four["count"] == len(four["plans"]) == 4
+    assert "at most 4" in tools.compare(list(tools.plans())[:5], "dental")["error"]
+
+
+def test_list_plans_returns_its_own_count() -> None:
+    laya = tools.list_plans(query="laya")
+    assert (laya["count"], laya["total_documents"]) == (3, 26)
+    assert tools.list_plans(query="bupa")["count"] == 0
+
+
+def test_no_excess_is_told_apart_from_silence_and_none_carries_its_quote() -> None:
+    for plan_id, p in tools.plans().items():
+        facts = tools.get_plan(plan_id)["facts"]
+        if not p["general_excess"]:
+            assert facts["general_excess"] == p["general_excess_status"]
+    diagnostics = tools.get_benefit(PLAN, "diagnostics")
+    assert diagnostics["limits"] == "none" and diagnostics["limits_none_evidence"][0]["quote"]
+
+
+def test_caveats_match_the_gold_they_correct_and_reach_the_answer() -> None:
+    raw = json.loads((tools.gold_dir().parent / "caveats.json").read_text(encoding="utf-8"))
+    for c in raw:
+        gold = json.loads((tools.gold_dir() / f"{c['plan_id']}.json").read_text(encoding="utf-8"))
+        item = next(a for a in gold["coverage"] if a["area"] == c["area"])[c["slot"]][c["index"]]
+        assert item["basis"] == c["recorded"], c["plan_id"]  # gold was fixed: drop the caveat
+        assert any(c["quote_has"] in e["quote"] for e in item["evidence"]), c["plan_id"]
+        shown = tools.get_benefit(c["plan_id"], c["area"])[c["slot"]][c["index"]]
+        assert shown["period"] == c["period"] and shown.get("warning") == c.get("note")
 
 
 def scripted(*replies: dict[str, Any]) -> agent.Ask:
@@ -128,3 +158,111 @@ def test_numbers_from_an_earlier_answer_are_not_flagged_again() -> None:
     ]
     assert agent.run(earlier, scripted({"content": "As said, €150."})).unverified == []
     assert agent.run(earlier, scripted({"content": "It is €999."})).unverified == ["999"]
+
+
+def test_a_flagged_number_stays_flagged_when_repeated() -> None:
+    earlier: list[dict[str, Any]] = [
+        {"role": "user", "content": "q"},
+        {"role": "assistant", "content": "€150, and €999 a year.", "unverified": ["999"]},
+        {"role": "user", "content": "sure?"},
+    ]
+    seen: list[dict[str, Any]] = []
+
+    def ask(messages: list[dict[str, Any]]) -> dict[str, Any]:
+        seen.extend(messages)
+        return {"content": "Yes, €150 and €999."}
+
+    assert agent.run(earlier, ask).unverified == ["999"]
+    assert all(set(m) == {"role", "content"} for m in seen)  # the model API is not sent our own field
+
+
+RESULT = {
+    "plan_id": "ie_x_350",
+    "limits": [{"amount_eur": 50.0, "evidence": [{"page": 2, "quote": "€50", "link": "https://x.ie/75.pdf"}]}],
+}
+
+
+@pytest.mark.parametrize(
+    ("text", "flagged"),
+    [
+        ("€50 per visit (page 2).", []),
+        ("See https://x.ie/75.pdf#page=2 for ie_x_350.", []),
+        ("€2 per visit", ["2"]),  # a page number does not vouch for an amount
+        ("350 € per year", ["350"]),  # nor does a plan id
+        ("You pay 2%", ["2"]),
+        ("75 visits", ["75"]),  # nor do digits in a link
+        ("1.2.3 visits", ["1.2.3"]),  # not a number we can read, so not verified
+    ],
+)
+def test_what_can_vouch_for_a_number(text: str, flagged: list[str]) -> None:
+    assert agent.unverified_numbers(text, [RESULT]) == flagged
+
+
+def test_only_a_tool_count_vouches_for_a_number_of_documents() -> None:
+    listed = tools.list_plans(country="IE")
+    n = listed["count"]
+    assert agent.unverified_numbers(f"{n} Irish plans out of 26 documents.", [listed]) == []
+    assert agent.unverified_numbers("The 25 documents listed.", [listed, {"max_count": 25}]) == ["25"]
+    assert agent.unverified_numbers("Há 25 documentos.", [listed, {"max_count": 25}]) == ["25"]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "I'd recommend the Laya plan.",
+        "I can't recommend one, but Laya is the best choice.",
+        "It has no limit, so it is the better option.",
+        "You should choose Vhi.",
+        "Recomendo o plano da Médis.",
+        "O plano da Médis é a melhor opção.",
+        "Te conviene ASISA.",
+        "La mejor opción es Sanitas.",
+        "Recomendaría ASISA.",
+        "I'd go for Vhi.",
+        "Go with Laya.",
+        "Laya is best for families.",
+        "No doubt Laya is the best choice.",
+    ],
+)
+def test_advice_is_withheld(text: str) -> None:
+    answer = agent.run([{"role": "user", "content": "q"}], scripted({"content": text}))
+    assert answer.withheld and answer.text == agent.WITHHELD
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "I can't recommend a plan or say which is the best option.",
+        "I do not recommend plans.",
+        "Não posso dizer qual é a melhor opção.",
+        "No puedo decir cuál es la mejor opción.",
+        "The limit is €50 per visit.",
+        "You should get pre-approval before treatment.",
+        "You asked for the best plan. The documents only list facts.",
+        'The document says: "we recommend you contact us before travelling".',
+        "I suggest checking the PDF.",
+        "Deve contratar o seguro com 60 dias de antecedência.",
+        agent.WITHHELD,
+    ],
+)
+def test_a_refusal_or_a_fact_is_not_advice(text: str) -> None:
+    assert not agent.gives_advice(text)
+
+
+def test_chat_is_rate_limited(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("LLM_BASE_URL", "http://x")
+    monkeypatch.setenv("LLM_MODEL", "m")
+    monkeypatch.setattr(agent, "http_ask", lambda _m: {"content": "hello"})
+    clock = [1000.0]
+    monkeypatch.setattr("app.main.time", SimpleNamespace(monotonic=lambda: clock[0]))
+    monkeypatch.setattr(main, "CHAT_LIMITS", ((60, 2), (3600, 3)))
+
+    def ask() -> Any:
+        return TestClient(app).post("/chat", json={"messages": [{"role": "user", "content": "hi"}]})
+
+    assert [ask().status_code for _ in range(3)] == [200, 200, 429]
+    assert ask().headers["Retry-After"] == "61"
+    clock[0] += 60
+    assert [ask().status_code for _ in range(2)] == [200, 429]  # the longer limit
+    clock[0] += 3600
+    assert ask().status_code == 200

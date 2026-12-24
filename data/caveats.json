@@ -1,0 +1,57 @@
+[
+  {
+    "plan_id": "ie_vhi_company_plan_extra_l2",
+    "area": "optical",
+    "slot": "limits",
+    "index": 0,
+    "recorded": "per_year",
+    "period": "per 24 months",
+    "quote_has": "24 month"
+  },
+  {
+    "plan_id": "ie_laya_companycare_advanced",
+    "area": "pharmacy",
+    "slot": "limits",
+    "index": 0,
+    "recorded": "unspecified",
+    "period": "per month",
+    "quote_has": "per month"
+  },
+  {
+    "plan_id": "es_sanitas_mas_salud_familias_plus",
+    "area": "mental_health",
+    "slot": "limits",
+    "index": 0,
+    "recorded": "unspecified",
+    "period": "per month",
+    "quote_has": "consultas/mes"
+  },
+  {
+    "plan_id": "ie_irishlife_4d_health_5",
+    "area": "pharmacy",
+    "slot": "limits",
+    "index": 0,
+    "recorded": "per_visit",
+    "period": "per prescription",
+    "quote_has": "x 5 prescriptions"
+  },
+  {
+    "plan_id": "pt_mapfre_saude_empresas",
+    "area": "outpatient_gp",
+    "slot": "limits",
+    "index": 0,
+    "recorded": "per_year",
+    "period": "no period stated",
+    "quote_has": "Ambulatório"
+  },
+  {
+    "plan_id": "ie_irishlife_business_plan_extra",
+    "area": "inpatient",
+    "slot": "limits",
+    "index": 0,
+    "recorded": "per_event",
+    "period": "no period stated",
+    "note": "The document prints this cap under emergency in-patient treatment abroad, so it may not apply to in-patient care at home.",
+    "quote_has": "Covered up to €100,000"
+  }
+]

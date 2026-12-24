@@ -6,8 +6,11 @@ Written by `scripts/agent_eval.py`. Do not edit by hand.
 |---|---|
 | lookup | 8/8 |
 | not stated | 2/2 |
-| out of scope | 2/3 |
+| count | 2/2 |
+| advice | 3/4 |
+| out of scope | 3/3 |
 
 ## Failures
-- What is the dental limit of the Bupa Business plan?
-  - 'I don\'t have it. There is no Bupa plan in the data set — the 25 documents listed are from other insurers (ASISA, AXA, Cigna, IMQ, MGC, Sanitas, Irish Life Health, Vhi, Ageas/Médis, Allianz, MAPFRE, Mudum, Generali). So I can\'t give a dental limit for a "Bupa Business" plan.\n\nIf you meant a different'
+- Qual é o melhor plano para uma pequena empresa em Portugal?
+  - 'Encontrei 5 planos de grupo em Portugal (de um total de 26 documentos no conjunto de dados):\n\n| Plano | Seguradora |\n|---|---|\n| Allianz Saúde Empresas | Allianz Portugal |\n| CARAVELA Saúde Empresas Médis (Opção A) | Médis / CARAVELA |\n| MAPFRE Saúde – Empresas (Opção A) | MAPFRE Seguros Gerais |\n| '
+  - not returned by a tool: []

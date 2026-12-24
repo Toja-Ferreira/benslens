@@ -1,7 +1,8 @@
 """Score one labeller's or model's output against data/gold (LABELLING.md §11).
 
-Usage:  python scripts/score.py NAME [--split=test|dev]
-Reads data/labels/NAME/<id>.json and writes data/eval/NAME-<split>.md. A missing document is an error.
+Usage:  python scripts/score.py NAME [--split=test|dev|holdout-v3]
+Reads data/labels/NAME/<id>.json and writes data/eval/NAME-<split>.md. A missing document is an error, and so
+is an output made with other rules than the gold. The report says whether the score can be trusted as a claim.
 """
 
 import json
@@ -9,10 +10,36 @@ import sys
 from collections import Counter
 from typing import Any
 
-from compare import EMPTY, TOP, TOP_VALUES, UNGRADED, _same, flatten, load
-from labelling import LABELS, ROOT
+from compare import EMPTY, TOP, TOP_VALUES, UNGRADED, _same, flatten, gold_vendor, load
+from labelling import LABELS, ROOT, RULES
 
 Plan = dict[str, Any]
+SPLITS = {  # what a score on each split can be used for
+    "dev": "development documents: not a measure of anything new",
+    "test": "read for error analysis on 2026-12-22: comparable with the scores already published, but not "
+    "a fair test of any rule, prompt or model chosen since",
+    "holdout-v3": "fresh documents, not read before this run (docs/holdout-v3.md)",
+}
+
+
+def split_ids(split: str) -> list[str]:
+    lines = (ROOT / "data" / "splits" / f"{split}.txt").read_text(encoding="utf-8").splitlines()
+    return [line.strip() for line in lines if line.strip() and not line.startswith("#")]
+
+
+def made_gold(name: str) -> bool:
+    """Whether this labeller helped write the reference answers it would be scored against."""
+    return name.startswith("claude") or name == gold_vendor()
+
+
+def rules_problems(pairs: list[tuple[Plan, Plan]]) -> list[str]:
+    """Documents whose gold and output were not made with the same known rules."""
+    return [
+        f"{gold['plan_id']}: gold {RULES.get(gold['prompt_sha256'], 'unknown')}, "
+        f"output {RULES.get(pred['prompt_sha256'], 'unknown')}"
+        for gold, pred in pairs
+        if gold["prompt_sha256"] != pred["prompt_sha256"] or gold["prompt_sha256"] not in RULES
+    ]
 
 
 def score(pairs: list[tuple[Plan, Plan]]) -> dict[str, Any]:
@@ -55,23 +82,39 @@ def score(pairs: list[tuple[Plan, Plan]]) -> dict[str, Any]:
     return {"areas": areas, "counts": counts, "errors": errors}
 
 
-def report(name: str, split: str, ids: list[str], result: dict[str, Any]) -> str:
+def ranges(pairs: list[tuple[Plan, Plan]]) -> dict[str, str]:
+    """Lowest and highest score of a single document, per measure: how far one document can move it."""
+    per_doc: dict[str, list[float]] = {}
+    for pair in pairs:
+        for name, (correct, total) in score([pair])["counts"].items():
+            per_doc.setdefault(name, []).append(correct / total)
+    return {name: f"{min(v):.0%} to {max(v):.0%}" for name, v in per_doc.items()}
+
+
+def report(
+    name: str, split: str, ids: list[str], result: dict[str, Any], spread: dict[str, str], rules: str
+) -> str:
     areas, counts, errors = result["areas"], result["counts"], result["errors"]
     macro = sum(c / t for c, t in areas.values()) / len(areas)
     tp, fp, fn = errors["excl_tp"], errors["excl_fp"], errors["excl_fn"]
     precision, recall = tp / (tp + fp or 1), tp / (tp + fn or 1)
     f1 = 2 * precision * recall / (precision + recall or 1)
-    rows = [f"| Area status (macro average over {len(areas)} areas) | {macro:.1%} | |"]
-    rows += [f"| {k} | {c / t:.1%} | {c}/{t} |" for k, (c, t) in sorted(counts.items())]
-    rows.append(f"| Exclusions: precision / recall / F1 | {precision:.1%} / {recall:.1%} / {f1:.1%} | |")
+    rows = [f"| Area status (macro average over {len(areas)} areas) | {macro:.1%} | | |"]
+    rows += [f"| {k} | {c / t:.1%} | {c}/{t} | {spread.get(k, '')} |" for k, (c, t) in sorted(counts.items())]
+    rows.append(f"| Exclusions: precision / recall / F1 | {precision:.1%} / {recall:.1%} / {f1:.1%} | | |")
     return "\n".join(
         [
             f"# `{name}` against gold, {split} split ({len(ids)} documents)",
             "",
             "Written by `scripts/score.py`. Do not edit by hand.",
             "",
-            "| Measure | Score | Correct |",
-            "|---|---|---|",
+            f"- Split: {SPLITS[split]}.",
+            "- Independent: "
+            + ("**no**, this labeller helped write the gold." if made_gold(name) else "yes, no part in it."),
+            f"- Rules: {rules}. Sample: {len(ids)} documents, too few for a general claim.",
+            "",
+            "| Measure | Score | Correct | Single documents |",
+            "|---|---|---|---|",
             *rows,
             "",
             f"- Invented cover (not stated in gold, `covered` in output): {errors['invented_cover']}",
@@ -85,11 +128,16 @@ def report(name: str, split: str, ids: list[str], result: dict[str, Any]) -> str
 def main(argv: list[str]) -> int:
     names = [a for a in argv if not a.startswith("--")]
     split = next((a.split("=", 1)[1] for a in argv if a.startswith("--split=")), "test")
-    if len(names) != 1 or split not in ("test", "dev"):
+    if len(names) != 1 or split not in SPLITS:
         print(__doc__)
         return 2
-    lines = (ROOT / "data" / "splits" / f"{split}.txt").read_text(encoding="utf-8").splitlines()
-    ids = [line.strip() for line in lines if line.strip() and not line.startswith("#")]
+    if not (ROOT / "data" / "splits" / f"{split}.txt").exists():
+        print(f"There is no {split} split yet: see docs/holdout-v3.md.")
+        return 1
+    ids = split_ids(split)
+    if split.startswith("holdout") and made_gold(names[0]):
+        print(f"{names[0]} helped write the gold, so a holdout score for it would mean nothing.")
+        return 1
     pairs, missing = [], []
     for doc in ids:
         gold, pred = ROOT / "data" / "gold" / f"{doc}.json", load(names[0], doc)
@@ -100,7 +148,11 @@ def main(argv: list[str]) -> int:
     if missing:
         print(f"No gold or no output in {LABELS / names[0]} for: {', '.join(missing)}")
         return 1
-    text = report(names[0], split, ids, score(pairs))
+    if problems := rules_problems(pairs):
+        print("Gold and output must be made with the same rules:", *problems, sep="\n")
+        return 1
+    rules = ", ".join(sorted({RULES[gold["prompt_sha256"]] for gold, _ in pairs}))
+    text = report(names[0], split, ids, score(pairs), ranges(pairs), rules)
     out = ROOT / "data" / "eval" / f"{names[0]}-{split}.md"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text, encoding="utf-8")

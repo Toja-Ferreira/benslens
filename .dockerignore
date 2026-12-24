@@ -3,4 +3,5 @@
 !pyproject.toml
 !backend/app
 !data/gold
+!data/caveats.json
 **/__pycache__

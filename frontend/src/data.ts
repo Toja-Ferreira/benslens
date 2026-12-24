@@ -1,11 +1,17 @@
 // Types mirror backend/app/schema.py (the source of truth). Keep them in step by hand until a generated
 // type exists; see README "Known gaps".
+import caveats from "../../data/caveats.json";
+
 export type Evidence = { page: number; quote: string };
-export type Basis = "per_year" | "per_event" | "per_visit" | "per_day" | "per_claim" | "lifetime" | "unspecified";
+export type Basis =
+  | "per_year" | "per_month" | "per_24_months" | "per_event" | "per_visit" | "per_day" | "per_claim"
+  | "per_prescription" | "lifetime" | "other" | "unspecified";
+// Set from data/caveats.json where the recorded period or row is known to be wrong.
+type Caveat = { period?: string; note?: string };
 export type Slot = "stated" | "none" | "not_stated";
 export type Status = "covered" | "excluded" | "optional_addon" | "not_stated";
-export type Limit = { money: { amount: number } | null; max_count: number | null; basis: Basis; evidence: Evidence[] };
-export type CostShare = {
+export type Limit = { money: { amount: number } | null; max_count: number | null; basis: Basis; evidence: Evidence[] } & Caveat;
+export type CostShare = Caveat & {
   kind: "copay_fixed" | "coinsurance" | "excess";
   money: { amount: number } | null;
   member_pct: number | null;
@@ -51,12 +57,15 @@ export type Plan = {
   exclusions: { category: string; evidence: Evidence[] }[];
 };
 
-// Sample data: the real Claude reference labels (labeller A). Not gold: gold is not finished yet.
-const files = import.meta.glob("../../data/labels/claude/*.json", { eager: true, import: "default" }) as Record<string, Plan>;
-export const plans: Plan[] = Object.entries(files)
-  .filter(([path]) => !path.endsWith(".error.json"))
-  .map(([, plan]) => plan)
+// The same reference answers and known errors the chat reads (backend/app/tools.py).
+const files = import.meta.glob("../../data/gold/*.json", { eager: true, import: "default" }) as Record<string, Plan>;
+export const plans: Plan[] = Object.values(files)
   .sort((a, b) => a.country.localeCompare(b.country) || a.insurer.localeCompare(b.insurer) || a.plan_id.localeCompare(b.plan_id));
+
+for (const c of caveats) {
+  const area = plans.find((p) => p.plan_id === c.plan_id)!.coverage.find((a) => a.area === c.area)!;
+  Object.assign(area[c.slot as "limits" | "cost_sharing"][c.index], { period: c.period, note: c.note });
+}
 
 export * from "./format";
 

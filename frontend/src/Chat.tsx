@@ -12,7 +12,7 @@ const STARTERS = [
 ];
 
 async function ask(turns: Turn[]): Promise<Reply> {
-  const messages = turns.map(({ role, content }) => ({ role, content }));
+  const messages = turns.map(({ role, content, reply }) => ({ role, content, unverified: reply?.unverified ?? [] }));
   let response: Response;
   try {
     response = await fetch("/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages }) });
@@ -20,6 +20,7 @@ async function ask(turns: Turn[]): Promise<Reply> {
     throw new Error("The assistant is not running. Start the backend with `make up`, or browse the plans instead.");
   }
   if (response.status === 503) throw new Error("The assistant has no language model set up yet (see .env.example). You can still browse the plans.");
+  if (response.status === 429) throw new Error("Too many questions for now. Wait a little, or browse the plans.");
   if (!response.ok) throw new Error("The language model did not answer. Try again in a moment.");
   return response.json();
 }

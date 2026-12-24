@@ -14,11 +14,10 @@ Design choices (human rules in LABELLING.md):
   score invented limits separately from missed ones.
 - One fact = one object: a Limit is EITHER money OR a count, never both.
 - Cost sharing is always what the MEMBER pays.
-- Money arrives as JSON numbers only. Text such as "2.000 €" must go through
-  the normaliser first (backend/app/normalise.py, Evening 2); strings are
-  rejected here so "2.000" can never silently become 2.
+- Money arrives as JSON numbers only. Strings are rejected, so "2.000" can never
+  silently become 2.
 - Gap flags vs the statutory baseline are NOT part of a Plan: they are
-  computed later from Plan + Baseline (Evening 3).
+  computed from Plan + Baseline.
 """
 
 from __future__ import annotations
@@ -75,8 +74,22 @@ class CoverageArea(StrEnum):
 
 CoverageStatus = Literal["covered", "excluded", "optional_addon", "not_stated"]
 SlotStatus = Literal["stated", "none", "not_stated"]
-# "unspecified": the document gives an amount but no period or unit (LABELLING.md §5)
-Basis = Literal["per_year", "per_event", "per_visit", "per_day", "per_claim", "lifetime", "unspecified"]
+# "unspecified": the document gives an amount but no period or unit; "other": it gives one that no value
+# here expresses, so read the quote (LABELLING.md §5). per_month, per_24_months, per_prescription and other
+# exist since rules v3: labels made with v2 never use them.
+Basis = Literal[
+    "per_year",
+    "per_month",
+    "per_24_months",
+    "per_event",
+    "per_visit",
+    "per_day",
+    "per_claim",
+    "per_prescription",
+    "lifetime",
+    "other",
+    "unspecified",
+]
 
 
 class Evidence(BaseModel):
@@ -161,6 +174,8 @@ class AreaCover(BaseModel):
     waiting_status: SlotStatus = "not_stated"
     waiting_period_days: int | None = Field(default=None, ge=1)
     waiting_evidence: list[Evidence] = []
+    # Rows after the recorded one. None: not recorded (labels before rules v3), not "no other rows".
+    other_rows: list[Evidence] | None = None
 
     @model_validator(mode="after")
     def _consistent(self) -> AreaCover:
@@ -175,6 +190,8 @@ class AreaCover(BaseModel):
                 raise ValueError(
                     f"{a}: '{self.status}' area cannot have limits, cost sharing or waiting period"
                 )
+            if self.other_rows:
+                raise ValueError(f"{a}: '{self.status}' area cannot have other_rows")
         _check_slot(f"{a}.limits", self.limits_status, bool(self.limits))
         _check_slot(f"{a}.cost_sharing", self.cost_sharing_status, bool(self.cost_sharing))
         _check_slot(f"{a}.waiting", self.waiting_status, self.waiting_period_days is not None)
