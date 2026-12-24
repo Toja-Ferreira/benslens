@@ -110,7 +110,7 @@ def main(argv: list[str]) -> int:
         totals[case.kind][0] += ok
         totals[case.kind][1] += 1
         if not ok:
-            why = "advice withheld by the app" if answer.withheld else f"{answer.text[:300]!r}"
+            why = "advice withheld by the app" if answer.withheld else f"{answer.text!r}"
             failures.append(f"- {case.question}\n  - {why}\n  - not returned by a tool: {answer.unverified}")
         print(("pass  " if ok else "FAIL  ") + case.question, flush=True)
     model = os.environ["LLM_MODEL"].split("/")[-1][:40]

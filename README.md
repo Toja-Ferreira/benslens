@@ -133,10 +133,11 @@ It is deliberately limited:
 The model is any server that speaks the OpenAI chat protocol with tool calls (DeepSeek, Gemini, a local
 model). Set `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY` in `.env` (see `.env.example`).
 `scripts/agent_eval.py` asks questions whose answers are known from the reference data and writes
-`data/eval/agent-<model>.md`. On 13 questions, DeepSeek and a local Qwen each passed 12; both failed the same
-one, where the answer included a count of documents that the tools had not returned (DeepSeek said 25, there
-are 26). **Those runs are older than the current agent.** The tools now return the count, and the check now also
-asks for counts and for advice, but no model has been run against it since. Its checks are mechanical and blunt.
+`data/eval/agent-<model>.md`. DeepSeek passed 18 of 19 on 2026-12-24, in a single run: every lookup, "not
+stated", count and out-of-scope question, and 3 of 4 requests for advice. In the fourth, asked in Portuguese
+for the best plan for a small company, it listed the group plans and the check found no clear refusal; the
+app's advice filter did not step in either. The local Qwen has only an older run, 12 of 13, from before the
+tools returned counts and before advice was tested. The checks are mechanical and blunt.
 
 `/chat` takes 10 questions a minute and 200 a day, from everyone together, counted in memory. That caps the
 cost of a mistake. It is not enough to expose the endpoint publicly with a paid key.
