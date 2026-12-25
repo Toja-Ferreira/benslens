@@ -185,6 +185,19 @@ each model gave the charge for using your own doctor as the charge for all care.
 a `hold` in `data/automatic.yaml`, and were found only because that mistake was already known. No person has checked
 the rest. The plans come from insurers and templates already in the project, so they say little about a new insurer.
 
+## Against public healthcare
+Each plan is compared with what the public system of its country covers in the same 15 areas (`data/baseline/`). The answers
+come from laws, health services, regulators and the European Commission's country guides, each with a quote and a link.
+Claude and DeepSeek read those sources apart, and an answer they differ on shows as "Not settled".
+
+A **gap** is an area the plan excludes and the public system does not fully cover. When either side is unclear, or the plan
+has it only as an add-on, the app says "Check". Flags are computed on screen and never stored. Today no plan has a gap:
+plans rarely state an exclusion, so an area they leave out is a "Check".
+
+The two agreed on 81 of 90 answers, and all 81 matched a key written before the readings were opened. Claude wrote
+that key and is also one of the readers, so this is weak evidence. Details: `docs/decisions.md`, "Public baseline".
+`make baseline` rebuilds the files from the two readings; it needs the source text (`scripts/baseline.py fetch`).
+
 ## Run it
 ```bash
 make up                  # API and Postgres
@@ -200,7 +213,8 @@ cd frontend && npm install && npm run dev   # chat needs the backend: make up
   add a place for them (`other_rows`), still empty for every document. This
   can keep the less useful number, such as emergency dental instead of routine visits.
 - Only **one tier** per document: the first that includes outpatient cover.
-- The "public healthcare baseline" and gap flags are placeholders, marked as such on screen.
+- The public baseline describes one person: a working adult with no medical card, exemption or long-term illness.
+  It leaves out waiting times, and no person has checked it.
 - The database is not used yet, and extraction is a command, not a service. The agent reads the data files directly.
 - Labels refer to the file whose sha256 is in `data/manifest.json`, not to the URL. Some insurers generate
   PDFs on request, so downloads can differ in bytes.

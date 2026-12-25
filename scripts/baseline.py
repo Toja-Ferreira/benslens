@@ -98,17 +98,19 @@ def check(reply: str, country: str, pages: Pages) -> Baseline:
 
 
 def fetch(sources: dict[str, list[Json]]) -> int:
-    TEXT.mkdir(parents=True, exist_ok=True)
-    manifest = {}
+    texts: dict[str, Pages] = {}
     for country, entries in sources.items():
-        pages: Pages = {}
+        texts[country] = {}
         for source in entries:
             new = source_pages(source, fetch_url(source["url"]))
             print(f"{source['id']}: {sum(map(len, new.values()))} characters")
-            pages |= new
-        (TEXT / f"{country}.json").write_text(
-            json.dumps([[*k, v] for k, v in pages.items()]), encoding="utf-8"
-        )
+            texts[country] |= new
+    # Written only once every download worked, so the countries never mix two versions.
+    TEXT.mkdir(parents=True, exist_ok=True)
+    manifest = {}
+    for country, pages in texts.items():
+        saved = json.dumps([[*k, v] for k, v in pages.items()])
+        (TEXT / f"{country}.json").write_text(saved, encoding="utf-8")
         prompt = build_prompt(country, pages)
         (TEXT / f"{country}.prompt.md").write_text(prompt, encoding="utf-8")
         manifest[country] = {

@@ -1,0 +1,411 @@
+{
+  "country": "ES",
+  "checked": "2026-12-25",
+  "sources": {
+    "es_eu_guide": {
+      "title": "La Seguridad Social en España (Comisión Europea, 2026)",
+      "url": "https://employment-social-affairs.ec.europa.eu/document/download/c4767d73-7286-41ad-bc5a-557aedfff7e1_es",
+      "pdf": true
+    },
+    "es_rd1030": {
+      "title": "Real Decreto 1030/2006, cartera de servicios comunes (BOE, texto consolidado)",
+      "url": "https://www.boe.es/buscar/pdf/2006/BOE-A-2006-16212-consolidado.pdf",
+      "pdf": true
+    },
+    "es_rdl11_2026": {
+      "title": "Real Decreto-ley 11/2026, aportación en la prestación farmacéutica",
+      "url": "https://boe.es/boe/dias/2026/05/13/pdfs/BOE-A-2026-10324.pdf",
+      "pdf": true
+    },
+    "es_tse": {
+      "title": "Seguridad Social: Tarjeta Sanitaria Europea",
+      "url": "https://revista.seg-social.es/-/no-olvide-su-tarjeta-sanitaria-europea",
+      "pdf": false
+    }
+  },
+  "areas": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 34,
+          "quote": "Hospitalización en régimen de internamiento",
+          "source": "es_rd1030"
+        },
+        {
+          "page": 34,
+          "quote": "a pacientes que requieren cuidados continuados que precisan su internamiento",
+          "source": "es_rd1030"
+        },
+        {
+          "page": 34,
+          "quote": "Comprende la asistencia médica, quirúrgica, obstétrica y pediátrica",
+          "source": "es_rd1030"
+        },
+        {
+          "page": 34,
+          "quote": "pacientes que requieren cuidados continuados que precisan su internamiento",
+          "source": "es_rd1030"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "day_case",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 33,
+          "quote": "Asistencia especializada en hospital de día, médico y quirúrgico",
+          "source": "es_rd1030"
+        },
+        {
+          "page": 34,
+          "quote": "cirugía mayor ambulatoria, que no precisan que el paciente pernocte en el hospital",
+          "source": "es_rd1030"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 16,
+          "quote": "Con ella podrá solicitar la atención de un médico de atención primaria o pediatra, en el centro de salud",
+          "source": "es_eu_guide"
+        },
+        {
+          "page": 23,
+          "quote": "Atención sanitaria a demanda, programada y urgente tanto en la consulta como en el domicilio del enfermo",
+          "source": "es_rd1030"
+        },
+        {
+          "page": 16,
+          "quote": "Con ella podrá solicitar la atención de un médico de atención primaria o pediatra, en el centro de salud que le corresponda por vecindad.",
+          "source": "es_eu_guide"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 33,
+          "quote": "Asistencia especializada en consultas",
+          "source": "es_rd1030"
+        },
+        {
+          "page": 16,
+          "quote": "Él le remitirá a un especialista o a un hospital, si lo necesita",
+          "source": "es_eu_guide"
+        },
+        {
+          "page": 16,
+          "quote": "Él le remitirá a un especialista o a un hospital, si lo necesita (excepto en el caso de urgencias, donde podrá acudir a cualquier hospital).",
+          "source": "es_eu_guide"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 25,
+          "quote": "Diagnóstico por imagen, entre otros, radiología general simple y de contraste, ecografía, mamografía, tomografía axial computarizada, resonancia magnética",
+          "source": "es_rd1030"
+        },
+        {
+          "page": 24,
+          "quote": "Pruebas de laboratorio.",
+          "source": "es_rd1030"
+        },
+        {
+          "page": 24,
+          "quote": "Incluye, entre otros, el acceso a los siguientes procedimientos diagnósticos:",
+          "source": "es_rd1030"
+        },
+        {
+          "page": 25,
+          "quote": "Diagnóstico por imagen, entre otros, radiología general simple y de contraste, ecografía, mamografía, tomografía axial computarizada, resonancia magnética, gammagrafía y densitometría ósea.",
+          "source": "es_rd1030"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 16,
+          "quote": "en el caso de urgencias, donde podrá acudir a cualquier hospital",
+          "source": "es_eu_guide"
+        },
+        {
+          "page": 33,
+          "quote": "La atención de urgencia que se presta en los hospitales durante las veinticuatro horas del día",
+          "source": "es_rd1030"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 28,
+          "quote": "Seguimiento del embarazo normal, de manera coordinada y protocolizada con atención especializada",
+          "source": "es_rd1030"
+        },
+        {
+          "page": 34,
+          "quote": "Comprende la asistencia médica, quirúrgica, obstétrica y pediátrica",
+          "source": "es_rd1030"
+        },
+        {
+          "page": 28,
+          "quote": "6.3.3 Atención al embarazo y puerperio:",
+          "source": "es_rd1030"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 46,
+          "quote": "Comprende el diagnóstico y seguimiento clínico de los trastornos mentales, la psicofarmacoterapia, las psicoterapias individuales, de grupo o familiares",
+          "source": "es_rd1030"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "dental",
+      "status": "partial",
+      "evidence": [
+        {
+          "page": 31,
+          "quote": "Exodoncias, exodoncias quirúrgicas y cirugía menor de la cavidad oral.",
+          "source": "es_rd1030"
+        },
+        {
+          "page": 32,
+          "quote": "Tratamientos pulpares en la dentición definitiva, excepto lo señalado en el apartado 9.2 f).",
+          "source": "es_rd1030"
+        },
+        {
+          "page": 32,
+          "quote": "Implantes dentarios y prótesis dentales, salvo los incluidos en la cartera de servicios comunes de prestación ortoprotésica.",
+          "source": "es_rd1030"
+        },
+        {
+          "page": 31,
+          "quote": "A toda la población se le ofrecerán las siguientes actuaciones:",
+          "source": "es_rd1030"
+        },
+        {
+          "page": 31,
+          "quote": "Tratamiento de procesos agudos odontológicos, entendiendo por tales los procesos infecciosos y/o inflamatorios que afectan al área bucodental",
+          "source": "es_rd1030"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "optical",
+      "status": "unsettled",
+      "evidence": [
+        {
+          "page": 16,
+          "quote": "La atención médica española no cubre las prótesis dentales ni las gafas.",
+          "source": "es_eu_guide"
+        },
+        {
+          "page": 24,
+          "quote": "Procedimientos diagnósticos básicos realizados en atención primaria en población adulta e infantil",
+          "source": "es_rd1030"
+        },
+        {
+          "page": 24,
+          "quote": "Exploraciones oftalmológicas: medición de la agudeza visual y fondo de ojo, retinografía, tonometría",
+          "source": "es_rd1030"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 16,
+          "quote": "Si por prescripción médica necesita rehabilitación, el sistema nacional cubrirá su coste.",
+          "source": "es_eu_guide"
+        },
+        {
+          "page": 47,
+          "quote": "fisioterapia, terapia ocupacional, logopedia que tenga relación directa con un proceso patológico que esté siendo tratado en el Sistema Nacional de Salud",
+          "source": "es_rd1030"
+        }
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {
+          "page": 16,
+          "quote": "Si por prescripción médica necesita rehabilitación, el sistema nacional cubrirá su coste.",
+          "source": "es_eu_guide"
+        }
+      ]
+    },
+    {
+      "area": "pharmacy",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 48,
+          "quote": "La prestación farmacéutica comprende los medicamentos y productos sanitarios",
+          "source": "es_rd1030"
+        },
+        {
+          "page": 48,
+          "quote": "En el caso de pacientes no hospitalizados, la prestación farmacéutica:",
+          "source": "es_rd1030"
+        },
+        {
+          "page": 48,
+          "quote": "Los medicamentos para los que, de acuerdo con la normativa vigente, se resuelva su financiación y condiciones de dispensación en el Sistema Nacional de Salud",
+          "source": "es_rd1030"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 8,
+          "quote": "Un 45 % del PVP para las personas que ostenten la condición de asegurado activo y sus beneficiarios cuya renta sea igual o superior",
+          "source": "es_rdl11_2026"
+        },
+        {
+          "page": 16,
+          "quote": "La mayoría de pacientes, no hospitalizados, deberán pagar entre el 10 y el 60% del precio final, en función de sus ingresos.",
+          "source": "es_eu_guide"
+        },
+        {
+          "page": 7,
+          "quote": "estará sujeta a aportación del usuario, incluyendo la derivada de la dispensación de fórmulas magistrales y vacunas individualizadas.",
+          "source": "es_rdl11_2026"
+        },
+        {
+          "page": 8,
+          "quote": "Un 40 % del PVP para las personas que ostenten la condición de asegurado activo y sus beneficiarios",
+          "source": "es_rdl11_2026"
+        }
+      ]
+    },
+    {
+      "area": "oncology",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 34,
+          "quote": "incluida la cirugía ambulatoria y los tratamientos quimioterápicos a pacientes oncológicos.",
+          "source": "es_rd1030"
+        },
+        {
+          "page": 35,
+          "quote": "Neoplasias: Neoplasia maligna de labio, cavidad oral y faringe, neoplasias malignas de los órganos digestivos y del peritoneo",
+          "source": "es_rd1030"
+        },
+        {
+          "page": 35,
+          "quote": "Técnicas y procedimientos precisos para el diagnóstico y tratamiento médico y quirúrgico de las siguientes patologías",
+          "source": "es_rd1030"
+        },
+        {
+          "page": 35,
+          "quote": "Neoplasias: Neoplasia maligna de labio, cavidad oral y faringe",
+          "source": "es_rd1030"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "partial",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "durante una estancia temporal en el territorio del Espacio Económico Europeo",
+          "source": "es_tse"
+        },
+        {
+          "page": 1,
+          "quote": "sólo te cubre los gastos médicos surgidos durante el viaje por problemas de salud y no los anteriores a la realización del mismo",
+          "source": "es_tse"
+        },
+        {
+          "page": 1,
+          "quote": "a recibir las prestaciones sanitarias que resulten necesarias, desde un punto de vista médico, durante una estancia temporal en el territorio del Espacio Económico Europeo",
+          "source": "es_tse"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 1,
+          "quote": "¿Me pueden cobrar por recibir atención médica? Sí. En muchos países, por ejemplo en Francia, cobran un ticket moderador por los servicios sanitarios",
+          "source": "es_tse"
+        },
+        {
+          "page": 1,
+          "quote": "Sí. En muchos países, por ejemplo en Francia, cobran un ticket moderador por los servicios sanitarios",
+          "source": "es_tse"
+        },
+        {
+          "page": 1,
+          "quote": "Dado que serás tratado como residente a efectos sanitarios, deberáas abonar dicho importe.",
+          "source": "es_tse"
+        }
+      ]
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 23,
+          "quote": "tanto en el centro sanitario como en el domicilio del paciente en modalidad presencial o no presencial.",
+          "source": "es_rd1030"
+        },
+        {
+          "page": 33,
+          "quote": "La actividad asistencial puede prestarse en modalidad presencial o no presencial.",
+          "source": "es_rd1030"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    }
+  ]
+}

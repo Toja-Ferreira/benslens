@@ -1,0 +1,165 @@
+{
+  "country": "PT",
+  "areas": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {"source": "pt_ers_tmrg", "page": 1, "quote": "Procedimentos hospitalares cirúrgicos e procedimentos terapêuticos programados, incluindo nas áreas da oncologia e da cardiologia"}
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {"source": "pt_lei_bases", "page": 9, "quote": "dispensada a cobrança de taxas moderadoras nos cuidados de saúde primários e, se a origem da referenciação for o SNS, nas demais prestações de saúde"}
+      ]
+    },
+    {
+      "area": "day_case",
+      "status": "not_stated",
+      "evidence": [],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {"source": "pt_ers_tmrg", "page": 1, "quote": "Cuidados de saúde prestados nas unidades funcionais dos Cuidados de Saúde Primários (CSP) que integrem entidades do SNS ou equiparadas"}
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {"source": "pt_lei_bases", "page": 9, "quote": "deve ser dispensada a cobrança de taxas moderadoras nos cuidados de saúde primários"}
+      ]
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {"source": "pt_ers_tmrg", "page": 1, "quote": "Primeira consulta de especialidade hospitalar referenciada pelas unidades funcionais dos cuidados de saúde primários"}
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {"source": "pt_lei_bases", "page": 9, "quote": "dispensada a cobrança de taxas moderadoras nos cuidados de saúde primários e, se a origem da referenciação for o SNS, nas demais prestações de saúde"}
+      ]
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {"source": "pt_ers_tmrg", "page": 1, "quote": "Exames de Tomografia Computorizada (TAC) 90 dias seguidos contados da indicação clínica. Ressonâncias Magnéticas 90 dias seguidos contados da indicação clínica."}
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {"source": "pt_lei_bases", "page": 9, "quote": "dispensada a cobrança de taxas moderadoras nos cuidados de saúde primários e, se a origem da referenciação for o SNS, nas demais prestações de saúde"}
+      ]
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {"source": "pt_eu_guide", "page": 25, "quote": "Serviço de urgência: unidade funcional clínica de um estabelecimento de saúde que presta"},
+        {"source": "pt_ers_taxas", "page": 1, "quote": "Está previsto o pagamento de taxas moderadoras pelos utentes quando acedem aos serviços de urgência hospitalar, sem referenciação prévia pelo SNS."}
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {"source": "pt_eu_guide", "page": 23, "quote": "são cobradas taxas moderadoras até um valor máximo de 40 euros"},
+        {"source": "pt_ers_taxas", "page": 1, "quote": "Está previsto o pagamento de taxas moderadoras pelos utentes quando acedem aos serviços de urgência hospitalar, sem referenciação prévia pelo SNS."}
+      ]
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {"source": "pt_cheque_dentista", "page": 1, "quote": "mulheres grávidas em vigilância pré-natal no Serviço Nacional de Saúde"},
+        {"source": "pt_eu_guide", "page": 24, "quote": "acompanhamento durante todas as fases do trabalho de parto"}
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {"source": "pt_ers_taxas", "page": 1, "quote": "Estão isentos de pagamento de taxas moderadoras, os utentes que se encontrem numa das situações previstas na lei: a) Grávidas e parturientes"},
+        {"source": "pt_eu_guide", "page": 23, "quote": "A isenção confere o direito ao não pagamento de taxas moderadoras em todas as prestações de saúde."}
+      ]
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {"source": "pt_estatuto_sns", "page": 5, "quote": "Promovem modelos de integração de níveis de cuidados, de cuidados de saúde física e mental"}
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {"source": "pt_lei_bases", "page": 9, "quote": "dispensada a cobrança de taxas moderadoras nos cuidados de saúde primários e, se a origem da referenciação for o SNS, nas demais prestações de saúde"}
+      ]
+    },
+    {
+      "area": "dental",
+      "status": "not_covered",
+      "evidence": [
+        {"source": "pt_cheque_dentista", "page": 1, "quote": "Os cheques-dentista são atribuídos a grupos populacionais que apresentem particular vulnerabilidade"}
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "optical",
+      "status": "not_covered",
+      "evidence": [
+        {"source": "pt_beneficios", "page": 1, "quote": "reembolso de uma parcela dos gastos relacionados com medicamentos, óculos e próteses dentárias, atribuído a idosos que recebam o Complemento Solidário para Idosos (CSI)"}
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {"source": "pt_eu_guide", "page": 25, "quote": "Estes estabelecimentos de saúde oferecem cuidados curativos e de reabilitação em meio hospitalar ou ambulatório"}
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {"source": "pt_lei_bases", "page": 9, "quote": "dispensada a cobrança de taxas moderadoras nos cuidados de saúde primários e, se a origem da referenciação for o SNS, nas demais prestações de saúde"}
+      ]
+    },
+    {
+      "area": "pharmacy",
+      "status": "covered",
+      "evidence": [
+        {"source": "pt_dl118_2026", "page": 23, "quote": "A comparticipação do Estado, no preço dos medicamentos prescritos aos utentes do SNS e dispensados em regime de ambulatório nas farmácias de oficina"}
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {"source": "pt_dl118_2026", "page": 23, "quote": "O escalão A é de 90 % do PVP dos medicamentos ou do preço de referência, se aplicável"},
+        {"source": "pt_dl118_2026", "page": 23, "quote": "O escalão D é de 15 % do PVP dos medicamentos ou do preço de referência, se aplicável"}
+      ]
+    },
+    {
+      "area": "oncology",
+      "status": "covered",
+      "evidence": [
+        {"source": "pt_ers_tmrg", "page": 1, "quote": "Procedimentos hospitalares cirúrgicos ou procedimentos terapêuticos programados na doença oncológica"},
+        {"source": "pt_ers_tmrg", "page": 1, "quote": "Tratamentos de Radioterapia 15 dias seguidos contados da indicação clínica."}
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {"source": "pt_eu_guide", "page": 23, "quote": "A dispensa contempla prestações de saúde específicas (consultas, bem como atos complementares prescritos no decurso destas, no âmbito do tratamento e seguimento da doença oncológica)"}
+      ]
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "partial",
+      "evidence": [
+        {"source": "pt_eu_guide", "page": 25, "quote": "Quanto aos cuidados de saúde não programados, o Cartão Europeu de Seguro de Doença assegura a prestação destes cuidados"},
+        {"source": "pt_eu_guide", "page": 25, "quote": "Estados do Espaço Económico Europeu ou da Suíça se deslocam temporariamente neste espaço"}
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {"source": "pt_ers_teleconsulta", "page": 1, "quote": "a teleconsulta realizada no âmbito do SNS está sujeita aos Tempos Máximos de Resposta Garantidos (TMRG), nos termos definidos na Lei"}
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    }
+  ]
+}

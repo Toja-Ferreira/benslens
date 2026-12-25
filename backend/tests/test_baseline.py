@@ -88,3 +88,29 @@ def test_a_bad_reply_is_sent_back_once(monkeypatch: pytest.MonkeyPatch, tmp_path
     assert baseline.read("IE", lambda messages: next(replies)) is None
     assert json.loads((tmp_path / "deepseek" / "IE.json").read_text())["country"] == "IE"
     assert baseline.read("IE", lambda messages: "nothing")
+
+
+def test_a_failed_download_changes_nothing(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    monkeypatch.setattr(baseline, "DATA", tmp_path)
+    monkeypatch.setattr(baseline, "TEXT", tmp_path / "text")
+
+    def download(url: str) -> bytes:
+        if url == "bad":
+            raise OSError("no network")
+        return b"<p>text</p>"
+
+    monkeypatch.setattr(baseline, "fetch_url", download)
+    with pytest.raises(OSError):
+        baseline.fetch({"PT": [{"id": "a", "url": "good"}], "ES": [{"id": "b", "url": "bad"}]})
+    assert list(tmp_path.rglob("*")) == []
+
+
+def test_published_files_are_complete() -> None:
+    for country in ("PT", "ES", "IE"):
+        data = json.loads((baseline.DATA / f"{country}.json").read_text(encoding="utf-8"))
+        assert data["country"] == country
+        assert sorted(a["area"] for a in data["areas"]) == sorted(CoverageArea)
+        quotes = [e for a in data["areas"] for f in baseline.FIELDS.values() for e in a[f]]
+        assert quotes and all(
+            e["source"] in data["sources"] and len(e["quote"].split()) <= 25 for e in quotes
+        )

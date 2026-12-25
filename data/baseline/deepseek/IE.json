@@ -1,0 +1,271 @@
+{
+  "country": "IE",
+  "areas": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 17,
+          "quote": "Persons with limited eligibility (those not awarded a medical card) are eligible for free in-patient public hospital services in public wards including consultant services",
+          "source": "ie_eu_guide"
+        }
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {
+          "page": 17,
+          "quote": "are eligible for free in-patient public hospital services in public wards including consultant services",
+          "source": "ie_eu_guide"
+        }
+      ]
+    },
+    {
+      "area": "day_case",
+      "status": "partial",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "If you have a moderate to severe mental health difficulty, your GP may refer you to a community mental health team (CMHT).",
+          "source": "ie_hse_cmht"
+        },
+        {
+          "page": 1,
+          "quote": "refer you to another another service such as our day hospital, home care team or day centre",
+          "source": "ie_hse_cmht"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "not_covered",
+      "evidence": [
+        {
+          "page": 18,
+          "quote": "Persons who do not hold a medical card or GP visit card access GP services on a private basis.",
+          "source": "ie_eu_guide"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 17,
+          "quote": "are eligible for free in-patient public hospital services in public wards including consultant services, and outpatient public hospital services subject to certain charges.",
+          "source": "ie_eu_guide"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 17,
+          "quote": "outpatient public hospital services subject to certain charges",
+          "source": "ie_eu_guide"
+        }
+      ]
+    },
+    {
+      "area": "diagnostics",
+      "status": "partial",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "You can get treatment such as x-rays, plaster casts, and wound care in an injury unit.",
+          "source": "ie_hse_injury"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 1,
+          "quote": "It costs €75 to attend an injury unit.",
+          "source": "ie_hse_injury"
+        }
+      ]
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "It costs €100 to attend an emergency department.",
+          "source": "ie_hse_ed"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 1,
+          "quote": "It costs €100 to attend an emergency department.",
+          "source": "ie_hse_ed"
+        }
+      ]
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Every pregnant woman can get free maternity care through the Maternity and Infant Care Scheme.",
+          "source": "ie_hse_maternity"
+        }
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {
+          "page": 1,
+          "quote": "You do not need a medical card or a GP visit card to get free maternity care.",
+          "source": "ie_hse_maternity"
+        }
+      ]
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "You can get general adult mental health services through a CMHT.",
+          "source": "ie_hse_cmht"
+        },
+        {
+          "page": 1,
+          "quote": "Primary Care Psychology provides psychological assessments, therapy and treatment.",
+          "source": "ie_hse_psychology"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "dental",
+      "status": "partial",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "\"treatment benefit\" means dental treatment, optical treatment and medical appliances benefit.",
+          "source": "ie_treatment_benefit"
+        },
+        {
+          "page": 1,
+          "quote": "\"dental treatment\" means the carrying out of a dental examination by a dentist",
+          "source": "ie_treatment_benefit"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 1,
+          "quote": "and the remainder of the said cost, if any, shall be paid by the claimant.",
+          "source": "ie_treatment_benefit"
+        }
+      ]
+    },
+    {
+      "area": "optical",
+      "status": "partial",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "\"optical treatment\" means the carrying out of an optical examination by an ophthalmologist or an optometrist",
+          "source": "ie_treatment_benefit"
+        },
+        {
+          "page": 1,
+          "quote": "A person shall be entitled to optical benefit in respect of a sight test, once in any period of two years",
+          "source": "ie_treatment_benefit"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 1,
+          "quote": "and the remainder of the cost, if any, shall be paid by the claimant.",
+          "source": "ie_treatment_benefit"
+        }
+      ]
+    },
+    {
+      "area": "therapies",
+      "status": "partial",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "You can get general adult mental health services through a CMHT.",
+          "source": "ie_hse_cmht"
+        },
+        {
+          "page": 1,
+          "quote": "an occupational therapist - who works with you to improve your everyday life at work, home or in the community",
+          "source": "ie_hse_cmht"
+        },
+        {
+          "page": 1,
+          "quote": "a speech and language therapist - who supports people with difficulty communicating or swallowing",
+          "source": "ie_hse_cmht"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "pharmacy",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 18,
+          "quote": "Under the Drugs Payment Scheme, an individual or family in Ireland only has to pay €80 each month",
+          "source": "ie_eu_guide"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 18,
+          "quote": "Under the Drugs Payment Scheme, an individual or family in Ireland only has to pay €80 each month",
+          "source": "ie_eu_guide"
+        }
+      ]
+    },
+    {
+      "area": "oncology",
+      "status": "not_stated",
+      "evidence": [],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "partial",
+      "evidence": [
+        {
+          "page": 18,
+          "quote": "The European Health Insurance Card (EHIC) entitles a person to necessary healthcare in the public system of any EU/EEA Member State and Switzerland",
+          "source": "ie_eu_guide"
+        },
+        {
+          "page": 18,
+          "quote": "if they become ill or injured while on a temporary stay in that country.",
+          "source": "ie_eu_guide"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "not_stated",
+      "evidence": [],
+      "charge": "not_stated",
+      "charge_evidence": []
+    }
+  ]
+}
