@@ -1,10 +1,12 @@
 """Are the figures two models agree on more reliable than one model's figures?
 
-Usage:  python scripts/consensus.py FIRST SECOND [--split=test|dev]
+Usage:  python scripts/consensus.py FIRST SECOND [--split=test|dev] [--witness=THIRD]
 Reads data/labels/FIRST and SECOND, compares both with data/gold and writes
 data/eval/consensus-FIRST-SECOND-<split>.md. No model is called. A figure is one area's limits, charges or
 waiting period, counted when the reference or either model has a value for it. The pass rule is in
 docs/decisions.md. There is no holdout option.
+FIRST is the model the pair is compared with, so it may not have helped write the reference answers. If SECOND
+did, --witness names a model that did not: the report counts how often it gives the agreed figure too.
 """
 
 import json
@@ -38,6 +40,20 @@ def tally(gold: Plan, first: Plan, second: Plan) -> dict[str, int]:
     return counts
 
 
+def seconded(first: Plan, second: Plan, witness: Plan) -> list[int]:
+    """[figures the witness gives too, figures the pair agrees on and gives a value for]"""
+    a, b, w = flatten(first), flatten(second), flatten(witness)
+    agreed = [
+        p
+        for p in {*a, *b}
+        if p.startswith("coverage.")
+        and p.split(".")[-1] in SLOTS
+        and a[p].value
+        and _same(p, a[p].value, b[p].value)
+    ]
+    return [sum(_same(p, a[p].value, w[p].value) for p in agreed), len(agreed)]
+
+
 def verdict(rows: list[dict[str, int]]) -> dict[str, bool]:
     """The pass rule, on any set of documents."""
     t = {k: sum(r[k] for r in rows) for k in KEYS}
@@ -49,11 +65,20 @@ def verdict(rows: list[dict[str, int]]) -> dict[str, bool]:
     }
 
 
-def report(first: str, second: str, split: str, rows: dict[str, dict[str, int]]) -> str:
+def report(
+    first: str,
+    second: str,
+    split: str,
+    rows: dict[str, dict[str, int]],
+    witness: tuple[str, dict[str, list[int]]] | None = None,
+) -> str:
     total = {k: sum(r[k] for r in rows.values()) for k in KEYS}
     lines = [f"# Figures `{first}` and `{second}` agree on, {split} split ({len(rows)} documents)", ""]
     lines += ["Written by `scripts/consensus.py`. Do not edit by hand. Rule: `docs/decisions.md`.", ""]
-    lines += [f"- Split: {SPLITS[split]}.", ""]
+    lines += [f"- Split: {SPLITS[split]}."]
+    if made_gold(second):
+        lines += [f"- `{second}` helped write the reference answers: its own column is not a fair score."]
+    lines += [""]
     lines += ["| Document | Figures | First wrong | Second wrong | Agreed | Agreed but wrong |"]
     lines += ["|---|---|---|---|---|---|"]
     for name, row in [*rows.items(), ("**All**", total)]:
@@ -64,6 +89,14 @@ def report(first: str, second: str, split: str, rows: dict[str, dict[str, int]])
         failing = [d for d, v in zip(rows, without, strict=True) if not v[name]]
         left_out = f"fails without {', '.join(failing)}" if failing else "yes"
         lines.append(f"| {name} | {'yes' if ok else '**no**'} | {left_out} |")
+    if witness:
+        name, seen = witness
+        same, agreed = (sum(v[i] for v in seen.values()) for i in (0, 1))
+        lines += ["", f"`{name}`, which had no part in the reference answers, gives the same figure for"]
+        lines += [
+            f"{same} of {agreed} agreed figures ({same / (agreed or 1):.0%}), on the {len(seen)} documents"
+        ]
+        lines += [f"it has read: {', '.join(seen)}."]
     return "\n".join([*lines, ""])
 
 
@@ -73,10 +106,11 @@ def main(argv: list[str]) -> int:
     if len(names) != 2 or split not in ("test", "dev"):
         print(__doc__)
         return 2
-    if helped := [n for n in names if made_gold(n)]:
-        print(f"{helped} helped write the reference answers, so agreeing with them proves nothing.")
+    if made_gold(names[0]):
+        print(f"{names[0]} helped write the reference answers, so it cannot be the model to beat.")
         return 1
-    rows = {}
+    third = next((a.split("=", 1)[1] for a in argv if a.startswith("--witness=")), "")
+    rows, seen = {}, {}
     for doc in split_ids(split):
         gold = json.loads((ROOT / "data" / "gold" / f"{doc}.json").read_text(encoding="utf-8"))
         first, second = (load(n, doc) for n in names)
@@ -87,7 +121,9 @@ def main(argv: list[str]) -> int:
             print("Reference and outputs must be made with the same rules:", *problems, sep="\n")
             return 1
         rows[doc] = tally(gold, first, second)
-    text = report(names[0], names[1], split, rows)
+        if third and (witness := load(third, doc)):
+            seen[doc] = seconded(first, second, witness)
+    text = report(names[0], names[1], split, rows, (third, seen) if third else None)
     (ROOT / "data" / "eval" / f"consensus-{names[0]}-{names[1]}-{split}.md").write_text(
         text, encoding="utf-8"
     )
