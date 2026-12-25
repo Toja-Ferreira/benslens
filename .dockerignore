@@ -6,4 +6,5 @@
 !data/labels/automatic
 data/labels/automatic/*.error.json
 !data/caveats.json
+!data/listed.json
 **/__pycache__

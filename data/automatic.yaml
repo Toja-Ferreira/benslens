@@ -1,5 +1,6 @@
 # Documents for the "automatic" level: read by Claude and DeepSeek apart, reviewed by nobody.
-# `hold` keeps a document out of the app, with the reason.
+# Every plan is shown (docs/decisions.md, rows 35 and 36). `unconfirmed` names the kinds of value the app must not show
+# for that plan, and `flags` the reason (texts in frontend/src/flags.ts). Plans nobody could read are in listed.json.
 # Written by scripts/add_document.py. To drop a document, delete its entry and its file in data/labels/automatic/.
 # Irish Life lists 111 more tables: https://www.irishlife.ie/health-insurance/help/tables-of-cover
 - id: es_axa_vip_pyme
@@ -7,13 +8,17 @@
   doc_type: ipid
   country: ES
   language: es
-  hold: "both models record the 20% and 10% for reimbursement as the charge for all care; the document says network care has none"
+  # Both models record the 20% and 10% for reimbursement as the charge for all care; network care has none.
+  unconfirmed: [cost_sharing]
+  flags: [known_wrong]
 - id: es_axa_optima_plus
   url: https://www.racc.es/wp-content/docs/pdf/IPID_OptimaPlus_Cast.pdf
   doc_type: ipid
   country: ES
   language: es
-  hold: "both models record the 20% and 10% for reimbursement as the charge for all care; the document says network care has none"
+  # Both models record the 20% and 10% for reimbursement as the charge for all care; network care has none.
+  unconfirmed: [cost_sharing]
+  flags: [known_wrong]
 - id: es_mgc_as_total
   url: https://www.mgc.es/wp-content/uploads/2022/03/220307_IPID-AS-TOTAL_es.pdf
   doc_type: ipid
@@ -49,7 +54,9 @@
   doc_type: ipid
   country: PT
   language: pt
-  hold: "the PDF shows its amounts but its text does not contain them, so no quote can be checked"
+  # The PDF shows its amounts but its text does not contain them, so no quote can be checked.
+  unconfirmed: [limits, cost_sharing, waiting]
+  flags: [no_quotes]
 - id: pt_allianz_saude
   url: https://www.allianz.pt/content/dam/onemarketing/iberolatam/allianz-pt/seguros-/dental/docs/DISPS_Sa%C3%BAde_012020.pdf
   doc_type: ipid
@@ -150,6 +157,9 @@
   doc_type: ipid
   country: ES
   language: es
+  # Both models record the 20% and 10% for reimbursement as the charge for all care. It also has a provider network.
+  unconfirmed: [cost_sharing]
+  flags: [known_wrong]
 - id: es_altermutua_salud
   url: https://www.altermutua.com/docs/ipid/Seguro_Salud_ES.pdf
   doc_type: ipid
@@ -177,6 +187,77 @@
   language: it
 - id: it_nobis_tutto_ok
   url: https://www.nobis.it/Sites/402/WebExplorer/AreeBisogno/Privati/darag/83%20-%202026.001%20-%20Salute%20Tutto%20OK%20-%20Set%20Informativo.pdf
+  doc_type: ipid
+  country: IT
+  language: it
+- id: pt_multicare_123
+  url: https://multicare.pt/hubfs/2025-Multicare/Documentacao/Multicare-123/seguro_saude_123_infos_pre_contratuais.pdf
+  doc_type: ipid
+  country: PT
+  language: pt
+- id: pt_multicare_protecao_padrao
+  url: https://multicare.pt/hubfs/2025-Multicare/Documentacao/protecao-padrao/info_pre_contratual_padrao.pdf
+  doc_type: ipid
+  country: PT
+  language: pt
+- id: pt_multicare_60mais
+  url: https://multicare.pt/PT/particulares/seguros/seguros/multicare-123/Documents/tabelas/IPC+DIPS_Seguro_Saude_Individual_60+_Multicare.pdf
+  doc_type: ipid
+  country: PT
+  language: pt
+- id: pt_multicare_dental
+  url: https://www.multicare.pt/PT/particulares/seguros/seguros/multicare-dental/Documents/tabela_coberturas_servicos/IPC+DIPS_Seguro_de_Sa%C3%BAde_Individual_Dental.pdf
+  doc_type: ipid
+  country: PT
+  language: pt
+- id: pt_victoria_universal
+  url: https://www.victoria-seguros.pt/cdu-services/IPID_SAUDE_SRIND_00000076_MKT
+  doc_type: ipid
+  country: PT
+  language: pt
+- id: pt_victoria_essencial
+  url: https://www.victoria-seguros.pt/cdu-services/IPID_SAUDE_CREDV_MKT
+  doc_type: ipid
+  country: PT
+  language: pt
+- id: pt_victoria_base_vic3
+  url: https://www.victoria-seguros.pt/cdu-services/IPID_SAUDE_SBASE_00000117_VIC3
+  doc_type: ipid
+  country: PT
+  language: pt
+- id: pt_victoria_helpe
+  url: https://www.victoria-seguros.pt/cdu-services/IPID_SAUDE_HELPE_MKT
+  doc_type: ipid
+  country: PT
+  language: pt
+- id: pt_ok_saude
+  url: https://okteleseguros.pt/hubfs/documentos/saude/informacoes-pre-contratuais-oksaude.pdf
+  doc_type: ipid
+  country: PT
+  language: pt
+- id: es_acunsa_global
+  url: https://cdn.acunsa.es/material/descargas/Ipid-Global.pdf
+  doc_type: ipid
+  country: ES
+  language: es
+  # The same mistake, and its amounts per visit are "límites parciales del reembolso", not limits on network care.
+  unconfirmed: [limits, cost_sharing]
+  flags: [known_wrong]
+- id: fr_essenza_praeconis
+  url: https://essenzamutuelle.fr/wp-content/uploads/2026/04/IPID_ESSENZA-MUTUELLE_PRAECONIS_2026-03-01.pdf
+  doc_type: ipid
+  country: FR
+  language: fr
+- id: fr_harmonie_idf
+  url: https://www.harmonie-mutuelle.fr/sites/default/files/2026-01/TG%20IDF%202026.pdf
+  doc_type: table_of_cover
+  country: FR
+  language: fr
+  # It gives most amounts as a share of the state tariff, which the schema cannot hold (docs/proposals/state-tariff.md).
+  unconfirmed: [limits, cost_sharing]
+  flags: [tariff]
+- id: it_ca_persona_salute
+  url: https://www.ca-assicurazioni.it/media/filer_public/4d/06/4d06a49e-8575-41b7-9d6c-2e97c3fe69f8/set_informativo_protezione_persona_salute_modulo_indennizzi_e_rimborsi.pdf
   doc_type: ipid
   country: IT
   language: it

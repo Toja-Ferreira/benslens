@@ -74,22 +74,14 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "stated",
-      "cost_sharing": [
+      "cost_sharing_status": "differs",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
         {
-          "kind": "coinsurance",
-          "money": null,
-          "member_pct": 10.0,
-          "basis": "unspecified",
-          "evidence": [
-            {
-              "page": 1,
-              "quote": "Reembolso del 90% en los gastos en hospitalización en territorio español."
-            }
-          ]
+          "page": 1,
+          "quote": "Reembolso del 90% en los gastos en hospitalización en territorio español."
         }
       ],
-      "cost_sharing_evidence": [],
       "waiting_status": "stated",
       "waiting_period_days": 300,
       "waiting_evidence": [
@@ -142,22 +134,14 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "stated",
-      "cost_sharing": [
+      "cost_sharing_status": "differs",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
         {
-          "kind": "coinsurance",
-          "money": null,
-          "member_pct": 20.0,
-          "basis": "unspecified",
-          "evidence": [
-            {
-              "page": 1,
-              "quote": "Reembolso del 80% en los gastos en asistencia ambulatoria en territorio español."
-            }
-          ]
+          "page": 1,
+          "quote": "Reembolso del 80% en los gastos en asistencia ambulatoria en territorio español."
         }
       ],
-      "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
@@ -175,22 +159,14 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "stated",
-      "cost_sharing": [
+      "cost_sharing_status": "differs",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
         {
-          "kind": "coinsurance",
-          "money": null,
-          "member_pct": 20.0,
-          "basis": "unspecified",
-          "evidence": [
-            {
-              "page": 1,
-              "quote": "Reembolso del 80% en los gastos en asistencia ambulatoria en territorio español."
-            }
-          ]
+          "page": 1,
+          "quote": "Reembolso del 80% en los gastos en asistencia ambulatoria en territorio español."
         }
       ],
-      "cost_sharing_evidence": [],
       "waiting_status": "stated",
       "waiting_period_days": 180,
       "waiting_evidence": [
@@ -213,7 +189,7 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "not_stated",
+      "cost_sharing_status": "differs",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
       "waiting_status": "none",
@@ -358,22 +334,14 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "stated",
-      "cost_sharing": [
+      "cost_sharing_status": "differs",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
         {
-          "kind": "coinsurance",
-          "money": null,
-          "member_pct": 10.0,
-          "basis": "unspecified",
-          "evidence": [
-            {
-              "page": 1,
-              "quote": "Reembolso del 90% de cualquier gasto sanitario generado en el extranjero."
-            }
-          ]
+          "page": 1,
+          "quote": "Reembolso del 90% de cualquier gasto sanitario generado en el extranjero."
         }
       ],
-      "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
@@ -455,5 +423,9 @@
         }
       ]
     }
-  ]
+  ],
+  "flags": [
+    "known_wrong"
+  ],
+  "uncheckable": []
 }

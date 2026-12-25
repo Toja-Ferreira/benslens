@@ -1,5 +1,5 @@
 """The agent's tools: plain lookups over the reference answers in data/gold, and over the automatic plans in
-data/labels/automatic (read by two models apart, reviewed by nobody; "differs" where they do not agree).
+data/labels/automatic (read by two models apart, reviewed by nobody; "differs": the value is not confirmed).
 No model is involved here.
 
 Every fact is returned with the page and quote it came from, and a link to the insurer's own PDF at that
@@ -46,6 +46,13 @@ def plans() -> dict[str, Plan]:
     return found
 
 
+@lru_cache
+def name_only() -> dict[str, dict[str, str]]:
+    """Plans known only by name and link: nobody could read their document. No values, ever."""
+    raw = json.loads((gold_dir().parent / "listed.json").read_text(encoding="utf-8"))
+    return {p["id"]: {k: p[k] for k in ("country", "insurer", "plan", "url")} for p in raw}
+
+
 def _evidence(plan: Plan, items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     url = plan["source_url"]
     return [{"page": e["page"], "quote": e["quote"], "link": f"{url}#page={e['page']}"} for e in items]
@@ -67,12 +74,15 @@ def _cost(plan: Plan, item: dict[str, Any]) -> dict[str, Any]:
 
 
 def _unknown(plan_id: str) -> dict[str, Any]:
+    if plan := name_only().get(plan_id):
+        return {"error": "we have only the name and link of this plan: its document was not read", **plan}
     return {"error": f"no document with plan_id {plan_id!r}", "plan_ids": sorted(plans())}
 
 
 def list_plans(country: str | None = None, group_only: bool = False, query: str | None = None) -> Any:
     """Documents in the data set, optionally filtered by country (PT, ES, IE), group plans, or a name.
-    `count` is how many match; `total_documents` is how many there are in all."""
+    `count` is how many match; `total_documents` is how many there are in all. `name_only` lists matching
+    plans whose document was not read: only name and link are known, and the counts leave them out."""
     out = []
     for p in plans().values():
         text = f"{p['insurer']} {p['product_name']} {p['plan_id']}".lower()
@@ -82,7 +92,14 @@ def list_plans(country: str | None = None, group_only: bool = False, query: str 
             continue
         keys = ("plan_id", "insurer", "product_name", "plan_name", "country", "language", "automatic")
         out.append({k: p[k] for k in keys})
-    return {"count": len(out), "total_documents": len(plans()), "plans": out}
+    unread = [
+        {"plan_id": i, **p}
+        for i, p in name_only().items()
+        if not group_only
+        and (not country or p["country"] == country.upper())
+        and (not query or query.lower() in f"{p['insurer']} {p['plan']} {i}".lower())
+    ]
+    return {"count": len(out), "total_documents": len(plans()), "plans": out, "name_only": unread}
 
 
 def get_plan(plan_id: str) -> Any:
@@ -102,6 +119,7 @@ def get_plan(plan_id: str) -> Any:
         "insurer": p["insurer"],
         "product": p["plan_name"] or p["product_name"],
         "automatic": p["automatic"],
+        "flags": p.get("flags", []),
         "source_pdf": p["source_url"],
         "facts": facts,
         "fact_evidence": {k: _evidence(p, v) for k, v in ev.items()},
@@ -141,7 +159,7 @@ def get_benefit(plan_id: str, area: str) -> Any:
     if c["waiting_status"] == "stated":
         out["waiting"] = {"days": c["waiting_period_days"], "evidence": _evidence(p, c["waiting_evidence"])}
     for slot in ("limits", "cost_sharing", "waiting"):
-        if (status := c[f"{slot}_status"]) in ("none", "differs"):  # show where it says so, or both readings
+        if (status := c[f"{slot}_status"]) in ("none", "differs"):  # show where it says so
             out[f"{slot}_{status}_evidence"] = _evidence(p, c[f"{slot}_evidence"])
     if c.get("other_rows") is not None:
         out["other_rows"] = _evidence(p, c["other_rows"])

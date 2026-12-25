@@ -1,0 +1,431 @@
+{
+  "plan_id": "pt_millennium_medis",
+  "source_url": "https://investimentos.millenniumbcp.pt/pt/Documents/SC0445-PT.pdf",
+  "doc_type": "ipid",
+  "country": "PT",
+  "language": "pt",
+  "insurer": "Ageas Portugal - Companhia de Seguros, S.A.",
+  "product_name": "Seguro de Saúde Médis",
+  "tier_count": 3,
+  "plan_name": "Seguro de Saúde Médis (Opção 2)",
+  "ambiguities": [
+    "coverage.outpatient_gp.status: the row says only 'consultas', without naming general practice; read as covering both GP and specialist consultations",
+    "coverage.therapies.status: 'tratamentos' in the Ambulatório row does not name physiotherapy or rehabilitation; labelled not_stated as the reading that claims less cover",
+    "coverage.oncology.limits: 'Proteção oncológica reforçada' is printed as a sub-row of Hospitalização and again of Ambulatório; treated as oncology rows, first one recorded; the amount is additional to the base capital",
+    "coverage.mental_health.limits: '20 dias' is a count of inpatient days with no period stated; recorded as max_count 20, unspecified",
+    "coverage.mental_health.other_rows: 'Apoio psicológico - 5 consultas por anuidade' is printed under oncology assistance services, so it is quoted under oncology only",
+    "exclusions.other: the benign tumour exclusion applies only to Proteção Oncológica Reforçada but is printed in the general exclusions list"
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": null,
+  "network_model": "mixed",
+  "territorial_scope": "national",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "network_model": [
+      {
+        "page": 1,
+        "quote": "indemnização de despesas quando utilizados prestadores não pertencentes à Rede Médis ou prestações convencionadas quando utilizados prestadores da Rede Médis"
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 2,
+        "quote": "Portugal Continental e Ilhas."
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "differs",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Base - € 50.000,00;"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "day_case",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Ambulatório (consultas, exames e tratamentos)"
+        }
+      ],
+      "limits_status": "differs",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "Base - € 2.500,00"
+        }
+      ],
+      "cost_sharing_status": "differs",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "differs",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Ambulatório (consultas, exames e tratamentos)"
+        }
+      ],
+      "limits_status": "differs",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "Base - € 2.500,00"
+        }
+      ],
+      "cost_sharing_status": "differs",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "differs",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Ambulatório (consultas, exames e tratamentos)"
+        }
+      ],
+      "limits_status": "differs",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "Base - € 2.500,00"
+        }
+      ],
+      "cost_sharing_status": "differs",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "differs",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "emergency",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Parto (incluído no capital de hospitalização)"
+        }
+      ],
+      "limits_status": "differs",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "Parto (incluído no capital de hospitalização)"
+        }
+      ],
+      "cost_sharing_status": "differs",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "differs",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Saúde Mental"
+        }
+      ],
+      "limits_status": "differs",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "Saúde Mental (quando contratada a cobertura opcional de ambulatório)"
+        }
+      ],
+      "cost_sharing_status": "differs",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "differs",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "dental",
+      "status": "differs",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Coberturas opcionais"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "optical",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "therapies",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "pharmacy",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "oncology",
+      "status": "differs",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Oncologia - próteses e ortóteses (para clientes com doença oncológica)"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "telemedicine",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "pre_existing",
+      "evidence": [],
+      "differs": true
+    },
+    {
+      "category": "compulsory_insurance",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Acidentes ou doenças que estejam abrangidas por seguros obrigatórios (acidentes de trabalho e de viação)"
+        }
+      ]
+    },
+    {
+      "category": "hazardous_sports",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Acidentes com a prática profissional de desportos e participação como amador"
+        }
+      ]
+    },
+    {
+      "category": "epidemics",
+      "evidence": [],
+      "differs": true
+    },
+    {
+      "category": "other",
+      "evidence": [],
+      "differs": true
+    }
+  ],
+  "flags": [
+    "no_quotes"
+  ],
+  "uncheckable": [
+    [
+      1,
+      "Hospitalização (internamento hospitalar)"
+    ],
+    [
+      1,
+      "Internamento Psiquiátrico - 20 dias"
+    ],
+    [
+      1,
+      "Psicologia e Psicoterapia - 20 sessões"
+    ],
+    [
+      1,
+      "Estomatologia € 250,00."
+    ],
+    [
+      1,
+      "Proteção oncológica reforçada – adicional € 50.000,00"
+    ],
+    [
+      1,
+      "Proteção oncológica reforçada – adicional € 2.500,00"
+    ],
+    [
+      1,
+      "Soutiens para prótese mamária - 1 por anuidade até € 40,00"
+    ],
+    [
+      1,
+      "Prótese mamária bilateral exterior - 1 por anuidade até € 110,00"
+    ],
+    [
+      1,
+      "Prótese mamária unilateral exterior - 1 por anuidade até € 95,00"
+    ],
+    [
+      1,
+      "Cabeleiras - 1 por vida até € 500,00"
+    ],
+    [
+      1,
+      "Enfermagem ao domicílio - 10 utilizações por anuidade"
+    ],
+    [
+      1,
+      "Doenças que tenha antes de fazer o seguro de saúde"
+    ],
+    [
+      1,
+      "Doenças infectocontagiosas, quando declarada como epidemia pela Autoridade de Saúde"
+    ],
+    [
+      1,
+      "Na Proteção Oncológica Reforçada excluem-se tumores benignos."
+    ]
+  ]
+}

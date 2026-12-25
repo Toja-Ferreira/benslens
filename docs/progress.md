@@ -12,4 +12,9 @@ Goal set on 2026-12-25. One pull request per step. Budget for model calls: 5 EUR
 | 6. Check sheet for the owner | Done | `docs/check-sheet.csv`: 50 values drawn by `scripts/check_sheet.py`, 36 of them for Portugal. Nobody has filled it in |
 | 7. README | Done | Live link and screenshot first, then what it does, results and limits. The site was tested again at 375 px after step 5: 58 plans, no errors |
 
-**Spent on model calls:** about $0.42 (worked out from the token counts at the off-peak price: 18 readings by DeepSeek and 2 corrections, 25 December) of 5 EUR.
+**Later the same day: no plan is hidden** (owner's decision, `docs/decisions.md` rows 35 to 42). Steps 4 and 5 above describe
+the state before it. The app now has 74 plans, 32 of them for Portugal, and 10 more by name and link. The check sheet has 58
+values, still not filled in. Every plan was opened at 375 px in Portuguese, three views each, with no error.
+
+**Spent on model calls:** about $0.86 of 5 EUR, worked out from the token counts at the off-peak price (31 readings by
+DeepSeek and their corrections, 25 December).

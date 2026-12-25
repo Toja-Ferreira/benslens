@@ -6,11 +6,12 @@ from typing import Any
 import pytest
 import yaml
 
+import check_quotes
 import pair
 from app.schema import CoverageArea, Plan
 from labelling import AUTOMATIC, to_plan
 
-LISTED = {e["id"]: e for e in yaml.safe_load(AUTOMATIC.read_text(encoding="utf-8")) if "hold" not in e}
+LISTED = {e["id"]: e for e in yaml.safe_load(AUTOMATIC.read_text(encoding="utf-8"))}
 PLANS = sorted(p for p in pair.OUT.glob("*.json") if not p.name.endswith(".error.json"))
 
 
@@ -81,10 +82,51 @@ def test_plan_wide_facts_and_exclusions_that_differ_are_marked() -> None:
     assert (first, second) == before
 
 
+def test_values_that_cannot_be_confirmed_are_left_out_even_if_agreed() -> None:
+    both = plan(**limit(20, "€20"))
+    out, different = pair.publish(both, both, {"unconfirmed": ["limits", "waiting"], "flags": ["tariff"]}, [])
+    area = gp(out)
+    assert (area["limits_status"], area["limits"], area["waiting_status"]) == ("differs", [], "differs")
+    assert [e["quote"] for e in area["limits_evidence"]] == ["€20"]
+    assert (area["status"], area["cost_sharing_status"], different) == ("covered", "not_stated", [])
+    silent = next(a for a in out["coverage"] if a["area"] == "dental")
+    assert (silent["status"], silent["limits_status"]) == ("not_stated", "not_stated")
+    assert out["flags"] == ["tariff"]
+
+
+def test_a_value_with_an_uncheckable_quote_is_not_confirmed_and_not_called_silence() -> None:
+    both = plan(**limit(20, "garbled"))
+    both |= {"territorial_scope": "worldwide", "plan_evidence": {"territorial_scope": ev("lost")}}
+    both["exclusions"] = [{"category": "cosmetic", "evidence": ev("gone")}]
+    before = copy.deepcopy(both)
+    out, _ = pair.publish(both, both, {}, [[1, "garbled"], [1, "lost"], [1, "gone"]])
+    assert (gp(out)["status"], gp(out)["limits_status"], gp(out)["limits"]) == ("covered", "differs", [])
+    assert (out["territorial_scope"], out["flags"]) == ("differs", ["no_quotes"])
+    assert out["exclusions"] == [{"category": "cosmetic", "evidence": [], "differs": True}]
+    assert gp(pair.publish(both, both, {}, [[1, "GP"]])[0])["status"] == "differs"
+    assert both == before
+
+
+@pytest.mark.parametrize("path", PLANS, ids=lambda p: p.stem)
+def test_a_reimbursement_share_is_not_shown_as_the_charge_for_all_care(path: Path) -> None:
+    """The mistake both models made in four Spanish plans that have a network and reimbursement.
+    It catches the wording, not every case: Acunsa's quote does not say "reembolso"."""
+    published = json.loads(path.read_text(encoding="utf-8"))
+    if path.stem == "es_mutuaterrassa_salut_plus":
+        return  # right there: the document marks psychology and speech therapy "exclusivamente por reembolso"
+    if published["network_model"] == "mixed":
+        shares = [c for a in published["coverage"] for c in a["cost_sharing"] if c["member_pct"]]
+        assert not [q for _, q in check_quotes.quotes(shares) if "reembolso" in q.casefold()]
+
+
 @pytest.mark.parametrize("path", PLANS, ids=lambda p: p.stem)
 def test_published_plans_are_exactly_what_the_two_readings_give(path: Path) -> None:
     """Nobody may edit a published plan by hand, and none may come from a single reading."""
-    source = LISTED[path.stem]  # also fails for a plan that is unlisted or held
+    source = LISTED[path.stem]  # also fails for a plan that is unlisted
     texts = [(folder / path.name).read_text(encoding="utf-8") for folder in (pair.CLAUDE, pair.DEEPSEEK)]
     first, second = (to_plan(text, source).model_dump(mode="json") for text in texts)
-    assert json.loads(path.read_text(encoding="utf-8")) == pair.pair(first, second)[0]
+    published = json.loads(path.read_text(encoding="utf-8"))
+    bad = published["uncheckable"]  # make check-quotes compares these with the PDFs
+    assert published == pair.publish(first, second, source, bad)[0]
+    shown = {(e[0], e[1]) for e in check_quotes.quotes(published)}
+    assert not shown & {(page, quote) for page, quote in bad}

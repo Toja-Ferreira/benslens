@@ -29,6 +29,16 @@ def test_every_plan_loads_and_is_listed() -> None:
     ]
 
 
+def test_a_plan_nobody_could_read_is_listed_by_name_and_link_only() -> None:
+    found = tools.list_plans(country="PT", query="asisa")
+    unread = {p["plan_id"] for p in found["name_only"]}
+    assert "pt_asisa_essencial" in unread and not unread & set(tools.plans())
+    assert found["count"] == len(found["plans"])  # counts are of documents that were read
+    for result in (tools.get_plan("pt_asisa_essencial"), tools.get_benefit("pt_asisa_essencial", "dental")):
+        assert "not read" in result["error"] and result["url"].startswith("https://")
+        assert "status" not in result and "facts" not in result
+
+
 def test_a_benefit_carries_its_quote_page_and_a_link_to_the_pdf() -> None:
     result = tools.get_benefit(PLAN, "emergency")
     limit = result["limits"][0]
@@ -187,7 +197,9 @@ def test_a_flagged_number_stays_flagged_when_repeated() -> None:
 
 RESULT = {
     "plan_id": "ie_x_350",
-    "limits": [{"amount_eur": 50.0, "evidence": [{"page": 2, "quote": "€50", "link": "https://x.ie/75.pdf"}]}],
+    "limits": [
+        {"amount_eur": 50.0, "evidence": [{"page": 2, "quote": "€50", "link": "https://x.ie/75.pdf"}]}
+    ],
 }
 
 

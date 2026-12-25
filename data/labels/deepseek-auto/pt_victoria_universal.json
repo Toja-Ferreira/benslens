@@ -1,0 +1,434 @@
+{
+  "plan_id": "pt_victoria_universal",
+  "source_url": "https://www.victoria-seguros.pt/cdu-services/IPID_SAUDE_SRIND_00000076_MKT",
+  "doc_type": "ipid",
+  "country": "PT",
+  "language": "pt",
+  "insurer": "VICTORIA - Seguros, S.A.",
+  "product_name": "VICTORIA Cartão de Saúde",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "overall_limit_status: 'Sem limites de utilização' could mean no overall limit, but the document also caps liability at an amount fixed in the Particular Conditions; treated as not_stated.",
+    "product_name: The document uses 'VICTORIA Cartão de Saúde' under Produto and 'VICTORIA Saúde Cartão' in the body; the Produto field is used.",
+    "coverage[inpatient].limits[0].basis: 'Capital: € 25.000' gives no period or per-event unit; basis recorded as unspecified."
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": null,
+  "network_model": "network",
+  "territorial_scope": "worldwide",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "none",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "network_model": [
+      {
+        "page": 1,
+        "quote": "Acesso à Rede Médica"
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 2,
+        "quote": "VICTORIA Saúde Cartão é válido em Portugal e abrange as despesas médicas realizadas no estrangeiro"
+      }
+    ],
+    "general_waiting": [
+      {
+        "page": 1,
+        "quote": "Sem limites de utilização e sem períodos de carência."
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Internamento Hospitalar (Capital: € 25.000)"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 25000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Internamento Hospitalar (Capital: € 25.000)"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "day_case",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "diagnostics",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "emergency",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "maternity",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "mental_health",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "dental",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "optical",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "therapies",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "pharmacy",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "oncology",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Assistência em Viagem no Estrangeiro"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "pre_existing",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Doença ou gravidez manifestada ou acidente ocorrido antes da contratação do seguro"
+        }
+      ]
+    },
+    {
+      "category": "cosmetic",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Todas as despesas enquadráveis no foro estético, exceto se consequência de acidente ocorrido ou doença maligna manifestada durante a vigência do contrato"
+        }
+      ]
+    },
+    {
+      "category": "fertility",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Infertilidade e inseminação artificial"
+        }
+      ]
+    },
+    {
+      "category": "alcohol_drugs",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Alcoolismo e tratamentos relativos a toxicodependência ou consumo de estupefacientes ou narcóticos"
+        }
+      ]
+    },
+    {
+      "category": "hazardous_sports",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Prática profissional de desportos e acidentes ocorridos durante a participação em competições desportivas com veículos a motor ou nos respetivos treinos"
+        }
+      ]
+    },
+    {
+      "category": "compulsory_insurance",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Doenças profissionais e acidentes de trabalho"
+        }
+      ]
+    },
+    {
+      "category": "epidemics",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Doenças infetocontagiosas quando em situação de pandemia ou epidemia declarada após a confirmação do diagnóstico"
+        }
+      ]
+    },
+    {
+      "category": "war_terrorism",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "de atos de terrorismo, durante revoluções, devido à existência d um estado de guerra"
+        }
+      ]
+    },
+    {
+      "category": "experimental",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Tratamentos, cirúrgicos ou outros, considerados experimentais ou de investigação"
+        },
+        {
+          "page": 1,
+          "quote": "Avanços científicos nas áreas de diagnóstico e terapêutica, que não tenham sido confirmados pelas autoridades competentes"
+        },
+        {
+          "page": 1,
+          "quote": "Despesas com outros serviços que não sejam clinicamente necessários"
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Doenças crónicas do foro psíquico"
+        },
+        {
+          "page": 1,
+          "quote": "Cirurgia, consultas, exames e tratamentos de obesidade"
+        },
+        {
+          "page": 1,
+          "quote": "Tratamentos de esclerose de varizes"
+        },
+        {
+          "page": 1,
+          "quote": "Interrupção voluntária da gravidez"
+        },
+        {
+          "page": 1,
+          "quote": "Hemodiálise"
+        },
+        {
+          "page": 1,
+          "quote": "Transplante de órgãos"
+        },
+        {
+          "page": 1,
+          "quote": "Sida, suas implicações e doenças dela resultantes"
+        },
+        {
+          "page": 1,
+          "quote": "Tratamentos em Spa, sanatórios, casas de repouso, lares de terceira idade"
+        },
+        {
+          "page": 1,
+          "quote": "Tratamentos, Hospitalizações ou Medicamentos e Produtos utilizados no âmbito de especialidades não reconhecidas pela Ordem dos Médicos"
+        },
+        {
+          "page": 1,
+          "quote": "Check-up e exames gerais de saúde"
+        }
+      ]
+    }
+  ]
+}

@@ -15,7 +15,7 @@ Turning it into a coinsurance or a euro limit would invent a number.
 
 ## Affected
 `fr_harmonie_idf` (Harmonie Mutuelle): counted by script, 76 mentions of the tariff and 95 percentages in 3 pages. It is
-downloaded and left out. The three French documents in the app (Matmut, MMJ, Le Refuge Mutualiste) mention the tariff
+shown with its limits and charges as "not confirmed" and a link to the PDF (`docs/decisions.md`, row 36). The three French documents in the app (Matmut, MMJ, Le Refuge Mutualiste) mention the tariff
 once each.
 
 ## Suggested change

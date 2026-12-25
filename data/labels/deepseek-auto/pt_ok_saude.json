@@ -1,0 +1,836 @@
+{
+  "plan_id": "pt_ok_saude",
+  "source_url": "https://okteleseguros.pt/hubfs/documentos/saude/informacoes-pre-contratuais-oksaude.pdf",
+  "doc_type": "ipid",
+  "country": "PT",
+  "language": "pt",
+  "insurer": "Via Directa - Companhia de Seguros, S.A.",
+  "product_name": "ok! Saúde",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "coverage[inpatient].cost_sharing: network Franquia is 10% with a €250 minimum and €500 maximum; the schema requires excess to be money only, so the €250 minimum was recorded as money excess and the percentage and maximum cannot be encoded; the first network column was used.",
+    "coverage[inpatient].waiting_period_days: specific 360-day waiting periods apply to listed procedures; the baseline 180-day period was recorded.",
+    "coverage[day_case].waiting_period_days: the waiting table names only Internamento Hospitalar; 180 days was applied because day surgery sits within coverage 005.",
+    "coverage[outpatient_gp].status: generic Consultas de Consultório does not distinguish general practice from specialist consultations; the same optional status was assigned to both areas.",
+    "coverage[diagnostics].cost_sharing: the first EAD row was selected (10%, minimum €2); the minimum and other EAD rates or reimbursement 60% were not encoded.",
+    "coverage[diagnostics].other_rows: the itemised EAD tests were treated as later rows after Análises Clínicas.",
+    "coverage[therapies].status: base Fisioterapia ao Domicílio and optional MFR both map to therapies; the first base row was used for status, limits and waiting.",
+    "coverage[therapies].limits: the €300 home-physiotherapy capital was recorded rather than the optional MFR rates or the shared €200 Exames e Tratamentos capital.",
+    "coverage[therapies].waiting_status: optional Exames e Tratamentos has a 60-day waiting period, while the first home-physiotherapy row has none stated.",
+    "coverage[oncology].status: Quimioterapia e Radioterapia was assigned to oncology although the document does not use the words oncologia or cancro; it was treated as part of optional inpatient cover.",
+    "coverage[oncology].cost_sharing: Franquia is 10% with a €250 minimum and €500 maximum; the schema requires excess to be money only, so the €250 minimum was recorded."
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": false,
+  "network_model": "mixed",
+  "territorial_scope": "worldwide",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "is_group_product": [
+      {
+        "page": 2,
+        "quote": "O ok! saúde não se destina a empresas."
+      }
+    ],
+    "network_model": [
+      {
+        "page": 4,
+        "quote": "Todos os restantes Serviços funcionam no regime de Prestação na Rede e no regime de Prestação por Reembolso (fora da rede)"
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 24,
+        "quote": "Em todo o Mundo. No entanto, algumas garantias só são válidas onde exista a Rede Multicare."
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "optional_addon",
+      "evidence": [
+        {
+          "page": 23,
+          "quote": "Internamento Hospitalar, Cirurgias em Ambiente Hospitalar e Apoio Familiar, capital de 30.000 €;"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 30000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Internamento Hospitalar 30.000 € Franquia: 10%, mín. 250 € e máx.500 €"
+            },
+            {
+              "page": 23,
+              "quote": "Os capitais são por anuidade e pessoa segura, sendo específicos por cobertura"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 250.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Franquia: 10%, mín. 250 € e máx.500 €"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 8,
+          "quote": "Internamento Hospitalar 180 dias"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "day_case",
+      "status": "optional_addon",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Cirurgia Sem Internamento em Ambiente Hospitalar"
+        },
+        {
+          "page": 23,
+          "quote": "Internamento Hospitalar, Cirurgias em Ambiente Hospitalar e Apoio Familiar, capital de 30.000 €;"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 30000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 23,
+              "quote": "Internamento Hospitalar, Cirurgias em Ambiente Hospitalar e Apoio Familiar, capital de 30.000 €;"
+            },
+            {
+              "page": 23,
+              "quote": "Os capitais são por anuidade e pessoa segura, sendo específicos por cobertura"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 250.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Cirurgia Sem Internamento em Ambiente Hospitalar - Franquia: 10%, mín. 250 € e máx.500 €"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 8,
+          "quote": "Internamento Hospitalar 180 dias"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "optional_addon",
+      "evidence": [
+        {
+          "page": 23,
+          "quote": "Consultas - 6 consultas programadas de consultório e 2 consultas de urgência"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 6,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Consultas de Consultório 6 consultas 19,00 € Exclusivo de Rede"
+            },
+            {
+              "page": 23,
+              "quote": "Os capitais são por anuidade e pessoa segura, sendo específicos por cobertura"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "copay_fixed",
+          "money": {
+            "amount": 19.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Consultas de Consultório 6 consultas 19,00 € Exclusivo de Rede"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "optional_addon",
+      "evidence": [
+        {
+          "page": 23,
+          "quote": "Consultas - 6 consultas programadas de consultório e 2 consultas de urgência"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 6,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Consultas de Consultório 6 consultas 19,00 € Exclusivo de Rede"
+            },
+            {
+              "page": 23,
+              "quote": "Os capitais são por anuidade e pessoa segura, sendo específicos por cobertura"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "copay_fixed",
+          "money": {
+            "amount": 19.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Consultas de Consultório 6 consultas 19,00 € Exclusivo de Rede"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "optional_addon",
+      "evidence": [
+        {
+          "page": 23,
+          "quote": "Exames e Tratamentos, capital de 200 €"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 200.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 23,
+              "quote": "Exames e Tratamentos, capital de 200 €"
+            },
+            {
+              "page": 23,
+              "quote": "Os capitais são por anuidade e pessoa segura, sendo específicos por cobertura"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 10.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Exames Auxiliares de Diagnosticos (EAD) Análises Clínicas Anatomia Patológica Raio X Ecografia TAC Ressonância Magnética Outros EAD 10% (mín. 2 €)"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 60,
+      "waiting_evidence": [
+        {
+          "page": 8,
+          "quote": "Exames e Tratamentos 60 dias"
+        }
+      ],
+      "other_rows": [
+        {
+          "page": 3,
+          "quote": "Anatomia Patológica Raio X Ecografia TAC Ressonância Magnética Outros EAD"
+        }
+      ]
+    },
+    {
+      "area": "emergency",
+      "status": "optional_addon",
+      "evidence": [
+        {
+          "page": 23,
+          "quote": "Consultas - 6 consultas programadas de consultório e 2 consultas de urgência"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 2,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Urgências (Serviço Atendimento Permanente) 2 consultas 50 €"
+            },
+            {
+              "page": 23,
+              "quote": "Os capitais são por anuidade e pessoa segura, sendo específicos por cobertura"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "copay_fixed",
+          "money": {
+            "amount": 50.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Urgências (Serviço Atendimento Permanente) 2 consultas 50 €"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "maternity",
+      "status": "excluded",
+      "evidence": [
+        {
+          "page": 14,
+          "quote": "Decorrentes de Parto Normal, Cesariana e Interrupção Involuntária da Gravidez"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "mental_health",
+      "status": "excluded",
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "Tratamentos de perturbações do foro da saúde mental, consequentes ou não de outra Doença ou de Acidente"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "dental",
+      "status": "optional_addon",
+      "evidence": [
+        {
+          "page": 23,
+          "quote": "Acesso à Rede de Estomatologia e Medicina Dentária e Acesso à Rede de Óticas, mediante pagamento dos preços convencionados"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 100.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 15,
+              "quote": "suportando a Pessoa Segura a totalidade do respetivo custo (Preços Convencionados)"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "optical",
+      "status": "optional_addon",
+      "evidence": [
+        {
+          "page": 23,
+          "quote": "Acesso à Rede de Estomatologia e Medicina Dentária e Acesso à Rede de Óticas, mediante pagamento dos preços convencionados"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 100.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 15,
+              "quote": "suportando a Pessoa Segura a totalidade dos custos (Preços Convencionados) dos Aros e Lentes"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 11,
+          "quote": "O Segurador disponibiliza, em consequência de Acidente da Pessoa Segura, o acesso a serviços de fisioterapia ao domicílio"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 300.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Fisioterapia ao Domicílio 300 €"
+            },
+            {
+              "page": 23,
+              "quote": "Os capitais são por anuidade e pessoa segura, sendo específicos por cobertura"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 3,
+          "quote": "Medicina Física e de Reabilitação 50%"
+        },
+        {
+          "page": 3,
+          "quote": "Terapia da Fala 17,5 €"
+        },
+        {
+          "page": 3,
+          "quote": "Outros Tratamentos 10%"
+        }
+      ]
+    },
+    {
+      "area": "pharmacy",
+      "status": "excluded",
+      "evidence": [
+        {
+          "page": 23,
+          "quote": "Despesas com medicamentos"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "oncology",
+      "status": "optional_addon",
+      "evidence": [
+        {
+          "page": 13,
+          "quote": "g) Tratamentos de Quimioterapia e Radioterapia, ainda que realizadas em Ambulatório."
+        },
+        {
+          "page": 23,
+          "quote": "Internamento Hospitalar, Cirurgias em Ambiente Hospitalar e Apoio Familiar, capital de 30.000 €;"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 30000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 13,
+              "quote": "g) Tratamentos de Quimioterapia e Radioterapia, ainda que realizadas em Ambulatório."
+            },
+            {
+              "page": 23,
+              "quote": "Internamento Hospitalar, Cirurgias em Ambiente Hospitalar e Apoio Familiar, capital de 30.000 €;"
+            },
+            {
+              "page": 23,
+              "quote": "Os capitais são por anuidade e pessoa segura, sendo específicos por cobertura"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 250.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 13,
+              "quote": "g) Tratamentos de Quimioterapia e Radioterapia, ainda que realizadas em Ambulatório."
+            },
+            {
+              "page": 3,
+              "quote": "Franquia: 10%, mín. 250 € e máx.500 €"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 13,
+          "quote": "g) Tratamentos de Quimioterapia e Radioterapia, ainda que realizadas em Ambulatório."
+        },
+        {
+          "page": 8,
+          "quote": "Internamento Hospitalar 180 dias"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 23,
+          "quote": "Medicina Online - serviços de assistência prestados através de telefone ou de canais digitais"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "pre_existing",
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "Doenças, Lesões ou deformações Preexistentes à data da celebração do contrato"
+        }
+      ]
+    },
+    {
+      "category": "cosmetic",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "Tratamentos e cirurgias do foro estético, plástico ou reconstrutivo, bem como as respetivas consequências"
+        }
+      ]
+    },
+    {
+      "category": "fertility",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "Todos os atos médicos realizados no âmbito da infertilidade e reprodução medicamente assistida"
+        }
+      ]
+    },
+    {
+      "category": "self_inflicted",
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "Acidentes ou Doenças provenientes de tentativa de suicídio ou automutilação"
+        }
+      ]
+    },
+    {
+      "category": "alcohol_drugs",
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "Utilização abusiva de medicamentos, incluindo as respetivas consequências"
+        },
+        {
+          "page": 5,
+          "quote": "Alcoolismo e Doenças resultantes do consumo de bebidas alcoólicas"
+        },
+        {
+          "page": 5,
+          "quote": "Utilização de estupefacientes e narcóticos quando não prescritos por Médico, incluindo as respetivas consequências"
+        },
+        {
+          "page": 5,
+          "quote": "Tratamentos relacionados com a toxicodependência"
+        }
+      ]
+    },
+    {
+      "category": "hazardous_sports",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "Participação em competições desportivas e respetivos treinos, quer como profissional quer como amador"
+        },
+        {
+          "page": 7,
+          "quote": "Prática de desportos perigosos ou radicais"
+        }
+      ]
+    },
+    {
+      "category": "compulsory_insurance",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "Acidentes e Doenças que tenham ou devam ter cobertura em seguros obrigatórios, até aos limites garantidos pelos mesmos"
+        },
+        {
+          "page": 6,
+          "quote": "Acidentes em serviço e Doenças profissionais, até aos limites garantidos pelo Estado"
+        }
+      ]
+    },
+    {
+      "category": "epidemics",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "Doenças em situação de epidemia ou pandemia declarada pelas autoridades competentes"
+        }
+      ]
+    },
+    {
+      "category": "war_terrorism",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "Doenças ou sequelas resultantes de radioatividade não terapêutica"
+        },
+        {
+          "page": 7,
+          "quote": "Cataclismos da natureza, atos de guerra, declarada ou não, de terrorismo, de sabotagem e de perturbações da ordem pública"
+        }
+      ]
+    },
+    {
+      "category": "experimental",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "Tratamentos experimentais, atos e testes que necessitem de comprovação médica"
+        },
+        {
+          "page": 8,
+          "quote": "Serviços que não sejam clinicamente necessários, face ao quadro clínico da Pessoa Segura"
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "Patologias ou tratamentos relacionados, direta ou indiretamente, com infeção por vírus de imunodeficiência humana (HIV)"
+        },
+        {
+          "page": 5,
+          "quote": "Tratamentos relacionados, direta ou indiretamente, com infeção por vírus da hepatite, excetuando a hepatite A"
+        },
+        {
+          "page": 6,
+          "quote": "Tratamentos e cirurgia para mudança de sexo e respetivas consequências"
+        },
+        {
+          "page": 6,
+          "quote": "Consultas, tratamentos e cirurgia de regularização do peso"
+        },
+        {
+          "page": 6,
+          "quote": "Tratamentos cirúrgicos ou laser para correção de erros de refração da visão"
+        },
+        {
+          "page": 6,
+          "quote": "Transplantes e implantes e respetivas consequências"
+        }
+      ]
+    }
+  ]
+}

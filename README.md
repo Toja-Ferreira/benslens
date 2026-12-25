@@ -11,7 +11,8 @@ already covers, and measures how often the models that read the documents are ri
 It is information, not advice. Confirm with the insurer before deciding anything.
 
 ## What it does
-- **58 plans**: 22 from Portugal, which the site opens on, then Spain (14), France (3), Italy (2) and Ireland (17).
+- **74 plans**: 32 from Portugal, which the site opens on, then Spain (17), France (5), Italy (3) and Ireland (17). Another 10
+  are listed by name and link only.
 - **15 benefit areas a plan**: what is covered, limits, what you pay and waiting periods, each with its source.
 - **Next to public healthcare**: the SNS in Portugal, and the public system of each other country, from official sources.
 - **Compares plans side by side**, links to the insurer's own PDF, and has a "report a mistake" link on each benefit.
@@ -25,19 +26,26 @@ It is information, not advice. Confirm with the insurer before deciding anything
 | Figures two models agree on, the 6 test documents only | 36 of 40 right (90%) |
 | Quotes in the published data found on the page they cite | all (`data/eval/quote-check.md`) |
 
-The price of agreement: about a third of the figures are not shown, and the site says "readings differ". The known answers
+The price of agreement: about a third of the figures are not shown, and the site says "not confirmed" and links to the PDF. The known answers
 were themselves made with models and only partly checked by a person. Details are below.
 
 ## Limits
-- **Most of what you see has not been checked by a person.** 32 of the 58 plans were read by two models and reviewed by
-  nobody; the site marks them. The other 26 are reference answers, partly checked by hand.
-- **Both models can make the same mistake.** It happened in 2 of 19 documents listed earlier.
+- **Most of what you see has not been checked by a person.** 48 of the 74 plans were read by two models and reviewed by
+  nobody; the site flags each one. The other 26 are reference answers, partly checked by hand.
+- **Both models can make the same mistake.** It was found in 4 of the 48, all Spanish, and one of them had been
+  live for some hours. There may be others.
 - **France and Italy are new ground.** The method was never tested on French or Italian documents, and their public
-  healthcare data has no score. In the two Italian plans the models differ on most points.
-- **Large Portuguese insurers are missing.** Multicare and Victoria were drawn at random for a future test, so nobody may
-  look at them yet. Real Vida and Lusitania have no usable document on their own sites.
-- **No prices**, and no plan whose document is not public. Some documents are old: one Generali sheet is from 2018.
-- **French plans that state cover as a share of the state tariff are left out**: the format cannot hold it
+  healthcare data has no score. In the Italian plans the models differ on most points.
+- **Every plan found is shown, with flags, even when little of it could be confirmed.** A value the models disagree on, one
+  known to be wrong, one whose quote cannot be checked and one the format cannot hold show as "not confirmed", with a link
+  to the PDF. They count for nothing in the comparison or next to public healthcare.
+- **Ten plans are only a name and a link**, because nobody could read their document: the site refuses downloads, the
+  link is dead, or the file is on another company's site.
+- **There is no test set for the current rules.** The one being built was given up so that no plan is hidden
+  (`docs/holdout-v3.md`).
+- **No prices**, and no plan whose document is not public. Some documents are old: one Generali sheet is
+  from 2018. Files last changed more than two years ago are flagged.
+- **French amounts given as a share of the state tariff are not recorded**: the format cannot hold them
   (`docs/proposals/state-tariff.md`).
 - No native reader has checked the Portuguese of the site.
 - Only each area's **first row** is recorded; other rows are noted in `ambiguities`, not evaluated. Rules v3
@@ -85,11 +93,10 @@ insurer PDFs ──> two models label each one blind ──> agreements accepted
 - **Quote check** (`scripts/check_quotes.py`): each quote must appear on the page it cites.
 - **Automatic level** (`scripts/add_document.py`, `scripts/pair.py`, `data/automatic.yaml`): Claude and DeepSeek each
   read the document without seeing the other, and only what they agree on is shown. Nobody reviews it, the app marks
-  it, and it is never used for scoring. It refuses documents reserved for a fair test. See below.
+  it, and it is never used for scoring. See below.
 - **Decisions** (`docs/decisions.md`): each choice of method, its evidence, and what is still unproven.
 - **Test split** (`data/splits/`): 6 of the 26 documents, fixed before any extraction prompt existed, and since
-  read for error analysis. New claims need fresh documents: 4 of at least 12 are chosen and hidden, and nobody has read
-  them (`docs/holdout-v3.md`).
+  read for error analysis. New claims need newly chosen documents that nobody has read (`docs/holdout-v3.md`).
 - **Agent** (`backend/app/agent.py`, `tools.py`, endpoint `POST /chat`): answers questions in plain words
   using four lookup tools over the reference answers and the automatic plans. See below.
 - **Collecting** (`scripts/collect.py`, `data/collected.yaml`): public PDFs from insurers' own sites, where `robots.txt`
@@ -196,7 +203,8 @@ It is deliberately limited:
 The model is any server that speaks the OpenAI chat protocol with tool calls (DeepSeek, Gemini, a local
 model). Set `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY` in `.env` (see `.env.example`).
 `scripts/agent_eval.py` asks questions whose answers are known from the reference data and writes
-`data/eval/agent-<model>.md`. DeepSeek passed 19 of 19 on 2026-12-25, in a single run, and 18 of
+`data/eval/agent-<model>.md`. DeepSeek passed 19 of 19 on 2026-12-25, in a single run before the latest
+change to its prompt and tools, and 18 of
 19 the day before: asked in Portuguese for the best plan for a small company, it listed the group plans and the
 check found no clear refusal. The app's advice filter did not step in either, so expect this to happen again. The local Qwen has only an older run, 12 of 13, from before the
 tools returned counts and before advice was tested. The Qwen run predates the automatic plans. The checks are mechanical and blunt.
@@ -222,26 +230,28 @@ They are **model-assisted, not hand-labelled ground truth**:
 make add ID=es_example URL=https://... COUNTRY=ES     # TYPE=table_of_cover for an Irish table
 ```
 This sends the PDF to DeepSeek with your key (about $0.03). Then run the `labeller` agent of Claude Code on the same
-id, and `make pair`. Where the two readings differ, the app says "Readings differ" and shows both quotes, no value.
+id, and `make pair`. Where the two readings differ, the app says "Not confirmed" and links to the PDF; the quotes of both stay in
+the source panel.
 
 **Why two readings:** on 20 documents with known answers, 133 of the 138 figures the two agreed on were right (96%),
 against 137 of 201 for DeepSeek alone. The price is that about a third of the figures are not shown. On the six test
 documents it was 36 of 40. The full test, and what speaks against it, is in `docs/decisions.md`.
 
-**What it does not catch:** a mistake both models make. It happened in 2 of the 19 documents listed, both from AXA:
-each model gave the charge for using your own doctor as the charge for all care. Those two are kept out of the app by
-a `hold` in `data/automatic.yaml`, and were found only because that mistake was already known. No person has checked
-the rest. `docs/check-sheet.csv` has 50 values drawn for a person to check, still empty. The 20 test documents came from
+**What it does not catch:** a mistake both models make. It was found in 4 of the 48 plans (two from AXA, Previsora
+and Acunsa): each model gave the charge for using your own doctor as the charge for all care. Their charges show as
+"not confirmed" (`unconfirmed` in `data/automatic.yaml`), and were found only because that mistake was already known. No person has checked
+the rest. `docs/check-sheet.csv` has 58 values drawn for a person to check, still empty. The 20 test documents came from
 Portuguese, Spanish and Irish insurers, and say little about a new one.
 
 ## Against public healthcare
 Each plan is compared with what the public system of its country covers in the same 15 areas (`data/baseline/`). The answers
 come from laws, health services, regulators and the European Commission's country guides, each with a quote and a link.
-Claude and DeepSeek read those sources apart, and an answer they differ on shows as "Not settled".
+Claude and DeepSeek read those sources apart, and an answer they differ on shows as "Not confirmed".
 
 A **gap** is an area the plan excludes and the public system does not fully cover. When either side is unclear, or the plan
-has it only as an add-on, the app says "Check". Flags are computed on screen and never stored. Today no plan has a gap:
-plans rarely state an exclusion, so an area they leave out is a "Check".
+has it only as an add-on, the app says "Check". A value that is not confirmed gives no flag. Flags are computed on screen and never stored. Today there are
+two, both in Multicare Proteção Padrão (dentist and glasses). Plans rarely state an exclusion, so an area they leave out
+is a "Check".
 
 For Portugal, Spain and Ireland the two agreed on 81 of 90 answers, and all 81 matched a key written before the readings were opened. Claude wrote
 that key and is also one of the readers, so this is weak evidence. France and Italy have no key: the two agreed

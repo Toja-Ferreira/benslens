@@ -10,7 +10,7 @@ test("silence is never shown as none", () => {
   assert.equal(slotText("none", []), "None: the document says so");
   assert.equal(waitingText("not_stated", null), "Not stated");
   assert.equal(waitingText("stated", 240), "240 days");
-  assert.equal(waitingText("differs", null), "Readings differ: check the source");
+  assert.equal(waitingText("differs", null), "Not confirmed");
 });
 
 test("a known error shows the document's own period, not the recorded one", () => {

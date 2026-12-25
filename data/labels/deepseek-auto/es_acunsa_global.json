@@ -1,0 +1,921 @@
+{
+  "plan_id": "es_acunsa_global",
+  "source_url": "https://cdn.acunsa.es/material/descargas/Ipid-Global.pdf",
+  "doc_type": "ipid",
+  "country": "ES",
+  "language": "es",
+  "insurer": "Asistencia Clínica Universitaria de Navarra, S.A. de Seguros y Reaseguros",
+  "product_name": "GLOBAL",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "overall_limit_status: \"Importe anual máximo para reembolso de gastos: 300.000 €\" caps only reimbursement expenses, not all plan benefits; not labelled as overall annual limit.",
+    "coverage[oncology].limits: proton therapy limit varies after the 3rd year of seniority (children no economic limit, adults 35,000 €, other indications 15,000 €); recorded initial 25,000 € per treatment.",
+    "coverage: 30,000 € prosthesis/implantable-material cap and 12,000 € HIFU limit are not tied to any of the 15 coverage areas, so omitted.",
+    "cost_sharing: general reimbursement percentages apply only when reimbursing expenses outside the network; network cost sharing is not stated.",
+    "coverage[emergency].cost_sharing: national ambulatory 80% and national hospitalization 90% could both apply; recorded 20% member share as less cover.",
+    "coverage[maternity].cost_sharing: pregnancy follow-up is ambulatory and childbirth is hospital-based; recorded 20% member share as less cover.",
+    "coverage[mental_health].cost_sharing: psychotherapy is ambulatory and psychiatric hospitalization is hospital-based; recorded 20% member share as less cover.",
+    "coverage[oncology].cost_sharing: treatments may be ambulatory or hospital-based; recorded 20% member share as less cover."
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": null,
+  "network_model": "mixed",
+  "territorial_scope": "worldwide",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "network_model": [
+      {
+        "page": 1,
+        "quote": "tanto en Clínica Universidad de Navarra (CUN) como en un cuadro médico nacional"
+      },
+      {
+        "page": 1,
+        "quote": "así como reembolso de gastos médicos en cualquier lugar del mundo."
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 2,
+        "quote": "En todo el mundo, a través de la cobertura"
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Hospitalización (quirúrgica, médica, psiquiátrica, hospital de día y en Unidades Especiales)."
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 60,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Límite anual de 60 días para hospitalización psiquiátrica."
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 400.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_day",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "UVI o UCI 400 € / día."
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 250.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_day",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Hospitalización 250 € / día."
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 10.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Nacional hospitalización 90 %"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "6 meses: Para hospitalizaciones"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "day_case",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Hospitalización (quirúrgica, médica, psiquiátrica, hospital de día y en Unidades Especiales)."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 10.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Nacional hospitalización 90 %"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "6 meses: Para hospitalizaciones"
+        },
+        {
+          "page": 2,
+          "quote": "tratamientos en hospital de día"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Consultas ambulatorias y pruebas diagnósticas."
+        },
+        {
+          "page": 2,
+          "quote": "Medicina general y pediatría 85 € / consulta."
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 85.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Medicina general y pediatría 85 € / consulta."
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Nacional ambulatorio 80 %"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Consultas ambulatorias y pruebas diagnósticas."
+        },
+        {
+          "page": 2,
+          "quote": "Resto de especialidades 180 € / consulta."
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 180.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Resto de especialidades 180 € / consulta."
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Nacional ambulatorio 80 %"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Consultas ambulatorias y pruebas diagnósticas."
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 3000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Pruebas diagnósticas 3.000 € / año."
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Nacional ambulatorio 80 %"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "6 meses: Para hospitalizaciones"
+        },
+        {
+          "page": 2,
+          "quote": "medios diagnósticos de alta tecnología"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Urgencias ambulatorias y hospitalarias."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Nacional ambulatorio 80 %"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Parto 5.000 €."
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 5000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Parto 5.000 €."
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Nacional ambulatorio 80 %"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 240,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "8 meses: Seguimiento del embarazo y partos."
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Límite de 22 sesiones anuales de psicoterapia."
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 60,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Límite anual de 60 días para hospitalización psiquiátrica."
+            }
+          ]
+        },
+        {
+          "money": null,
+          "max_count": 22,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Límite de 22 sesiones anuales de psicoterapia."
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Nacional ambulatorio 80 %"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "6 meses: Para hospitalizaciones"
+        },
+        {
+          "page": 2,
+          "quote": "psicología y psiquiatría"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Seguro dental o mediante reembolso de gastos para determinadas asistencias en centros dentales no concertados."
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 85.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Odontoestomatología: actos médicos concretos con límite de 85 € / acto."
+            }
+          ]
+        },
+        {
+          "money": null,
+          "max_count": 1,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Limpieza de boca (tartrectomía) 1 vez / año."
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Nacional ambulatorio 80 %"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "optical",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Límite de 50 sesiones anuales de rehabilitación."
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 50,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Límite de 50 sesiones anuales de rehabilitación."
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Nacional ambulatorio 80 %"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "6 meses: Para hospitalizaciones"
+        },
+        {
+          "page": 2,
+          "quote": "sesiones de rehabilitación y psicoterapia."
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "pharmacy",
+      "status": "excluded",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Fármacos, medicamentos y productos de parafarmacia fuera del régimen de hospitalización."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "oncology",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Tratamiento endovenoso de enfermedades oncológicas:"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 25000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Protonterapia para indicaciones oncológicas concretas en Cuadro Médico Concertado y con un límite de 25.000 € por tratamiento."
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Nacional ambulatorio 80 %"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Seguro de asistencia en viajes."
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 12000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Límite de 12.000 € en los gastos médicos del seguro de viaje."
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Extranjero 80 %"
+            }
+          ]
+        },
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 50.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Con franquicia de 50 € a cargo del Asegurado por cada servicio prestado."
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Servicio de Telemedicina."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Nacional ambulatorio 80 %"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "pre_existing",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Asistencias por patologías que ya existían en el momento de la contratación."
+        }
+      ]
+    },
+    {
+      "category": "cosmetic",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Tratamientos estéticos o cosméticos, y sus consecuencias."
+        }
+      ]
+    },
+    {
+      "category": "self_inflicted",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Los suicidios o autolesiones, o cualquier asistencia causada por dolo del asegurado."
+        }
+      ]
+    },
+    {
+      "category": "hazardous_sports",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Consecuencias de prácticas profesionales de cualquier deporte o actividades consideradas de riesgo."
+        }
+      ]
+    },
+    {
+      "category": "epidemics",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Hechos de guerra, terrorismo, epidemias declaradas, terremotos, fenómenos meteorológicos catastróficos, daños por explosiones radioactivas o nucleares."
+        }
+      ]
+    },
+    {
+      "category": "war_terrorism",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Hechos de guerra, terrorismo, epidemias declaradas, terremotos, fenómenos meteorológicos catastróficos, daños por explosiones radioactivas o nucleares."
+        }
+      ]
+    },
+    {
+      "category": "experimental",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Medios de diagnóstico o técnicas que no estén contrastadas."
+        },
+        {
+          "page": 1,
+          "quote": "La medicina regenerativa y biológica, la terapia génica y biológica, y los tratamientos mediante radiofármacos."
+        },
+        {
+          "page": 1,
+          "quote": "La inmunoterapia en enfermedades no oncológicas y la inmunoterpia celular adoptiva."
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Asistencia Sanitaria prestada en centros de la Seguridad Social o centros integrados en el Sistema Nacional de Salud."
+        },
+        {
+          "page": 1,
+          "quote": "La esterilización o interrupción voluntaria del embarazo."
+        },
+        {
+          "page": 1,
+          "quote": "Enfermedades y malformaciones congénitas, salvo en hijos de asegurados"
+        },
+        {
+          "page": 1,
+          "quote": "Asistencias hospitalarias por razones de carácter social, no orientadas a la curación de una patología."
+        },
+        {
+          "page": 1,
+          "quote": "Tratamiento de diálisis y hemodiálisis en pacientes crónicos."
+        },
+        {
+          "page": 1,
+          "quote": "La Cirugía maxilofacial relacionada con la implantología."
+        },
+        {
+          "page": 1,
+          "quote": "Asistencias relacionadas con el estudio y/o tratamiento del sobrepeso y la obesidad."
+        },
+        {
+          "page": 1,
+          "quote": "Tratamientos de corrección refractiva (miopía, astigmatismo, hipermetropía, presbicia o cualquier otra patología refractiva ocular)."
+        },
+        {
+          "page": 1,
+          "quote": "Reconocimientos médicos generales de carácter preventivo."
+        },
+        {
+          "page": 1,
+          "quote": "Asistencias relacionadas con el cambio de sexo."
+        },
+        {
+          "page": 1,
+          "quote": "La eutanasia."
+        },
+        {
+          "page": 1,
+          "quote": "Pruebas y análisis genéticos, análisis prenatal y pruebas farmacogenómicas."
+        },
+        {
+          "page": 1,
+          "quote": "Terapias educativas, terapias de mantenimiento y ocupacionales, rehabilitación de enfermedades crónicas."
+        },
+        {
+          "page": 1,
+          "quote": "La hospitalización por rehabilitación de daño cerebral."
+        },
+        {
+          "page": 1,
+          "quote": "El chequeo genómico."
+        },
+        {
+          "page": 1,
+          "quote": "Trasplantes alogénicos de donante no emparentado, pruebas de histocompatibilidad en la localización de donantes potenciales y los trasplantes de órgano sólido de donante cadáver."
+        },
+        {
+          "page": 1,
+          "quote": "terremotos, fenómenos meteorológicos catastróficos"
+        }
+      ]
+    }
+  ]
+}

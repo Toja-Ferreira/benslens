@@ -792,5 +792,7 @@
       "other_rows": []
     }
   ],
-  "exclusions": []
+  "exclusions": [],
+  "flags": [],
+  "uncheckable": []
 }

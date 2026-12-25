@@ -4,7 +4,8 @@
 # showed short excerpts of some, so skim nothing further from the `holdout` group.
 # likeness: share of five-word runs also found in the closest of our documents (0 = nothing in common).
 #
-# holdout: new insurer or new template. Reserve for docs/holdout-v3.md; do not label, show or read before that.
+# holdout: new insurer or new template. Nobody has read it, so a future test can use it. The app lists the Spanish ones
+# below by name and link only (data/listed.json); scripts/add_document.py still refuses to have them read.
 # The Multicare, Aegon Santander and DKV files moved to data/collected.yaml on 2026-12-25, where the test set was
 # drawn at random. The one left is not on its insurer's own site.
 # Near-copies of documents we have (19) went to data/automatic.yaml instead: useless as a test.

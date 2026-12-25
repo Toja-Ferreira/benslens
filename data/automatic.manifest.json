@@ -278,5 +278,109 @@
     "pages": 36,
     "downloaded": "2026-12-25",
     "status": "ok"
+  },
+  {
+    "id": "pt_multicare_123",
+    "url": "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Multicare-123/seguro_saude_123_infos_pre_contratuais.pdf",
+    "sha256": "6c8c41d34a871ec782ff952a9272e207f2469e945477828ef2d230c013f618d1",
+    "pages": 16,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "pt_multicare_protecao_padrao",
+    "url": "https://multicare.pt/hubfs/2025-Multicare/Documentacao/protecao-padrao/info_pre_contratual_padrao.pdf",
+    "sha256": "2ba59edd795787433fe9dabb5e546d0d4ad66f47cc3db1a6be2e2544cb2ee822",
+    "pages": 11,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "pt_multicare_60mais",
+    "url": "https://multicare.pt/PT/particulares/seguros/seguros/multicare-123/Documents/tabelas/IPC+DIPS_Seguro_Saude_Individual_60+_Multicare.pdf",
+    "sha256": "562c84f2f6875da4a999077ad18bc7029932774a0bda77d05944b1c07e8a51a2",
+    "pages": 12,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "pt_multicare_dental",
+    "url": "https://www.multicare.pt/PT/particulares/seguros/seguros/multicare-dental/Documents/tabela_coberturas_servicos/IPC+DIPS_Seguro_de_Sa%C3%BAde_Individual_Dental.pdf",
+    "sha256": "59d50f331128102e5d7beb2c84bb3f1dc555808414b77dec98ee794e4addbf13",
+    "pages": 6,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "pt_victoria_universal",
+    "url": "https://www.victoria-seguros.pt/cdu-services/IPID_SAUDE_SRIND_00000076_MKT",
+    "sha256": "a25a4fef8edd47023bf2b5e71ba99479c59be80f86ff176081ddbcf2454fc57e",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "pt_victoria_essencial",
+    "url": "https://www.victoria-seguros.pt/cdu-services/IPID_SAUDE_CREDV_MKT",
+    "sha256": "d46b662f229f6078890c719660b1b568730f7d293101d38d3cc1c7d7d9b9bc38",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "pt_victoria_base_vic3",
+    "url": "https://www.victoria-seguros.pt/cdu-services/IPID_SAUDE_SBASE_00000117_VIC3",
+    "sha256": "7d2d4be0d7aed4e3d42d125b5c0def2437232ba4d1ff931a37468a8330262260",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "pt_victoria_helpe",
+    "url": "https://www.victoria-seguros.pt/cdu-services/IPID_SAUDE_HELPE_MKT",
+    "sha256": "7a2fcb66b0f022c070baf0cc2cefd98058aa1589f46622dab09ed48c35bcbc85",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "pt_ok_saude",
+    "url": "https://okteleseguros.pt/hubfs/documentos/saude/informacoes-pre-contratuais-oksaude.pdf",
+    "sha256": "2336c2a332d0fd74311a3c6aff60245b777273bf8ba12243699dea9f3aff06e7",
+    "pages": 26,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "es_acunsa_global",
+    "url": "https://cdn.acunsa.es/material/descargas/Ipid-Global.pdf",
+    "sha256": "c79a415fcaccda0905832e670faf2f52fcf33fcd4e09af90e95aa920a13df5e9",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "fr_essenza_praeconis",
+    "url": "https://essenzamutuelle.fr/wp-content/uploads/2026/04/IPID_ESSENZA-MUTUELLE_PRAECONIS_2026-03-01.pdf",
+    "sha256": "8542130f06dc1697e6ef6e0d2d86f87c5e6ecd7be60eb3b75ae5274e525b3c81",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "fr_harmonie_idf",
+    "url": "https://www.harmonie-mutuelle.fr/sites/default/files/2026-01/TG%20IDF%202026.pdf",
+    "sha256": "32e90d17585971d5d5e99866ddd6c714ea4dccfb2e3f39f4c2bfeb5ce8e363e2",
+    "pages": 3,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "it_ca_persona_salute",
+    "url": "https://www.ca-assicurazioni.it/media/filer_public/4d/06/4d06a49e-8575-41b7-9d6c-2e97c3fe69f8/set_informativo_protezione_persona_salute_modulo_indennizzi_e_rimborsi.pdf",
+    "sha256": "ea7f803197fd1bd69ac9b78b6400a3c67a61d9d293b241e6d6b0bc8da69d22b5",
+    "pages": 86,
+    "downloaded": "2026-12-25",
+    "status": "ok"
   }
 ]

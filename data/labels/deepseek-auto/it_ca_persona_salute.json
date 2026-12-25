@@ -1,0 +1,727 @@
+{
+  "plan_id": "it_ca_persona_salute",
+  "source_url": "https://www.ca-assicurazioni.it/media/filer_public/4d/06/4d06a49e-8575-41b7-9d6c-2e97c3fe69f8/set_informativo_protezione_persona_salute_modulo_indennizzi_e_rimborsi.pdf",
+  "doc_type": "ipid",
+  "country": "IT",
+  "language": "it",
+  "insurer": "Crédit Agricole Assicurazioni S.p.A.",
+  "product_name": "Protezione Persona&Salute - Modulo Indennizzi e Rimborsi",
+  "tier_count": 3,
+  "plan_name": "Protezione Persona&Salute - Modulo Indennizzi e Rimborsi (Linea Diaria)",
+  "ambiguities": [
+    "tier_count: three selectable mandatory lines are described; Linea Diaria labelled because no line includes standard outpatient cover.",
+    "general_waiting_period_days: 30-day waiting applies to Malattie under the mandatory lines; Infortuni have no waiting period.",
+    "coverage.emergency.limits: the Assistance section states a section-wide limit of 3 Sinistri per Anno Assicurativo; not attributed to individual areas.",
+    "coverage.maternity.waiting_period_days: 270 days applies to parto and 60 days to pregnancy-related illnesses; 270 recorded.",
+    "coverage.dental.waiting_period_days: the optional dental guarantee has a 30-day Carenza but prevention services have none; 30 recorded to claim less cover.",
+    "coverage.therapies.status: the optional guarantee covers physiotherapy while Assistance includes a post-discharge home physiotherapist; optional_addon recorded to claim less cover.",
+    "coverage.mental_health.status: mental illness is generally excluded while optional assistance packages include limited psychological support; excluded recorded to claim less cover.",
+    "coverage.outpatient_specialist.cost_sharing: the optional guarantee has a 10% network and 25% non-network scoperto; the first network value is recorded for outpatient specialist, diagnostics and therapies.",
+    "coverage.dental.cost_sharing_status: no member cost sharing is stated only in Regime Convenzionato; outside the network reimbursement is capped at the tariff.",
+    "coverage.dental.limits: later fee-schedule rows are quoted in other_rows; only the first row is structurally recorded."
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": true,
+  "network_model": "mixed",
+  "territorial_scope": "worldwide",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "none",
+  "general_excess": null,
+  "general_waiting_status": "stated",
+  "general_waiting_period_days": 30,
+  "plan_evidence": {
+    "is_group_product": [
+      {
+        "page": 23,
+        "quote": "nel caso specifico è il datore di lavoro che sottoscrive la Polizza per i propri Dipendenti."
+      }
+    ],
+    "network_model": [
+      {
+        "page": 21,
+        "quote": "Regime Convenzionato - Pagamento Diretto"
+      },
+      {
+        "page": 21,
+        "quote": "Regime non Convenzionato - a Rimborso"
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 3,
+        "quote": "le coperture valgono per i fatti verificatisi nei territori di tutti i Paesi del Mondo"
+      }
+    ],
+    "general_waiting": [
+      {
+        "page": 24,
+        "quote": "linee obbligatorie (compresa la garanzia Check Up): dal 30° giorno successivo alla Data di Decorrenza della Polizza;"
+      }
+    ],
+    "general_excess": [
+      {
+        "page": 6,
+        "quote": "Non sono previste Franchigie."
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Linea Diaria: diaria da ricovero: indennizzo 100 euro al giorno limite 200 giorni."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "day_case",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 26,
+          "quote": "La Diaria viene riconosciuta anche in caso di Day Hospital / Day Surgery."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "optional_addon",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Visite Specialistiche e Accertamenti Diagnostici: Massimale Assicurato 2.500 euro"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 2500.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 38,
+              "quote": "Massimale Assicurato per Anno Assicurativo per persona euro 2.500"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 2000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 38,
+              "quote": "Sottomassimale Visite Specialistiche euro 2.000"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 10.0,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 38,
+              "quote": "Regime Convenzionato - Pagamento Diretto applicazione di uno Scoperto del 10%"
+            },
+            {
+              "page": 18,
+              "quote": "Se non diversamente indicato si applica per Evento."
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 60,
+      "waiting_evidence": [
+        {
+          "page": 24,
+          "quote": "garanzie facoltative “Visite Specialistiche e Accertamenti Diagnostici” e “Diaria da Ricovero e Convalescenza” dal 60° giorno successivo alla Data di Decorrenza della Polizza;"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "optional_addon",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Visite Specialistiche e Accertamenti Diagnostici: Massimale Assicurato 2.500 euro"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 2500.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 38,
+              "quote": "Massimale Assicurato per Anno Assicurativo per persona euro 2.500"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 10.0,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 38,
+              "quote": "Regime Convenzionato - Pagamento Diretto applicazione di uno Scoperto del 10%"
+            },
+            {
+              "page": 18,
+              "quote": "Se non diversamente indicato si applica per Evento."
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 60,
+      "waiting_evidence": [
+        {
+          "page": 24,
+          "quote": "garanzie facoltative “Visite Specialistiche e Accertamenti Diagnostici” e “Diaria da Ricovero e Convalescenza” dal 60° giorno successivo alla Data di Decorrenza della Polizza;"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 20,
+          "quote": "Prestazioni di Assistenza d’urgenza a seguito di Infortunio e Malattia"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 26,
+          "quote": "in caso di Ricovero con o senza Intervento Chirurgico, compreso il parto e l’Aborto Terapeutico"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 270,
+      "waiting_evidence": [
+        {
+          "page": 24,
+          "quote": "il parto: dal 270° giorno successivo alla Data di Decorrenza della Polizza;"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "mental_health",
+      "status": "excluded",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "le malattie mentali e i disturbi psichici in genere, ivi compresi i comportamenti nevrotici;"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "dental",
+      "status": "optional_addon",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Prevenzione e Cure Dentarie: indennizzi forfettari in base al tariffario."
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 1,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 40,
+              "quote": "1 ogni 12 mesi in un’unica soluzione"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 39,
+          "quote": "Le prestazioni usufruite presso le Strutture Convenzionate attivando il Regime Convenzionato - Pagamento Diretto sono a totale carico di Crédit Agricole Assicurazioni."
+        }
+      ],
+      "waiting_status": "stated",
+      "waiting_period_days": 30,
+      "waiting_evidence": [
+        {
+          "page": 24,
+          "quote": "garanzia facoltativa “Prevenzione e Cure Dentarie” dal 30° giorno successivo alla Data di Decorrenza della Polizza;"
+        }
+      ],
+      "other_rows": [
+        {
+          "page": 40,
+          "quote": "Ablazione tartaro su tutto il complesso tramite ultrasuoni oppure tramite curetaggio manuale superficiale"
+        },
+        {
+          "page": 40,
+          "quote": "Ionofluorizzazione: Applicazioni topiche oligoelementi euro 20,00"
+        },
+        {
+          "page": 40,
+          "quote": "Esame clinico (diagnosi, prognosi e piano di trattamento"
+        },
+        {
+          "page": 40,
+          "quote": "Anestesia locale per elemento dentale (o porzione) euro 22,00"
+        },
+        {
+          "page": 40,
+          "quote": "Radiografia: Endorale per due elementi vicini euro 22,00 2 ogni 12 mesi"
+        },
+        {
+          "page": 40,
+          "quote": "Radiografia: per ogni radiogramma endorale aggiuntiva euro 17,00"
+        },
+        {
+          "page": 41,
+          "quote": "Otturazione per carie semplice euro 40,00 2 ogni 12 mesi"
+        },
+        {
+          "page": 41,
+          "quote": "Otturazione per carie profonde - Cavità di II Classe Black 2 pareti euro 70,00"
+        },
+        {
+          "page": 41,
+          "quote": "Otturazione per carie profonde - Cavità di III Classe euro 70,00"
+        },
+        {
+          "page": 41,
+          "quote": "Otturazione per carie profonde - Cavità di IV Classe euro 85,00"
+        },
+        {
+          "page": 41,
+          "quote": "Otturazione per carie complesse euro 85,00"
+        },
+        {
+          "page": 41,
+          "quote": "Estrazione semplice di dente o radice euro 30,00 2 ogni 12 mesi"
+        },
+        {
+          "page": 41,
+          "quote": "Estrazione complicata di dente o radice euro 45,00 1 ogni 12 mesi Comprovata da RX"
+        },
+        {
+          "page": 41,
+          "quote": "Estrazione in inclusione ossea parziale euro 85,00"
+        },
+        {
+          "page": 41,
+          "quote": "Estrazione in inclusione ossea totale euro 151,00"
+        },
+        {
+          "page": 41,
+          "quote": "Devitalizzazione Monocanalare (compresa anestesia): Apertura camera pulpare + rimozione polpa e strumentazione canale + otturazione canalare per un canale"
+        },
+        {
+          "page": 41,
+          "quote": "Devitalizzazione Bicanalare (compresa anestesia): Apertura camera pulpare + rimozione polpa e strumentazione canale + otturazione canalare per due canali"
+        },
+        {
+          "page": 41,
+          "quote": "Devitalizzazione Tricanalare (compresa anestesia): Apertura camera pulpare + rimozione polpa e strumentazione canale + otturazione canalare per tre canali"
+        },
+        {
+          "page": 42,
+          "quote": "Devitalizzazioni: Medicazioni canalari e sedute per apecificazione euro 35,00"
+        },
+        {
+          "page": 42,
+          "quote": "Riparazione di fratture nella parte acrilica di dentiere parziali o totali realizzate nello studio odontoiatrico"
+        }
+      ]
+    },
+    {
+      "area": "optical",
+      "status": "excluded",
+      "evidence": [
+        {
+          "page": 43,
+          "quote": "le lenti ed occhiali;"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "therapies",
+      "status": "optional_addon",
+      "evidence": [
+        {
+          "page": 37,
+          "quote": "Copertura facoltativa"
+        },
+        {
+          "page": 37,
+          "quote": "Trattamenti Fisioterapici e Rieducativi, effettuati presso Istituto di Cura o Centro Medico, da medico specialista regolarmente iscritto all’Albo"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 2500.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 38,
+              "quote": "Massimale Assicurato per Anno Assicurativo per persona euro 2.500"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 1000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 38,
+              "quote": "Sottomassimale Fisioterapia (da Malattia e Infortuni) euro 1.000"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 10.0,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 38,
+              "quote": "Regime Convenzionato - Pagamento Diretto applicazione di uno Scoperto del 10%"
+            },
+            {
+              "page": 18,
+              "quote": "Se non diversamente indicato si applica per Evento."
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 60,
+      "waiting_evidence": [
+        {
+          "page": 24,
+          "quote": "garanzie facoltative “Visite Specialistiche e Accertamenti Diagnostici” e “Diaria da Ricovero e Convalescenza” dal 60° giorno successivo alla Data di Decorrenza della Polizza;"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "pharmacy",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "oncology",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Assistenza in Italia, Assistenza all’Estero, Teleconsulto e Videoconsulto."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Assistenza in Italia, Assistenza all’Estero, Teleconsulto e Videoconsulto."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 51,
+          "quote": "La Tele/video consultazione specialistica è limitata a 3 prestazioni per Anno Assicurativo."
+        },
+        {
+          "page": 52,
+          "quote": "Questa prestazione è limitata a 3 prestazioni per Anno Assicurativo."
+        }
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "pre_existing",
+      "evidence": [
+        {
+          "page": 42,
+          "quote": "gli stati invalidanti, gli Infortuni e le Malattie in genere già conosciuti, diagnosticati o che abbiano dato origine a cure"
+        },
+        {
+          "page": 42,
+          "quote": "anteriormente alla Data di Decorrenza della Polizza"
+        }
+      ]
+    },
+    {
+      "category": "cosmetic",
+      "evidence": [
+        {
+          "page": 43,
+          "quote": "applicazioni di carattere estetico, trattamenti/interventi di chirurgia plastica, nonché ogni conseguente (dovuto o meno a motivi psicologici)"
+        }
+      ]
+    },
+    {
+      "category": "fertility",
+      "evidence": [
+        {
+          "page": 43,
+          "quote": "le prestazioni sanitarie, le cure e gli interventi per infertilità, sterilità maschile e femminile, assistita di qualsiasi tipo"
+        }
+      ]
+    },
+    {
+      "category": "self_inflicted",
+      "evidence": [
+        {
+          "page": 43,
+          "quote": "le prestazioni necessarie a seguito di lesioni auto-inflitte, tentato suicidio, imprese temerarie"
+        }
+      ]
+    },
+    {
+      "category": "alcohol_drugs",
+      "evidence": [
+        {
+          "page": 42,
+          "quote": "gli Infortuni, le patologie, e le intossicazioni conseguenti ad alcolismo, ad abuso di psicofarmaci"
+        }
+      ]
+    },
+    {
+      "category": "hazardous_sports",
+      "evidence": [
+        {
+          "page": 43,
+          "quote": "gli Infortuni derivanti dalla pratica di Sport Professionistici, nonché da gare professionistiche e relative prove ed allenamenti;"
+        },
+        {
+          "page": 43,
+          "quote": "gli Infortuni derivanti dalla pratica dei seguenti sport: salto dal trampolino con gli sci o idrosci, sci acrobatico, bob, rugby"
+        }
+      ]
+    },
+    {
+      "category": "war_terrorism",
+      "evidence": [
+        {
+          "page": 43,
+          "quote": "le conseguenze di guerra, guerra civile, insurrezioni, tumulti popolari, aggressioni o di atti violenti che abbiano movente politico o sociale;"
+        },
+        {
+          "page": 43,
+          "quote": "le conseguenze di qualsiasi atto di terrorismo;"
+        },
+        {
+          "page": 43,
+          "quote": "gli eventi verificatesi a seguito di contaminazioni nucleari, biologiche o chimiche, le conseguenze dirette o indirette di trasmutazioni del nucleo dell’atomo"
+        }
+      ]
+    },
+    {
+      "category": "experimental",
+      "evidence": [
+        {
+          "page": 42,
+          "quote": "i farmaci, le visite e i trattamenti medici e chirurgici di Medicina Alternativa o complementare o non convenzionale e sperimentale;"
+        },
+        {
+          "page": 43,
+          "quote": "i trattamenti non ritenuti necessari dal punto di vista medico e non resi necessari da Malattia e Infortunio;"
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {
+          "page": 42,
+          "quote": "qualsiasi Malattia che sia correlata direttamente o indirettamente all’HIV, nonché le malattie sessualmente trasmesse;"
+        },
+        {
+          "page": 42,
+          "quote": "le spese relative a prestazioni di routine e/o controllo (ad esempio: visita ginecologica, visita oculistica) a meno che non rientrano nella garanzia “Check-Up”"
+        },
+        {
+          "page": 42,
+          "quote": "i vaccini, le prestazioni di medicina generale e pediatrica di routine;"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+[
+ {
+  "id": "pt_asisa_essencial",
+  "country": "PT",
+  "insurer": "ASISA Portugal",
+  "plan": "+Saúde Essencial",
+  "url": "https://stportalportugalpro.blob.core.windows.net/asisapt/assets/health/DIP-Essencial.pdf",
+  "why": "blocked"
+ },
+ {
+  "id": "pt_asisa_plus",
+  "country": "PT",
+  "insurer": "ASISA Portugal",
+  "plan": "+Saúde Plus",
+  "url": "https://stportalportugalpro.blob.core.windows.net/asisapt/assets/health/DIP-Plus.pdf",
+  "why": "blocked"
+ },
+ {
+  "id": "pt_realvida_unico",
+  "country": "PT",
+  "insurer": "Real Vida",
+  "plan": "Seguro de Saúde Único",
+  "url": "https://www.realvidaseguros.pt/",
+  "why": "dead"
+ },
+ {
+  "id": "es_adeslas_plena",
+  "country": "ES",
+  "insurer": "SegurCaixa Adeslas",
+  "plan": "Plena",
+  "url": "https://www.segurcaixaadeslas.es/sites/default/files/2025-12/ipid-plena-26.pdf",
+  "why": "blocked"
+ },
+ {
+  "id": "es_adeslas_pymes_total",
+  "country": "ES",
+  "insurer": "SegurCaixa Adeslas",
+  "plan": "Pymes Total",
+  "url": "https://segurcaixaadeslas.es/sites/default/files/documentacion/negocios-y-empresas/es/adeslas-pymes-total/pid-pymes-total-25.pdf",
+  "why": "blocked"
+ },
+ {
+  "id": "es_allianzcare_individual",
+  "country": "ES",
+  "insurer": "Allianz Care",
+  "plan": "Individual",
+  "url": "https://www.allianzcare.com/content/dam/onemarketing/azcare/allianzcare/es/docs/DOC-IPID-IND-ES-1125.pdf",
+  "why": "blocked"
+ },
+ {
+  "id": "es_santalucia_mas_salud",
+  "country": "ES",
+  "insurer": "Santalucía",
+  "plan": "Más Salud sin copago",
+  "url": "https://www.santalucia.es/documentos_slw4/1574986844059/ipid-mas-salud-sin-copago.pdf",
+  "why": "blocked"
+ },
+ {
+  "id": "es_caser_doctorfy",
+  "country": "ES",
+  "insurer": "Caser",
+  "plan": "Doctorfy",
+  "url": "https://www.wizink.es/public/content/dam/wizink-web-es/landings/doctorfy-landing/assets/IPID_Caser_Doctorfy.pdf",
+  "why": "elsewhere"
+ },
+ {
+  "id": "it_intesa_proteggi_salute",
+  "country": "IT",
+  "insurer": "Intesa Sanpaolo Protezione",
+  "plan": "Proteggi Salute",
+  "url": "https://www.intesasanpaoloprotezione.com/",
+  "why": "dead"
+ },
+ {
+  "id": "it_generali_active_impresa",
+  "country": "IT",
+  "insurer": "Generali Italia",
+  "plan": "Active Impresa GeneraSalute",
+  "url": "https://www.generali.it/",
+  "why": "dead"
+ }
+]

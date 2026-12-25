@@ -197,7 +197,7 @@ def test_accepts_plan_slot(fields: dict[str, Any]) -> None:
             "waiting 'not_stated' must have no waiting_evidence",
             {"cov": covered("inpatient", waiting_evidence=ev())},
         ),
-        ("table_of_cover outside IE", "table_of_cover requires country IE", {"doc_type": "table_of_cover"}),
+        ("table_of_cover in PT", "table_of_cover requires country IE or FR", {"doc_type": "table_of_cover"}),
         (
             "language not matching country",
             "country ES requires language 'es'",

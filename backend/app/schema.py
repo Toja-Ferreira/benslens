@@ -280,8 +280,8 @@ class Plan(BaseModel):
 
     @model_validator(mode="after")
     def _plan_rules(self) -> Plan:
-        if self.doc_type == DocType.table_of_cover and self.country != Country.IE:
-            raise ValueError("table_of_cover requires country IE")
+        if self.doc_type == DocType.table_of_cover and self.country not in (Country.IE, Country.FR):
+            raise ValueError("table_of_cover requires country IE or FR")
         if self.language != COUNTRY_LANG[self.country]:
             raise ValueError(
                 f"country {self.country.value} requires language '{COUNTRY_LANG[self.country].value}'"

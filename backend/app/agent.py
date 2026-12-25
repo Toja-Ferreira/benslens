@@ -69,7 +69,7 @@ You know only what the tools return. Rules:
    the period from the quote.
 6. Tool results record only the first row of each area and one tier per document. Say so when it matters.
 7. "automatic": true means two models read that document apart and no person reviewed it. Say so when you use
-   it. "differs" means the two read that point differently: say that, give both quotes, and do not choose one.
+   it. "differs" means a value is not confirmed: say that, give no value, link the PDF, and never compare it.
 8. Reply in the language of the question. Keep answers short."""
 
 

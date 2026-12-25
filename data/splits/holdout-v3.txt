@@ -1,6 +1,2 @@
-# Drawn by scripts/collect.py before any model read these. Do not open, edit or redraw.
-# Seed 20261225. Rules: docs/holdout-v3.md
-es_acunsa_global
-fr_essenza_praeconis
-pt_multicare_dental
-pt_victoria_base_vic3
+# Empty. The four documents drawn on 2026-12-25 were given up the same day, by the owner's decision, so that every
+# plan is shown (docs/decisions.md, row 35). A v3 score needs newly chosen documents: docs/holdout-v3.md

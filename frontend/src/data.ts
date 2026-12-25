@@ -1,6 +1,9 @@
 // Types mirror backend/app/schema.py (the source of truth). Keep them in step by hand until a generated
 // type exists; see README "Known gaps".
 import caveats from "../../data/caveats.json";
+import dates from "../../data/document_dates.json";
+import unread from "../../data/listed.json";
+import { flagsOf } from "./flags";
 import type { Charge, PublicStatus } from "./gaps";
 import { labels } from "./i18n";
 
@@ -10,7 +13,7 @@ export type Basis =
   | "per_prescription" | "lifetime" | "other" | "unspecified";
 // Set from data/caveats.json where the recorded period is known to be wrong.
 type Caveat = { period?: string };
-// "differs" is not in the schema: scripts/pair.py sets it on automatic plans where the two readings disagree.
+// "differs" is not in the schema: scripts/pair.py sets it on automatic plans where a value is not confirmed.
 export type Slot = "stated" | "none" | "not_stated" | "differs";
 export type Status = "covered" | "excluded" | "optional_addon" | "not_stated" | "differs";
 export type Limit = { money: { amount: number } | null; max_count: number | null; basis: Basis; evidence: Evidence[] } & Caveat;
@@ -38,6 +41,7 @@ export type Area = {
 };
 export type Plan = {
   plan_id: string;
+  flags?: string[]; // automatic plans only: why some values are not confirmed (data/automatic.yaml)
   automatic: boolean; // set below, not in the file: two models apart, reviewed by nobody
   source_url: string;
   doc_type: "ipid" | "table_of_cover";
@@ -71,6 +75,11 @@ export const plans: Plan[] = [
   ...Object.values(automatic).filter((p) => !reviewed.has(p.plan_id)).map((p) => ({ ...p, automatic: true })),
 ]
   .sort((a, b) => a.country.localeCompare(b.country) || a.insurer.localeCompare(b.insurer) || a.plan_id.localeCompare(b.plan_id));
+
+// Plans whose document nobody could read: name, reason and link only.
+export type Unread = { id: string; country: Plan["country"]; insurer: string; plan: string; url: string; why: string };
+export const unreadPlans = unread as Unread[];
+export const planFlags = (p: Plan) => flagsOf(p, (dates as Record<string, string>)[p.plan_id]);
 
 for (const c of caveats) {
   const area = plans.find((p) => p.plan_id === c.plan_id)!.coverage.find((a) => a.area === c.area)!;
@@ -128,6 +137,7 @@ export const DOC_LABEL = labels<Plan["doc_type"]>({
   table_of_cover: ["Tabela de coberturas", "Table of cover"],
 });
 export const covered = (p: Plan) => p.coverage.filter((a) => a.status === "covered").length;
+export const unconfirmed = (p: Plan) => p.coverage.filter((a) => a.status === "differs").length;
 export const evidenceOf = (a: Area): Evidence[] => [
   ...a.evidence,
   ...a.limits.flatMap((l) => l.evidence),

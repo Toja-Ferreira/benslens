@@ -9,6 +9,7 @@ import add_document
 import check_quotes
 import download
 import label_local
+import pair
 from app.schema import CoverageArea, Plan
 from labelling import sources
 
@@ -53,9 +54,26 @@ def test_a_bad_quote_is_sent_back_once_with_its_text(tmp_path: Path, monkeypatch
     assert "made up" in sent[1][-1]["content"]
 
 
-def test_a_second_bad_quote_rejects_the_document(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_after_a_second_bad_quote_the_reading_is_kept_but_its_value_is_not_confirmed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Owner's decision of 2026-12-25: no plan is hidden, and a value nobody can check is never shown."""
     why, sent = process(tmp_path, monkeypatch, ["made up", "again"])
-    assert why is not None and "again" in why and len(sent) == 2
+    assert (why, len(sent)) == (None, 2)
+    assert not (tmp_path / "es_x.error.json").exists()
+    text = (tmp_path / "es_x.json").read_text(encoding="utf-8")
+    kept = Plan.model_validate_json(text).model_dump(mode="json")
+    bad = check_quotes.missing(kept, ["Hospitalización incluida"])
+    shown, _ = pair.publish(kept, kept, {}, [list(q) for q in bad])
+    assert bad and next(a for a in shown["coverage"] if a["area"] == "inpatient")["status"] == "differs"
+
+
+def test_a_reply_that_breaks_the_rules_twice_is_still_rejected(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    broken = "x " * 30  # quotes have at most 25 words
+    why, sent = process(tmp_path, monkeypatch, [broken, broken])
+    assert why is not None and len(sent) == 2
     assert not (tmp_path / "es_x.json").exists() and (tmp_path / "es_x.error.json").exists()
 
 

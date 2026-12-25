@@ -7,7 +7,7 @@ export const STATUS_LABEL = labels<Status>({
   optional_addon: ["Opcional, pago à parte", "Optional add-on"],
   excluded: ["Excluído", "Excluded"],
   not_stated: ["Não indicado", "Not stated"],
-  differs: ["Leituras diferentes", "Readings differ"],
+  differs: ["Não confirmado", "Not confirmed"],
 });
 const BASIS = labels<Basis>({
   per_year: ["por ano", "per year"],
@@ -41,10 +41,10 @@ export const costText = (c: CostShare) => {
   return `${what} · ${period(c)}`;
 };
 export const daysText = (days: number | null) => t(`${days} dias`, `${days} days`);
-// "none" is something the document says; "not_stated" is silence; "differs" is two readings. Never merge them.
+// "none" is something the document says; "not_stated" is silence; "differs" is not confirmed. Never merge them.
 export const slotText = (status: Slot, items: string[]) =>
   status === "none" ? t("Nenhum: o documento diz isso", "None: the document says so")
-  : status === "differs" ? t("Leituras diferentes: veja a fonte", "Readings differ: check the source")
+  : status === "differs" ? t("Não confirmado", "Not confirmed")
   : status === "stated" ? items.join("; ")
   : t("Não indicado", "Not stated");
 export const waitingText = (status: Slot, days: number | null) => slotText(status, [daysText(days)]);

@@ -1,0 +1,74 @@
+{
+  "insurer": "VICTORIA - Seguros, S.A.",
+  "product_name": "VICTORIA Saúde Executive",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "overall_limit_status: the base cover says 'Sem limites de capital', but the restrictions say liability is always limited to the maximum in the Condições Particulares; labelled none from the explicit product wording",
+    "coverage.limits_status: 'Sem limites de capital' is stated for the base cover as a whole and not per area, so it is recorded only at plan level and area limits stay not_stated",
+    "coverage.mental_health.status: only chronic psychiatric illness is listed as not insured; labelled excluded as the reading that claims less cover",
+    "coverage.therapies.status: 'Tratamentos' ambulatórios may include physiotherapy, but no therapy is named; labelled not_stated",
+    "coverage.overseas_emergency.status: 'Assistência em Viagem no Estrangeiro' is listed without saying whether medical expenses are included; labelled covered from the area cue"
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": null,
+  "network_model": "mixed",
+  "territorial_scope": "worldwide",
+  "overall_limit_status": "none",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "network_model": [
+      {"page": 1, "quote": "compreende as modalidades de prestações convencionadas e indemnizatórias"},
+      {"page": 2, "quote": "segundo o estabelecido no regime de prestações por reembolso"}
+    ],
+    "territorial_scope": [
+      {"page": 2, "quote": "é válido em Portugal e abrange igualmente a assistência médica e cirúrgica no resto do Mundo"}
+    ],
+    "overall_limit": [
+      {"page": 1, "quote": "Sem limites de capital"}
+    ]
+  },
+  "coverage": [
+    {"area": "inpatient", "status": "covered", "evidence": [{"page": 1, "quote": "Internamento Hospitalar"}], "other_rows": []},
+    {"area": "day_case", "status": "not_stated"},
+    {"area": "outpatient_gp", "status": "covered", "evidence": [{"page": 1, "quote": "Consultas, Tratamentos e Exames Ambulatórios"}], "other_rows": []},
+    {"area": "outpatient_specialist", "status": "covered", "evidence": [{"page": 1, "quote": "Consultas, Tratamentos e Exames Ambulatórios"}], "other_rows": []},
+    {"area": "diagnostics", "status": "covered", "evidence": [{"page": 1, "quote": "Consultas, Tratamentos e Exames Ambulatórios"}], "other_rows": []},
+    {"area": "emergency", "status": "not_stated"},
+    {"area": "maternity", "status": "covered", "evidence": [{"page": 1, "quote": "Parto"}], "other_rows": []},
+    {"area": "mental_health", "status": "excluded", "evidence": [{"page": 1, "quote": "Doenças crónicas do foro psíquico"}]},
+    {"area": "dental", "status": "covered", "evidence": [{"page": 1, "quote": "Estomatologia"}], "other_rows": []},
+    {"area": "optical", "status": "covered", "evidence": [{"page": 1, "quote": "Óculos e outras Ortóteses e Próteses"}], "other_rows": []},
+    {"area": "therapies", "status": "not_stated"},
+    {"area": "pharmacy", "status": "covered", "evidence": [{"page": 1, "quote": "Medicamentos"}], "other_rows": []},
+    {"area": "oncology", "status": "not_stated"},
+    {"area": "overseas_emergency", "status": "covered", "evidence": [{"page": 1, "quote": "Assistência em Viagem no Estrangeiro"}], "other_rows": []},
+    {"area": "telemedicine", "status": "not_stated"}
+  ],
+  "exclusions": [
+    {"category": "pre_existing", "evidence": [{"page": 1, "quote": "Doença ou gravidez manifestada ou acidente ocorrido antes da contratação do seguro"}]},
+    {"category": "cosmetic", "evidence": [{"page": 1, "quote": "Todas as despesas enquadráveis no foro estético"}]},
+    {"category": "fertility", "evidence": [{"page": 1, "quote": "Infertilidade e inseminação artificial"}]},
+    {"category": "alcohol_drugs", "evidence": [{"page": 1, "quote": "Alcoolismo e tratamentos relativos a toxicodependência ou consumo de estupefacientes ou narcóticos"}]},
+    {"category": "hazardous_sports", "evidence": [{"page": 1, "quote": "Prática profissional de desportos e acidentes ocorridos durante a participação em competições desportivas com veículos a motor"}]},
+    {"category": "compulsory_insurance", "evidence": [{"page": 1, "quote": "Doenças profissionais e acidentes de trabalho"}]},
+    {"category": "epidemics", "evidence": [{"page": 1, "quote": "Doenças infetocontagiosas quando em situação de pandemia ou epidemia declarada"}]},
+    {"category": "war_terrorism", "evidence": [{"page": 1, "quote": "de atos de terrorismo, durante revoluções"}]},
+    {"category": "experimental", "evidence": [
+      {"page": 1, "quote": "Tratamentos, cirúrgicos ou outros, considerados experimentais ou de investigação"},
+      {"page": 1, "quote": "Despesas com outros serviços que não sejam clinicamente necessários"},
+      {"page": 1, "quote": "Avanços científicos nas áreas de diagnóstico e terapêutica, que não tenham sido confirmados pelas autoridades competentes"}
+    ]},
+    {"category": "other", "evidence": [
+      {"page": 1, "quote": "Cirurgia, consultas, exames e tratamentos de obesidade"},
+      {"page": 1, "quote": "Interrupção voluntária da gravidez"},
+      {"page": 1, "quote": "Tratamentos em Spa, sanatórios, casas de repouso, lares de terceira idade"},
+      {"page": 1, "quote": "Tratamentos, Hospitalizações ou Medicamentos e Produtos utilizados no âmbito de especialidades não reconhecidas pela Ordem dos Médicos"},
+      {"page": 1, "quote": "Check-up e exames gerais de saúde, exceto os previstos no programa de medicina preventiva"}
+    ]}
+  ]
+}
