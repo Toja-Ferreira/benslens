@@ -1,6 +1,19 @@
 # Holdout for rules v3
 
-**Status: not started. No documents chosen, so there is no v3 score.**
+**Status: documents chosen on 2026-12-25, nothing labelled, so there is no v3 score.**
+
+### How they were chosen (written before any file was downloaded)
+- Pool: `data/collected.yaml`, every document found on an insurer's own site. The Multicare, Aegon Santander and
+  DKV files reserved earlier in `data/candidates.yaml` go back into the pool. Nobody had read them.
+- A file can be drawn if it has readable text, at most 60 pages, and a likeness under 0.2 to every document
+  already in the project. Likeness here is the share of the smaller document's five-word runs.
+- Files with a likeness of 0.2 or more to each other form a family. `scripts/collect.py draw` picks families at
+  random (seed 20261225): 4 for Portugal, 3 for Spain, 3 for Italy, 2 for France. One random document of each is
+  the test. The rest of its family is kept out of the app too.
+- This replaces "four per country" for Portugal, Spain and Ireland: Ireland gets no new documents.
+- The ids are in `data/splits/holdout-v3.txt`, the hashes in `data/collected.json`. They are not in
+  `data/sources.yaml` yet, because that list feeds the published plans.
+- Seen before the draw: only the titles and short excerpts that web searches returned.
 
 The six v2 test documents were read on 2026-12-22 to explain Gemini's misses, and some v3 rules came from
 that reading. They stay as they are, for the scores already published. Any claim about v3, a new prompt or a

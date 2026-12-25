@@ -1,0 +1,42 @@
+# Documents found on 2026-12-25 on the insurers' own sites. Listed by hand from search results and product
+# pages; nobody opened them. scripts/collect.py downloads them, records the rest in data/collected.json and
+# draws the new test set. Portugal first; at most 5 each for Spain, France and Italy; Ireland gets nothing new.
+# asisapt is the file store that asisa.pt links to.
+# --- Portugal
+- {id: pt_medis_individual, country: PT, insurer: Médis, plan: Médis individual, doc_type: ipid, url: "https://www.medis.pt/media/5179/ipid-medis-individual.pdf"}
+- {id: pt_medis_light, country: PT, insurer: Médis, plan: Médis Light, doc_type: ipid, url: "https://www.medis.pt/media/6263/documento-de-informacao-sobre-o-produto-de-seguros-medis-light.pdf"}
+- {id: pt_multicare_123, country: PT, insurer: Multicare (Fidelidade), plan: "Multicare 1|2|3", doc_type: ipid, url: "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Multicare-123/seguro_saude_123_infos_pre_contratuais.pdf"}
+- {id: pt_multicare_protecao_padrao, country: PT, insurer: Multicare (Fidelidade), plan: Proteção Padrão, doc_type: ipid, url: "https://multicare.pt/hubfs/2025-Multicare/Documentacao/protecao-padrao/info_pre_contratual_padrao.pdf"}
+- {id: pt_multicare_60mais, country: PT, insurer: Multicare (Fidelidade), plan: 60+, doc_type: ipid, url: "https://multicare.pt/PT/particulares/seguros/seguros/multicare-123/Documents/tabelas/IPC+DIPS_Seguro_Saude_Individual_60+_Multicare.pdf"}
+- {id: pt_multicare_dental, country: PT, insurer: Multicare (Fidelidade), plan: Dental, doc_type: ipid, url: "https://www.multicare.pt/PT/particulares/seguros/seguros/multicare-dental/Documents/tabela_coberturas_servicos/IPC+DIPS_Seguro_de_Sa%C3%BAde_Individual_Dental.pdf"}
+- {id: pt_generali_saude_individual, country: PT, insurer: Generali Tranquilidade, plan: Saúde Individual, doc_type: ipid, url: "https://www.generalitranquilidade.pt/-/media/files/particulares-saude-individual/ficha-produto-dds-saude-individual.pdf"}
+- {id: pt_generali_saude_55, country: PT, insurer: Generali Tranquilidade, plan: AdvanceCare Saúde Plano +55, doc_type: ipid, url: "https://www.generalitranquilidade.pt/-/media/files/saude-particulares/fp025--ficha-produto-dds--adv-sade-55out2018.pdf"}
+- {id: pt_asisa_essencial, country: PT, insurer: ASISA Portugal, plan: +Saúde Essencial, doc_type: ipid, url: "https://stportalportugalpro.blob.core.windows.net/asisapt/assets/health/DIP-Essencial.pdf"}
+- {id: pt_asisa_comfort, country: PT, insurer: ASISA Portugal, plan: +Saúde Comfort, doc_type: ipid, url: "https://www.asisa.pt/app/uploads/2026/11/W0011059-DIP-Comfort.pdf"}
+- {id: pt_asisa_plus, country: PT, insurer: ASISA Portugal, plan: +Saúde Plus, doc_type: ipid, url: "https://stportalportugalpro.blob.core.windows.net/asisapt/assets/health/DIP-Plus.pdf"}
+- {id: pt_asisa_premium, country: PT, insurer: ASISA Portugal, plan: +Saúde Premium, doc_type: ipid, url: "https://www.asisa.pt/app/uploads/2026/11/W0010949-DIP-Premium.pdf"}
+- {id: pt_victoria_universal, country: PT, insurer: Victoria, plan: Saúde Universal, doc_type: ipid, url: "https://www.victoria-seguros.pt/cdu-services/IPID_SAUDE_SRIND_00000076_MKT"}
+- {id: pt_victoria_essencial, country: PT, insurer: Victoria, plan: Saúde Essencial, doc_type: ipid, url: "https://www.victoria-seguros.pt/cdu-services/IPID_SAUDE_CREDV_MKT"}
+- {id: pt_victoria_base_vic3, country: PT, insurer: Victoria, plan: "Saúde (SBASE, VIC3)", doc_type: ipid, url: "https://www.victoria-seguros.pt/cdu-services/IPID_SAUDE_SBASE_00000117_VIC3"}
+- {id: pt_victoria_helpe, country: PT, insurer: Victoria, plan: "Saúde (HELPE)", doc_type: ipid, url: "https://www.victoria-seguros.pt/cdu-services/IPID_SAUDE_HELPE_MKT"}
+- {id: pt_realvida_unico, country: PT, insurer: Real Vida, plan: Seguro de Saúde Único, doc_type: ipid, url: "https://www.realvidaseguros.pt/assets/frontend/img/pdf/Real_Seguro_Saude_Unico_IPC.pdf"}
+- {id: pt_ok_saude, country: PT, insurer: ok! (Via Directa), plan: ok! saúde, doc_type: ipid, url: "https://okteleseguros.pt/hubfs/documentos/saude/informacoes-pre-contratuais-oksaude.pdf"}
+- {id: pt_aegon_santander_cuf, country: PT, insurer: Aegon Santander, plan: CUF, doc_type: ipid, url: "https://www.aegon-santander.pt/wp-content/uploads/CUFIPCNRMTV07_190626_site.pdf"}
+# --- Spain
+- {id: es_dkv_integral_individual, country: ES, insurer: DKV, plan: Integral individual, doc_type: ipid, url: "https://docs.dkv.es/pdf-docs/IP.001-DKV-Integral-individual.pdf"}
+- {id: es_mutuaterrassa_salut_plus, country: ES, insurer: MútuaTerrassa, plan: Salut Plus, doc_type: ipid, url: "https://www.lasseguradora.com/uploads/20251201/IPID_Salut_Plus_esp.pdf"}
+- {id: es_previsora_previsalud_oro, country: ES, insurer: Previsora General, plan: Previsalud Oro, doc_type: ipid, url: "https://previsorageneral.com/wp-content/uploads/2020/10/IPID-previsalud-oro-CAS.pdf"}
+- {id: es_acunsa_global, country: ES, insurer: Acunsa, plan: Global, doc_type: ipid, url: "https://cdn.acunsa.es/material/descargas/Ipid-Global.pdf"}
+- {id: es_altermutua_salud, country: ES, insurer: Alter Mutua, plan: Seguro de Salud, doc_type: ipid, url: "https://www.altermutua.com/docs/ipid/Seguro_Salud_ES.pdf"}
+# --- France
+- {id: fr_macif_sante, country: FR, insurer: Macif, plan: Macif Mutuelle Santé, doc_type: table_of_cover, url: "https://www.macif.fr/files_macif/conditions_generales_prevoyance/TableauGaranties_assurance_sante.pdf"}
+- {id: fr_harmonie_idf, country: FR, insurer: Harmonie Mutuelle, plan: Île-de-France 2026, doc_type: table_of_cover, url: "https://www.harmonie-mutuelle.fr/sites/default/files/2026-01/TG%20IDF%202026.pdf"}
+- {id: fr_interiale_novale, country: FR, insurer: Intériale, plan: Novale Santé, doc_type: ipid, url: "https://www.interiale.fr/uploads/2022/01/2026_ipid-novale-lab-sante.pdf"}
+- {id: fr_mmj_liberte, country: FR, insurer: MMJ, plan: Offre Liberté, doc_type: ipid, url: "https://www.mmj.fr/sites/default/files/mmj/IPID/IPID-SANTE-OFFRE%20LIBERTE_26.pdf"}
+- {id: fr_refuge_accessible, country: FR, insurer: Le Refuge Mutualiste, plan: Accessible, doc_type: ipid, url: "https://www.lerefugemutualiste.com/Portals/0/DNNrocket/rocketcontentapi/docs/405/fiche%20ipid%202026%20ACCESSIBLE.pdf"}
+# --- Italy
+- {id: it_axa_protezione_salute, country: IT, insurer: AXA Italia, plan: Protezione Salute, doc_type: ipid, url: "https://www.axa.it/documents/715551/1835050/Set+Informativo+Salute+e-commerce.pdf/bb67626a-7bf1-a7c9-5d93-0c2c3f350911?t=1618478061005"}
+- {id: it_groupama_benessere, country: IT, insurer: Groupama Italia, plan: Benessere InSalute, doc_type: ipid, url: "https://cdn.groupama.it/app/uploads/2026/02/Set-Informativo-Benessere-InSalute-ed.-02.2026-000176.pdf"}
+- {id: it_unisalute_per_te, country: IT, insurer: UniSalute, plan: Per Te, doc_type: ipid, url: "https://www.unisalute.it/wps/wcm/connect/unisaluteit/12b4f2f4-f42b-44dd-b9e1-7b33490296a2/Set+Informativo+-+UniSalute+Per+Te_01.11.25.pdf?MOD=AJPERES"}
+- {id: it_generali_active_impresa, country: IT, insurer: Generali Italia, plan: Active Impresa GeneraSalute, doc_type: ipid, url: "https://www.generali.it/cmsassets/site/873e568b-e62d-4af7-92df-8de1c1f73863/M85852_Generasalute_RSM_DIPA_agg_10022026CA.pdf"}
+- {id: it_nobis_tutto_ok, country: IT, insurer: Nobis, plan: Salute Tutto OK, doc_type: ipid, url: "https://www.nobis.it/Sites/402/WebExplorer/AreeBisogno/Privati/darag/83%20-%202026.001%20-%20Salute%20Tutto%20OK%20-%20Set%20Informativo.pdf"}
