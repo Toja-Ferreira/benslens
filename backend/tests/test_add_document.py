@@ -59,6 +59,20 @@ def test_a_second_bad_quote_rejects_the_document(tmp_path: Path, monkeypatch: py
     assert not (tmp_path / "es_x.json").exists() and (tmp_path / "es_x.error.json").exists()
 
 
+def test_a_long_document_is_sent_as_text(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    sent: list[Any] = []
+
+    def chat(base: str, model: str, messages: list[dict[str, Any]], **_: Any) -> str:
+        sent.append(messages[-1]["content"])
+        return reply("Hospitalización")
+
+    monkeypatch.setattr(check_quotes, "page_texts", lambda _: ["Hospitalización"] * 21)
+    monkeypatch.setattr(label_local, "upload", lambda *_: pytest.fail("DeepSeek takes 20 files at most"))
+    monkeypatch.setattr(label_local, "chat", chat)
+    assert add_document.process(SOURCE, tmp_path) is None
+    assert isinstance(sent[0], str) and "--- PAGE 21 ---" in sent[0]
+
+
 def test_a_scan_is_rejected_before_anything_is_sent(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     why, sent = process(tmp_path, monkeypatch, [], " ")
     assert why is not None and "no readable text" in why and not sent
@@ -69,7 +83,7 @@ def test_a_scan_is_rejected_before_anything_is_sent(tmp_path: Path, monkeypatch:
     [
         ("../x", "https://a", "ES", "ipid"),
         ("x", "http://a", "ES", "ipid"),
-        ("x", "https://a", "FR", "ipid"),
+        ("x", "https://a", "DE", "ipid"),
         ("x", "https://a", "ES", "brochure"),
     ],
 )

@@ -30,8 +30,9 @@ from labelling import AUTOMATIC, LABELS, ROOT, sources
 
 OUT = LABELS / "deepseek-auto"
 DEEPSEEK, DEEPSEEK_MODEL = "https://api.deepseek.com", "deepseek-flash"  # settings as scored in data/eval
-LANGUAGE = {"PT": "pt", "ES": "es", "IE": "en"}
+LANGUAGE = {"PT": "pt", "ES": "es", "IE": "en", "FR": "fr", "IT": "it"}
 WORKERS = 4  # a reply takes minutes
+MAX_PAGES = 20  # page files DeepSeek takes in one request; a longer document is sent as text only
 
 
 def reserved(data: Path) -> set[str]:
@@ -69,9 +70,10 @@ def process(source: dict[str, Any], out: Path) -> str | None:
     """Have DeepSeek read one downloaded document and check it. Returns why it was rejected, or None."""
     doc_id = source["id"]
     try:
-        if not any(p.strip() for p in check_quotes.page_texts(doc_id)):
+        pages = check_quotes.page_texts(doc_id)
+        if not any(p.strip() for p in pages):
             return "the PDF has no readable text, so its quotes could not be checked"
-        files = label_local.upload(DEEPSEEK, doc_id)
+        files = label_local.upload(DEEPSEEK, doc_id) if len(pages) <= MAX_PAGES else None
         ask = partial(
             label_local.chat, DEEPSEEK, DEEPSEEK_MODEL, temperature=0.2, effort="high", max_tokens=100_000
         )

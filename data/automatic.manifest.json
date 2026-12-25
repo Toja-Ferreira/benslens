@@ -150,5 +150,133 @@
     "pages": 5,
     "downloaded": "2026-12-25",
     "status": "ok"
+  },
+  {
+    "id": "pt_medis_individual",
+    "url": "https://www.medis.pt/media/5179/ipid-medis-individual.pdf",
+    "sha256": "09b775750abeed513ed0d5bff24562856a527a73eb1144c6898ecf2e3a694606",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "pt_medis_light",
+    "url": "https://www.medis.pt/media/6263/documento-de-informacao-sobre-o-produto-de-seguros-medis-light.pdf",
+    "sha256": "0712c4721933b8f2364c8ee9024b25a72b37ca16a435e96b5b6a6b25ce703153",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "pt_generali_saude_individual",
+    "url": "https://www.generalitranquilidade.pt/-/media/files/particulares-saude-individual/ficha-produto-dds-saude-individual.pdf",
+    "sha256": "3579ae5230a872f3136340524031dd6bc69a417dc5585f0d90b3db5cc7503c84",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "pt_generali_saude_55",
+    "url": "https://www.generalitranquilidade.pt/-/media/files/saude-particulares/fp025--ficha-produto-dds--adv-sade-55out2018.pdf",
+    "sha256": "f3b7eb17ee5363dabf4c7576b6645f616916995a5e15f2b005090f0b255fb852",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "pt_asisa_comfort",
+    "url": "https://www.asisa.pt/app/uploads/2026/11/W0011059-DIP-Comfort.pdf",
+    "sha256": "17479efc7a8738347ef33eadc7aef0ba96019d0e84b97119ecb44a474a88d9ba",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "pt_asisa_premium",
+    "url": "https://www.asisa.pt/app/uploads/2026/11/W0010949-DIP-Premium.pdf",
+    "sha256": "1e955de0fd4928ae9876e181fae5dc5f3f7f1eac938e3183e1db8c353c83c59f",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "pt_aegon_santander_cuf",
+    "url": "https://www.aegon-santander.pt/wp-content/uploads/CUFIPCNRMTV07_190626_site.pdf",
+    "sha256": "2f6c64e36885e2caf8da85a3d9e017fdb353791dd334b2066e4c86562f1b6499",
+    "pages": 30,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "es_cigna_reembolso_titanium",
+    "url": "https://www.cignasalud.es/sites/default/files/2026-03/PV-IPID_Reembolso_TITANIUM_Mixto_Asistencia%20Sanitaria_IPMI_26V1_ES.pdf",
+    "sha256": "40ccb568165303692017356fcff7508a7b494d7487b8c18f33d634efcbcde37a",
+    "pages": 3,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "es_mutuaterrassa_salut_plus",
+    "url": "https://www.lasseguradora.com/uploads/20251201/IPID_Salut_Plus_esp.pdf",
+    "sha256": "5744509319ea1209b1953ca3132292ca8a343232a1352c7939ddffc6f23e478c",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "es_previsora_previsalud_oro",
+    "url": "https://previsorageneral.com/wp-content/uploads/2020/10/IPID-previsalud-oro-CAS.pdf",
+    "sha256": "be7fc77e15d3d170eea0e95f3cd0dbaa465321b66ec87461212c4d96568ec5b0",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "es_altermutua_salud",
+    "url": "https://www.altermutua.com/docs/ipid/Seguro_Salud_ES.pdf",
+    "sha256": "07b20adc4faec27ff6cba54c58a8689c83db4b1363ae73955d421384afd57b35",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "fr_matmut_vous_bien",
+    "url": "https://www.matmut.fr/mutuelle/pdf/IPID-Sante-vous-bien.pdf",
+    "sha256": "51be581d6a8a2841a45af9e5e4cf975d5780edb7a5747e18dbd961789166483c",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "fr_mmj_liberte",
+    "url": "https://www.mmj.fr/sites/default/files/mmj/IPID/IPID-SANTE-OFFRE%20LIBERTE_26.pdf",
+    "sha256": "1d1f26bf468f9dc47a05357549bf259ab027b3bac4de1f21465f1f7690362352",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "fr_refuge_accessible",
+    "url": "https://www.lerefugemutualiste.com/Portals/0/DNNrocket/rocketcontentapi/docs/405/fiche%20ipid%202026%20ACCESSIBLE.pdf",
+    "sha256": "96ec9b4e9f3090cac950b0940934c7a6fd1efd9c294dbcabdd68058a526d2d49",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "it_axa_protezione_salute",
+    "url": "https://www.axa.it/documents/d/axait/protezione-salute-dip-aggiuntivo-pdf",
+    "sha256": "4db975b710e52b3f6171d4f32ce41b4914ed8b3c3cb37d34d258ba77b3206a45",
+    "pages": 3,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "it_nobis_tutto_ok",
+    "url": "https://www.nobis.it/Sites/402/WebExplorer/AreeBisogno/Privati/darag/83%20-%202026.001%20-%20Salute%20Tutto%20OK%20-%20Set%20Informativo.pdf",
+    "sha256": "b2f6b9046385490e99dbaa695d2ab96779474f2ff7d8d53e52940e34cc8ca5ff",
+    "pages": 36,
+    "downloaded": "2026-12-25",
+    "status": "ok"
   }
 ]

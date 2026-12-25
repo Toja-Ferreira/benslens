@@ -12,7 +12,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from app.schema import CoverageArea
+from app.schema import Country, CoverageArea
 
 Plan = dict[str, Any]
 AREAS = [a.value for a in CoverageArea]
@@ -175,7 +175,7 @@ SCHEMAS = [
         "list_plans",
         list_plans.__doc__ or "",
         {
-            "country": {"type": "string", "enum": ["PT", "ES", "IE"]},
+            "country": {"type": "string", "enum": [c.value for c in Country]},
             "group_only": {"type": "boolean"},
             "query": {"type": "string", "description": "part of an insurer or product name"},
         },

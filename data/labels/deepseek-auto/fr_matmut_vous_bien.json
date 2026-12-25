@@ -1,0 +1,471 @@
+{
+  "plan_id": "fr_matmut_vous_bien",
+  "source_url": "https://www.matmut.fr/mutuelle/pdf/IPID-Sante-vous-bien.pdf",
+  "doc_type": "ipid",
+  "country": "FR",
+  "language": "fr",
+  "insurer": "Matmut Santé Prévoyance",
+  "product_name": "Santé vous bien - niveaux responsables",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "tier_count: the document refers to guarantee levels and mentions 'niveau 2' but does not enumerate or describe multiple tiers; labelled as a single tier.",
+    "coverage.day_case.status: 'chirurgie ambulatoire' appears in the insured assistance description and optional room-class wording rather than a main treatment row; labelled covered.",
+    "coverage.overseas_emergency.status: cover abroad is stated generally rather than as an emergency-only benefit; labelled covered.",
+    "coverage.inpatient.limits: the forfait journalier has a psychiatry exception (17 €/day) and a 90-day medico-social cap, recorded as separate conditional limits.",
+    "coverage.maternity.limits: the hospital daily charge limit is treated as shared with maternity through the combined 'Hospitalisation et maternité' row.",
+    "coverage.optical.limits: the 2-year equipment frequency is reduced to 1 year for under-16s or vision change, recorded as a separate conditional limit.",
+    "exclusions.other: responsible-contract exclusions (statutory copayments and out-of-pathway excess fees) do not fit standard exclusion categories and are grouped under other."
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": true,
+  "network_model": "reimbursement",
+  "territorial_scope": "worldwide",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "is_group_product": [
+      {
+        "page": 1,
+        "quote": "Ce document d’information présente un résumé des principales garanties et exclusions du contrat collectif."
+      }
+    ],
+    "network_model": [
+      {
+        "page": 1,
+        "quote": "est destinée à rembourser tout ou partie des frais de santé"
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 2,
+        "quote": "En France et à l’étranger."
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Hospitalisation et maternité : honoraires, frais de séjour, forfait journalier, transport sanitaire, forfait patient urgences."
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 23.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_day",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Forfait journalier hospitalier : 23 €/jour sauf en psychiatrie (17€/jour)"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 17.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_day",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "sauf en psychiatrie (17€/jour)"
+            }
+          ]
+        },
+        {
+          "money": null,
+          "max_count": 90,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "limité à 90 jours pour les établissements médico-sociaux"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "day_case",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "En cas d'hospitalisation, notamment prévue, ou de chirurgie ambulatoire, aide au retour du domicile (ménage, courses)."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Soins courants : consultations généralistes et spécialistes"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Soins courants : consultations généralistes et spécialistes"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "radiologie et analyses médicales"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "forfait patient urgences"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Hospitalisation et maternité : honoraires, frais de séjour, forfait journalier, transport sanitaire, forfait patient urgences."
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 23.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_day",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Forfait journalier hospitalier : 23 €/jour"
+            },
+            {
+              "page": 1,
+              "quote": "Hospitalisation et maternité : honoraires, frais de séjour, forfait journalier, transport sanitaire, forfait patient urgences."
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "forfait solidaire soutien psychologique"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Soins dentaires remboursés par la Sécurité sociale"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "Soins dentaires non remboursés par la Sécurité sociale : prothèses, implant racine, parodontie, orthodontie."
+        }
+      ]
+    },
+    {
+      "area": "optical",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Frais optiques : lunettes (monture et verres)"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 1,
+          "basis": "per_24_months",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Optique : prise en charge limitée à un équipement par période de 2 ans"
+            }
+          ]
+        },
+        {
+          "money": null,
+          "max_count": 1,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "réduite à 1 an pour les moins de 16 ans ou en cas d’évolution de la vue."
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Soins courants : consultations généralistes et spécialistes, auxiliaires médicaux"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "consultations d'ergothérapeutes et de psychomotriciens"
+        }
+      ]
+    },
+    {
+      "area": "pharmacy",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "médicaments à Service Médical Rendu (SMR) important"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "oncology",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "En France et à l’étranger."
+        },
+        {
+          "page": 2,
+          "quote": "Dans le cas où les soins ont été dispensés à l’étranger, le remboursement se fait sur la base de remboursement"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Les services de médecines à distance : téléconsultation 24h/24 7j/7"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "cosmetic",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "La chirurgie esthétique non prise en charge par la Sécurité sociale."
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "La participation forfaitaire et les franchises sur les boîtes de médicaments"
+        },
+        {
+          "page": 1,
+          "quote": "La majoration du ticket modérateur et les dépassements d’honoraires si les dépenses de santé sont réalisées en dehors du parcours de soins."
+        },
+        {
+          "page": 1,
+          "quote": "Les dépassements d’honoraires au-delà de la limite fixée réglementairement pour les médecins n’adhérant pas à un dispositif de pratique tarifaire maîtrisée."
+        }
+      ]
+    }
+  ]
+}

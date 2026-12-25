@@ -1,0 +1,578 @@
+{
+  "plan_id": "es_mutuaterrassa_salut_plus",
+  "source_url": "https://www.lasseguradora.com/uploads/20251201/IPID_Salut_Plus_esp.pdf",
+  "doc_type": "ipid",
+  "country": "ES",
+  "language": "es",
+  "insurer": "Mútua de Terrassa, Mutualitat de Previsió Social",
+  "product_name": "SALUT PLUS",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "tier_count: reimbursement is an optional modality ('Si tiene contratada la modalidad de reembolso'), not described as a separate tier; labelled as one plan.",
+    "network_model: the network is standard and reimbursement applies only if contracted; both are described, so mixed.",
+    "coverage.inpatient.limits: 15.000 € per hospitalisation, 4.000 € for surgery and 3.000 € for non-ambulatory tests apply only to the optional reimbursement modality; not recorded.",
+    "coverage.diagnostics.limits: 2.500 € for diagnostic tests and medical fees applies only to the optional reimbursement modality; not recorded.",
+    "coverage.outpatient_specialist.limits: 2.500 € for diagnostic tests and medical fees applies only to the optional reimbursement modality; not recorded.",
+    "coverage.maternity.limits: 3.000 € for childbirth and maternity costs applies only to the optional reimbursement modality; not recorded.",
+    "coverage.*.cost_sharing: 'sin copago' is a plan-wide statement, applied to areas provided through the network; the 80% reimbursement (member pays 20%) is optional and recorded only where cover is exclusively by reimbursement.",
+    "coverage.dental.cost_sharing: 'sin copago' describes the whole plan and is not repeated on the dental row.",
+    "coverage.diagnostics.waiting_period_days: the six months are stated for high-technology diagnostics (MRI, CT, PET) only.",
+    "coverage.maternity.waiting_period_days: ten months are stated for hospitalisations and surgery, but childbirth is not named; left not_stated.",
+    "coverage.oncology.waiting_period_days: six months for 'tratamientos que no sean causa de un accidente' could include chemotherapy, but it is not named; left not_stated.",
+    "general_waiting_period_days: six months for treatments not caused by an accident is not a waiting period for all cover; left not_stated.",
+    "coverage.mental_health.limits: 30 days per year applies to psychiatric hospitalisation, a later row; the first row (clinical psychology) has no limit.",
+    "coverage.mental_health.status: psychology is ticked as insured but only by reimbursement, which is an optional modality.",
+    "coverage.therapies.cost_sharing: the first printed row is speech therapy, exclusively by reimbursement; physiotherapy, a later row, is under the plan-wide 'sin copago'.",
+    "coverage.therapies.waiting_period_days: the six months name physiotherapy as an example of treatments, not speech therapy, which is the first row.",
+    "coverage.overseas_emergency.limits: 18.000 € is stated for travel assistance as a whole, not specifically for medical expenses.",
+    "coverage.day_case.status: surgery is covered but day-case surgery is not mentioned; left not_stated.",
+    "coverage.telemedicine.status: only a 24h telephone medical and psychological advice line is mentioned, not a consultation; left not_stated.",
+    "coverage.optical.status: only preferential-cost access to opticians is mentioned, a wellness discount; left not_stated."
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": null,
+  "network_model": "mixed",
+  "territorial_scope": "national",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "network_model": [
+      {
+        "page": 1,
+        "quote": "cuadro médico concertado por la Mutualidad"
+      },
+      {
+        "page": 1,
+        "quote": "Si tiene contratada la modalidad de reembolso, podrá optar por profesionales y centros no concertados"
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 2,
+        "quote": "centros concertados y la modalidad de reembolso tienen cobertura en el territorio español"
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Hospitalización médica, quirúrgica y unidad de curas intensivas (UCI)."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "seguro de asistencia sanitaria sin copago"
+        }
+      ],
+      "waiting_status": "stated",
+      "waiting_period_days": 300,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Diez meses: hospitalizaciones, intervenciones quirúrgicas"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "day_case",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Medicina general, pediatría, servicio de enfermería."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "seguro de asistencia sanitaria sin copago"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Especialidades médicas y quirúrgicas."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "seguro de asistencia sanitaria sin copago"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Medios de diagnóstico."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "seguro de asistencia sanitaria sin copago"
+        }
+      ],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Seis meses: medios de diagnóstico de alta tecnología como la resonancia magnética, TAC y PET-PET/TC"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Urgencias ambulatorias y domiciliarias."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "seguro de asistencia sanitaria sin copago"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Embarazo y parto."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "seguro de asistencia sanitaria sin copago"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Psicología clínica y logopedia*."
+        }
+      ],
+      "limits_status": "differs",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 2,
+          "quote": "Hospitalización psiquiátrica: límite de 30 días anuales en centros concertados por la Mutualidad."
+        }
+      ],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "80% del coste de la factura"
+            },
+            {
+              "page": 1,
+              "quote": "Exclusivamente por Reembolso"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Seis meses: medios de diagnóstico de alta tecnología como la resonancia magnética, TAC y PET-PET/TC, tratamientos como la fisioterapia, psicología"
+        }
+      ],
+      "other_rows": [
+        {
+          "page": 2,
+          "quote": "Hospitalización psiquiátrica: límite de 30 días anuales en centros concertados por la Mutualidad."
+        }
+      ]
+    },
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Cobertura dental: visita revisión y urgencia, limpieza bucal, radiografías, extracciones simples"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "seguro de asistencia sanitaria sin copago"
+        }
+      ],
+      "waiting_status": "differs",
+      "waiting_period_days": null,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Seis meses: medios de diagnóstico de alta tecnología como la resonancia magnética, TAC y PET-PET/TC"
+        },
+        {
+          "page": 2,
+          "quote": "tratamientos como la fisioterapia, psicología, así como los tratamientos que no sean causa de un accidente, excepto los de urgencia vital."
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "optical",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Psicología clínica y logopedia*."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "80% del coste de la factura"
+            },
+            {
+              "page": 1,
+              "quote": "Exclusivamente por Reembolso"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Seis meses: medios de diagnóstico de alta tecnología como la resonancia magnética, TAC y PET-PET/TC, tratamientos como la fisioterapia"
+        }
+      ],
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "Fisioterapia y rehabilitación funcional."
+        }
+      ]
+    },
+    {
+      "area": "pharmacy",
+      "status": "excluded",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Cualquier tipo de medicación y/o productos farmacéuticos, excepto los administrados en un ingreso hospitalario."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "oncology",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Tratamientos especiales: trasplantes de órganos, quimioterapia"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "seguro de asistencia sanitaria sin copago"
+        }
+      ],
+      "waiting_status": "differs",
+      "waiting_period_days": null,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Seis meses: medios de diagnóstico de alta tecnología como la resonancia magnética, TAC y PET-PET/TC"
+        },
+        {
+          "page": 2,
+          "quote": "tratamientos como la fisioterapia, psicología, así como los tratamientos que no sean causa de un accidente, excepto los de urgencia vital."
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Asistencia en viaje: 18.000 €."
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 18000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Asistencia en viaje: 18.000 € anuales"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "differs",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Salut Plus es un seguro de asistencia sanitaria sin copago"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "differs",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Avantsalud: consejo médico y psicológico telefónico 24h"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "pre_existing",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Enfermedades, lesiones o estados de salud anteriores al momento de contratación o alta en el seguro, y sus secuelas."
+        }
+      ]
+    },
+    {
+      "category": "war_terrorism",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Enfermedades y accidentes derivados de guerras, terrorismo, epidemias, radiación nuclear"
+        }
+      ]
+    },
+    {
+      "category": "epidemics",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Enfermedades y accidentes derivados de guerras, terrorismo, epidemias"
+        }
+      ]
+    },
+    {
+      "category": "hazardous_sports",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "práctica profesional de cualquier deporte y de actividades de riesgo, así como la participación en apuestas y competiciones."
+        }
+      ]
+    },
+    {
+      "category": "alcohol_drugs",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "estados patológicos producidos por ingesta de alcohol o alcoholismo, tabaquismo o cualquier droga."
+        }
+      ]
+    },
+    {
+      "category": "cosmetic",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Cirugía estética y cualquier otro tratamiento con finalidad estética o cosmética."
+        }
+      ]
+    },
+    {
+      "category": "experimental",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Las técnicas médicas que no hayan estado ratificadas por las Agencias de Evaluación de las Tecnologías Sanitarias."
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "La hospitalización cuando no haya posibilidad de curación, o sea de carácter social o familiar, mantenimiento y/o para la mejora."
+        },
+        {
+          "page": 1,
+          "quote": "La asistencia en centros públicos."
+        }
+      ]
+    }
+  ]
+}

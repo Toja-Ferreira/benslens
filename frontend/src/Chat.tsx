@@ -105,8 +105,8 @@ export default function Chat() {
       <h1 className="text-3xl font-semibold tracking-tight">{t("Pergunte sobre os planos", "Ask about the plans")}</h1>
       <p className="mt-2 text-muted">
         {t(
-          `Perguntas sobre ${plans.length} documentos de seguros de saúde de Portugal, Espanha e Irlanda. Cada valor vem com a citação e a página de onde foi tirado. Não recomenda planos. É um protótipo: só parte dos dados foi verificada e ${plans.filter((p) => p.automatic).length} dos documentos foram lidos por dois modelos sem revisão. Confirme cada citação no PDF.`,
-          `Questions about ${plans.length} health insurance documents from Portugal, Spain and Ireland. Every figure comes with the quote and page it was taken from. It does not recommend plans. Prototype: the data is only partly audited, and ${plans.filter((p) => p.automatic).length} of the documents were read by two models without review, so check each quote against the PDF.`,
+          `Perguntas sobre ${plans.length} documentos de seguros de saúde de Portugal, Espanha, França, Itália e Irlanda. Cada valor vem com a citação e a página de onde foi tirado. Não recomenda planos. É um protótipo: só parte dos dados foi verificada e ${plans.filter((p) => p.automatic).length} dos documentos foram lidos por dois modelos sem revisão. Confirme cada citação no PDF.`,
+          `Questions about ${plans.length} health insurance documents from Portugal, Spain, France, Italy and Ireland. Every figure comes with the quote and page it was taken from. It does not recommend plans. Prototype: the data is only partly audited, and ${plans.filter((p) => p.automatic).length} of the documents were read by two models without review, so check each quote against the PDF.`,
         )}
       </p>
       <div className="mt-8 space-y-6" aria-live="polite">
@@ -131,7 +131,7 @@ export default function Chat() {
       )}
       <form className="sticky bottom-0 mt-6 flex gap-2 bg-paper py-4" onSubmit={(e) => { e.preventDefault(); send(text); }}>
         <label className="sr-only" htmlFor="q">{t("A sua pergunta", "Your question")}</label>
-        <input id="q" value={text} onChange={(e) => setText(e.target.value)} maxLength={2000} placeholder={t("Escreva a sua pergunta", "Ask a question, in any of the three languages")}
+        <input id="q" value={text} onChange={(e) => setText(e.target.value)} maxLength={2000} placeholder={t("Escreva a sua pergunta", "Ask a question, in any language")}
           className="min-h-11 flex-1 rounded border border-rule bg-card px-3" />
         <button disabled={busy || !text.trim()} className="min-h-11 rounded bg-accent px-5 text-card disabled:opacity-50">{t("Perguntar", "Ask")}</button>
       </form>

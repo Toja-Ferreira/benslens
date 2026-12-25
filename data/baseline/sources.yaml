@@ -27,3 +27,19 @@ IE:
 - {id: ie_hse_psychology, title: "HSE: Primary Care Psychology", url: "https://www2.hse.ie/mental-health/services-support/primary-care-psychology/"}
 - {id: ie_hse_counselling, title: "HSE: Accessing counselling if you have a medical card", url: "https://www2.hse.ie/mental-health/services-support/ncs/cipc/"}
 - {id: ie_treatment_benefit, title: "S.I. 142/2007 as revised: Treatment Benefit (Law Reform Commission)", url: "https://revisedacts.lawreform.ie/eli/2007/si/142/revised/en/html", start: "Section 91 Interpretation", end: "PART 3 Social Assistance Payments"}
+FR:
+- {id: fr_eu_guide, title: "Your social security rights in France (European Commission, 2026)", url: "https://employment-social-affairs.ec.europa.eu/document/download/e0b8e868-4fae-4a4a-883b-75b02cf0bd1f_en", pages: [13, 14, 15], lang: en}
+- {id: fr_sp_consultation, title: "Service Public : Remboursement d'une consultation médicale", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1069"}
+- {id: fr_sp_ticket, title: "Service Public : Ticket modérateur, forfait et franchises", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F165"}
+- {id: fr_sp_maternite, title: "Service Public : Femme enceinte, prise en charge à 100 %", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F164"}
+- {id: fr_ameli_hospital, title: "Assurance Maladie : Hospitalisation, votre prise en charge", url: "https://www.ameli.fr/assure/remboursements/rembourse/hospitalisation-chirurgie"}
+- {id: fr_ameli_teleconsultation, title: "Assurance Maladie : Téléconsultation", url: "https://www.ameli.fr/assure/remboursements/rembourse/consultations-telemedecine/telemedecine/teleconsultation"}
+- {id: fr_ameli_optique, title: "Assurance Maladie : Lunettes et lentilles", url: "https://www.ameli.fr/assure/remboursements/rembourse/optique-audition/lunettes-lentilles"}
+- {id: fr_ameli_dentaire, title: "Assurance Maladie : Consultations et soins dentaires", url: "https://www.ameli.fr/assure/remboursements/rembourse/soins-protheses-dentaires/consultations-soins-dentaires"}
+- {id: fr_ameli_psy, title: "Assurance Maladie : Mon soutien psy", url: "https://www.ameli.fr/assure/remboursements/rembourse/remboursement-seance-psychologue-mon-soutien-psy"}
+- {id: fr_ameli_medicaments, title: "Assurance Maladie : Remboursement des médicaments", url: "https://www.ameli.fr/assure/remboursements/rembourse/medicaments-vaccins-dispositifs-medicaux/remboursement-medicaments-tiers-payant"}
+- {id: fr_ameli_etranger, title: "Assurance Maladie : Vacances à l'étranger", url: "https://www.ameli.fr/assure/droits-demarches/europe-international/vacances-etranger"}
+IT:
+# The Ministry of Health's pages have no text without a browser. regioni.it forbids automated downloads.
+- {id: it_eu_guide, title: "I diritti di previdenza sociale in Italia (Commissione europea, 2026)", url: "https://employment-social-affairs.ec.europa.eu/document/download/1526299a-d95c-441b-8a5e-71acb2c981eb_it", pages: [22, 23, 24]}
+- {id: it_lea, title: "DPCM 12 gennaio 2017, livelli essenziali di assistenza (Gazzetta Ufficiale)", url: "https://www.gazzettaufficiale.it/eli/gu/2017/03/18/65/so/15/sg/pdf", pages: [6, 7, 8, 9, 10, 11, 20, 21, 22, 23, 24, 25]}

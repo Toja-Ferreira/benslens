@@ -1,0 +1,1091 @@
+{
+  "plan_id": "it_nobis_tutto_ok",
+  "source_url": "https://www.nobis.it/Sites/402/WebExplorer/AreeBisogno/Privati/darag/83%20-%202026.001%20-%20Salute%20Tutto%20OK%20-%20Set%20Informativo.pdf",
+  "doc_type": "ipid",
+  "country": "IT",
+  "language": "it",
+  "insurer": "Nobis Compagnia di Assicurazioni S.p.A.",
+  "product_name": "Salute tutto ok",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "coverage.outpatient_specialist.status: specialist visits are included around a mandatory hospital episode, while standalone extra-ricovero cover is optional; labelled optional_addon.",
+    "coverage.diagnostics.status: diagnostics related to hospitalization are included in the mandatory sector, while ambulatory diagnostics are optional; labelled optional_addon.",
+    "coverage.dental.status: general dental care is excluded but accident-related dental care is expressly covered up to €1,500; labelled covered for the limited benefit.",
+    "coverage.telemedicine.status: Second Opinion is a remote specialist consultation rather than a general telemedicine service; labelled covered for that limited service.",
+    "coverage.emergency.status: cover is limited to urgent hospital admission rather than standalone A&E attendance.",
+    "coverage.inpatient.waiting_period_days: the 20-day illness waiting period increases to 180 days if the questionnaire is not countersigned and stamped by the family doctor; 20 days recorded.",
+    "coverage.outpatient_specialist.limits: the annual limit rises from €1,600 to €2,100 after a claim-free policy year; baseline €1,600 recorded.",
+    "coverage.diagnostics.limits: the high-diagnostics limit rises from €5,000 to €7,000 after a claim-free policy year; baseline €5,000 recorded.",
+    "coverage.telemedicine.limits: the DIP states six Second Opinion services per policy period, while the conditions state six over the whole contract; the six-over-whole-contract reading recorded.",
+    "coverage.inpatient.cost_sharing: outside-network coinsurance also varies for physicians only (25%, minimum €500) and public clinic only (15%, minimum €700); the general outside-network 25% condition recorded.",
+    "coverage.pharmacy.status: medicines are covered only when related to hospitalization or the 120 days before/after it.",
+    "coverage.therapies.status: physiotherapy is covered as part of hospitalization or the 120 days before/after it.",
+    "coverage.oncology.status: chemotherapy and radiotherapy are covered within the hospitalization sector; Critical Illness also provides a separate capital benefit for covered tumours."
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": false,
+  "network_model": "mixed",
+  "territorial_scope": "worldwide",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "is_group_product": [
+      {
+        "page": 7,
+        "quote": "Il prodotto Salute tutto OK è rivolto a persone fisiche con esigenze di protezione della persona e del patrimonio."
+      }
+    ],
+    "network_model": [
+      {
+        "page": 12,
+        "quote": "in forma diretta, cioè senza preventivo esborso di denaro da parte dell’Assicurato per tutti i casi di ricovero"
+      },
+      {
+        "page": 12,
+        "quote": "b) in forma indiretta (con utilizzo delle tariffe preferenziali)"
+      },
+      {
+        "page": 17,
+        "quote": "La Società rimborsa all’Assicurato le spese effettivamente sostenute"
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 4,
+        "quote": "L’assicurazione vale per il mondo intero."
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "La Società rimborsa all’Assicurato le spese effettivamente sostenute nel corso di validità della copertura assicurativa conseguenti a ricovero in Istituto di cura"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 300000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 20,
+              "quote": "sono complessivamente prestate entro il limite massimo di € 300.000,00 per sinistro, per periodo assicurativo e per nucleo familiare"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 300000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 20,
+              "quote": "sono complessivamente prestate entro il limite massimo di € 300.000,00 per sinistro, per periodo assicurativo e per nucleo familiare"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 55.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_day",
+          "evidence": [
+            {
+              "page": 17,
+              "quote": "assistenza infermieristica privata individuale nel limite di 55,00 € al giorno per un massimo di 30 giorni per ricovero"
+            }
+          ]
+        },
+        {
+          "money": null,
+          "max_count": 30,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 17,
+              "quote": "assistenza infermieristica privata individuale nel limite di 55,00 € al giorno per un massimo di 30 giorni per ricovero"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 400.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_day",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Per prestazioni di ricovero “fuori network” il rimborso delle rette di degenza sarà prestato fino ad un massimo di"
+            },
+            {
+              "page": 3,
+              "quote": "primo giorno di ricovero: € 400,00 (anche in Day Hospital)"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 300.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_day",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Per prestazioni di ricovero “fuori network” il rimborso delle rette di degenza sarà prestato fino ad un massimo di"
+            },
+            {
+              "page": 3,
+              "quote": "ogni giorno successivo: € 300,00"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 25.0,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 20,
+              "quote": "verrà applicato uno scoperto del 25% con un minimo di € 1.000,00 e un massimo di € 5.000,00 per ciascun ricovero"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 20,
+      "waiting_evidence": [
+        {
+          "page": 14,
+          "quote": "per le malattie dalle ore 24.00 del 20° giorno successivo alla data di decorrenza della copertura"
+        }
+      ],
+      "other_rows": [
+        {
+          "page": 17,
+          "quote": "B) Ricovero senza intervento"
+        }
+      ]
+    },
+    {
+      "area": "day_case",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 17,
+          "quote": "Sono rimborsabili le spese per interventi effettuati a regime di Day Hospital e per interventi ambulatori."
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 300000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 20,
+              "quote": "sono complessivamente prestate entro il limite massimo di € 300.000,00 per sinistro, per periodo assicurativo e per nucleo familiare"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 300000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 20,
+              "quote": "sono complessivamente prestate entro il limite massimo di € 300.000,00 per sinistro, per periodo assicurativo e per nucleo familiare"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 400.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_day",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Per prestazioni di ricovero “fuori network” il rimborso delle rette di degenza sarà prestato fino ad un massimo di"
+            },
+            {
+              "page": 3,
+              "quote": "primo giorno di ricovero: € 400,00 (anche in Day Hospital)"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 25.0,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 20,
+              "quote": "verrà applicato uno scoperto del 25% con un minimo di € 1.000,00 e un massimo di € 5.000,00 per ciascun ricovero"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 20,
+      "waiting_evidence": [
+        {
+          "page": 14,
+          "quote": "per le malattie dalle ore 24.00 del 20° giorno successivo alla data di decorrenza della copertura"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "optional_addon",
+      "evidence": [
+        {
+          "page": 26,
+          "quote": "GARANZIA OPZIONALE - PRESTAZIONI SPECIALISTICHE EXTRA-RICOVERO"
+        },
+        {
+          "page": 26,
+          "quote": "onorari per visite specialistiche ambulatoriali o domiciliari, anche in regime di intramoenia"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 200.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 26,
+              "quote": "La Società rimborsa, entro un limite massimo per prestazione di € 200,00"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 1600.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 26,
+              "quote": "Il massimale annuo Assicurato per il complesso delle prestazioni su indicate è pari a € 1.600,00 per persona e per nucleo familiare."
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 30.0,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 26,
+              "quote": "Per ogni prestazione verrà applicato uno scoperto del 30% con il minimo di € 55,00 che rimarrà a carico dell’Assicurato"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 20,
+      "waiting_evidence": [
+        {
+          "page": 14,
+          "quote": "per le malattie dalle ore 24.00 del 20° giorno successivo alla data di decorrenza della copertura"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "optional_addon",
+      "evidence": [
+        {
+          "page": 26,
+          "quote": "GARANZIA OPZIONALE - PRESTAZIONI SPECIALISTICHE EXTRA-RICOVERO"
+        },
+        {
+          "page": 26,
+          "quote": "A) Alta diagnostica"
+        },
+        {
+          "page": 26,
+          "quote": "Diagnostica radiologica con utilizzo di mezzo di contrasto (angiografia digitale, urografia, cistografia, etc.)"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 5000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 26,
+              "quote": "nel limite del massimale convenuto pari a € 5.000,00 per sinistro per periodo assicurativo e per nucleo familiare"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 5000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 26,
+              "quote": "nel limite del massimale convenuto pari a € 5.000,00 per sinistro per periodo assicurativo e per nucleo familiare"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 25.0,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 26,
+              "quote": "Per ogni prestazione verrà applicato uno scoperto del 25% con un minimo di € 100,00 che rimarrà a carico dell’Assicurato"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 20,
+      "waiting_evidence": [
+        {
+          "page": 14,
+          "quote": "per le malattie dalle ore 24.00 del 20° giorno successivo alla data di decorrenza della copertura"
+        }
+      ],
+      "other_rows": [
+        {
+          "page": 26,
+          "quote": "B) Visite specialistiche e accertamenti diagnostici (esclusa alta diagnostica)"
+        }
+      ]
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 19,
+          "quote": "Ricovero con carattere di urgenza effettuato in Italia"
+        },
+        {
+          "page": 19,
+          "quote": "la garanzia opera senza applicazione di alcuno scoperto o franchigia"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 300000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 20,
+              "quote": "sono complessivamente prestate entro il limite massimo di € 300.000,00 per sinistro, per periodo assicurativo e per nucleo familiare"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 300000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 20,
+              "quote": "sono complessivamente prestate entro il limite massimo di € 300.000,00 per sinistro, per periodo assicurativo e per nucleo familiare"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 19,
+          "quote": "la garanzia opera senza applicazione di alcuno scoperto o franchigia"
+        }
+      ],
+      "waiting_status": "stated",
+      "waiting_period_days": 20,
+      "waiting_evidence": [
+        {
+          "page": 14,
+          "quote": "per le malattie dalle ore 24.00 del 20° giorno successivo alla data di decorrenza della copertura"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 17,
+          "quote": "Parto cesareo, aborto terapeutico, parto gemellare o podalico nonché prestazioni sanitarie effettuate sul feto o sul neonato"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 5000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 17,
+              "quote": "Le spese per tali prestazioni sono rimborsabili sino ad un massimo di € 5.000,00 per sinistro, per periodo assicurativo e per nucleo familiare."
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 5000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 17,
+              "quote": "Le spese per tali prestazioni sono rimborsabili sino ad un massimo di € 5.000,00 per sinistro, per periodo assicurativo e per nucleo familiare."
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 250.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 17,
+              "quote": "Per ogni prestazione di cui al punto 4 verrà applicata una franchigia di € 250,00 che rimarrà a carico dell’Assicurato."
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 300,
+      "waiting_evidence": [
+        {
+          "page": 14,
+          "quote": "per il parto, dalle ore 24.00 del 300° giorno successivo alla data di decorrenza della copertura"
+        }
+      ],
+      "other_rows": [
+        {
+          "page": 18,
+          "quote": "Parto senza taglio cesareo anche se avvenuto a domicilio"
+        }
+      ]
+    },
+    {
+      "area": "mental_health",
+      "status": "excluded",
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "Trattamenti psicoterapici e per malattie mentali e disturbi psichici in genere"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 18,
+          "quote": "cure dentarie conseguenti ad infortunio, rimborsa le spese sostenute nel limite di € 1.500,00 per periodo assicurativo"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 1500.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 18,
+              "quote": "rimborsa le spese sostenute nel limite di € 1.500,00 per periodo assicurativo, per persona o per nucleo familiare."
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 30.0,
+          "basis": "per_claim",
+          "evidence": [
+            {
+              "page": 18,
+              "quote": "Per ogni fattura verrà applicato uno scoperto del 30% con il minimo di € 55,00."
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "none",
+      "waiting_period_days": null,
+      "waiting_evidence": [
+        {
+          "page": 14,
+          "quote": "per gli infortuni dalla decorrenza della copertura assicurativa"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "optical",
+      "status": "excluded",
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "Acquisto di montatura di occhiali e lenti a contatto"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 17,
+          "quote": "Accertamenti diagnostici, medicinali, assistenza medica ed infermieristica, trattamenti fisioterapici e rieducativi"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 300000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 20,
+              "quote": "sono complessivamente prestate entro il limite massimo di € 300.000,00 per sinistro, per periodo assicurativo e per nucleo familiare"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 300000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 20,
+              "quote": "sono complessivamente prestate entro il limite massimo di € 300.000,00 per sinistro, per periodo assicurativo e per nucleo familiare"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 25.0,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 20,
+              "quote": "verrà applicato uno scoperto del 25% con un minimo di € 1.000,00 e un massimo di € 5.000,00 per ciascun ricovero"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 20,
+      "waiting_evidence": [
+        {
+          "page": 14,
+          "quote": "per le malattie dalle ore 24.00 del 20° giorno successivo alla data di decorrenza della copertura"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "pharmacy",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 17,
+          "quote": "Le spese per l’acquisto di medicinali sono rimborsabili su prescrizione effettuata da medico specialista"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 300000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 20,
+              "quote": "sono complessivamente prestate entro il limite massimo di € 300.000,00 per sinistro, per periodo assicurativo e per nucleo familiare"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 300000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 20,
+              "quote": "sono complessivamente prestate entro il limite massimo di € 300.000,00 per sinistro, per periodo assicurativo e per nucleo familiare"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 25.0,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 20,
+              "quote": "verrà applicato uno scoperto del 25% con un minimo di € 1.000,00 e un massimo di € 5.000,00 per ciascun ricovero"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 20,
+      "waiting_evidence": [
+        {
+          "page": 14,
+          "quote": "per le malattie dalle ore 24.00 del 20° giorno successivo alla data di decorrenza della copertura"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "oncology",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 18,
+          "quote": "sono comprese in garanzia la chemioterapia oncologica, la radioterapia antitumorale e la dialisi."
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 300000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 20,
+              "quote": "sono complessivamente prestate entro il limite massimo di € 300.000,00 per sinistro, per periodo assicurativo e per nucleo familiare"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 300000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 20,
+              "quote": "sono complessivamente prestate entro il limite massimo di € 300.000,00 per sinistro, per periodo assicurativo e per nucleo familiare"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 25.0,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 20,
+              "quote": "verrà applicato uno scoperto del 25% con un minimo di € 1.000,00 e un massimo di € 5.000,00 per ciascun ricovero"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 20,
+      "waiting_evidence": [
+        {
+          "page": 14,
+          "quote": "per le malattie dalle ore 24.00 del 20° giorno successivo alla data di decorrenza della copertura"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 19,
+          "quote": "Ricovero con carattere di urgenza effettuato all’estero"
+        },
+        {
+          "page": 19,
+          "quote": "la garanzia opera senza applicazione di alcuno scoperto o franchigia"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 300000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 20,
+              "quote": "sono complessivamente prestate entro il limite massimo di € 300.000,00 per sinistro, per periodo assicurativo e per nucleo familiare"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 300000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 20,
+              "quote": "sono complessivamente prestate entro il limite massimo di € 300.000,00 per sinistro, per periodo assicurativo e per nucleo familiare"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 19,
+          "quote": "la garanzia opera senza applicazione di alcuno scoperto o franchigia"
+        }
+      ],
+      "waiting_status": "stated",
+      "waiting_period_days": 20,
+      "waiting_evidence": [
+        {
+          "page": 14,
+          "quote": "per le malattie dalle ore 24.00 del 20° giorno successivo alla data di decorrenza della copertura"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 21,
+          "quote": "Il servizio “Second Opinion” consiste in una consulenza medica a distanza, prestata da specialisti"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 2,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 22,
+              "quote": "con il massimo di due prestazioni per persona per periodo assicurativo per patologie diverse"
+            }
+          ]
+        },
+        {
+          "money": null,
+          "max_count": 6,
+          "basis": "lifetime",
+          "evidence": [
+            {
+              "page": 22,
+              "quote": "sei prestazioni per persona per l’intera durata del contratto"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 60,
+      "waiting_evidence": [
+        {
+          "page": 15,
+          "quote": "la garanzia decorre dalle ore 24 del 60° giorno successivo a quello di decorrenza della copertura"
+        }
+      ],
+      "other_rows": []
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "pre_existing",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "Malattie preesistenti che si siano manifestate nei cinque anni precedenti alla stipula della Polizza"
+        },
+        {
+          "page": 3,
+          "quote": "Conseguenze di infortuni, malattie e stati patologici conosciuti e/o diagnosticati anteriormente alla stipulazione del contratto"
+        }
+      ]
+    },
+    {
+      "category": "cosmetic",
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "Applicazioni, per chirurgia plastica o stomatologica di carattere estetico"
+        }
+      ]
+    },
+    {
+      "category": "fertility",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "Procedure, accertamenti ed interventi relativi all’infertilità o finalizzati alla fecondazione assistita"
+        }
+      ]
+    },
+    {
+      "category": "self_inflicted",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "Suicidio o tentato suicidio"
+        }
+      ]
+    },
+    {
+      "category": "alcohol_drugs",
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "Cura dalle intossicazioni conseguenti ad abuso di alcolici o ad uso di allucinogeni"
+        },
+        {
+          "page": 6,
+          "quote": "Malattie e infortuni conseguenti e derivanti da abuso di alcolici o psicofarmaci"
+        }
+      ]
+    },
+    {
+      "category": "hazardous_sports",
+      "evidence": [
+        {
+          "page": 19,
+          "quote": "pugilato, atletica pesante, lotta nelle sue varie forme, scalata di roccia o ghiaccio, speleologia, salto dal trampolino con sci"
+        },
+        {
+          "page": 25,
+          "quote": "tutti gli infortuni sofferti in conseguenza di attività sportive svolte a titolo professionale"
+        }
+      ]
+    },
+    {
+      "category": "war_terrorism",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "Scioperi, rivoluzioni, sommosse o movimenti popolari, saccheggi, atti di terrorismo e vandalismo"
+        },
+        {
+          "page": 6,
+          "quote": "guerra, terremoti, fenomeni atmosferici aventi caratteristiche di calamità naturale, fenomeni di trasmutazione del nucleo dell’atomo"
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {
+          "page": 19,
+          "quote": "ogni conseguenza di anoressia e bulimia"
+        },
+        {
+          "page": 19,
+          "quote": "aborto volontario"
+        },
+        {
+          "page": 19,
+          "quote": "Trattamenti di medicina alternativa (fitoterapia, agopuntura)"
+        }
+      ]
+    }
+  ]
+}

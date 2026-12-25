@@ -38,15 +38,25 @@ class Country(StrEnum):
     PT = "PT"
     ES = "ES"
     IE = "IE"
+    FR = "FR"
+    IT = "IT"
 
 
 class Lang(StrEnum):
     pt = "pt"
     es = "es"
     en = "en"
+    fr = "fr"
+    it = "it"
 
 
-COUNTRY_LANG = {Country.PT: Lang.pt, Country.ES: Lang.es, Country.IE: Lang.en}
+COUNTRY_LANG = {
+    Country.PT: Lang.pt,
+    Country.ES: Lang.es,
+    Country.IE: Lang.en,
+    Country.FR: Lang.fr,
+    Country.IT: Lang.it,
+}
 
 
 class DocType(StrEnum):

@@ -1,0 +1,327 @@
+{
+  "insurer": "Nobis Compagnia di Assicurazioni S.p.A.",
+  "product_name": "Salute Tutto OK",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "general_waiting_period_days: 20 days for illness only if the family doctor countersigns the health questionnaire, otherwise 180 days; accidents have no waiting period; the assistance section is not named. The base term of 20 days is recorded.",
+    "overall_annual_limit: the 300.000 euro cap applies to the hospital reimbursement section (Art. 19) only, not the whole plan, so it is recorded on inpatient.",
+    "coverage.inpatient.limits: 300.000 euro is 'per sinistro, per periodo assicurativo e per nucleo familiare'; recorded as per_year. Page 6 says only 'per sinistro', and Art. 19 B says there is no maximum for admission without surgery.",
+    "coverage.inpatient.cost_sharing: none in the network (first case listed). Outside it: 25% with minimum 1.000 and maximum 5.000 euro per admission; 25% minimum 500 euro if only the doctors are outside; 15% minimum 700 euro if only the clinic is outside.",
+    "coverage.day_case.limits: the 300.000 euro cap covers all of Art. 19 but does not name day hospital, so it is not copied here.",
+    "coverage.outpatient_gp.status: the assistance section sends a GP in Italy at night or on holidays if none can be found; read as an assistance service, not GP cover.",
+    "coverage.outpatient_specialist.cost_sharing: the 30% has a minimum of 55 euro per service, which the schema cannot hold with the percentage. Paediatric, gynaecological and eye visits are excluded.",
+    "coverage.outpatient_specialist.status: visits in the 120 days before an admission are reimbursed as standard; general specialist cover is the optional section.",
+    "coverage.diagnostics.status: tests in the 120 days before and after an admission are reimbursed as standard; general diagnostics are the optional section.",
+    "coverage.diagnostics.limits: 5.000 euro is 'per sinistro per periodo assicurativo e per nucleo familiare'; recorded as per_year. Page 7 says only 'per sinistro'.",
+    "coverage.diagnostics.cost_sharing: the 25% has a minimum of 100 euro per service, which the schema cannot hold with the percentage.",
+    "coverage.emergency.status: only emergency admissions are described, not emergency visits without admission.",
+    "coverage.maternity.limits: 5.000 euro is 'per sinistro, per periodo assicurativo e per nucleo familiare'; recorded as per_year. The first row is caesarean, therapeutic abortion, twin or breech birth.",
+    "coverage.maternity.waiting_period_days: 300 days for childbirth; 60 days for illness due to pregnancy or puerperium.",
+    "coverage.dental.status: dental visits, care and prostheses are excluded, but care after an accident is reimbursed up to 1.500 euro per insurance period with 30% (minimum 55 euro) per invoice.",
+    "coverage.optical.status: frames and lenses are excluded; refractive surgery is covered up to 1.500 euro in some cases, but it is surgery.",
+    "coverage.therapies.status: physiotherapy is covered only during an admission and in the 120 days after it.",
+    "coverage.pharmacy.status: buying medicines is excluded unless specifically included; medicines linked to an admission are reimbursed in the 120 days before and after it.",
+    "coverage.oncology.limits: Art. 19 B says there is no maximum, but Art. 24 caps all of Art. 19 at 300.000 euro without naming oncology; left not_stated.",
+    "coverage.telemedicine.status: the assistance section offers contact with the operations centre's doctors, who decide which service is needed; not described as a remote consultation.",
+    "exclusions.self_inflicted: stated only in the exclusions of the assistance section.",
+    "exclusions.war_terrorism: war and terrorism are stated only for the assistance section; nuclear events are excluded in the other sections too."
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": null,
+  "network_model": "mixed",
+  "territorial_scope": "worldwide",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "stated",
+  "general_waiting_period_days": 20,
+  "plan_evidence": {
+    "network_model": [
+      {"page": 12, "quote": "in forma diretta, cioè senza preventivo esborso di denaro da parte dell’Assicurato per tutti i casi di ricovero"},
+      {"page": 3, "quote": "La Società rimborsa all’Assicurato le spese effettivamente sostenute"}
+    ],
+    "territorial_scope": [
+      {"page": 4, "quote": "L’assicurazione vale per il mondo intero."}
+    ],
+    "general_waiting": [
+      {"page": 14, "quote": "per le malattie dalle ore 24.00 del 20° giorno successivo alla data di decorrenza della copertura"}
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [{"page": 17, "quote": "conseguenti a ricovero in istituto di cura per infortunio o malattia seguito da intervento chirurgico"}],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {"amount": 300000, "currency": "EUR"},
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [{"page": 20, "quote": "entro il limite massimo di € 300.000,00 per sinistro, per periodo assicurativo e per nucleo familiare"}]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [{"page": 20, "quote": "senza applicazione di alcuna franchigia o scoperto nel caso in cui le prestazioni per ricoveri, con o senza intervento fossero effettuate in Network"}],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [{"page": 17, "quote": "B) Ricovero senza intervento"}]
+    },
+    {
+      "area": "day_case",
+      "status": "covered",
+      "evidence": [{"page": 17, "quote": "Sono rimborsabili le spese per interventi effettuati a regime di Day Hospital e per interventi ambulatori."}],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [{"page": 18, "quote": "Sono comprese le spese sostenute in regime di Day Hospital"}]
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "not_stated"
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "optional_addon",
+      "evidence": [
+        {"page": 26, "quote": "Garanzia facoltativa, operante a condizione che venga corrisposto il relativo premio e risulti sulla scheda di polizza"},
+        {"page": 26, "quote": "onorari per visite specialistiche ambulatoriali o domiciliari"}
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {"amount": 200, "currency": "EUR"},
+          "max_count": null,
+          "basis": "per_visit",
+          "evidence": [{"page": 26, "quote": "entro un limite massimo per prestazione di € 200,00"}]
+        },
+        {
+          "money": {"amount": 1600, "currency": "EUR"},
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [{"page": 26, "quote": "Il massimale annuo Assicurato per il complesso delle prestazioni su indicate è pari a € 1.600,00"}]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 30,
+          "basis": "per_visit",
+          "evidence": [{"page": 26, "quote": "Per ogni prestazione verrà applicato uno scoperto del 30% con il minimo di € 55,00"}]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "optional_addon",
+      "evidence": [
+        {"page": 26, "quote": "Garanzia facoltativa, operante a condizione che venga corrisposto il relativo premio e risulti sulla scheda di polizza"},
+        {"page": 26, "quote": "A) Alta diagnostica"}
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {"amount": 5000, "currency": "EUR"},
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [{"page": 26, "quote": "nel limite del massimale convenuto pari a € 5.000,00 per sinistro per periodo assicurativo e per nucleo familiare"}]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 25,
+          "basis": "per_visit",
+          "evidence": [{"page": 26, "quote": "Per ogni prestazione verrà applicato uno scoperto del 25% con un minimo di € 100,00"}]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [{"page": 26, "quote": "analisi ed esami diagnostici di laboratorio in genere"}]
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [{"page": 19, "quote": "Ricovero con carattere di urgenza effettuato in Italia"}],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [{"page": 19, "quote": "la garanzia opera senza applicazione di alcuno scoperto o franchigia"}],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [{"page": 17, "quote": "Parto cesareo, aborto terapeutico, parto gemellare o podalico"}],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {"amount": 5000, "currency": "EUR"},
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [{"page": 17, "quote": "Le spese per tali prestazioni sono rimborsabili sino ad un massimo di € 5.000,00 per sinistro, per periodo assicurativo e per nucleo familiare"}]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {"amount": 250, "currency": "EUR"},
+          "member_pct": null,
+          "basis": "per_event",
+          "evidence": [{"page": 17, "quote": "Per ogni prestazione di cui al punto 4 verrà applicata una franchigia di € 250,00"}]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 300,
+      "waiting_evidence": [{"page": 14, "quote": "per il parto, dalle ore 24.00 del 300° giorno successivo alla data di decorrenza della copertura"}],
+      "other_rows": [{"page": 18, "quote": "Parto senza taglio cesareo anche se avvenuto a domicilio"}]
+    },
+    {
+      "area": "mental_health",
+      "status": "excluded",
+      "evidence": [{"page": 19, "quote": "i trattamenti psicoterapici e le spese sostenute in conseguenza di malattie mentali ed i disturbi psichici in genere"}]
+    },
+    {
+      "area": "dental",
+      "status": "excluded",
+      "evidence": [{"page": 20, "quote": "le visite, le cure e le protesi dentarie ed ortodontiche, l’impiantologia"}]
+    },
+    {
+      "area": "optical",
+      "status": "excluded",
+      "evidence": [{"page": 19, "quote": "acquisto di montatura di occhiali e lenti anche a contatto"}]
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [{"page": 17, "quote": "Esami, prestazioni mediche, onorari medici, medicinali, trattamenti fisioterapici e rieducativi"}],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "pharmacy",
+      "status": "excluded",
+      "evidence": [{"page": 19, "quote": "acquisto di farmaci/medicinali e di presidi ortopedici (ove non specificamente inclusi in garanzia)"}]
+    },
+    {
+      "area": "oncology",
+      "status": "covered",
+      "evidence": [{"page": 18, "quote": "sono comprese in garanzia la chemioterapia oncologica, la radioterapia antitumorale e la dialisi"}],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [{"page": 19, "quote": "Ricovero con carattere di urgenza effettuato all’estero"}],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [{"page": 19, "quote": "la garanzia opera senza applicazione di alcun scoperto o franchigia"}],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "not_stated"
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "pre_existing",
+      "evidence": [{"page": 19, "quote": "infortuni, malattie e stati patologici conosciuti e/o diagnosticati anteriormente alla stipulazione del contratto non esplicitamente indicati sul questionario sanitario"}]
+    },
+    {
+      "category": "cosmetic",
+      "evidence": [{"page": 19, "quote": "le applicazioni o la chirurgia plastica o stomatologica di carattere estetico"}]
+    },
+    {
+      "category": "fertility",
+      "evidence": [{"page": 19, "quote": "tutte le procedure, accertamenti ed interventi relativi all’infertilità o finalizzati alla fecondazione assistita"}]
+    },
+    {
+      "category": "self_inflicted",
+      "evidence": [{"page": 25, "quote": "suicidio o tentato suicidio"}]
+    },
+    {
+      "category": "alcohol_drugs",
+      "evidence": [
+        {"page": 19, "quote": "la cura delle intossicazioni conseguenti ad abuso di alcolici o ad uso di allucinogeni"},
+        {"page": 19, "quote": "infortuni sofferti per effetto di stato di ubriachezza o sotto l’influenza di sostanze stupefacenti"}
+      ]
+    },
+    {
+      "category": "hazardous_sports",
+      "evidence": [{"page": 19, "quote": "infortuni subiti in occasione della pratica del pugilato, atletica pesante, lotta nelle sue varie forme, scalata di roccia o ghiaccio, speleologia"}]
+    },
+    {
+      "category": "war_terrorism",
+      "evidence": [
+        {"page": 19, "quote": "le conseguenze dirette od indirette di trasmutazione del nucleo dell’atomo"},
+        {"page": 25, "quote": "scioperi, rivoluzioni, sommosse o movimenti popolari, saccheggi, atti di terrorismo e di vandalismo"}
+      ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {"page": 19, "quote": "cure omeopatiche ed omeopatia in genere"},
+        {"page": 19, "quote": "trattamenti di medicina alternativa (fitoterapia, agopuntura)"},
+        {"page": 19, "quote": "ogni conseguenza di anoressia e bulimia"},
+        {"page": 19, "quote": "aborto volontario"},
+        {"page": 19, "quote": "lungodegenze, intese quali ricoveri determinati da condizioni fisiche dell’Assicurato che non consentono più la guarigione"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,486 @@
+{
+  "plan_id": "fr_mmj_liberte",
+  "source_url": "https://www.mmj.fr/sites/default/files/mmj/IPID/IPID-SANTE-OFFRE%20LIBERTE_26.pdf",
+  "doc_type": "ipid",
+  "country": "FR",
+  "language": "fr",
+  "insurer": "MMJ",
+  "product_name": "MMJ-LIBERTE",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "tier_count: the document mentions a chosen 'niveau de garantie' but neither names nor counts the levels; labelled as 1",
+    "network_model: reimbursement product that also has a 'Réseau de soins' giving price reductions at partner opticians, dentists and audiologists; labelled mixed",
+    "coverage.outpatient_gp: 'Consultations, visites médecins' does not name general practice",
+    "coverage.outpatient_specialist: 'Consultations, visites médecins' does not name specialists; the generic row is given to both areas",
+    "coverage.therapies: covered through 'auxiliaires médicaux', which does not name physiotherapy; osteopathy and chiropractic are optional",
+    "coverage.therapies.cost_sharing: 'franchise' of 1€ per paramedical act labelled as excess per_visit; could be read as a fixed copay",
+    "coverage.pharmacy.cost_sharing: 'franchise' of 1€ is per box of medicine, which no basis expresses; basis other, and it could be read as a fixed copay",
+    "coverage.pharmacy: medicines with moderate SMR are listed both as standard and as optional",
+    "coverage.dental: implantologie is listed both as standard and as optional",
+    "coverage.optical: lentilles de contact are listed both as standard and as optional",
+    "coverage.optical.limits: one equipment per 2 years, reduced to 1 year for under-16s or when eyesight changes; the general rule is recorded",
+    "coverage.overseas_emergency: care abroad is reimbursed on the French statutory base, but emergency care abroad is not named; labelled not_stated",
+    "exclusions: the 'contrat responsable' items (participation forfaitaire, franchises, care outside the parcours de soins, fee overruns) are treated as cost restrictions, not exclusions"
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": false,
+  "network_model": "mixed",
+  "territorial_scope": "worldwide",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "is_group_product": [
+      {
+        "page": 1,
+        "quote": "contrat a adhésion individuelle"
+      }
+    ],
+    "network_model": [
+      {
+        "page": 1,
+        "quote": "Ce produit est destiné à rembourser tout ou partie des frais de santé"
+      },
+      {
+        "page": 1,
+        "quote": "Réseau de soins (réduction tarifaire chez les opticiens, chirurgiens-dentistes et audioprothésistes partenaires)"
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 2,
+        "quote": "En France et à l’étranger."
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Hospitalisation et maternité : Honoraires, frais de séjour"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "day_case",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Consultations, visites médecins"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "copay_fixed",
+          "money": {
+            "amount": 2.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "La participation forfaitaire de 2€ sur les consultations"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Consultations, visites médecins"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "copay_fixed",
+          "money": {
+            "amount": 2.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "La participation forfaitaire de 2€ sur les consultations"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "radiologie, analyses médicales"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "ostéodensitométrie"
+        }
+      ]
+    },
+    {
+      "area": "emergency",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Hospitalisation et maternité : Honoraires, frais de séjour"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "mental_health",
+      "status": "optional_addon",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "LES GARANTIES OPTIONNELLES"
+        },
+        {
+          "page": 1,
+          "quote": "psychologue"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "psychothérapeute"
+        }
+      ]
+    },
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Frais dentaires : Soins dentaires"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "prothèses dentaires (couronnes, bridges, appareils amovibles)"
+        },
+        {
+          "page": 1,
+          "quote": "orthodontie"
+        },
+        {
+          "page": 1,
+          "quote": "implantologie"
+        },
+        {
+          "page": 1,
+          "quote": "parodontologie"
+        }
+      ]
+    },
+    {
+      "area": "optical",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Frais optiques : Lunettes (monture et verres)"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 1,
+          "basis": "per_24_months",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "prise en charge limitée à un équipement (1 monture + 2 verres) par période de 2 ans"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "lentilles de contact"
+        },
+        {
+          "page": 1,
+          "quote": "chirurgie réfractive"
+        }
+      ]
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "auxiliaires médicaux"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "differs",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Les franchises de 1€ sur les boites de médicaments et actes paramédicaux"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "ostéopathie, chiropractie"
+        },
+        {
+          "page": 1,
+          "quote": "psychomotricien"
+        }
+      ]
+    },
+    {
+      "area": "pharmacy",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Médicaments à service médical rendu (SMR) élevé ou modéré"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "differs",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Les franchises de 1€ sur les boites de médicaments"
+        },
+        {
+          "page": 1,
+          "quote": "Les franchises de 1€ sur les boites de médicaments et actes paramédicaux"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "médicaments à service modéré"
+        },
+        {
+          "page": 1,
+          "quote": "contraceptifs, substituts nicotiniques, vaccins non remboursés"
+        }
+      ]
+    },
+    {
+      "area": "oncology",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Télémédecine"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "cosmetic",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "La chirurgie esthétique non prise en charge par l’AMO."
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Les soins reçus en dehors de la période de validité du contrat."
+        },
+        {
+          "page": 1,
+          "quote": "Les dépenses de soins relatives aux séjours effectués dans les unités ou centres de long séjour"
+        },
+        {
+          "page": 1,
+          "quote": "Le forfait journaliser facturé par les établissements d’hébergement médicaux-sociaux"
+        }
+      ]
+    }
+  ]
+}

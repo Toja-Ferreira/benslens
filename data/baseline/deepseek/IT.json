@@ -1,0 +1,276 @@
+{
+  "country": "IT",
+  "areas": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 20,
+          "quote": "Nell’ambito dell’attività di ricovero ordinario sono garantite tutte le prestazioni cliniche, mediche e chirurgiche, ostetriche, farmaceutiche, strumentali e tecnologiche necessarie",
+          "source": "it_lea"
+        }
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {
+          "page": 23,
+          "quote": "L’assistenza ospedaliera è gratuita negli ospedali pubblici e nelle cliniche private, purché queste siano convenzionate con il SSN.",
+          "source": "it_eu_guide"
+        }
+      ]
+    },
+    {
+      "area": "day_case",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 21,
+          "quote": "Nell’ambito delle attività di day surgery il Servizio sanitario nazionale garantisce le prestazioni",
+          "source": "it_lea"
+        },
+        {
+          "page": 21,
+          "quote": "Nell’ambito delle attività di day hospital medico il Servizio sanitario nazionale garantisce le prestazio- ni assistenziali programmabili",
+          "source": "it_lea"
+        }
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {
+          "page": 23,
+          "quote": "L’assistenza ospedaliera è gratuita negli ospedali pubblici e nelle cliniche private, purché queste siano convenzionate con il SSN.",
+          "source": "it_eu_guide"
+        }
+      ]
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 22,
+          "quote": "Al momento dell’iscrizione, l’interessato sceglie il proprio medico di medicina generale da un elenco di medici convenzionati con il SSN.",
+          "source": "it_eu_guide"
+        },
+        {
+          "page": 22,
+          "quote": "L’assistenza generica viene fornita direttamente presso l’ambulatorio del medico prescelto o a domicilio.",
+          "source": "it_eu_guide"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 9,
+          "quote": "Nell’ambito dell’assistenza specialistica ambu- latoriale il Servizio sanitario nazionale garantisce le prestazioni elencate nel nomenclatore",
+          "source": "it_lea"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 22,
+          "quote": "Le prestazioni di specialistica ambulatoriale mi vengono erogate in regime di partecipazione alla spesa, ovvero, previo pagamento di un ticket.",
+          "source": "it_eu_guide"
+        }
+      ]
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 22,
+          "quote": "potrò usufruire delle prestazioni prescritte (farmaci, accertamenti diagnostici, visite specialistiche, ecc.) nell'ambito dei servizi offerti dal SSN.",
+          "source": "it_eu_guide"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 22,
+          "quote": "Le prestazioni di specialistica ambulatoriale mi vengono erogate in regime di partecipazione alla spesa, ovvero, previo pagamento di un ticket.",
+          "source": "it_eu_guide"
+        }
+      ]
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 20,
+          "quote": "Nell’ambito dell’attività di Pronto soccorso, il Servizio sanitario nazionale garantisce l’esecuzione degli interventi diagnostico terapeutici di urgenza",
+          "source": "it_lea"
+        }
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {
+          "page": 23,
+          "quote": "L’assistenza ospedaliera è gratuita negli ospedali pubblici e nelle cliniche private, purché queste siano convenzionate con il SSN.",
+          "source": "it_eu_guide"
+        },
+        {
+          "page": 23,
+          "quote": "Salvo che nei casi di emergenza, per l’accettazione in ospedale devo presentare la richiesta del medico di medicina generale o dello specialista del SSN.",
+          "source": "it_eu_guide"
+        }
+      ]
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 20,
+          "quote": "Nell’ambito dell’attività di ricovero ordinario sono garantite tutte le prestazioni cliniche, mediche e chirurgiche, ostetriche, farmaceutiche, strumentali e tecnologiche necessarie",
+          "source": "it_lea"
+        },
+        {
+          "page": 24,
+          "quote": "Sono comunque escluse dalla parte- cipazione al costo le visite periodiche ostetrico-gineco- logiche",
+          "source": "it_lea"
+        }
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {
+          "page": 23,
+          "quote": "L’assistenza ospedaliera è gratuita negli ospedali pubblici e nelle cliniche private, purché queste siano convenzionate con il SSN.",
+          "source": "it_eu_guide"
+        }
+      ]
+    },
+    {
+      "area": "mental_health",
+      "status": "not_covered",
+      "evidence": [
+        {
+          "page": 20,
+          "quote": "trattamenti specialistici, destinati a persone con dipendenza patologica che, per la presenza concomitan- te di disturbi psichiatrici",
+          "source": "it_lea"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "dental",
+      "status": "not_stated",
+      "evidence": [],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "optical",
+      "status": "not_stated",
+      "evidence": [],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "therapies",
+      "status": "partial",
+      "evidence": [
+        {
+          "page": 22,
+          "quote": "Il Servizio sanitario nazionale garantisce, in regime di ricovero ospedaliero, secondo le disposizioni vigenti, alle persone non assistibili in day hospital",
+          "source": "it_lea"
+        },
+        {
+          "page": 22,
+          "quote": "prestazioni di riabilitazione intensiva diretta al recupero di disabilità importanti",
+          "source": "it_lea"
+        }
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {
+          "page": 23,
+          "quote": "L’assistenza ospedaliera è gratuita negli ospedali pubblici e nelle cliniche private, purché queste siano convenzionate con il SSN.",
+          "source": "it_eu_guide"
+        }
+      ]
+    },
+    {
+      "area": "pharmacy",
+      "status": "partial",
+      "evidence": [
+        {
+          "page": 23,
+          "quote": "I medicinali inseriti nel Prontuario farmaceutico (che fornisce l’elenco aggiornato dei farmaci di fascia A) sono erogati gratuitamente",
+          "source": "it_eu_guide"
+        },
+        {
+          "page": 23,
+          "quote": "I farmaci non inclusi nel Prontuario (che fornisce l’elenco aggiornato dei farmaci di fascia C) sono a totale carico del cittadino.",
+          "source": "it_eu_guide"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "oncology",
+      "status": "partial",
+      "evidence": [
+        {
+          "page": 22,
+          "quote": "somministrazione di chemioterapia che richiede particolare monitoraggio clinico",
+          "source": "it_lea"
+        },
+        {
+          "page": 21,
+          "quote": "Nell’ambito delle attività di day hospital medico il Servizio sanitario nazionale garantisce le prestazio- ni assistenziali programmabili",
+          "source": "it_lea"
+        }
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {
+          "page": 23,
+          "quote": "L’assistenza ospedaliera è gratuita negli ospedali pubblici e nelle cliniche private, purché queste siano convenzionate con il SSN.",
+          "source": "it_eu_guide"
+        }
+      ]
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "partial",
+      "evidence": [
+        {
+          "page": 23,
+          "quote": "In caso di soggiorno o residenza in un altro paese dell'Unione europea, in Islanda, Liechtenstein, Norvegia, Svizzera o Regno Unito",
+          "source": "it_eu_guide"
+        },
+        {
+          "page": 23,
+          "quote": "possono beneficiare dei servizi sanitari pubblici o privati convenzionati del paese in cui si trovano.",
+          "source": "it_eu_guide"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 23,
+          "quote": "Le prestazioni sono, in linea di massima, gratuite salvo il pagamento di ticket o di altra partecipazione alle spese previste dalle normative nazionali vigenti.",
+          "source": "it_eu_guide"
+        }
+      ]
+    },
+    {
+      "area": "telemedicine",
+      "status": "not_stated",
+      "evidence": [],
+      "charge": "not_stated",
+      "charge_evidence": []
+    }
+  ]
+}

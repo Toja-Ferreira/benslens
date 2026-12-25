@@ -1,0 +1,448 @@
+{
+  "plan_id": "pt_aegon_santander_cuf",
+  "source_url": "https://www.aegon-santander.pt/wp-content/uploads/CUFIPCNRMTV07_190626_site.pdf",
+  "doc_type": "ipid",
+  "country": "PT",
+  "language": "pt",
+  "insurer": "Aegon Santander Portugal Não Vida, Companhia de Seguros, S.A.",
+  "product_name": "Seguro de Saúde CUF Santander",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "territorial_scope: page 1 mentions some optional cover abroad, but no foreign region or selected add-on is identified; labelled the national base scope.",
+    "coverage.inpatient.waiting_status: the 12-month extended waiting period applies only to listed procedures; recorded 365 as the stated extended period for the area.",
+    "coverage.inpatient.limits_status: medical fees are limited to the value per 'K' without a quantifiable amount in the document; left not_stated.",
+    "coverage.overseas_emergency.status: only mentioned as 'quando contratada(s)' in the territorial clause, without a dedicated section or limits; labelled optional_addon.",
+    "coverage.pharmacy.status: the medicines exclusion appears in the general exclusions rather than the IPID not-insured list; labelled excluded."
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": null,
+  "network_model": "mixed",
+  "territorial_scope": "national",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "network_model": [
+      {
+        "page": 15,
+        "quote": "sob a forma de prestações na rede convencionada, de reembolso ou mistas"
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 14,
+        "quote": "o seguro só tem validade para os cuidados de saúde prestados em Portugal"
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 19,
+          "quote": "Estão cobertas as seguintes despesas cuja realização requeira os meios e serviços específicos de ambiente de internamento"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 365,
+      "waiting_evidence": [
+        {
+          "page": 9,
+          "quote": "constituem-se com um período de carência alargado de 12 meses os seguintes atos médicos"
+        },
+        {
+          "page": 10,
+          "quote": "prostatectomia por patologia benigna e demais cirurgias ao aparelho geniturinário por patologia benigna"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "day_case",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 19,
+          "quote": "incluindo a cirurgia em ambiente hospitalar sem internamento"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 19,
+          "quote": "exames auxiliares de diagnóstico, associados aos atos médicos realizados"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "emergency",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "maternity",
+      "status": "excluded",
+      "evidence": [
+        {
+          "page": 20,
+          "quote": "parto normal, cesariana e interrupção involuntária da gravidez"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "mental_health",
+      "status": "excluded",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Perturbações do foro da saúde mental"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 19,
+          "quote": "cirurgias de estomatologia, medicina dentária e cirurgia maxilofacial que resultem de acidente e/ou doença cobertos pelo contrato"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "optical",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "therapies",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "pharmacy",
+      "status": "excluded",
+      "evidence": [
+        {
+          "page": 11,
+          "quote": "medicamentos que sejam adquiridos em farmácia ou ministrados fora do âmbito da cobertura de internamento hospitalar"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "oncology",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Internamento hospitalar – extensão para doenças oncológicas"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "optional_addon",
+      "evidence": [
+        {
+          "page": 14,
+          "quote": "assistência clínica em viagem, quando contratada(s)"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "pre_existing",
+      "evidence": [
+        {
+          "page": 11,
+          "quote": "doenças, lesões ou deformações preexistentes à data da celebração desta apólice"
+        }
+      ]
+    },
+    {
+      "category": "cosmetic",
+      "evidence": [
+        {
+          "page": 12,
+          "quote": "consultas, tratamentos ou cirurgias do foro estético, plástico ou reconstrutivo"
+        }
+      ]
+    },
+    {
+      "category": "fertility",
+      "evidence": [
+        {
+          "page": 12,
+          "quote": "tratamentos para aferir da infertilidade"
+        }
+      ]
+    },
+    {
+      "category": "self_inflicted",
+      "evidence": [
+        {
+          "page": 12,
+          "quote": "acidentes ou doenças provenientes de tentativa de suicídio ou automutilação"
+        }
+      ]
+    },
+    {
+      "category": "alcohol_drugs",
+      "evidence": [
+        {
+          "page": 11,
+          "quote": "alcoolismo e doenças resultantes do consumo de bebidas alcoólicas"
+        },
+        {
+          "page": 11,
+          "quote": "utilização de estupefacientes e narcóticos quando não prescritos por médico"
+        }
+      ]
+    },
+    {
+      "category": "hazardous_sports",
+      "evidence": [
+        {
+          "page": 13,
+          "quote": "participação em competições desportivas e respetivos treinos, quer como profissional quer como amador"
+        },
+        {
+          "page": 13,
+          "quote": "prática de desportos terrestres motorizados; BTT; artes marciais, luta e boxe"
+        }
+      ]
+    },
+    {
+      "category": "compulsory_insurance",
+      "evidence": [
+        {
+          "page": 12,
+          "quote": "acidentes e doenças com cobertura em seguros obrigatórios, tal como acidentes de trabalho, acidentes em serviço e doenças profissionais"
+        }
+      ]
+    },
+    {
+      "category": "epidemics",
+      "evidence": [
+        {
+          "page": 13,
+          "quote": "doenças infetocontagiosas, quando em situação de epidemia declarada pelas autoridades competentes"
+        }
+      ]
+    },
+    {
+      "category": "war_terrorism",
+      "evidence": [
+        {
+          "page": 13,
+          "quote": "cataclismos da natureza, atos de guerra, declarada ou não, de terrorismo, de sabotagem e de perturbações da ordem pública"
+        },
+        {
+          "page": 13,
+          "quote": "doenças ou sequelas resultantes de radioatividade"
+        }
+      ]
+    },
+    {
+      "category": "experimental",
+      "evidence": [
+        {
+          "page": 12,
+          "quote": "tratamentos, procedimentos e medicamentos de carácter experimental ou que necessitem de comprovação médica"
+        },
+        {
+          "page": 13,
+          "quote": "serviços que não sejam clinicamente necessários"
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {
+          "page": 12,
+          "quote": "exames, consultas e tratamentos e/ou cirurgia de regularização do peso"
+        },
+        {
+          "page": 12,
+          "quote": "tratamentos e/ou cirurgia para mudança de sexo ou relativas a qualquer tratamento por desordens do género"
+        },
+        {
+          "page": 12,
+          "quote": "patologias ou tratamentos relacionados, direta ou indiretamente, com infeção por vírus de imunodeficiência humana (VIH)"
+        }
+      ]
+    }
+  ]
+}

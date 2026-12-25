@@ -1,0 +1,578 @@
+{
+  "plan_id": "es_cigna_reembolso_titanium",
+  "source_url": "https://www.cignasalud.es/sites/default/files/2026-03/PV-IPID_Reembolso_TITANIUM_Mixto_Asistencia%20Sanitaria_IPMI_26V1_ES.pdf",
+  "doc_type": "ipid",
+  "country": "ES",
+  "language": "es",
+  "insurer": "Cigna Life Insurance Company of Europe, SA/NV, Sucursal en España",
+  "product_name": "CIGNA SALUD REEMBOLSO TITANIUM",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "coverage[*].cost_sharing: 'reembolso de gastos del 80% o del 90%' gives two reimbursement options and does not tie the rate to each service or tier; the lower-cover 20% member coinsurance was applied to all covered areas.",
+    "overall_annual_limit: The 'suma total asegurada' of 150.000 € is not stated to be annual or limited to one modality; recorded as overall limit with basis unspecified.",
+    "tier_count: The 80%/90% reimbursement alternatives are not presented as separate plan tiers; treated as one tier.",
+    "coverage[day_case].status: 'Cirugía' is listed in specialties/restrictions but ambulatory surgery is not expressly mentioned, so left not_stated.",
+    "coverage[telemedicine].status: 'Orientación médica telefónica 24 h.' is telephone guidance rather than a video consultation; treated as telemedicine.",
+    "coverage[inpatient].waiting_status: A 12-month wait is stated for Trasplantes, a later row; the 6-month hospitalization/surgery row was used and the transplant row quoted in other_rows."
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": null,
+  "network_model": "mixed",
+  "territorial_scope": "worldwide",
+  "overall_limit_status": "stated",
+  "overall_annual_limit": {
+    "money": {
+      "amount": 150000.0,
+      "currency": "EUR"
+    },
+    "max_count": null,
+    "basis": "unspecified",
+    "evidence": [
+      {
+        "page": 1,
+        "quote": "contando con una suma total asegurada de 150.000 €"
+      }
+    ]
+  },
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "network_model": [
+      {
+        "page": 1,
+        "quote": "servicios médicos concertados, reembolso de gastos y modalidad mixta"
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 2,
+        "quote": "Reembolso de Gastos: cobertura válida en España y resto de países de acuerdo con las condiciones de la póliza."
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Hospitalización médico-quirúrgica."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "modalidad de reembolso de gastos del 80% o del 90%"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Hospitalización y/o Cirugía: carencia de seis (6) meses."
+        }
+      ],
+      "other_rows": [
+        {
+          "page": 2,
+          "quote": "Trasplantes: carencia de doce (12) meses."
+        }
+      ]
+    },
+    {
+      "area": "day_case",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Asistencia médica primaria."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "modalidad de reembolso de gastos del 80% o del 90%"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "Asistencia primaria de enfermería o servicios de enfermería."
+        }
+      ]
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Especialidades:"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "modalidad de reembolso de gastos del 80% o del 90%"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Medios complementarios de diagnóstico:"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "modalidad de reembolso de gastos del 80% o del 90%"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Urgencias ambulatorias y hospitalarias."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "modalidad de reembolso de gastos del 80% o del 90%"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Cobertura de la maternidad y recién nacidos."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "modalidad de reembolso de gastos del 80% o del 90%"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 240,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Parto o Cesárea: carencia de ocho (8) meses."
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Psiquiatría."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "modalidad de reembolso de gastos del 80% o del 90%"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 2,
+          "quote": "orientación psicológica"
+        }
+      ]
+    },
+    {
+      "area": "dental",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "optical",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "fisioterapia y rehabilitación, foniatría y logopedia."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "modalidad de reembolso de gastos del 80% o del 90%"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "pharmacy",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "oncology",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Oncología médica y oncología radioterápica."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "modalidad de reembolso de gastos del 80% o del 90%"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "asistencia viaje en el extranjero."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "modalidad de reembolso de gastos del 80% o del 90%"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Orientación médica telefónica 24 h."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "modalidad de reembolso de gastos del 80% o del 90%"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "pre_existing",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Enfermedades o Lesiones existentes previamente a la contratación."
+        }
+      ]
+    },
+    {
+      "category": "alcohol_drugs",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Daños y accidentes derivados del alcoholismo, la drogadicción y del uso de psicofármacos, estupefacientes y alucinógenos."
+        }
+      ]
+    },
+    {
+      "category": "experimental",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Procedimientos diagnósticos y terapéuticos no utilizados de forma habitual y generalizada en centros de la sanidad públicas"
+        },
+        {
+          "page": 1,
+          "quote": "pruebas diagnósticas y tratamientos cuya seguridad y eficacia no estén suficientemente probadas"
+        }
+      ]
+    },
+    {
+      "category": "self_inflicted",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Daños por tentativa de suicidio o accidentes causados intencionadamente por el Asegurado."
+        }
+      ]
+    },
+    {
+      "category": "hazardous_sports",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Enfermedades o accidentes derivados de participación en actividad o deporte peligroso con carácter de aficionado."
+        },
+        {
+          "page": 1,
+          "quote": "Los accidentes sufridos como deportista profesional durante la participación en carreras o competiciones y sus correspondientes pruebas y entrenamientos."
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Internamiento, operación, prueba diagnóstica o tratamiento no prescrito y aprobado por un Médico."
+        },
+        {
+          "page": 1,
+          "quote": "Traslados en ambulancia relacionados con tratamientos de rehabilitación, pruebas diagnósticas o consultas en régimen ambulatorio."
+        },
+        {
+          "page": 1,
+          "quote": "Asistencia sanitaria prestada en centros integrados en el Sistema Nacional de Salud."
+        }
+      ]
+    }
+  ]
+}

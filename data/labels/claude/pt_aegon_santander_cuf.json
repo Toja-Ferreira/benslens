@@ -1,0 +1,153 @@
+{
+  "insurer": "Aegon Santander Portugal Não Vida, Companhia de Seguros, S.A.",
+  "product_name": "CUF Santander",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "coverage.inpatient.status: printed under 'Coberturas possíveis de contratar' (modular), but ticked under 'Que riscos são segurados?' and not called optional, so covered",
+    "coverage.inpatient.waiting_status: 12 months applies only to a list of specific procedures; the area's own waiting period is left to the condições particulares, so not_stated",
+    "coverage.day_case.waiting_status: 12 months applies only to a list of specific procedures; the area's own waiting period is left to the condições particulares, so not_stated",
+    "coverage.inpatient.limits_status: medical fees are capped by the 'K' coefficient, but no amount is given, so not_stated",
+    "coverage.diagnostics.status: exams are covered only when associated with inpatient acts; no outpatient diagnostics cover is described, so not_stated",
+    "coverage.maternity.status: definitions give a 12-month waiting period for pregnancy and birth, but both hospital covers exclude birth; the reading with less cover (excluded) is used",
+    "coverage.mental_health.status: general exclusion 16 has an exception for a mental health cover that this document does not offer, and the wellness network gives only discounted psychology; excluded",
+    "coverage.dental.status: only dental surgery resulting from covered accident or illness is included in hospital cover, and dental prostheses and implants are excluded there; routine dental care is not mentioned, so not_stated",
+    "coverage.optical.status: opticians appear only in the discount network where the member pays the full cost, so not_stated",
+    "coverage.oncology.status: the oncology extension is one of the 'Coberturas possíveis de contratar', but it is ticked under 'Que riscos são segurados?', so covered",
+    "coverage.overseas_emergency.status: 'assistência clínica em viagem, quando contratada' is mentioned in the territorial clause but is not among the covers this document offers, so not_stated",
+    "territorial_scope: some optional covers also apply abroad, but the insurance is otherwise valid only in Portugal, so national",
+    "exclusions.pre_existing: general exclusion 07 applies only when confirmed in the condições particulares"
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": null,
+  "network_model": "mixed",
+  "territorial_scope": "national",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "network_model": [
+      {"page": 15, "quote": "pode ser feita sob a forma de prestações na rede convencionada, de reembolso ou mistas"}
+    ],
+    "territorial_scope": [
+      {"page": 14, "quote": "seguro só tem validade para os cuidados de saúde prestados em Portugal"}
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Internamento hospitalar"}],
+      "other_rows": []
+    },
+    {
+      "area": "day_case",
+      "status": "covered",
+      "evidence": [{"page": 19, "quote": "cirurgia em ambiente hospitalar sem internamento"}],
+      "other_rows": []
+    },
+    {"area": "outpatient_gp", "status": "not_stated"},
+    {"area": "outpatient_specialist", "status": "not_stated"},
+    {"area": "diagnostics", "status": "not_stated"},
+    {"area": "emergency", "status": "not_stated"},
+    {
+      "area": "maternity",
+      "status": "excluded",
+      "evidence": [{"page": 20, "quote": "parto normal, cesariana e interrupção involuntária da gravidez"}]
+    },
+    {
+      "area": "mental_health",
+      "status": "excluded",
+      "evidence": [{"page": 1, "quote": "Perturbações do foro da saúde mental"}]
+    },
+    {"area": "dental", "status": "not_stated"},
+    {"area": "optical", "status": "not_stated"},
+    {"area": "therapies", "status": "not_stated"},
+    {
+      "area": "pharmacy",
+      "status": "excluded",
+      "evidence": [{"page": 11, "quote": "medicamentos que sejam adquiridos em farmácia ou ministrados fora do âmbito da cobertura de internamento hospitalar"}]
+    },
+    {
+      "area": "oncology",
+      "status": "covered",
+      "evidence": [
+        {"page": 20, "quote": "exclusivamente para doenças do foro oncológico"},
+        {"page": 19, "quote": "tratamentos de quimioterapia citostática e radioterapia"}
+      ],
+      "other_rows": []
+    },
+    {"area": "overseas_emergency", "status": "not_stated"},
+    {"area": "telemedicine", "status": "not_stated"}
+  ],
+  "exclusions": [
+    {
+      "category": "pre_existing",
+      "evidence": [
+        {"page": 11, "quote": "doenças, lesões ou deformações preexistentes à data da celebração desta apólice"},
+        {"page": 11, "quote": "gravidez ou parto existente antes do início da apólice"}
+      ]
+    },
+    {
+      "category": "cosmetic",
+      "evidence": [{"page": 12, "quote": "consultas, tratamentos ou cirurgias do foro estético, plástico ou reconstrutivo"}]
+    },
+    {
+      "category": "fertility",
+      "evidence": [{"page": 12, "quote": "todos os atos médicos praticados no âmbito da reprodução medicamente assistida"}]
+    },
+    {
+      "category": "self_inflicted",
+      "evidence": [{"page": 12, "quote": "acidentes ou doenças provenientes de tentativa de suicídio ou automutilação"}]
+    },
+    {
+      "category": "alcohol_drugs",
+      "evidence": [
+        {"page": 11, "quote": "alcoolismo e doenças resultantes do consumo de bebidas alcoólicas"},
+        {"page": 11, "quote": "utilização de estupefacientes e narcóticos quando não prescritos por médico"},
+        {"page": 12, "quote": "tratamentos relacionados com toxicodependência"}
+      ]
+    },
+    {
+      "category": "hazardous_sports",
+      "evidence": [
+        {"page": 13, "quote": "participação em competições desportivas e respetivos treinos"},
+        {"page": 13, "quote": "prática de desportos terrestres motorizados"}
+      ]
+    },
+    {
+      "category": "compulsory_insurance",
+      "evidence": [{"page": 12, "quote": "acidentes e doenças com cobertura em seguros obrigatórios"}]
+    },
+    {
+      "category": "epidemics",
+      "evidence": [{"page": 13, "quote": "doenças infetocontagiosas, quando em situação de epidemia declarada pelas autoridades competentes"}]
+    },
+    {
+      "category": "war_terrorism",
+      "evidence": [
+        {"page": 13, "quote": "atos de guerra, declarada ou não, de terrorismo, de sabotagem"},
+        {"page": 13, "quote": "doenças ou sequelas resultantes de radioatividade"}
+      ]
+    },
+    {
+      "category": "experimental",
+      "evidence": [
+        {"page": 12, "quote": "tratamentos, procedimentos e medicamentos de carácter experimental"},
+        {"page": 13, "quote": "serviços que não sejam clinicamente necessários"}
+      ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {"page": 12, "quote": "interrupção voluntária da gravidez"},
+        {"page": 12, "quote": "exames, consultas e tratamentos e/ou cirurgia de regularização do peso"},
+        {"page": 12, "quote": "tratamentos de hemodiálise crónica"},
+        {"page": 12, "quote": "transplantes de órgãos, como dador ou recetor"}
+      ]
+    }
+  ]
+}

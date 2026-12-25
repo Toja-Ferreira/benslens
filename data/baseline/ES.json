@@ -1,26 +1,31 @@
 {
   "country": "ES",
   "checked": "2026-12-25",
+  "scored": true,
   "sources": {
     "es_eu_guide": {
       "title": "La Seguridad Social en España (Comisión Europea, 2026)",
       "url": "https://employment-social-affairs.ec.europa.eu/document/download/c4767d73-7286-41ad-bc5a-557aedfff7e1_es",
-      "pdf": true
+      "pdf": true,
+      "lang": "es"
     },
     "es_rd1030": {
       "title": "Real Decreto 1030/2006, cartera de servicios comunes (BOE, texto consolidado)",
       "url": "https://www.boe.es/buscar/pdf/2006/BOE-A-2006-16212-consolidado.pdf",
-      "pdf": true
+      "pdf": true,
+      "lang": "es"
     },
     "es_rdl11_2026": {
       "title": "Real Decreto-ley 11/2026, aportación en la prestación farmacéutica",
       "url": "https://boe.es/boe/dias/2026/05/13/pdfs/BOE-A-2026-10324.pdf",
-      "pdf": true
+      "pdf": true,
+      "lang": "es"
     },
     "es_tse": {
       "title": "Seguridad Social: Tarjeta Sanitaria Europea",
       "url": "https://revista.seg-social.es/-/no-olvide-su-tarjeta-sanitaria-europea",
-      "pdf": false
+      "pdf": false,
+      "lang": "es"
     }
   },
   "areas": [

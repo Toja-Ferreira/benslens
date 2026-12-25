@@ -1,0 +1,5 @@
+# France and Italy have no answer key. These agreed answers are shown as "not settled", because their quotes do not
+# support them (docs/decisions.md, "France and Italy"). Form: COUNTRY: {area.status or area.charge: why}
+FR: {}
+IT:
+  overseas_emergency.charge: 'both say charged, but the quote says care abroad is free in principle, apart from co-payments'

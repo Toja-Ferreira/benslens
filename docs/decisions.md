@@ -40,6 +40,12 @@ Strength of evidence:
 | 25 | Only files on insurers' own sites, and only where `robots.txt` allows it; a site that refuses or does not answer is left alone | Unproven | The owner's rule. It cost ASISA Essencial and Plus, Macif and Intériale (refused), and Real Vida and Lusitania (only on banks' and brokers' sites) | |
 | 26 | Test set: 4 documents, each with its whole family of look-alikes kept out of the app | Unproven | Counts were lowered after the download and before the draw, or no new Portuguese insurer could be shown (`docs/holdout-v3.md`) | |
 | 27 | The draw stands although it hid Multicare, the largest health insurer in Portugal, and Victoria | Unproven | Drawing again until the result is convenient would make it no test at all. **The owner can reverse this:** giving up `pt_multicare_dental` as a test document frees four plans (Multicare 1/2/3, 60+, Proteção Padrão, ok! saúde) | |
+| 28 | France and Italy are added to the schema's countries, but the prompt text keeps its old list of three | Observed | The prompt hash is the same before and after (`61963c26`), so the published readings stay comparable. No reader fills in the country | |
+| 29 | French and Italian plans use the same method, and the app says it was never tested on them | Unproven | All documents with known answers are Portuguese, Spanish or Irish | That the 96% holds in French or Italian |
+| 30 | `fr_harmonie_idf` is left out | Observed | It states its cover as a share of the state tariff: 76 mentions in 3 pages, and the schema cannot hold that. Proposal: `docs/proposals/state-tariff.md` | |
+| 31 | `it_ca_persona_salute` is left out | Unproven | 86 pages of full conditions. The method was tested on summaries of a few pages | That it would have been read badly |
+| 32 | A document over 20 pages goes to DeepSeek as text, without the page files | Observed | DeepSeek refuses more than 20 files in a request. On the six test documents, text alone scored 30 of 45 exact figures and text with pages 31 of 45 | How either does on a long document: the tests were short ones |
+| 33 | France's and Italy's public data have no answer key and no score | Unproven | See "France and Italy" below. The two readers agreed on 23 of 30 answers in each. One agreed Italian answer was held back because its quote does not support it (`data/baseline/rejected.yaml`) | How often the agreed answers are right |
 
 ## Trial 1: table rows read without a model
 
@@ -230,3 +236,16 @@ company, gave the same answer 82 times in 90.
 **What the flags show.** On the 42 plans of 2026-12-25: no gap, 82 checks. The plans state only 16 exclusions. The public
 system covers 13 of those, and the other three are optical in Spain, where the readings differ. Most checks are areas a
 plan's document does not mention. The rule was fixed before this count and was not loosened to produce gaps.
+With 16 more plans and two more countries, the same day: 58 plans, still no gap, 128 checks (64 of them in Portugal).
+
+### France and Italy
+
+Written 2026-12-25, before DeepSeek's readings arrived and before either reading was opened.
+
+- Same prompt, rules and readers. **There is no answer key**, so rules 1 and 3 above cannot be measured, and no score is
+  published for these two countries. Rule 2 (at least 60% agreed) still decides whether a country is shown.
+- Instead, Claude reads each agreed answer next to its quotes. One whose quotes do not support it is shown as "not
+  settled", never corrected. This is weaker than the key: it is done with the answers in view.
+- The app says that these two countries were not scored.
+- Sources: official only. The Italian ministry's pages have no text without a browser, and regioni.it forbids automated
+  downloads. The Commission's French-language guide was refused for too many requests, so the English edition is used.
