@@ -1,0 +1,637 @@
+{
+  "plan_id": "es_axa_vip_pyme",
+  "source_url": "https://racc.es/wp-content/uploads/2025/02/IPID-Vip-Pyme-2024.pdf",
+  "doc_type": "ipid",
+  "country": "ES",
+  "language": "es",
+  "insurer": "AXA Seguros Generales, S.A. de Seguros y Reaseguros",
+  "product_name": "VIP_VIP Plus Colectivos",
+  "tier_count": 3,
+  "plan_name": "VIP_VIP Plus Colectivos (Modalidad Vip)",
+  "ambiguities": [
+    "tier_count: three annual reimbursement options are listed, two sharing the label 'Modalidad Vip'; counted three and labelled the first.",
+    "overall_annual_limit: 'Total anual reembolso de gastos' may cap only reimbursement benefits rather than all network benefits; recorded as the plan annual cap because it claims less cover.",
+    "coverage[overseas_emergency].limits: 'Asistencia en viaje (15.000 €)' is not expressly restricted to medical or hospital expenses abroad; recorded as the foreign medical cap.",
+    "coverage[maternity].waiting_period_days: restrictions give six months for labour preparation and eight months for childbirth; recorded 240 days for the maternity area.",
+    "coverage[diagnostics].waiting_status: six- and twenty-four-month waits name only certain diagnostic tests, so no area-wide waiting period recorded.",
+    "coverage[therapies].waiting_status: waits name only specific rehabilitation or physiotherapy services, so no area-wide waiting period recorded."
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": true,
+  "network_model": "mixed",
+  "territorial_scope": "worldwide",
+  "overall_limit_status": "stated",
+  "overall_annual_limit": {
+    "money": {
+      "amount": 200000.0,
+      "currency": "EUR"
+    },
+    "max_count": null,
+    "basis": "per_year",
+    "evidence": [
+      {
+        "page": 1,
+        "quote": "Total anual reembolso de gastos"
+      },
+      {
+        "page": 1,
+        "quote": "Modalidad Vip hasta 200.000€**."
+      }
+    ]
+  },
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "is_group_product": [
+      {
+        "page": 1,
+        "quote": "Producto: VIP_VIP Plus Colec vos"
+      }
+    ],
+    "network_model": [
+      {
+        "page": 1,
+        "quote": "Este es un seguro de asistencia sanitaria por cuadro médico concertado con acceso fácil y rápido a más de 44.000 servicios médicos."
+      },
+      {
+        "page": 1,
+        "quote": "Además, libre elección de médicos con reembolso del 80% del importe total de la factura en asistencia ambulatoria"
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 2,
+        "quote": "validez mundial, aunque el asegurado debe tener su domicilio habitual en España"
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Hospitalización médica, quirúrgica y Unidad de cuidados intensivos (UCI)."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 10.0,
+          "basis": "per_claim",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria, del 90% en asistencia hospitalaria"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Seis meses: Intervenciones quirúrgicas de cualquier clase, la hospitalización por causas quirúrgicas o no quirúrgicas y cualquier otro gasto médico relacionado con las mismas."
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "day_case",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Medicina general, pediatría y puericultura."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "per_claim",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Amplia gama de especialidades médicas y quirúrgicas.*"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "per_claim",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Servicios y medios de diagnós o y tratamiento."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "per_claim",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "Firmas gené cas (Oncotype®, Prosigna®)."
+        }
+      ]
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Servicio de urgencia de asistencia primaria y enfermería a domicilio."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "per_claim",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "Centro de urgencias 24 horas.*"
+        }
+      ]
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Embarazo y parto."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "per_claim",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"
+            }
+          ]
+        },
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 10.0,
+          "basis": "per_claim",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria, del 90% en asistencia hospitalaria"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 240,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Ocho meses: Asistencia al parto, ligadura de trompas y/o , cuidados postparto."
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Consultas de psicología."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "per_claim",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Cobertura dental básica"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "per_claim",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "Cobertura dental ampliada."
+        }
+      ]
+    },
+    {
+      "area": "optical",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Servicio de sioterapia y rehabilitación funcional."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "per_claim",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "pharmacy",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "oncology",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Poliquimioterapia ambulatoria y en clínica u hospital."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "per_claim",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"
+            }
+          ]
+        },
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 10.0,
+          "basis": "per_claim",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria, del 90% en asistencia hospitalaria"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "Da Vinci para cirugía oncológica abdominal."
+        }
+      ]
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Asistencia en viaje (15.000 €)."
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 15000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Asistencia en viaje (15.000 €)."
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "per_claim",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "del 90% en asistencia hospitalaria y del 80% en el extranjero en ambos casos"
+            },
+            {
+              "page": 1,
+              "quote": "importe total de la factura"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Orientación médica telefónica"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "pre_existing",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Todas las enfermedades, lesiones, defectos o deformidades y las secuelas que ya exis an en el momento de la inclusión del Asegurado"
+        }
+      ]
+    },
+    {
+      "category": "cosmetic",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Cirugía plás y reparadora."
+        }
+      ]
+    },
+    {
+      "category": "fertility",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "tratamiento esterilidad y reproducción asis da"
+        }
+      ]
+    },
+    {
+      "category": "alcohol_drugs",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Todo lo relacionado con el alcoholismo, tabaquismo, drogadicción, entre otros."
+        }
+      ]
+    },
+    {
+      "category": "experimental",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Las técnicas médicas y el uso de aparatos necesarios para la realización de las mismas que no hayan sido incorporadas"
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Diálisis y hemodiálisis en afecciones crónicas."
+        },
+        {
+          "page": 1,
+          "quote": "Interrupción voluntaria del embarazo (incluido pruebas)"
+        },
+        {
+          "page": 1,
+          "quote": "La asistencia en centros privados no concertados"
+        }
+      ]
+    }
+  ]
+}

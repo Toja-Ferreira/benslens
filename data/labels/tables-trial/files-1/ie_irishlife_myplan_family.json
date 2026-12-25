@@ -1,0 +1,728 @@
+{
+  "plan_id": "ie_irishlife_myplan_family",
+  "source_url": "https://assets-eu-01.kc-usercontent.com/ffd8d21b-ebd4-0151-55d5-297335c8f50f/ccd04a1b-3734-4f68-8fb3-99480050423d/MyPlan_Family_TOC.pdf",
+  "doc_type": "table_of_cover",
+  "country": "IE",
+  "language": "en",
+  "insurer": "Irish Life Health dac",
+  "product_name": "MyPlan Family",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "overall_annual_limit: 'Maximum amount of all out-patient benefits listed in the out-patient section per member per policy year €4000' is a block cap on outpatient benefits, not a plan-wide limit or tied to named coverage areas.",
+    "coverage[inpatient].cost_sharing: High-tech hospital column has different cover/excess values (Beacon only, Mater Private & Blackrock Clinic 50%) from the first private-hospital column; used the first private-hospital column.",
+    "coverage[diagnostics].limits: first diagnostic row could be Essential Health Check, Health screening & allergy testing, or genetic testing; chose Health screening & allergy testing (€50 per policy year), the more restrictive reading.",
+    "coverage[diagnostics].cost_sharing: outpatient excess applied because later Pathology/Radiology/MRI non-approved rows sit under Out-patient Benefits subject to excess, although the first diagnostic row is not subject to excess.",
+    "coverage[therapies].cost_sharing: outpatient excess applied because the later Manual Lymph Drainage row is under Out-patient Benefits subject to excess, although the first therapy row is not subject to excess.",
+    "coverage[mental_health].cost_sharing: outpatient excess applied because the later Child/Teen Counselling row is under Out-patient Benefits subject to excess, although the first psychiatric row is not subject to excess.",
+    "coverage[mental_health].limits: 120 days stated without a period; basis left unspecified.",
+    "coverage[overseas_emergency].limits: €100,000 limit basis inferred per_event from 'for inpatient treatment'.",
+    "coverage[outpatient_specialist].limits: rows such as Female Health Consultation and Genetic Testing consultation could be specialist; used Consultant fees €60 per visit as the first clear consultant row.",
+    "network_model: mixed based on 'Pay & Claim' and approved-centre wording for specific benefits; no general network/reimbursement statement.",
+    "territorial_scope: elective overseas referral and emergency cover abroad exist but there is no 'Where am I covered' statement; left not_stated."
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": null,
+  "network_model": "mixed",
+  "territorial_scope": "not_stated",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "network_model": [
+      {
+        "page": 2,
+        "quote": "Minor Injury Clinic Cover (Pay & Claim) 70% up to €200 per visit"
+      },
+      {
+        "page": 3,
+        "quote": "MRI Scan: approved centre Covered"
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Semi Private Room Covered"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 300.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_claim",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Covered subject to €300 excess per claim"
+            }
+          ]
+        },
+        {
+          "kind": "copay_fixed",
+          "money": {
+            "amount": 6000.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "subject to €6,000 co-payment on certain orthopaedic procedures"
+            }
+          ]
+        },
+        {
+          "kind": "copay_fixed",
+          "money": {
+            "amount": 750.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "€750 on certain ophthalmic procedures1"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "Private Room Covered Semi-Private Rate subject to €300 excess per claim"
+        },
+        {
+          "page": 1,
+          "quote": "Listed Cardiac Procedures1 - - Beacon and Mater Private and Blackrock Clinic 90% cover subject to €500 excess per claim"
+        },
+        {
+          "page": 1,
+          "quote": "Listed Special Procedures1 - - Covered (Beacon Only) subject to €250 excess per claim."
+        }
+      ]
+    },
+    {
+      "area": "day_case",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Day Case Covered Covered subject to €150 excess per claim"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 150.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_claim",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Covered subject to €150 excess per claim"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "GP Visits €20 per visit"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 20.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "GP Visits €20 per visit"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 125.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Outpatient excess per person €125"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Consultant fees €60 per visit"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 60.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Consultant fees €60 per visit"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 125.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Outpatient excess per person €125"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Health screening & allergy testing Up to €50 per policy year"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 50.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Health screening & allergy testing Up to €50 per policy year"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 125.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Outpatient excess per person €125"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 3,
+          "quote": "MRI Scan: approved centre Covered"
+        },
+        {
+          "page": 3,
+          "quote": "CT Scan: approved centre Covered"
+        },
+        {
+          "page": 3,
+          "quote": "PET-CT Scan: approved centre Covered"
+        },
+        {
+          "page": 3,
+          "quote": "Pathology: Cost of test 50% Covered"
+        },
+        {
+          "page": 3,
+          "quote": "Pathology: Consultant fees 50% as per schedule of benefits for professional fees2"
+        },
+        {
+          "page": 3,
+          "quote": "Radiology: Cost of test 50% Covered"
+        },
+        {
+          "page": 3,
+          "quote": "Radiology: Consultant fees 50% as per schedule of benefits for professional fees2"
+        },
+        {
+          "page": 3,
+          "quote": "MRI Scan: non approved centre Covered up to €250"
+        },
+        {
+          "page": 3,
+          "quote": "CT Scan: non approved centre Covered up to €250"
+        },
+        {
+          "page": 3,
+          "quote": "PET-CT Scan: non approved centre Covered up to €250"
+        }
+      ]
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Public A&E Cover €60 x 3 visits"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 60.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Public A&E Cover €60 x 3 visits"
+            }
+          ]
+        },
+        {
+          "money": null,
+          "max_count": 3,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Public A&E Cover €60 x 3 visits"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Public hospital cover for maternity 3 nights accommodation"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "Inpatient maternity consultant fees As per schedule of benefits for professional fees2"
+        }
+      ]
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Not related to substance abuse 120 days (up to the level of Hospital Cover provided under your plan)"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 120,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Not related to substance abuse 120 days (up to the level of Hospital Cover provided under your plan)"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 125.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Outpatient excess per person €125"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 2,
+          "quote": "Related to substance abuse 91 days per 5 years (up to the level of Hospital Cover provided under your plan)"
+        },
+        {
+          "page": 2,
+          "quote": "Healthy Minds Online access to mental health assessments and content and up to 6 counselling sessions via phone, chat, video or face to face"
+        },
+        {
+          "page": 3,
+          "quote": "Child/Teen Counselling 50% up to €20 x 5 visits"
+        }
+      ]
+    },
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Emergency Dental Care Covered up to €100"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 100.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Emergency Dental Care Covered up to €100"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 125.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Outpatient excess per person €125"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "optical",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Child speech and language therapist €25 x 2 visits"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 25.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Child speech and language therapist €25 x 2 visits"
+            }
+          ]
+        },
+        {
+          "money": null,
+          "max_count": 2,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Child speech and language therapist €25 x 2 visits"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 125.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Outpatient excess per person €125"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 3,
+          "quote": "Manual Lymph Drainage Up to €300"
+        }
+      ]
+    },
+    {
+      "area": "pharmacy",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "oncology",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Oncotype DX Covered"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 2,
+          "quote": "Genetic Testing for Cancer Treatment Options - Foundation One CDx Covered"
+        }
+      ]
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Hospital bill for inpatient treatment Covered up to €100,000"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 100000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Hospital bill for inpatient treatment Covered up to €100,000"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "Out-patient A&E Abroad 50% up to €1,000"
+        }
+      ]
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Digital Doctor Unlimited. See irishlifehealth.ie for further information"
+        }
+      ],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 2,
+          "quote": "Digital Doctor Unlimited. See irishlifehealth.ie for further information"
+        }
+      ],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    }
+  ],
+  "exclusions": []
+}
