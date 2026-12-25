@@ -170,6 +170,7 @@ function PlanView({ plan, tab }: { plan: Plan; tab: string }) {
             "Dois modelos de empresas diferentes leram o documento em separado. Só mostramos um valor quando coincidem; «Leituras diferentes» quer dizer que não coincidiram, e a fonte tem as duas citações. Podem ainda assim cometer o mesmo erro. Veja a fonte antes de confiar.",
             'Two models from different companies read the document apart. A figure is shown only where they agree; "Readings differ" means they did not, and the source has both quotes. They can still make the same mistake. Check the source before relying on it.',
           )}
+          {(plan.country === "FR" || plan.country === "IT") && t(" Nunca testámos este método com documentos franceses ou italianos.", " We have never tested this method on French or Italian documents.")}
         </p>
       )}
       {plan.tier_count > 1 && <p className="mt-2 max-w-2xl text-sm text-muted">{t(`O documento descreve ${plan.tier_count} opções. Só mostramos a que está indicada no nome.`, `The document describes ${plan.tier_count} tiers. Only the one in the name is shown.`)}</p>}
@@ -293,6 +294,7 @@ const BaselineNote = ({ baseline }: { baseline: Baseline }) => (
       `trabalha, tem segurança social e não tem isenções, deficiência nem doença prolongada. Outras pessoas podem ter mais direitos ou pagar menos. Dois modelos leram fontes oficiais em separado em ${baseline.checked} e só mostramos as respostas em que coincidem. Ninguém as verificou. Os tempos de espera não estão incluídos.`,
       `working and insured, with no medical card, exemption, disability or long-term illness. Others may get more or pay less. Two models read official sources apart on ${baseline.checked}, and only answers they agree on are shown. No person has checked them, and waiting times are not included.`,
     )}
+    {!baseline.scored && t(" Neste país não medimos quantas vezes as leituras estão certas.", " For this country we have not measured how often the readings are right.")}
   </p>
 );
 
@@ -304,7 +306,7 @@ function PublicQuotes({ area, baseline }: { area: PublicArea; baseline: Baseline
       {[...unique].map(([key, e]) => {
         const s = baseline.sources[e.source];
         return (
-          <li key={key} className="text-sm"><q lang={{ PT: "pt", ES: "es", IE: "en" }[baseline.country]} className="italic">{e.quote}</q>{" "}
+          <li key={key} className="text-sm"><q lang={s.lang} className="italic">{e.quote}</q>{" "}
             <a href={s.pdf ? `${s.url}#page=${e.page}` : s.url} target="_blank" rel="noreferrer" className="text-accent underline underline-offset-4">{s.title}{s.pdf && `, p.${e.page}`}</a>
           </li>
         );

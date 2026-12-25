@@ -1,0 +1,461 @@
+{
+  "plan_id": "pt_asisa_premium",
+  "source_url": "https://www.asisa.pt/app/uploads/2026/11/W0010949-DIP-Premium.pdf",
+  "doc_type": "ipid",
+  "country": "PT",
+  "language": "pt",
+  "insurer": "Companhia de Seguros ASISA, Asistencia Sanitária Interprovincial de Seguros, S.A.U. - Sucursal em Portugal",
+  "product_name": "ASISA +SAÚDE PREMIUM",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "territorial_scope: outside Portugal the document lists ASISA group providers in Spain and worldwide cover only for accident or sudden illness; emergency-only worldwide cover does not widen scope, so europe is recorded.",
+    "general_waiting_status: the text states that waiting periods exist but gives no duration, so no waiting period can be stated.",
+    "exclusions: 'Tratamentos não reconhecidos oficialmente pela Ordem dos Médicos' classified as experimental rather than other.",
+    "coverage limits_status: 'Hospitalização – Ilimitado' and 'Assistência Ambulatória – Ilimitado' are section headings applying to the listed bullets; recorded as no limit on those listed areas except where a specific count is stated."
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": null,
+  "network_model": "mixed",
+  "territorial_scope": "europe",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "network_model": [
+      {
+        "page": 2,
+        "quote": "Selecionar um prestador da rede de prestadores indicada pela ASISA"
+      },
+      {
+        "page": 2,
+        "quote": "Apresentar as despesas para reembolso no prazo máximo de 90 dias após a sua realização"
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 2,
+        "quote": "Prestadores do GRUPO ASISA em Espanha"
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Hospitalização – Ilimitado"
+        }
+      ],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "Hospitalização – Ilimitado"
+        }
+      ],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "day_case",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Cirurgias em regime Ambulatório"
+        }
+      ],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "Hospitalização – Ilimitado"
+        }
+      ],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Consulta de Clínica Geral"
+        }
+      ],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "Assistência Ambulatória – Ilimitado"
+        }
+      ],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Consulta de Especialidade"
+        }
+      ],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "Assistência Ambulatória – Ilimitado"
+        }
+      ],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Meios Complementares de Diagnóstico"
+        }
+      ],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "Assistência Ambulatória – Ilimitado"
+        }
+      ],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Episódio de Urgência"
+        }
+      ],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "Assistência Ambulatória – Ilimitado"
+        }
+      ],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Parto (Parto Normal, Cesariana, ou IIG)"
+        }
+      ],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "Hospitalização – Ilimitado"
+        }
+      ],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "Preparação para o Parto (4 por anuidade)"
+        }
+      ]
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Consulta de Psicologia (4 por anuidade)"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 4,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Consulta de Psicologia (4 por anuidade)"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "Tratamentos de Psicoterapia"
+        }
+      ]
+    },
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Estomatologia"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "optical",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Portugal - Rede Mais Optica"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Fisioterapia, Terapia da Fala e Cinesioterapia"
+        }
+      ],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "Assistência Ambulatória – Ilimitado"
+        }
+      ],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "pharmacy",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "oncology",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Despesas no Estrangeiro (exceto Espanha unidades Grupo ASISA) – Capital €2.500,00"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 2500.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Despesas no Estrangeiro (exceto Espanha unidades Grupo ASISA) – Capital €2.500,00"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Orientação médica telefónica e/ou por vídeo chamada"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "pre_existing",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Doenças preexistentes"
+        }
+      ]
+    },
+    {
+      "category": "hazardous_sports",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Acidentes ou doença derivada da participação em atividades desportivas, profissionais ou amadoras"
+        }
+      ]
+    },
+    {
+      "category": "cosmetic",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Atos médicos de natureza estética ou plástica exceto se, em consequência de doença maligna ou acidente ocorrido na vigência do presente Contrato"
+        }
+      ]
+    },
+    {
+      "category": "experimental",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Tratamentos não reconhecidos oficialmente pela Ordem dos Médicos"
+        }
+      ]
+    },
+    {
+      "category": "compulsory_insurance",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Doenças profissionais e acidentes de trabalho, bem como os acidentes e doenças cobertas por seguros obrigatórios."
+        }
+      ]
+    }
+  ]
+}

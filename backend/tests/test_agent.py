@@ -21,7 +21,7 @@ def reset() -> Iterator[None]:
 
 def test_every_plan_loads_and_is_listed() -> None:
     assert sum(not p["automatic"] for p in tools.plans().values()) == 26
-    assert {p["country"] for p in tools.list_plans()["plans"]} == {"PT", "ES", "IE"}
+    assert {p["country"] for p in tools.list_plans()["plans"]} == {"PT", "ES", "FR", "IT", "IE"}
     assert [p["plan_id"] for p in tools.list_plans(country="IE", query="laya")["plans"]] == [
         "ie_laya_companycare_advanced",
         "ie_laya_companycare_plus",

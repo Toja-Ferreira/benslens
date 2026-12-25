@@ -1,6 +1,6 @@
 """Build data/baseline/<COUNTRY>.json: what each public health system covers, for a standard adult.
 
-Usage:  python scripts/baseline.py fetch      download the official sources and write one prompt per country
+Usage:  python scripts/baseline.py fetch [FR]  download the official sources and write one prompt per country
         python scripts/baseline.py read [PT]  DeepSeek reads each prompt (paid: needs LLM_API_KEY)
         python scripts/baseline.py pair       publish what Claude and DeepSeek agree on, and score it
 Sources: data/baseline/sources.yaml. Rules for the readers: docs/baseline-rules.md. Method and pass
@@ -24,7 +24,7 @@ from pypdf import PdfReader
 from pypdf.errors import PyPdfError
 
 import label_local
-from app.schema import Baseline
+from app.schema import COUNTRY_LANG, Baseline, Country
 from check_quotes import contains, normalise
 from download import fetch_url
 from label_gemini import load_env
@@ -98,6 +98,7 @@ def check(reply: str, country: str, pages: Pages) -> Baseline:
 
 
 def fetch(sources: dict[str, list[Json]]) -> int:
+    """Download these countries. The others keep their pinned text, so their readings stay valid."""
     texts: dict[str, Pages] = {}
     for country, entries in sources.items():
         texts[country] = {}
@@ -107,7 +108,8 @@ def fetch(sources: dict[str, list[Json]]) -> int:
             texts[country] |= new
     # Written only once every download worked, so the countries never mix two versions.
     TEXT.mkdir(parents=True, exist_ok=True)
-    manifest = {}
+    pinned = DATA / "manifest.json"
+    manifest = json.loads(pinned.read_text(encoding="utf-8")) if pinned.exists() else {}
     for country, pages in texts.items():
         saved = json.dumps([[*k, v] for k, v in pages.items()])
         (TEXT / f"{country}.json").write_text(saved, encoding="utf-8")
@@ -118,7 +120,7 @@ def fetch(sources: dict[str, list[Json]]) -> int:
             "text_sha256": sha(pages),
             "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
         }
-    (DATA / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    pinned.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return 0
 
 
@@ -195,6 +197,7 @@ def pair(sources: dict[str, list[Json]]) -> int:
     manifest = json.loads((DATA / "manifest.json").read_text(encoding="utf-8"))
     checked = DATA / "answers.json"
     answers = json.loads(checked.read_text(encoding="utf-8")) if checked.exists() else {}
+    dropped = yaml.safe_load((DATA / "rejected.yaml").read_text(encoding="utf-8"))
     rows = {}
     for country, entries in sources.items():
         pages = load_pages(country)
@@ -205,15 +208,22 @@ def pair(sources: dict[str, list[Json]]) -> int:
             for who in ("claude", "deepseek")
         )
         mine = answers.get(country, {})
-        areas = merge(claude, deepseek, mine)
+        # Without a key, only answers whose quotes were found not to support them are held back.
+        areas = merge(claude, deepseek, mine or dict.fromkeys(dropped.get(country, {}), "rejected"))
         if mine:
             rows[country] = score(claude, deepseek, mine)
         used = {e["source"] for a in areas for f in FIELDS.values() for e in a[f]}
         published = {
             "country": country,
             "checked": manifest[country]["checked"],
+            "scored": bool(mine),
             "sources": {
-                s["id"]: {"title": s["title"], "url": s["url"], "pdf": "pages" in s}
+                s["id"]: {
+                    "title": s["title"],
+                    "url": s["url"],
+                    "pdf": "pages" in s,
+                    "lang": s.get("lang", COUNTRY_LANG[Country(country)]),
+                }
                 for s in entries
                 if s["id"] in used
             },
@@ -236,7 +246,7 @@ def main(argv: list[str]) -> int:
         return 2
     try:
         if command == "fetch":
-            return fetch(sources)
+            return fetch({c: sources[c] for c in chosen or sources})
         if command == "pair":
             return pair(sources)
     except (OSError, ValueError, PyPdfError) as error:

@@ -90,6 +90,24 @@ def test_a_bad_reply_is_sent_back_once(monkeypatch: pytest.MonkeyPatch, tmp_path
     assert baseline.read("IE", lambda messages: "nothing")
 
 
+def test_fetching_one_country_leaves_the_others(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    monkeypatch.setattr(baseline, "DATA", tmp_path)
+    monkeypatch.setattr(baseline, "TEXT", tmp_path / "text")
+    monkeypatch.setattr(baseline, "build_prompt", lambda country, pages: "prompt")
+    monkeypatch.setattr(baseline, "fetch_url", lambda url: b"<p>text</p>")
+    (tmp_path / "manifest.json").write_text('{"PT": {"text_sha256": "kept"}}')
+    baseline.fetch({"FR": [{"id": "a", "url": "x"}]})
+    manifest = json.loads((tmp_path / "manifest.json").read_text())
+    assert manifest["PT"] == {"text_sha256": "kept"} and manifest["FR"]["text_sha256"]
+
+
+def test_a_rejected_answer_is_not_shown() -> None:
+    same = reading(outpatient_gp={**GP, **FREE})
+    areas = {a["area"]: a for a in baseline.merge(same, same, {"outpatient_gp.charge": "rejected"})}
+    assert areas["outpatient_gp"]["status"] == "covered"
+    assert areas["outpatient_gp"]["charge"] == baseline.UNSETTLED
+
+
 def test_a_failed_download_changes_nothing(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.setattr(baseline, "DATA", tmp_path)
     monkeypatch.setattr(baseline, "TEXT", tmp_path / "text")
@@ -106,7 +124,7 @@ def test_a_failed_download_changes_nothing(monkeypatch: pytest.MonkeyPatch, tmp_
 
 
 def test_published_files_are_complete() -> None:
-    for country in ("PT", "ES", "IE"):
+    for country in ("PT", "ES", "FR", "IT", "IE"):
         data = json.loads((baseline.DATA / f"{country}.json").read_text(encoding="utf-8"))
         assert data["country"] == country
         assert sorted(a["area"] for a in data["areas"]) == sorted(CoverageArea)

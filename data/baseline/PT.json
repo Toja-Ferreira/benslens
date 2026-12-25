@@ -1,51 +1,61 @@
 {
   "country": "PT",
   "checked": "2026-12-25",
+  "scored": true,
   "sources": {
     "pt_eu_guide": {
       "title": "Os seus direitos de segurança social em Portugal (Comissão Europeia, 2026)",
       "url": "https://employment-social-affairs.ec.europa.eu/document/download/7bb82c27-9a98-4ab5-948c-e875d1d18f02_pt",
-      "pdf": true
+      "pdf": true,
+      "lang": "pt"
     },
     "pt_lei_bases": {
       "title": "Lei n.º 95/2019, Lei de Bases da Saúde",
       "url": "https://files.diariodarepublica.pt/1s/2019/09/16900/0005500066.pdf",
-      "pdf": true
+      "pdf": true,
+      "lang": "pt"
     },
     "pt_estatuto_sns": {
       "title": "Decreto-Lei n.º 52/2022, Estatuto do SNS",
       "url": "https://files.diariodarepublica.pt/1s/2022/08/15000/0000500052.pdf",
-      "pdf": true
+      "pdf": true,
+      "lang": "pt"
     },
     "pt_ers_taxas": {
       "title": "ERS: Taxas moderadoras do SNS",
       "url": "https://www.ers.pt/pt/utentes/perguntas-frequentes/faq/taxas-moderadoras-do-sns/",
-      "pdf": false
+      "pdf": false,
+      "lang": "pt"
     },
     "pt_ers_tmrg": {
       "title": "ERS: Tempos Máximos de Resposta Garantidos",
       "url": "https://www.ers.pt/pt/utentes/perguntas-frequentes/faq/tempos-maximos-de-resposta-garantidos-tmrg/",
-      "pdf": false
+      "pdf": false,
+      "lang": "pt"
     },
     "pt_ers_teleconsulta": {
       "title": "ERS: Direitos dos utentes na prestação de teleconsultas",
       "url": "https://www.ers.pt/pt/utentes/perguntas-frequentes/faq/direitos-dos-utentes-na-prestacao-de-teleconsultas/",
-      "pdf": false
+      "pdf": false,
+      "lang": "pt"
     },
     "pt_dl118_2026": {
       "title": "Decreto-Lei n.º 118/2026, comparticipação de medicamentos",
       "url": "https://files.diariodarepublica.pt/1s/2026/06/11500/0000800044.pdf",
-      "pdf": true
+      "pdf": true,
+      "lang": "pt"
     },
     "pt_cheque_dentista": {
       "title": "SNS 24: Aceder ao cheque-dentista",
       "url": "https://www.sns24.gov.pt/pt/servico/cheques-dentista/",
-      "pdf": false
+      "pdf": false,
+      "lang": "pt"
     },
     "pt_beneficios": {
       "title": "SNS 24: Benefícios adicionais de saúde",
       "url": "https://www.sns24.gov.pt/pt/servico/beneficios-adicionais-de-saude/",
-      "pdf": false
+      "pdf": false,
+      "lang": "pt"
     }
   },
   "areas": [

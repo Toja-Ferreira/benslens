@@ -13,5 +13,15 @@
     "checked": "2026-12-25",
     "text_sha256": "5793436413c399d1d919697c26021367a46f95661027aacb5dbca3de53809216",
     "prompt_sha256": "d5c5ad65832a639a42e209ea803b99281b59d15d4dbd8f1915b9a84a10859766"
+  },
+  "IT": {
+    "checked": "2026-12-25",
+    "text_sha256": "e2450c043a1ba2cb9f24fdae52e1c8aecff70816541e32d009558061ff36b0da",
+    "prompt_sha256": "d857d098bc9976f4f792155053db28f29c15414608ae032140c07b2c69fad573"
+  },
+  "FR": {
+    "checked": "2026-12-25",
+    "text_sha256": "51dab90bfac7c460424fd37f9a2a7d00e8fd2ff5f4700641f1fe36e057d289f9",
+    "prompt_sha256": "7dd7a15017f55a155c5bf5ec875b6263836f40a6adb0d213c583fa200402dc1f"
   }
 }

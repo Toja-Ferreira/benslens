@@ -1,0 +1,138 @@
+{
+  "insurer": "Médis - Companhia Portuguesa de Seguros de Saúde, S.A.",
+  "product_name": "Seguro de Saúde Médis",
+  "tier_count": 3,
+  "plan_name": "Seguro de Saúde Médis (Opção 2)",
+  "ambiguities": [
+    "coverage.oncology.limits: 'Proteção oncológica reforçada' is printed as an additional amount under both hospitalização (€50.000) and ambulatório (€2.500); treated as oncology rows, first row recorded, the rest quoted in other_rows",
+    "coverage.outpatient_gp.status: the document says only 'consultas', without naming general practice; the grouped row is applied to both GP and specialist",
+    "coverage.therapies.status: 'tratamentos' under ambulatório does not name physiotherapy or rehabilitation; labelled not_stated as the reading that claims less cover",
+    "coverage.mental_health.limits: '20 dias' and '20 sessões' have no stated period; basis unspecified",
+    "exclusions.other: the benign tumour exclusion applies only to Proteção Oncológica Reforçada but is printed in the general exclusions list"
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": null,
+  "network_model": "mixed",
+  "territorial_scope": "national",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "network_model": [
+      {"page": 1, "quote": "indemnização de despesas quando utilizados prestadores não pertencentes à Rede Médis ou prestações convencionadas quando utilizados prestadores da Rede Médis"}
+    ],
+    "territorial_scope": [
+      {"page": 2, "quote": "Portugal Continental e Ilhas."}
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Hospitalização (internamento hospitalar)"}],
+      "limits_status": "stated",
+      "limits": [
+        {"money": {"amount": 50000, "currency": "EUR"}, "basis": "unspecified", "evidence": [{"page": 1, "quote": "Base - € 50.000,00"}]}
+      ],
+      "other_rows": []
+    },
+    {"area": "day_case", "status": "not_stated"},
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Ambulatório (consultas, exames e tratamentos)"}],
+      "limits_status": "stated",
+      "limits": [
+        {"money": {"amount": 2500, "currency": "EUR"}, "basis": "unspecified", "evidence": [{"page": 1, "quote": "Base - € 2.500,00"}]}
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Ambulatório (consultas, exames e tratamentos)"}],
+      "limits_status": "stated",
+      "limits": [
+        {"money": {"amount": 2500, "currency": "EUR"}, "basis": "unspecified", "evidence": [{"page": 1, "quote": "Base - € 2.500,00"}]}
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Ambulatório (consultas, exames e tratamentos)"}],
+      "limits_status": "stated",
+      "limits": [
+        {"money": {"amount": 2500, "currency": "EUR"}, "basis": "unspecified", "evidence": [{"page": 1, "quote": "Base - € 2.500,00"}]}
+      ],
+      "other_rows": []
+    },
+    {"area": "emergency", "status": "not_stated"},
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Parto (incluído no capital de hospitalização)"}],
+      "limits_status": "stated",
+      "limits": [
+        {"money": {"amount": 50000, "currency": "EUR"}, "basis": "unspecified", "evidence": [{"page": 1, "quote": "Parto (incluído no capital de hospitalização)"}, {"page": 1, "quote": "Base - € 50.000,00"}]}
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Internamento Psiquiátrico - 20 dias"}],
+      "limits_status": "stated",
+      "limits": [
+        {"max_count": 20, "basis": "unspecified", "evidence": [{"page": 1, "quote": "Internamento Psiquiátrico - 20 dias"}]}
+      ],
+      "other_rows": [{"page": 1, "quote": "Psicologia e Psicoterapia - 20 sessões"}]
+    },
+    {
+      "area": "dental",
+      "status": "optional_addon",
+      "evidence": [{"page": 1, "quote": "Estomatologia € 250,00"}],
+      "limits_status": "stated",
+      "limits": [
+        {"money": {"amount": 250, "currency": "EUR"}, "basis": "unspecified", "evidence": [{"page": 1, "quote": "Estomatologia € 250,00"}]}
+      ],
+      "other_rows": []
+    },
+    {"area": "optical", "status": "not_stated"},
+    {"area": "therapies", "status": "not_stated"},
+    {"area": "pharmacy", "status": "not_stated"},
+    {
+      "area": "oncology",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Proteção oncológica reforçada – adicional € 50.000,00"}],
+      "limits_status": "stated",
+      "limits": [
+        {"money": {"amount": 50000, "currency": "EUR"}, "basis": "unspecified", "evidence": [{"page": 1, "quote": "Proteção oncológica reforçada – adicional € 50.000,00"}]}
+      ],
+      "other_rows": [
+        {"page": 1, "quote": "Proteção oncológica reforçada – adicional € 2.500,00"},
+        {"page": 1, "quote": "Soutiens para prótese mamária - 1 por anuidade até € 40,00"},
+        {"page": 1, "quote": "Prótese mamária bilateral exterior - 1 por anuidade até € 110,00"},
+        {"page": 1, "quote": "Prótese mamária unilateral exterior - 1 por anuidade até € 95,00"},
+        {"page": 1, "quote": "Cabeleiras - 1 por vida até € 500,00"},
+        {"page": 1, "quote": "Produtos de apoio para ostomia – até € 500,00"},
+        {"page": 1, "quote": "Transporte de doentes - 2 transportes por anuidade"},
+        {"page": 1, "quote": "Apoio psicológico - 5 consultas por anuidade"},
+        {"page": 1, "quote": "Serviços de conforto - € 1.000,00 por anuidade"},
+        {"page": 1, "quote": "Enfermagem ao domicílio - 10 utilizações por anuidade"}
+      ]
+    },
+    {"area": "overseas_emergency", "status": "not_stated"},
+    {"area": "telemedicine", "status": "not_stated"}
+  ],
+  "exclusions": [
+    {"category": "pre_existing", "evidence": [{"page": 1, "quote": "Doenças que tenha antes de fazer o seguro de saúde"}]},
+    {"category": "compulsory_insurance", "evidence": [{"page": 1, "quote": "Acidentes ou doenças que estejam abrangidas por seguros obrigatórios (acidentes de trabalho e de viação)"}]},
+    {"category": "hazardous_sports", "evidence": [{"page": 1, "quote": "Acidentes com a prática profissional de desportos e participação como amador"}]},
+    {"category": "epidemics", "evidence": [{"page": 1, "quote": "Doenças infectocontagiosas, quando declarada como epidemia pela Autoridade de Saúde"}]},
+    {"category": "other", "evidence": [{"page": 1, "quote": "Na Proteção Oncológica Reforçada excluem-se tumores benignos"}]}
+  ]
+}

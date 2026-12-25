@@ -1,41 +1,49 @@
 {
   "country": "IE",
   "checked": "2026-12-25",
+  "scored": true,
   "sources": {
     "ie_eu_guide": {
       "title": "Your social security rights in Ireland (European Commission, 2026)",
       "url": "https://employment-social-affairs.ec.europa.eu/document/download/d19d3105-4ff4-4e45-b8ef-c3a3fbe1abac_en",
-      "pdf": true
+      "pdf": true,
+      "lang": "en"
     },
     "ie_hse_ed": {
       "title": "HSE: University Hospital Galway Emergency Department",
       "url": "https://www2.hse.ie/services/find-urgent-emergency-care/university-hospital-galway-emergency-department/",
-      "pdf": false
+      "pdf": false,
+      "lang": "en"
     },
     "ie_hse_injury": {
       "title": "HSE: When to visit an injury unit",
       "url": "https://www2.hse.ie/emergencies/when-to-visit-an-injury-unit/",
-      "pdf": false
+      "pdf": false,
+      "lang": "en"
     },
     "ie_hse_maternity": {
       "title": "HSE: Going public for maternity care",
       "url": "https://www2.hse.ie/pregnancy-birth/pregnancy-care/public-care/",
-      "pdf": false
+      "pdf": false,
+      "lang": "en"
     },
     "ie_hse_cmht": {
       "title": "HSE: Community mental health teams",
       "url": "https://www2.hse.ie/mental-health/services-support/community-mental-health-teams/",
-      "pdf": false
+      "pdf": false,
+      "lang": "en"
     },
     "ie_hse_psychology": {
       "title": "HSE: Primary Care Psychology",
       "url": "https://www2.hse.ie/mental-health/services-support/primary-care-psychology/",
-      "pdf": false
+      "pdf": false,
+      "lang": "en"
     },
     "ie_treatment_benefit": {
       "title": "S.I. 142/2007 as revised: Treatment Benefit (Law Reform Commission)",
       "url": "https://revisedacts.lawreform.ie/eli/2007/si/142/revised/en/html",
-      "pdf": false
+      "pdf": false,
+      "lang": "en"
     }
   },
   "areas": [

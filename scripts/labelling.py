@@ -46,6 +46,10 @@ def llm_schema() -> dict[str, Any]:
     schema = Plan.model_json_schema()
     for field in PIPELINE_FIELDS:
         schema["properties"].pop(field)
+    # No reader fills these two, but they are in the text that rules v3 is known by. Adding France and Italy
+    # would make every published reading stale, so the text keeps the three countries it had.
+    schema["$defs"]["Country"]["enum"] = ["PT", "ES", "IE"]
+    schema["$defs"]["Lang"]["enum"] = ["pt", "es", "en"]
     schema["required"] = [f for f in schema["required"] if f not in PIPELINE_FIELDS]
     result: dict[str, Any] = _numbers_only(schema)
     return result

@@ -1,0 +1,320 @@
+{
+  "country": "FR",
+  "areas": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 14,
+          "quote": "In case of hospitalisation in a public establishment or an accredited private clinic, 80% of hospitalisation fees are reimbursed.",
+          "source": "fr_eu_guide"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 14,
+          "quote": "Unless exempted, the beneficiary must pay a flat daily hospital fee amounting to €23 per day of hospitalisation",
+          "source": "fr_eu_guide"
+        }
+      ]
+    },
+    {
+      "area": "day_case",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "l'hospitalisation de jour",
+          "source": "fr_ameli_hospital"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 14,
+          "quote": "In case of hospitalisation in a public establishment or an accredited private clinic, 80% of hospitalisation fees are reimbursed.",
+          "source": "fr_eu_guide"
+        }
+      ]
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 13,
+          "quote": "All the medical acts realised or recommended by the general practitioner will be reimbursed at the normal rate",
+          "source": "fr_eu_guide"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 13,
+          "quote": "a flat rate contribution of €2, which is not repaid, is requested for any consultation or act carried out by a doctor",
+          "source": "fr_eu_guide"
+        }
+      ]
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Tableau - Tarifs et remboursement d'une consultation chez un spécialiste",
+          "source": "fr_sp_consultation"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 1,
+          "quote": "Tous les bénéficiaires de l'Assurance maladie sont remboursés partiellement des frais de consultation d'un médecin.",
+          "source": "fr_sp_consultation"
+        }
+      ]
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Cette participation s’applique également à tout acte de radiologie ou de biologie médicale.",
+          "source": "fr_sp_ticket"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 1,
+          "quote": "La participation forfaitaire est de 2 €",
+          "source": "fr_sp_ticket"
+        }
+      ]
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 14,
+          "quote": "A flat co-rate payment of €23 for admission to an emergency service not followed by a hospitalization (Forfait Patient Urgences, FPU) is applicable",
+          "source": "fr_eu_guide"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 1,
+          "quote": "Le montant du forfait est de 23 €",
+          "source": "fr_sp_ticket"
+        }
+      ]
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Sachez que les examens médicaux obligatoires dans le cadre du suivi de votre grossesse sont pris en charge à 100 %",
+          "source": "fr_sp_maternite"
+        },
+        {
+          "page": 1,
+          "quote": "Les frais d'accouchement et les frais de séjour, dans la limite de 12 jours, sont pris en charge à 100 %",
+          "source": "fr_sp_maternite"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 1,
+          "quote": "Les 2 premières échographies réalisées avant la fin du 5 e mois de grossesse sont prises en charge à 70 %",
+          "source": "fr_sp_maternite"
+        }
+      ]
+    },
+    {
+      "area": "mental_health",
+      "status": "partial",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Le dispositif Mon soutien psy propose jusqu’à 12 séances d’accompagnement par un psychologue partenaire.",
+          "source": "fr_ameli_psy"
+        },
+        {
+          "page": 1,
+          "quote": "Ces nouvelles séances ne seront toutefois pas prises en charge par l’Assurance Maladie.",
+          "source": "fr_ameli_psy"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 1,
+          "quote": "La séance coûte 50 euros. Elle est remboursée à 60 % par l’Assurance Maladie.",
+          "source": "fr_ameli_psy"
+        }
+      ]
+    },
+    {
+      "area": "dental",
+      "status": "partial",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Les soins dentaires comprennent les soins conservateurs (détartrage, traitement d'une carie, dévitalisation, etc.) et les soins chirurgicaux (extraction, etc.).",
+          "source": "fr_ameli_dentaire"
+        },
+        {
+          "page": 1,
+          "quote": "Ils sont pris en charge par l'Assurance Maladie s'ils figurent sur la liste des actes et prestations remboursables",
+          "source": "fr_ameli_dentaire"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 1,
+          "quote": "et sont remboursés à 60 % sur la base de tarifs conventionnels",
+          "source": "fr_ameli_dentaire"
+        }
+      ]
+    },
+    {
+      "area": "optical",
+      "status": "partial",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Les lunettes de vue (monture et verres) sont prises en charge par l'Assurance Maladie sur prescription médicale.",
+          "source": "fr_ameli_optique"
+        },
+        {
+          "page": 1,
+          "quote": "L'Assurance Maladie prend en charge les lentilles de contact, sur prescription médicale, pour les indications suivantes",
+          "source": "fr_ameli_optique"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 1,
+          "quote": "Les lentilles de contact sont remboursées à 60 % sur la base d'un forfait annuel",
+          "source": "fr_ameli_optique"
+        }
+      ]
+    },
+    {
+      "area": "therapies",
+      "status": "partial",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "si vous avez besoin de séances de rééducation après une intervention chirurgicale.",
+          "source": "fr_ameli_hospital"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 1,
+          "quote": "à 60 % si vous avez besoin de séances de rééducation après une intervention chirurgicale",
+          "source": "fr_ameli_hospital"
+        }
+      ]
+    },
+    {
+      "area": "pharmacy",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Lorsque vous achetez des médicaments, l’Assurance Maladie prend en charge une partie ou la totalité de leur coût.",
+          "source": "fr_ameli_medicaments"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 1,
+          "quote": "Le montant de la franchise médicale est de 1 € par boîte de médicaments ou toute autre unité de conditionnement",
+          "source": "fr_ameli_medicaments"
+        }
+      ]
+    },
+    {
+      "area": "oncology",
+      "status": "partial",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "consultation initiale d'information et de mise en place d'une stratégie thérapeutique pour patient atteint de cancer",
+          "source": "fr_sp_consultation"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 1,
+          "quote": "Tous les bénéficiaires de l'Assurance maladie sont remboursés partiellement des frais de consultation d'un médecin.",
+          "source": "fr_sp_consultation"
+        }
+      ]
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "partial",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Seuls les soins devenus nécessaires en cours de séjour (urgents, inopinés) peuvent être pris en charge au moyen de la CEAM.",
+          "source": "fr_ameli_etranger"
+        },
+        {
+          "page": 1,
+          "quote": "seuls les soins médicaux urgents et imprévus pourront, éventuellement, être pris en charge par votre caisse primaire d'assurance maladie à votre retour en France",
+          "source": "fr_ameli_etranger"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 1,
+          "quote": "En cas de soins médicaux pendant votre séjour, vous devez régler vos frais médicaux sur place.",
+          "source": "fr_ameli_etranger"
+        }
+      ]
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "La téléconsultation est une consultation réalisée à distance d’un patient par un médecin (généraliste ou de toute autre spécialité médicale)",
+          "source": "fr_ameli_teleconsultation"
+        },
+        {
+          "page": 1,
+          "quote": "Les actes de téléconsultation sont remboursables par l’Assurance Maladie.",
+          "source": "fr_ameli_teleconsultation"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 1,
+          "quote": "Dans le cas général une prise en charge à 70 %",
+          "source": "fr_ameli_teleconsultation"
+        }
+      ]
+    }
+  ]
+}

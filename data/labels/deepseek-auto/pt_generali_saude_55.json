@@ -1,0 +1,445 @@
+{
+  "plan_id": "pt_generali_saude_55",
+  "source_url": "https://www.generalitranquilidade.pt/-/media/files/saude-particulares/fp025--ficha-produto-dds--adv-sade-55out2018.pdf",
+  "doc_type": "ipid",
+  "country": "PT",
+  "language": "pt",
+  "insurer": "Generali Seguros, S.A.",
+  "product_name": "AdvanceCare Saúde – Plano +55",
+  "tier_count": 2,
+  "plan_name": "AdvanceCare Saúde – Plano +55 (opção Valor Mais)",
+  "ambiguities": [
+    "overseas_emergency.limits_status: page 1 limits foreign guarantees to stays of 90 days and also states 180 days, while page 2 states 90 days; the stay cap is treated as an eligibility condition, not a treatment limit."
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": null,
+  "network_model": "network",
+  "territorial_scope": "national",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "stated",
+  "general_waiting_period_days": 60,
+  "plan_evidence": {
+    "network_model": [
+      {
+        "page": 1,
+        "quote": "Acesso à rede de prestadores de saúde (médicos, hospitais e medicina dentária) com descontos nos preços praticados;"
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 2,
+        "quote": "O contrato é válido em Portugal. É válido também no estrangeiro nas seguintes condições: a) Em caso de acidente ou doença súbita,"
+      }
+    ],
+    "general_waiting": [
+      {
+        "page": 1,
+        "quote": "A entrada em vigor das garantias só se verificará depois de decorrido o período de carência de 60 dias."
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Despesas de Hospitalização na Rede (opção Valor Mais): 5.000 €;"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 5000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Despesas de Hospitalização na Rede (opção Valor Mais): 5.000 €;"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "day_case",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "diagnostics",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "emergency",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "maternity",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "mental_health",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Acesso à rede de prestadores de saúde (médicos, hospitais e medicina dentária) com descontos nos preços praticados;"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "optical",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "therapies",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "pharmacy",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "oncology",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Em caso de acidente ou doença súbita, quando a Pessoa Segura se encontrar no estrangeiro por um período não superior a 90 dias;"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Contact Our Doctors (opção Valor Mais);"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "cosmetic",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Tratamentos e/ou cirurgias de carácter estético ou plástico, exceto quando consequência de acidente ocorrido ou doença manifestada durante a vigência do contrato;"
+        }
+      ]
+    },
+    {
+      "category": "self_inflicted",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Doença ou acidente intencionalmente provocado pela Pessoa Segura, incluindo a tentativa de suicídio ou o agravamento do seu estado de saúde;"
+        }
+      ]
+    },
+    {
+      "category": "alcohol_drugs",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Alcoolismo ou toxicodependência;"
+        }
+      ]
+    },
+    {
+      "category": "hazardous_sports",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Prática de desportos perigosos"
+        },
+        {
+          "page": 1,
+          "quote": "Prática profissional de desportos;"
+        },
+        {
+          "page": 1,
+          "quote": "Prática de desportos motorizados;"
+        }
+      ]
+    },
+    {
+      "category": "compulsory_insurance",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Acidente de trabalho ou doença profissional;"
+        }
+      ]
+    },
+    {
+      "category": "epidemics",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Doenças epidémicas oficialmente declaradas;"
+        }
+      ]
+    },
+    {
+      "category": "war_terrorism",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Doenças resultantes dos efeitos de radioatividade;"
+        },
+        {
+          "page": 1,
+          "quote": "Lesões resultantes de calamidades naturais, atos de terrorismo, atos de guerra e perturbações da ordem pública;"
+        }
+      ]
+    },
+    {
+      "category": "experimental",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Serviços que não sejam clinicamente necessários."
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Tratamentos ou exames de emagrecimento e nutrição;"
+        },
+        {
+          "page": 1,
+          "quote": "Tratamentos de Hemodiálise;"
+        },
+        {
+          "page": 1,
+          "quote": "Transplante de órgãos ou tecidos e suas implicações;"
+        },
+        {
+          "page": 1,
+          "quote": "Tratamentos paliativos, convalescença ou reabilitação psicomotora;"
+        },
+        {
+          "page": 1,
+          "quote": "Quaisquer patologias resultantes, direta ou indiretamente da ação do vírus da imunodeficiência humana (S.I.D.A.);"
+        },
+        {
+          "page": 1,
+          "quote": "Tratamento às varizes;"
+        },
+        {
+          "page": 1,
+          "quote": "Internamento/tratamento refrativo à miopia, astigmatismo e hipermetropia (cirúrgico ou laser);"
+        },
+        {
+          "page": 1,
+          "quote": "Cirurgias para correção da roncopatia ou apneia do sono;"
+        },
+        {
+          "page": 1,
+          "quote": "Curas de repouso, exames de rotina;"
+        },
+        {
+          "page": 1,
+          "quote": "Intervenção em atos criminosos;"
+        },
+        {
+          "page": 1,
+          "quote": "Intervenção em rixas, salvo em caso de legítima defesa;"
+        },
+        {
+          "page": 1,
+          "quote": "Acidentes por utilização de veículos motorizados de duas rodas;"
+        }
+      ]
+    }
+  ]
+}

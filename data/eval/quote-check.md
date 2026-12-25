@@ -5,9 +5,9 @@ Spelling, accents and numbers must match.
 
 | Folder | Files | Quotes | Problems |
 |---|---|---|---|
-| `automatic` | 16 | 726 | 0 |
-| `claude` | 44 | 1643 | 0 |
-| `deepseek-auto` | 19 | 815 | 0 |
+| `automatic` | 32 | 1363 | 0 |
+| `claude` | 60 | 2207 | 0 |
+| `deepseek-auto` | 35 | 1426 | 0 |
 | `deepseek-eval` | 6 | 216 | 0 |
 | `deepseek-files-eval` | 26 | 941 | 0 |
 | `files-1` | 3 | 164 | 0 |

@@ -1,0 +1,573 @@
+{
+  "plan_id": "es_mutuaterrassa_salut_plus",
+  "source_url": "https://www.lasseguradora.com/uploads/20251201/IPID_Salut_Plus_esp.pdf",
+  "doc_type": "ipid",
+  "country": "ES",
+  "language": "es",
+  "insurer": "Mútua de Terrassa, Mutualitat de Previsió Social",
+  "product_name": "SALUT PLUS",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "coverage[day_case].status: no explicit outpatient or day-case surgery; 'Especialidades médicas y quirúrgicas' and 'intervenciones quirúrgicas' do not clearly establish day-case cover, so not_stated.",
+    "coverage[telemedicine].status: 'consejo médico y psicológico telefónico 24h' may be telemedicine; labelled covered.",
+    "coverage[therapies].cost_sharing_status: the first therapies row is 'logopedia' within the psychology row, exclusive to reimbursement; the later physiotherapy row is quoted in other_rows.",
+    "coverage[dental].waiting_status: the six-month waiting for 'tratamientos que no sean causa de un accidente' was applied to non-accident dental treatment.",
+    "coverage[oncology].waiting_status: the six-month waiting for 'tratamientos que no sean causa de un accidente' was applied to chemotherapy.",
+    "coverage[inpatient].limits_status: reimbursement-modality caps (€15,000 per hospitalization and €4,000 per surgery) were not recorded for the base network modality.",
+    "coverage[overseas_emergency].limits: the 90-day maximum stay abroad was not recorded because it is not a treatment-expense cap.",
+    "general_waiting_status: carencia periods differ by service, so no single general waiting period was labelled."
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": null,
+  "network_model": "mixed",
+  "territorial_scope": "national",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "network_model": [
+      {
+        "page": 1,
+        "quote": "Salut Plus es un seguro de asistencia sanitaria sin copago, donde el asegurado puede acceder a un amplio cuadro médico concertado por la Mutualidad."
+      },
+      {
+        "page": 1,
+        "quote": "Si tiene contratada la modalidad de reembolso, podrá optar por profesionales y centros no concertados"
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 2,
+        "quote": "Las prestaciones de asistencia sanitaria en centros concertados y la modalidad de reembolso tienen cobertura en el territorio español"
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Hospitalización médica, quirúrgica y unidad de curas intensivas (UCI)."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Salut Plus es un seguro de asistencia sanitaria sin copago"
+        }
+      ],
+      "waiting_status": "stated",
+      "waiting_period_days": 300,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Diez meses: hospitalizaciones, intervenciones quirúrgicas (incluidas ligaduras de trompas o vasectomía) y prótesis."
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "day_case",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Medicina general, pediatría, servicio de enfermería."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Salut Plus es un seguro de asistencia sanitaria sin copago"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Especialidades médicas y quirúrgicas."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Salut Plus es un seguro de asistencia sanitaria sin copago"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Medios de diagnóstico."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Salut Plus es un seguro de asistencia sanitaria sin copago"
+        }
+      ],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Seis meses: medios de diagnóstico de alta tecnología como la resonancia magnética, TAC y PET-PET/TC"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Urgencias ambulatorias y domiciliarias."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Salut Plus es un seguro de asistencia sanitaria sin copago"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Embarazo y parto."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Salut Plus es un seguro de asistencia sanitaria sin copago"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Psicología clínica y logopedia*."
+        },
+        {
+          "page": 1,
+          "quote": "* Exclusivamente por Reembolso"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 30,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Hospitalización psiquiátrica: límite de 30 días anuales en centros concertados por la Mutualidad."
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Reembolso (si está contrada esta modalidad): 80% del coste de la factura"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Seis meses: medios de diagnóstico de alta tecnología como la resonancia magnética, TAC y PET-PET/TC, tratamientos como la fisioterapia, psicología"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Cobertura dental: visita revisión y urgencia, limpieza bucal, radiografías, extracciones simples..."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Salut Plus es un seguro de asistencia sanitaria sin copago"
+        }
+      ],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Seis meses: medios de diagnóstico de alta tecnología como la resonancia magnética, TAC y PET-PET/TC"
+        },
+        {
+          "page": 2,
+          "quote": "tratamientos como la fisioterapia, psicología, así como los tratamientos que no sean causa de un accidente, excepto los de urgencia vital."
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "optical",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Psicología clínica y logopedia*."
+        },
+        {
+          "page": 1,
+          "quote": "* Exclusivamente por Reembolso"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 20.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Reembolso (si está contrada esta modalidad): 80% del coste de la factura"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Seis meses: medios de diagnóstico de alta tecnología como la resonancia magnética, TAC y PET-PET/TC, tratamientos como la fisioterapia, psicología"
+        }
+      ],
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "Fisioterapia y rehabilitación funcional."
+        }
+      ]
+    },
+    {
+      "area": "pharmacy",
+      "status": "excluded",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Cualquier tipo de medicación y/o productos farmacéuticos, excepto los administrados en un ingreso hospitalario."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "oncology",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Tratamientos especiales: trasplantes de órganos, quimioterapia"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Salut Plus es un seguro de asistencia sanitaria sin copago"
+        }
+      ],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Seis meses: medios de diagnóstico de alta tecnología como la resonancia magnética, TAC y PET-PET/TC"
+        },
+        {
+          "page": 2,
+          "quote": "tratamientos como la fisioterapia, psicología, así como los tratamientos que no sean causa de un accidente, excepto los de urgencia vital."
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Asistencia en viaje: 18.000 €."
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 18000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Asistencia en viaje: 18.000 € anuales"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Salut Plus es un seguro de asistencia sanitaria sin copago"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Avantsalud: consejo médico y psicológico telefónico 24h"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Salut Plus es un seguro de asistencia sanitaria sin copago"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "pre_existing",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Enfermedades, lesiones o estados de salud anteriores al momento de contratación o alta en el seguro, y sus secuelas."
+        }
+      ]
+    },
+    {
+      "category": "epidemics",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Enfermedades y accidentes derivados de guerras, terrorismo, epidemias, radiación nuclear y cualquier otro fenómeno de carácter catastrófico."
+        }
+      ]
+    },
+    {
+      "category": "war_terrorism",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Enfermedades y accidentes derivados de guerras, terrorismo, epidemias, radiación nuclear y cualquier otro fenómeno de carácter catastrófico."
+        }
+      ]
+    },
+    {
+      "category": "hazardous_sports",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Enfermedades o lesiones derivadas de la práctica profesional de cualquier deporte y de actividades de riesgo, así como la participación en apuestas y competiciones."
+        }
+      ]
+    },
+    {
+      "category": "alcohol_drugs",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Tratamiento, pruebas, así como enfermedades o estados patológicos producidos por ingesta de alcohol o alcoholismo, tabaquismo o cualquier droga."
+        }
+      ]
+    },
+    {
+      "category": "cosmetic",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Cirugía estética y cualquier otro tratamiento con finalidad estética o cosmética."
+        }
+      ]
+    },
+    {
+      "category": "experimental",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Las técnicas médicas que no hayan estado ratificadas por las Agencias de Evaluación de las Tecnologías Sanitarias."
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "La hospitalización cuando no haya posibilidad de curación, o sea de carácter social o familiar, mantenimiento y/o para la mejora."
+        },
+        {
+          "page": 1,
+          "quote": "La asistencia en centros públicos."
+        }
+      ]
+    }
+  ]
+}

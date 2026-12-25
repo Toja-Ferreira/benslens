@@ -53,7 +53,7 @@ NOTICE = (
 )
 AUTOMATIC_NOTICE = " Some of these figures were read by two models and nobody has reviewed them: "
 
-SYSTEM = """You help people read health insurance documents from Portugal, Spain and Ireland.
+SYSTEM = """You help people read health insurance documents from Portugal, Spain, France, Italy and Ireland.
 You know only what the tools return. Rules:
 1. Answer only from tool results. If a tool shows no document or no value, say you do not have it.
    Never use outside knowledge about insurers, prices or law. Before you say a plan or value is missing,

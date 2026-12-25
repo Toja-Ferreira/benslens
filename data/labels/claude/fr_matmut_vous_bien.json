@@ -1,0 +1,146 @@
+{
+  "insurer": "Matmut Santé Prévoyance",
+  "product_name": "Santé vous bien - niveaux responsables",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "tier_count: the document mentions several cover levels ('niveau de garanties choisi') but neither lists nor counts them; labelled as one",
+    "network_model: 'tiers payant' (direct billing) is also offered, but no approved network is named; labelled reimbursement",
+    "territorial_scope: 'En France et à l'étranger' read as worldwide; care abroad is reimbursed on the French statutory base",
+    "coverage.inpatient.limits: the daily hospital charge (23 €/day, 17 €/day in psychiatry, 90 days in medico-social establishments) and the 30-day private room cap are accommodation allowances, not recorded",
+    "coverage.day_case.status: ambulatory surgery appears only for home help and an optional private room, not as treatment cover; labelled not_stated",
+    "coverage.emergency.status: only the 'forfait patient urgences' charge is named, under hospital cover; labelled covered",
+    "coverage.mental_health.limits: the psychological support allowance is limited in number of sessions and amount, but no figures are given",
+    "coverage.optical.limits: one item per 2 years, reduced to 1 year for under-16s or when eyesight changes; the general rule is recorded",
+    "coverage.optical.cost_sharing: '100 % Santé' is named as a scheme, not as a statement that the member pays nothing; labelled not_stated",
+    "coverage.dental.cost_sharing: '100 % Santé' is named as a scheme, not as a statement that the member pays nothing; labelled not_stated",
+    "coverage.therapies.status: 'auxiliaires médicaux' does not name physiotherapy; occupational therapy is named only up to age 16; labelled covered",
+    "coverage.overseas_emergency.status: care abroad is reimbursed but emergency care or travel assistance abroad is not mentioned; labelled not_stated",
+    "general_waiting_status: the 3-month waiting period applies only to two optional add-ons taken out later, not to the plan or a labelled area"
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": true,
+  "network_model": "reimbursement",
+  "territorial_scope": "worldwide",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "is_group_product": [{"page": 1, "quote": "principales garanties et exclusions du contrat collectif"}],
+    "network_model": [{"page": 1, "quote": "destinée à rembourser tout ou partie des frais de santé restant à la charge de vos salariés"}],
+    "territorial_scope": [{"page": 2, "quote": "En France et à l’étranger."}]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Hospitalisation et maternité : honoraires, frais de séjour"}],
+      "other_rows": []
+    },
+    {"area": "day_case", "status": "not_stated"},
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Soins courants : consultations généralistes et spécialistes"}],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Soins courants : consultations généralistes et spécialistes"}],
+      "other_rows": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "radiologie et analyses médicales"}],
+      "other_rows": [{"page": 1, "quote": "ostéodensitométrie non remboursée par la Sécurité sociale"}]
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "forfait patient urgences"}],
+      "other_rows": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Hospitalisation et maternité : honoraires, frais de séjour"}],
+      "other_rows": []
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "forfait solidaire soutien psychologique"}],
+      "other_rows": [
+        {"page": 1, "quote": "Aide psychologique : entretiens téléphoniques avec un psychologue clinicien"},
+        {"page": 1, "quote": "Confort Médecines Douces : ostéopathie, psychologie, psychothérapie"}
+      ]
+    },
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Soins dentaires remboursés par la Sécurité sociale : soins dentaires, inlay et onlay, prothèses dentaires"}],
+      "other_rows": [{"page": 1, "quote": "Soins dentaires non remboursés par la Sécurité sociale : prothèses, implant racine, parodontie, orthodontie."}]
+    },
+    {
+      "area": "optical",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Frais optiques : lunettes (monture et verres)"}],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 1,
+          "basis": "per_24_months",
+          "evidence": [{"page": 1, "quote": "Optique : prise en charge limitée à un équipement par période de 2 ans"}]
+        }
+      ],
+      "other_rows": [{"page": 1, "quote": "lunettes anti-lumière bleue"}]
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "auxiliaires médicaux"}],
+      "other_rows": [{"page": 1, "quote": "consultations d'ergothérapeutes et de psychomotriciens"}]
+    },
+    {
+      "area": "pharmacy",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "médicaments à Service Médical Rendu (SMR) important"}],
+      "other_rows": [
+        {"page": 1, "quote": "vaccins non remboursés par la Sécurité sociale"},
+        {"page": 1, "quote": "Confort Pharma : médicaments à Service Médical Rendu modéré ou faible"}
+      ]
+    },
+    {"area": "oncology", "status": "not_stated"},
+    {"area": "overseas_emergency", "status": "not_stated"},
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Les services de médecines à distance : téléconsultation 24h/24 7j/7"}],
+      "other_rows": []
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "cosmetic",
+      "evidence": [{"page": 1, "quote": "La chirurgie esthétique non prise en charge par la Sécurité sociale."}]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {"page": 1, "quote": "Les soins reçus en dehors de la période de validité du contrat."},
+        {"page": 1, "quote": "Les transports et hébergements liés aux cures thermales."},
+        {"page": 1, "quote": "Les frais de séjour liés aux cures thermales, si le séjour n'est pas effectué en milieu hospitalier."},
+        {"page": 1, "quote": "Le forfait journalier hospitalier et la chambre particulière facturés par les Maisons d'Accueil Spécialisées (MAS)"},
+        {"page": 1, "quote": "La participation forfaitaire et les franchises sur les boîtes de médicaments"},
+        {"page": 1, "quote": "La majoration du ticket modérateur et les dépassements d’honoraires si les dépenses de santé sont réalisées en dehors du parcours de soins."},
+        {"page": 1, "quote": "Les dépassements d’honoraires au-delà de la limite fixée réglementairement pour les médecins n’adhérant pas à un dispositif de pratique tarifaire maîtrisée."}
+      ]
+    }
+  ]
+}

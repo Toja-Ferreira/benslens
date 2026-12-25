@@ -1,0 +1,92 @@
+{
+  "insurer": "AXA Assicurazioni S.p.A.",
+  "product_name": "Protezione Salute",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "tier_count: the document lists selectable guarantees (Top, Patologie Gravi, Premium, Comfort and others) in one modular product, not complete plan tiers; labelled as 1",
+    "coverage.inpatient.status: listed under 'Che cosa è assicurato?' but the guarantees are selectable modules, so optional_addon was chosen over covered as the reading that claims less cover",
+    "coverage.outpatient_specialist.status: selectable module, so optional_addon rather than covered; 'Visite' does not say specialist visits explicitly",
+    "coverage.diagnostics.status: selectable module, so optional_addon rather than covered",
+    "coverage.therapies.status: selectable module, so optional_addon rather than covered",
+    "coverage.outpatient_gp.status: 'Visite' does not name general practice; not_stated chosen as the reading that claims less cover",
+    "coverage.emergency.status: 'Visite e Accertamenti Urgenti Brevi' names urgent visits and tests but not emergency-room care; not_stated chosen as the reading that claims less cover",
+    "coverage.inpatient.cost_sharing_status: options 'P1: Franchigia / P3: Scoperto' reduce the premium but no amount or percentage is given, so not_stated",
+    "is_group_product: aimed at individuals, families and small groups of up to 12 insured; true because the text contains a group cue"
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": true,
+  "network_model": "reimbursement",
+  "territorial_scope": "not_stated",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "is_group_product": [{"page": 2, "quote": "piccole collettività con un limite di 12 assicurati"}],
+    "network_model": [{"page": 2, "quote": "principalmente tramite il rimborso delle spese mediche"}]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "optional_addon",
+      "evidence": [
+        {"page": 1, "quote": "Ricoveri e Interventi Top"},
+        {"page": 2, "quote": "garanzie disponibili per ambito di bisogno selezionabili in base alle regole tecniche di abbinamento"}
+      ],
+      "other_rows": [
+        {"page": 1, "quote": "Ricoveri e Interventi Patologie Gravi"},
+        {"page": 1, "quote": "Ricoveri e Interventi Premium"},
+        {"page": 1, "quote": "Ricoveri e Interventi Comfort"}
+      ]
+    },
+    {"area": "day_case", "status": "not_stated"},
+    {"area": "outpatient_gp", "status": "not_stated"},
+    {
+      "area": "outpatient_specialist",
+      "status": "optional_addon",
+      "evidence": [
+        {"page": 1, "quote": "Visite, Accertamenti e fisioterapia"},
+        {"page": 2, "quote": "garanzie disponibili per ambito di bisogno selezionabili in base alle regole tecniche di abbinamento"}
+      ],
+      "other_rows": [
+        {"page": 1, "quote": "Visite e Accertamenti Urgenti Brevi"}
+      ]
+    },
+    {
+      "area": "diagnostics",
+      "status": "optional_addon",
+      "evidence": [
+        {"page": 1, "quote": "Visite, Accertamenti e fisioterapia"},
+        {"page": 2, "quote": "garanzie disponibili per ambito di bisogno selezionabili in base alle regole tecniche di abbinamento"}
+      ],
+      "other_rows": [
+        {"page": 1, "quote": "Alta diagnostica e fisioterapia"},
+        {"page": 1, "quote": "Visite e Accertamenti Urgenti Brevi"}
+      ]
+    },
+    {"area": "emergency", "status": "not_stated"},
+    {"area": "maternity", "status": "not_stated"},
+    {"area": "mental_health", "status": "not_stated"},
+    {"area": "dental", "status": "not_stated"},
+    {"area": "optical", "status": "not_stated"},
+    {
+      "area": "therapies",
+      "status": "optional_addon",
+      "evidence": [
+        {"page": 1, "quote": "Visite, Accertamenti e fisioterapia"},
+        {"page": 2, "quote": "garanzie disponibili per ambito di bisogno selezionabili in base alle regole tecniche di abbinamento"}
+      ],
+      "other_rows": [
+        {"page": 1, "quote": "Alta diagnostica e fisioterapia"}
+      ]
+    },
+    {"area": "pharmacy", "status": "not_stated"},
+    {"area": "oncology", "status": "not_stated"},
+    {"area": "overseas_emergency", "status": "not_stated"},
+    {"area": "telemedicine", "status": "not_stated"}
+  ],
+  "exclusions": []
+}

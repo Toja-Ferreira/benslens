@@ -1,0 +1,262 @@
+{
+  "country": "IT",
+  "areas": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "source": "it_lea",
+          "page": 20,
+          "quote": "sono garantite tutte le prestazioni cliniche, mediche e chirurgiche, ostetriche, farmaceutiche, strumentali e tecnologiche necessarie"
+        },
+        {
+          "source": "it_eu_guide",
+          "page": 23,
+          "quote": "L’assistenza ospedaliera è gratuita negli ospedali pubblici e nelle cliniche private, purché queste siano convenzionate con il SSN."
+        }
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {
+          "source": "it_eu_guide",
+          "page": 23,
+          "quote": "L’assistenza ospedaliera è gratuita negli ospedali pubblici e nelle cliniche private, purché queste siano convenzionate con il SSN."
+        }
+      ]
+    },
+    {
+      "area": "day_case",
+      "status": "covered",
+      "evidence": [
+        {
+          "source": "it_lea",
+          "page": 21,
+          "quote": "Nell’ambito delle attività di day surgery il Servizio sanitario nazionale garantisce le prestazioni"
+        },
+        {
+          "source": "it_lea",
+          "page": 21,
+          "quote": "Nell’ambito delle attività di day hospital medico il Servizio sanitario nazionale garantisce"
+        }
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {
+          "source": "it_eu_guide",
+          "page": 23,
+          "quote": "L’assistenza ospedaliera è gratuita negli ospedali pubblici e nelle cliniche private, purché queste siano convenzionate con il SSN."
+        },
+        {
+          "source": "it_lea",
+          "page": 20,
+          "quote": "Il livello dell’assistenza ospedaliera si articola nelle seguenti aree di attività: a. pronto soccorso; b. ricovero ordinario per acuti; c. day surgery; d. day hospital;"
+        }
+      ]
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "source": "it_eu_guide",
+          "page": 22,
+          "quote": "L’assistenza generica viene fornita direttamente presso l’ambulatorio del medico prescelto o a domicilio."
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "source": "it_eu_guide",
+          "page": 22,
+          "quote": "Le prestazioni di specialistica ambulatoriale mi vengono erogate in regime di partecipazione alla spesa, ovvero, previo pagamento di un ticket."
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "source": "it_eu_guide",
+          "page": 22,
+          "quote": "Le prestazioni di specialistica ambulatoriale mi vengono erogate in regime di partecipazione alla spesa, ovvero, previo pagamento di un ticket."
+        }
+      ]
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "source": "it_eu_guide",
+          "page": 22,
+          "quote": "potrò usufruire delle prestazioni prescritte (farmaci, accertamenti diagnostici, visite specialistiche, ecc.) nell'ambito dei servizi offerti dal SSN"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "source": "it_eu_guide",
+          "page": 22,
+          "quote": "Le prestazioni di specialistica ambulatoriale mi vengono erogate in regime di partecipazione alla spesa, ovvero, previo pagamento di un ticket."
+        }
+      ]
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "source": "it_lea",
+          "page": 20,
+          "quote": "garantisce l’esecuzione degli interventi diagnostico terapeutici di urgenza"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "source": "it_lea",
+          "page": 20,
+          "quote": "sono garantite tutte le prestazioni cliniche, mediche e chirurgiche, ostetriche, farmaceutiche, strumentali e tecnologiche necessarie"
+        },
+        {
+          "source": "it_lea",
+          "page": 21,
+          "quote": "nel corso del travaglio e del parto vaginale, inclusa l’analgesia epidurale"
+        },
+        {
+          "source": "it_eu_guide",
+          "page": 23,
+          "quote": "è prevista l'esenzione per questo requisito qualora intenda effettuare alcune prestazioni in funzione pre-concezionale o abbia già in corso una gravidanza"
+        }
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {
+          "source": "it_eu_guide",
+          "page": 23,
+          "quote": "è prevista l'esenzione per questo requisito qualora intenda effettuare alcune prestazioni in funzione pre-concezionale o abbia già in corso una gravidanza"
+        },
+        {
+          "source": "it_eu_guide",
+          "page": 23,
+          "quote": "L’assistenza ospedaliera è gratuita negli ospedali pubblici e nelle cliniche private, purché queste siano convenzionate con il SSN."
+        },
+        {
+          "source": "it_lea",
+          "page": 24,
+          "quote": "per la tutela della maternità indicate dal presente articolo e dagli allegati 10A e 10B"
+        }
+      ]
+    },
+    {
+      "area": "mental_health",
+      "status": "not_stated",
+      "evidence": [],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "dental",
+      "status": "not_stated",
+      "evidence": [],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "optical",
+      "status": "not_stated",
+      "evidence": [],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {
+          "source": "it_lea",
+          "page": 22,
+          "quote": "prestazioni di riabilitazione intensiva diretta al recupero di disabilità importanti"
+        },
+        {
+          "source": "it_lea",
+          "page": 20,
+          "quote": "riabilitazione e lungodegenza post acuzie"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "pharmacy",
+      "status": "partial",
+      "evidence": [
+        {
+          "source": "it_lea",
+          "page": 7,
+          "quote": "le farmacie convenzionate la fornitura dei medicinali"
+        },
+        {
+          "source": "it_eu_guide",
+          "page": 23,
+          "quote": "I farmaci non inclusi nel Prontuario (che fornisce l’elenco aggiornato dei farmaci di fascia C) sono a totale carico del cittadino."
+        }
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {
+          "source": "it_eu_guide",
+          "page": 23,
+          "quote": "sono erogati gratuitamente, fatta salva la possibilità per le Regioni di introdurre forme di partecipazione al costo a carico dei cittadini"
+        }
+      ]
+    },
+    {
+      "area": "oncology",
+      "status": "not_stated",
+      "evidence": [],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "partial",
+      "evidence": [
+        {
+          "source": "it_lea",
+          "page": 25,
+          "quote": "in forma diretta, agli assistiti in temporaneo soggiorno negli Stati della UE e dell’area EFTA"
+        },
+        {
+          "source": "it_lea",
+          "page": 25,
+          "quote": "con i quali sono in vigore accordi bilaterali in materia di sicurezza sociale"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "source": "it_eu_guide",
+          "page": 23,
+          "quote": "gratuite salvo il pagamento di ticket o di altra partecipazione alle spese previste dalle normative nazionali vigenti"
+        }
+      ]
+    },
+    {
+      "area": "telemedicine",
+      "status": "not_stated",
+      "evidence": [],
+      "charge": "not_stated",
+      "charge_evidence": []
+    }
+  ]
+}

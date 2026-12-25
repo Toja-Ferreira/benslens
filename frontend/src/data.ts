@@ -41,7 +41,7 @@ export type Plan = {
   automatic: boolean; // set below, not in the file: two models apart, reviewed by nobody
   source_url: string;
   doc_type: "ipid" | "table_of_cover";
-  country: "PT" | "ES" | "IE";
+  country: "PT" | "ES" | "FR" | "IT" | "IE";
   language: string;
   insurer: string;
   product_name: string;
@@ -87,7 +87,8 @@ export type PublicArea = { area: string; status: PublicStatus; evidence: PublicE
 export type Baseline = {
   country: Plan["country"];
   checked: string;
-  sources: Record<string, { title: string; url: string; pdf: boolean }>;
+  scored: boolean; // false: no answer key, so nobody knows how often the readings are right
+  sources: Record<string, { title: string; url: string; pdf: boolean; lang: string }>;
   areas: PublicArea[];
 };
 const published = import.meta.glob("../../data/baseline/[A-Z][A-Z].json", { eager: true, import: "default" }) as Record<string, Baseline>;
@@ -112,12 +113,14 @@ export const AREA_LABEL: Record<string, string> = labels({
   overseas_emergency: ["Urgência no estrangeiro", "Overseas emergency"],
   telemedicine: ["Consultas à distância", "Telemedicine"],
 });
-export const COUNTRIES = ["PT", "ES", "IE"] as const; // Portugal first: it is the focus
-export const COUNTRY_LABEL = labels<Plan["country"]>({ PT: ["Portugal", "Portugal"], ES: ["Espanha", "Spain"], IE: ["Irlanda", "Ireland"] });
+export const COUNTRIES = ["PT", "ES", "FR", "IT", "IE"] as const; // Portugal first: it is the focus
+export const COUNTRY_LABEL = labels<Plan["country"]>({ PT: ["Portugal", "Portugal"], ES: ["Espanha", "Spain"], FR: ["França", "France"], IT: ["Itália", "Italy"], IE: ["Irlanda", "Ireland"] });
 // What people call the public system. Readers in Portugal know theirs as the SNS.
 export const PUBLIC_NAME = labels<Plan["country"]>({
   PT: ["SNS", "SNS (public healthcare)"],
   ES: ["sistema público", "public healthcare"],
+  FR: ["sistema público", "public healthcare"],
+  IT: ["sistema público", "public healthcare"],
   IE: ["sistema público", "public healthcare"],
 });
 export const DOC_LABEL = labels<Plan["doc_type"]>({

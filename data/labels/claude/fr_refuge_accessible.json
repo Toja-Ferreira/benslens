@@ -1,0 +1,157 @@
+{
+  "insurer": "Le Refuge Mutualiste Aveyronnais",
+  "product_name": "Complémentaire Santé Accessible",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "is_group_product: the only group cue is the cancellation clause for compulsory employer contracts; the product may also be sold to individuals",
+    "territorial_scope: 'En France' is stated, but care received abroad is also reimbursed on the French tariff; chose national as the reading that claims less cover",
+    "coverage.overseas_emergency.status: care abroad is reimbursed on the French statutory tariff, but emergency care or travel assistance is not named; chose not_stated",
+    "coverage.outpatient_specialist.status: 'Consultations, visites médecins' covers doctors in general and does not name specialists; treated as a grouped row",
+    "coverage.diagnostics.cost_sharing: the 5 % is stated for 'analyses médicales' only, while the covered item is 'examens médicaux'",
+    "coverage.therapies.status: 'auxiliaires médicaux' is read as including physiotherapy, which is not named",
+    "coverage.therapies.other_rows: osteopathy and chiropractic are treated as later therapies rows; pedicure and dietetics have no area and are left out",
+    "coverage.inpatient.limits: 'Frais accessoires' (45 days per year, 5 € per day) and the companion allowance (25 € per day) are side benefits and are not recorded",
+    "exclusions: items marked '!' (flat-rate charges, care outside the coordinated pathway, excess fees, pharmacy reimbursed at 15 %, private room) are treated as restrictions, not general exclusions"
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": true,
+  "network_model": "reimbursement",
+  "territorial_scope": "national",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "is_group_product": [{"page": 2, "quote": "Dans le cadre d'un contrat obligatoire en entreprise"}],
+    "network_model": [{"page": 1, "quote": "destinée à rembourser tout ou partie des frais de santé"}],
+    "territorial_scope": [{"page": 2, "quote": "En France."}]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Hospitalisation et maternité : Honoraires, frais de séjour, forfait journalier hospitalier, transport"}],
+      "other_rows": []
+    },
+    {"area": "day_case", "status": "not_stated"},
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Consultations, visites médecins"}],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Consultations, visites médecins"}],
+      "other_rows": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "examens médicaux"}],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "member_pct": 5,
+          "basis": "unspecified",
+          "evidence": [{"page": 1, "quote": "5 % à charge sur la pharmacie remboursée à 30 % et 65 %, les analyses médicales et l'appareillage."}]
+        }
+      ],
+      "other_rows": []
+    },
+    {"area": "emergency", "status": "not_stated"},
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Hospitalisation et maternité : Honoraires, frais de séjour"}],
+      "other_rows": []
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Consultation psychologue"}],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {"amount": 20, "currency": "EUR"},
+          "basis": "per_visit",
+          "evidence": [{"page": 1, "quote": "Consultation psychologue, diététique : 4 séances à 20 € par an et par bénéficiaire."}]
+        },
+        {
+          "max_count": 4,
+          "basis": "per_year",
+          "evidence": [{"page": 1, "quote": "Consultation psychologue, diététique : 4 séances à 20 € par an et par bénéficiaire."}]
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Frais dentaires : Soins dentaires"}],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "member_pct": 20,
+          "basis": "unspecified",
+          "evidence": [{"page": 1, "quote": "20 % à charge sur les auxiliaires médicaux, les transports et les soins dentaires."}]
+        }
+      ],
+      "other_rows": []
+    },
+    {"area": "optical", "status": "not_stated"},
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "auxiliaires médicaux"}],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "member_pct": 20,
+          "basis": "unspecified",
+          "evidence": [{"page": 1, "quote": "20 % à charge sur les auxiliaires médicaux, les transports et les soins dentaires."}]
+        }
+      ],
+      "other_rows": [{"page": 1, "quote": "Consultation ostéopathe, chiropracteur : 3 séances à 20 € par an et par bénéficiaire."}]
+    },
+    {
+      "area": "pharmacy",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "pharmacie à service médical rendu (SMR) élevé ou modéré"}],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "member_pct": 5,
+          "basis": "unspecified",
+          "evidence": [{"page": 1, "quote": "5 % à charge sur la pharmacie remboursée à 30 % et 65 %"}]
+        }
+      ],
+      "other_rows": []
+    },
+    {"area": "oncology", "status": "not_stated"},
+    {"area": "overseas_emergency", "status": "not_stated"},
+    {"area": "telemedicine", "status": "not_stated"}
+  ],
+  "exclusions": [
+    {
+      "category": "cosmetic",
+      "evidence": [{"page": 1, "quote": "La chirurgie esthétique non prise en charge par la Sécurité Sociale."}]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {"page": 1, "quote": "Les soins reçus en dehors de la période de validité du contrat."},
+        {"page": 1, "quote": "dans les unités ou centres de long séjour"},
+        {"page": 1, "quote": "Le forfait journalier facturé par les établissements d’hébergement médicaux-sociaux"}
+      ]
+    }
+  ]
+}
