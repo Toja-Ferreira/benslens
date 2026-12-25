@@ -9,7 +9,7 @@ Goal set on 2026-12-25. One pull request per step. Budget for model calls: 5 EUR
 | 3. Portugal first, PT / EN | Done | All 42 plans, three views each, opened at 375 px in Portuguese. No native reader has checked the wording |
 | 4. Collect documents | Done | 34 listed, 29 downloaded (`data/collected.json`). 4 drawn as test documents, 7 look-alikes hidden with them. No text was read by a model. Missing from the app: Multicare and Victoria (drawn), Real Vida and Lusitania (not on their own sites), ASISA Essencial and Plus (`robots.txt`) |
 | 5. Add the plans | Done | 16 plans: 7 for Portugal (now 22), 4 Spain, 3 France, 2 Italy. 58 in all. Harmonie Mutuelle is left out (`docs/proposals/state-tariff.md`), and one Italian document of 86 pages. Public data for France and Italy, with no score. Where the two models differ, no value is shown: nearly everything in the two Italian plans |
-| 6. Check sheet for the owner | Not started | |
+| 6. Check sheet for the owner | Done | `docs/check-sheet.csv`: 50 values drawn by `scripts/check_sheet.py`, 36 of them for Portugal. Nobody has filled it in |
 | 7. README | Not started | |
 
 **Spent on model calls:** about $0.42 (worked out from the token counts at the off-peak price: 18 readings by DeepSeek and 2 corrections, 25 December) of 5 EUR.

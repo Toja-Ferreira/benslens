@@ -46,6 +46,7 @@ Strength of evidence:
 | 31 | `it_ca_persona_salute` is left out | Unproven | 86 pages of full conditions. The method was tested on summaries of a few pages | That it would have been read badly |
 | 32 | A document over 20 pages goes to DeepSeek as text, without the page files | Observed | DeepSeek refuses more than 20 files in a request. On the six test documents, text alone scored 30 of 45 exact figures and text with pages 31 of 45 | How either does on a long document: the tests were short ones |
 | 33 | France's and Italy's public data have no answer key and no score | Unproven | See "France and Italy" below. The two readers agreed on 23 of 30 answers in each. One agreed Italian answer was held back because its quote does not support it (`data/baseline/rejected.yaml`) | How often the agreed answers are right |
+| 34 | The check sheet draws from the automatic plans and the public data only, one value per document in turn, half of the plan values being figures | Unproven | Nobody has checked these, and on documents with known answers the figures were wrong more often than the "covered" answers (README). So its result is not the error rate of all values | |
 
 ## Trial 1: table rows read without a model
 
