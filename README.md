@@ -1,14 +1,55 @@
 # benslens
 
-Comparing health insurance plans means reading insurer PDFs in different languages, each laid out its own
-way. benslens turns those documents (Portugal, Spain, Ireland) into one structured format where **every
-value carries the page and quote it came from**, and measures how well a model can do that.
+**Live: https://toja-ferreira.github.io/benslens/** (in Portuguese, with an English switch)
 
-A portfolio project, still in progress.
+![A Portuguese plan next to what the SNS covers](docs/live.png)
 
-![Asking the agent: a lookup with sources, a request for advice it declines, a plan it does not have](docs/demo.gif)
+Health insurance documents are hard to compare: each insurer lays them out its own way. benslens turns them into one
+format where **every value carries the page and the quote it came from**, puts each plan next to what public healthcare
+already covers, and measures how often the models that read the documents are right.
 
-![Comparing plans](docs/compare.png)
+It is information, not advice. Confirm with the insurer before deciding anything.
+
+## What it does
+- **58 plans**: 22 from Portugal, which the site opens on, then Spain (14), France (3), Italy (2) and Ireland (17).
+- **15 benefit areas a plan**: what is covered, limits, what you pay and waiting periods, each with its source.
+- **Next to public healthcare**: the SNS in Portugal, and the public system of each other country, from official sources.
+- **Compares plans side by side**, links to the insurer's own PDF, and has a "report a mistake" link on each benefit.
+- **A chat** answers questions about the plans, on your own computer only. The public site does not have it.
+
+## Results
+| What was measured | Result |
+|---|---|
+| Figures two models agree on, 20 documents with known answers | 133 of 138 right (96%) |
+| Figures from DeepSeek alone, same documents | 137 of 201 right (68%) |
+| Figures two models agree on, the 6 test documents only | 36 of 40 right (90%) |
+| Quotes in the published data found on the page they cite | all (`data/eval/quote-check.md`) |
+
+The price of agreement: about a third of the figures are not shown, and the site says "readings differ". The known answers
+were themselves made with models and only partly checked by a person. Details are below.
+
+## Limits
+- **Most of what you see has not been checked by a person.** 32 of the 58 plans were read by two models and reviewed by
+  nobody; the site marks them. The other 26 are reference answers, partly checked by hand.
+- **Both models can make the same mistake.** It happened in 2 of 19 documents listed earlier.
+- **France and Italy are new ground.** The method was never tested on French or Italian documents, and their public
+  healthcare data has no score. In the two Italian plans the models differ on most points.
+- **Large Portuguese insurers are missing.** Multicare and Victoria were drawn at random for a future test, so nobody may
+  look at them yet. Real Vida and Lusitania have no usable document on their own sites.
+- **No prices**, and no plan whose document is not public. Some documents are old: one Generali sheet is from 2018.
+- **French plans that state cover as a share of the state tariff are left out**: the format cannot hold it
+  (`docs/proposals/state-tariff.md`).
+- No native reader has checked the Portuguese of the site.
+- Only each area's **first row** is recorded; other rows are noted in `ambiguities`, not evaluated. Rules v3
+  add a place for them (`other_rows`), still empty for every document. This
+  can keep the less useful number, such as emergency dental instead of routine visits.
+- Only **one tier** per document: the first that includes outpatient cover.
+- The public baseline describes one person: a working adult with no medical card, exemption or long-term illness.
+  It leaves out waiting times, and no person has checked it.
+- The database is not used yet, and extraction is a command, not a service. The agent reads the data files directly.
+- Labels refer to the file whose sha256 is in `data/manifest.json`, not to the URL. Some insurers generate
+  PDFs on request, so downloads can differ in bytes.
+- CI does not download insurer PDFs, so quotes are checked locally. `data/eval/quote-check.md` is the last run.
 
 ## What the data looks like
 One of 15 benefit areas in one plan, shortened:
@@ -47,13 +88,18 @@ insurer PDFs ──> two models label each one blind ──> agreements accepted
   it, and it is never used for scoring. It refuses documents reserved for a fair test. See below.
 - **Decisions** (`docs/decisions.md`): each choice of method, its evidence, and what is still unproven.
 - **Test split** (`data/splits/`): 6 of the 26 documents, fixed before any extraction prompt existed, and since
-  read for error analysis. New claims need fresh documents, which are not chosen yet (`docs/holdout-v3.md`).
+  read for error analysis. New claims need fresh documents: 4 of at least 12 are chosen and hidden, and nobody has read
+  them (`docs/holdout-v3.md`).
 - **Agent** (`backend/app/agent.py`, `tools.py`, endpoint `POST /chat`): answers questions in plain words
   using four lookup tools over the reference answers and the automatic plans. See below.
-- **Frontend** (`frontend/`, React and TypeScript): the chat as the home page, then the plan list,
-  comparison, and the source of each value.
+- **Collecting** (`scripts/collect.py`, `data/collected.yaml`): public PDFs from insurers' own sites, where `robots.txt`
+  allows it, with date and hash.
+- **Frontend** (`frontend/`, React and TypeScript): the plan list, public healthcare, comparison, and the source of each
+  value. GitHub Pages serves a build without the chat, from `main`.
 
 ## What I found
+This part is about the 26 reference documents, from before the automatic plans.
+
 The two labellers (Claude, and Qwen running locally) agreed on most questions but not on the numbers
 (`data/labels/compare-local/agreement.md`, 26 documents):
 
@@ -130,6 +176,8 @@ case, spacing and punctuation but not spelling or accents, so this counts as a f
 `data/eval/quote-check.md` and does not stop the check, because a model's scored output is not corrected.
 
 ## The agent
+![Asking the agent: a lookup with sources, a request for advice it declines, a plan it does not have](docs/demo.gif)
+
 Ask "which Laya plans cover emergency visits, and how much?" and it looks the answer up, then replies with
 the amounts, the quotes and a link to the insurer's PDF at that page.
 
@@ -183,7 +231,8 @@ documents it was 36 of 40. The full test, and what speaks against it, is in `doc
 **What it does not catch:** a mistake both models make. It happened in 2 of the 19 documents listed, both from AXA:
 each model gave the charge for using your own doctor as the charge for all care. Those two are kept out of the app by
 a `hold` in `data/automatic.yaml`, and were found only because that mistake was already known. No person has checked
-the rest. The plans come from insurers and templates already in the project, so they say little about a new insurer.
+the rest. `docs/check-sheet.csv` has 50 values drawn for a person to check, still empty. The 20 test documents came from
+Portuguese, Spanish and Irish insurers, and say little about a new one.
 
 ## Against public healthcare
 Each plan is compared with what the public system of its country covers in the same 15 areas (`data/baseline/`). The answers
@@ -194,11 +243,13 @@ A **gap** is an area the plan excludes and the public system does not fully cove
 has it only as an add-on, the app says "Check". Flags are computed on screen and never stored. Today no plan has a gap:
 plans rarely state an exclusion, so an area they leave out is a "Check".
 
-The two agreed on 81 of 90 answers, and all 81 matched a key written before the readings were opened. Claude wrote
-that key and is also one of the readers, so this is weak evidence. Details: `docs/decisions.md`, "Public baseline".
+For Portugal, Spain and Ireland the two agreed on 81 of 90 answers, and all 81 matched a key written before the readings were opened. Claude wrote
+that key and is also one of the readers, so this is weak evidence. France and Italy have no key: the two agreed
+on 23 of 30 answers in each. Details: `docs/decisions.md`, "Public baseline".
 `make baseline` rebuilds the files from the two readings; it needs the source text (`scripts/baseline.py fetch`).
 
 ## Run it
+The chat needs a model key; the rest does not.
 ```bash
 make up                  # API and Postgres
 make test                # ruff, mypy, pytest
@@ -207,15 +258,3 @@ make download check-quotes
 cp .env.example .env   # add LLM_* to enable the chat
 cd frontend && npm install && npm run dev   # chat needs the backend: make up
 ```
-
-## Limitations
-- Only each area's **first row** is recorded; other rows are noted in `ambiguities`, not evaluated. Rules v3
-  add a place for them (`other_rows`), still empty for every document. This
-  can keep the less useful number, such as emergency dental instead of routine visits.
-- Only **one tier** per document: the first that includes outpatient cover.
-- The public baseline describes one person: a working adult with no medical card, exemption or long-term illness.
-  It leaves out waiting times, and no person has checked it.
-- The database is not used yet, and extraction is a command, not a service. The agent reads the data files directly.
-- Labels refer to the file whose sha256 is in `data/manifest.json`, not to the URL. Some insurers generate
-  PDFs on request, so downloads can differ in bytes.
-- CI does not download insurer PDFs, so quotes are checked locally. `data/eval/quote-check.md` is the last run.
