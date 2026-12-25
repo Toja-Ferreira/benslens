@@ -4,6 +4,7 @@ COPY pyproject.toml .
 RUN pip install --no-cache-dir .
 COPY backend/app app
 COPY data/gold data/gold
+COPY data/labels/automatic data/labels/automatic
 COPY data/caveats.json data/caveats.json
 ENV GOLD_DIR=/srv/data/gold
 USER nobody

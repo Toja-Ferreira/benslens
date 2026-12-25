@@ -1,0 +1,110 @@
+{
+  "insurer": "Médis - Companhia Portuguesa de Seguros de Saúde, S.A.",
+  "product_name": "Seguro Médis Dental",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "coverage.diagnostics.status: 'Ortopantomografia - 1 por anuidade' is a dental x-ray inside a dental-only list; read as a dental row, not as general diagnostics cover (claims less cover)",
+    "coverage.telemedicine.status: 'Consulta médico online' is printed in the dental list, but §3 gives online consultations to telemedicine, so it is labelled there and not as a dental row"
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": null,
+  "network_model": "network",
+  "territorial_scope": "national",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "network_model": [
+      {"page": 1, "quote": "funciona com prestações convencionadas nos prestadores da Rede Médis Dental"}
+    ],
+    "territorial_scope": [
+      {"page": 2, "quote": "Portugal Continental e Ilhas."}
+    ]
+  },
+  "coverage": [
+    {"area": "inpatient", "status": "not_stated"},
+    {"area": "day_case", "status": "not_stated"},
+    {"area": "outpatient_gp", "status": "not_stated"},
+    {"area": "outpatient_specialist", "status": "not_stated"},
+    {"area": "diagnostics", "status": "not_stated"},
+    {"area": "emergency", "status": "not_stated"},
+    {"area": "maternity", "status": "not_stated"},
+    {"area": "mental_health", "status": "not_stated"},
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Consultas de medicina dentária – ilimitado"}],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [{"page": 1, "quote": "Consultas de medicina dentária – ilimitado"}],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {"page": 1, "quote": "Compósitos para selar fissuras - 1 de 2 em 2 anos"},
+        {"page": 1, "quote": "Aplicação tópica de fluoretos - 1 de 6 em 6 meses"},
+        {"page": 1, "quote": "Destartarização bimaxilar - 1 de 6 em 6 meses"},
+        {"page": 1, "quote": "Remoção pigmento dentário com jato - 1 de 6 em 6 meses"},
+        {"page": 1, "quote": "Ortopantomografia - 1 por anuidade"},
+        {"page": 1, "quote": "Restauração - 3 por anuidade"},
+        {"page": 1, "quote": "Proteção pulpar - 3 por anuidade"},
+        {"page": 1, "quote": "Primeira sessão de endodontia - 1 por anuidade"},
+        {"page": 1, "quote": "Sessões seguintes endodontia - 2 por anuidade"},
+        {"page": 1, "quote": "Exodontia de dente decíduo - ilimitado"},
+        {"page": 1, "quote": "Exodontia dente com odontosecção e osteotomia. - ilimitado"},
+        {"page": 1, "quote": "Exodontia dente multirradicular - ilimitado"},
+        {"page": 1, "quote": "Exodontia dente monorradicular - ilimitado"},
+        {"page": 1, "quote": "Estudo para tratamento de implantologia - 1 por anuidade"},
+        {"page": 1, "quote": "Estudo para ortodontia - 1 por anuidade"},
+        {"page": 1, "quote": "Controle aparelho fixo - 3 por ano 6 ao longo do contrato"}
+      ]
+    },
+    {"area": "optical", "status": "not_stated"},
+    {"area": "therapies", "status": "not_stated"},
+    {"area": "pharmacy", "status": "not_stated"},
+    {"area": "oncology", "status": "not_stated"},
+    {"area": "overseas_emergency", "status": "not_stated"},
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Consulta médico online - 2 por anuidade"}],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 2,
+          "basis": "per_year",
+          "evidence": [{"page": 1, "quote": "Consulta médico online - 2 por anuidade"}]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "experimental",
+      "evidence": [{"page": 1, "quote": "Despesas com serviços que não sejam clinicamente necessários"}]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {"page": 1, "quote": "Tratamentos, cirurgia e outros atos destinados à correção de doenças ou malformações congénitas"},
+        {"page": 1, "quote": "Despesas realizadas com médicos que sejam cônjuges, pais, filhos ou irmãos da pessoa segura"}
+      ]
+    }
+  ]
+}

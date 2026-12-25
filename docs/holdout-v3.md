@@ -10,6 +10,9 @@ new model needs documents nobody has read.
 1. At least 12 documents, four per country, chosen by insurer and document type from the insurers' sites
    without opening them beyond checking that the file is the right kind. None may be another edition of a
    document in `dev.txt` or `test.txt`.
+   `data/candidates.yaml` lists what was found, with how alike each file is to documents already read. Prefer
+   a likeness under 0.2. Two of the six v2 test documents share most of their wording with a development
+   document (Asisa 0.67, Vhi 0.78), so a different product name is not enough.
 2. Add them to `data/sources.yaml` and pin them (`make download`). List the ids in
    `data/splits/holdout-v3.txt` and commit that before anything is labelled. A test rejects ids already in use.
 3. Freeze the rules, prompt and model to be scored in the same commit. A later change needs another holdout.

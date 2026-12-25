@@ -1,0 +1,497 @@
+{
+  "plan_id": "pt_allianz_saude_empresas",
+  "source_url": "https://www.allianz.pt/content/dam/onemarketing/iberolatam/allianz-pt/seguros-/sa%C3%BAde-empresas/docs/DISPSSa%C3%BAdeEmpresas.pdf",
+  "doc_type": "ipid",
+  "country": "PT",
+  "language": "pt",
+  "insurer": "Companhia de Seguros Allianz Portugal, S.A.",
+  "product_name": "Allianz Saúde Empresas",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "coverage[outpatient_gp].status: 'Assistência Ambulatória' and generic 'consulta' do not name primary care; labelled covered.",
+    "coverage[outpatient_specialist].status: generic 'consulta' does not name a specialty; labelled covered.",
+    "coverage[outpatient_gp].limits[0]: generic 'consulta 50€/ato' applied to both outpatient_gp and outpatient_specialist.",
+    "coverage[inpatient].waiting_period_days: 90 days generally, but specified surgeries require 365 days; recorded 90.",
+    "coverage[therapies].limits[0].basis: 'Fisioterapia 350€' states no period; recorded as unspecified.",
+    "coverage[maternity].limits_status: '10% do capital de Hospitalização e Cirurgia' cannot be converted to a numeric limit without the selected capital; left not_stated.",
+    "coverage[oncology].limits_status: '100% do capital' has no numeric capital; left not_stated.",
+    "coverage[optical].waiting_period_days: 180 days is stated for 'Próteses e Ortóteses'; applied to the optical area.",
+    "coverage[dental].status: both 'Estomatologia (Opcional)' and 'Dental (Opcional)' are optional; labelled optional_addon.",
+    "coverage[telemedicine].status: 'Médico Online' appears under Serviços rather than Que riscos são segurados; treated as covered.",
+    "coverage[mental_health].status: excluded except express agreement for psychiatry consultations; labelled excluded.",
+    "coverage[inpatient].limits_status: multiple alternative annual capitals are listed and no single contracted option is identified; left not_stated.",
+    "territorial_scope: cover is Portugal, Spain by reimbursement, Italy only dental, plus emergency worldwide; classified europe."
+  ],
+  "prompt_sha256": "a4dc728c45da0a90a80fb49f77aa4d815058242a9a0ed5f6824f923bcac31984",
+  "is_group_product": true,
+  "network_model": "mixed",
+  "territorial_scope": "europe",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "is_group_product": [
+      {
+        "page": 1,
+        "quote": "Seguro de Saúde para Clientes Empresa."
+      }
+    ],
+    "network_model": [
+      {
+        "page": 2,
+        "quote": "Acesso à Rede de Saúde Allianz"
+      },
+      {
+        "page": 2,
+        "quote": "Apresentar as despesas para reembolso no prazo máximo de 180 dias"
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 2,
+        "quote": "Portugal. Espanha, apenas em regime de reembolso"
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Hospitalização e Cirurgia: 5.000€"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 90,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "90 dias para Ambulatório, Subsídios Diários"
+        },
+        {
+          "page": 2,
+          "quote": "todas as hospitalizações/ cirurgias que não carecem de 365 dias de carência"
+        }
+      ]
+    },
+    {
+      "area": "day_case",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Assistência Ambulatória: 1.000€"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 50.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "consulta 50€/ato"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 90,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "90 dias para Ambulatório"
+        }
+      ]
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Assistência Ambulatória: 1.000€"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 50.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "consulta 50€/ato"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 90,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "90 dias para Ambulatório"
+        }
+      ]
+    },
+    {
+      "area": "diagnostics",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "emergency",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Parto (Normal, IIG ou Cesariana): 10% do capital de Hospitalização e Cirurgia"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 365,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "365 dias para Parto e Cirurgias específicas"
+        }
+      ]
+    },
+    {
+      "area": "mental_health",
+      "status": "excluded",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Despesas com o tratamento de perturbações do foro da saúde mental, salvo expressa convenção em contrário relativa a consultas de psiquiatria"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "dental",
+      "status": "optional_addon",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Estomatologia (Opcional): 250€, 350€, 500€ ou 1.000€"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 90,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "90 dias para Ambulatório, Subsídios Diários"
+        },
+        {
+          "page": 2,
+          "quote": "Estomatologia e Medicamentos"
+        }
+      ]
+    },
+    {
+      "area": "optical",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Ortóteses Oculares: 250€, 350€, 500€ ou 750€"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "180 dias (Próteses e Ortóteses)"
+        }
+      ]
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Sublimites na cobertura de Assistência Ambulatória: consulta 50€/ato, Fisioterapia 350€"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 350.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Fisioterapia 350€"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 90,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "90 dias para Ambulatório"
+        }
+      ]
+    },
+    {
+      "area": "pharmacy",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Medicamentos: 150€, 200€, 250€ ou 350€"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 90,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "90 dias para Ambulatório, Subsídios Diários"
+        },
+        {
+          "page": 2,
+          "quote": "Estomatologia e Medicamentos"
+        }
+      ]
+    },
+    {
+      "area": "oncology",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Quimioterapia/Radioterapia: 100% do capital"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 90,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "90 dias para Ambulatório"
+        }
+      ]
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Assistência em Viagem"
+        },
+        {
+          "page": 2,
+          "quote": "Todo o mundo: em caso de acidente ou doença súbita em deslocações da pessoa segura não superiores a 30 dias"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Médico Online: Consulta Online"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "pre_existing",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Despesas médicas efetuadas com uma doença, gravidez ou acidente pré-existentes"
+        }
+      ]
+    },
+    {
+      "category": "cosmetic",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Despesas relativas a atos médicos de foro estético, plástico ou reconstrutivo"
+        }
+      ]
+    },
+    {
+      "category": "fertility",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Despesas relativas ou decorrentes de situações de infertilidade e de atos médicos praticados no âmbito da reprodução assistida"
+        }
+      ]
+    },
+    {
+      "category": "compulsory_insurance",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Despesas no âmbito de Seguros Obrigatórios."
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Despesas de tratamento ou correção de anomalias, malformações ou doenças congénitas"
+        },
+        {
+          "page": 1,
+          "quote": "Consultas, tratamentos ou cirurgias para correção de obesidade e síndrome metabólico"
+        },
+        {
+          "page": 1,
+          "quote": "Despesas resultantes de tratamentos de esclerose de varizes"
+        },
+        {
+          "page": 1,
+          "quote": "Despesas resultantes de tratamentos cirúrgicos relativos à miopia, astigmatismo e hipermetropia"
+        }
+      ]
+    }
+  ]
+}

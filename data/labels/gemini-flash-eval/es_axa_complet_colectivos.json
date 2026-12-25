@@ -1,0 +1,492 @@
+{
+  "plan_id": "es_axa_complet_colectivos",
+  "source_url": "https://www.axa.es/documents/776357/32351850/IPID+Complet+Colectivos.pdf/a64e00e7-9c8a-7bb4-71c8-d1ecd3b3249c",
+  "doc_type": "ipid",
+  "country": "ES",
+  "language": "es",
+  "insurer": "AXA Seguros Generales, S.A. de Seguros y Reaseguros",
+  "product_name": "Complet",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "territorial_scope: Section '¿Dónde estoy cubierto?' states 'El seguro tiene validez mundial' but with 90-day trip limit and 15.000€ cap corresponding to overseas emergency; page 1 specifies cover 'a nivel nacional'.",
+    "overall_limit_status: 'Reembolso de gastos hasta 30.480,50 €' applies only to reimbursement guarantees, not the whole plan, so overall_limit_status is not_stated.",
+    "coverage.mental_health.limits[0].basis: Document states 'límite de 20 sesiones' with footnote mentioning 'vigente en cada anualidad', coded as unspecified per §5."
+  ],
+  "prompt_sha256": "a4dc728c45da0a90a80fb49f77aa4d815058242a9a0ed5f6824f923bcac31984",
+  "is_group_product": null,
+  "network_model": "mixed",
+  "territorial_scope": "national",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "network_model": [
+      {
+        "page": 1,
+        "quote": "asistencia sanitaria por cuadro médico concertado"
+      },
+      {
+        "page": 1,
+        "quote": "Garantías cubiertas por Cuadro Médico y Reembolso."
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 1,
+        "quote": "Incluye la cobertura de medicina hospitalaria y extrahospitalaria a nivel nacional."
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Hospitalización médica, quirúrgica y Unidad de cuidados intensivos (UCI)."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Se trata de una modalidad de seguro sin copagos."
+        }
+      ],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Seis meses: Intervenciones quirúrgicas de cualquier clase, la hospitalización por causas quirúrgicas o no quirúrgicas"
+        }
+      ]
+    },
+    {
+      "area": "day_case",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Medicina general, pediatría y puericultura."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Se trata de una modalidad de seguro sin copagos."
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Amplia gama de especialidades médicas y quirúrgicas."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Se trata de una modalidad de seguro sin copagos."
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Servicios y medios de diagnóstico y tratamiento."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Se trata de una modalidad de seguro sin copagos."
+        }
+      ],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Seis meses:"
+        },
+        {
+          "page": 2,
+          "quote": "Pruebas diagnósticas como: amniocentesis, anatomía patológica"
+        }
+      ]
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Centro de urgencias 24 horas."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Se trata de una modalidad de seguro sin copagos."
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Embarazo y parto."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Se trata de una modalidad de seguro sin copagos."
+        }
+      ],
+      "waiting_status": "stated",
+      "waiting_period_days": 240,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Ocho meses: Asistencia al parto, ligadura de trompas y/o vasectomía, cuidados postparto a domicilio."
+        }
+      ]
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Sesión Psicología ( con un límite de 20 sesiones)*"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 20,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Sesión Psicología ( con un límite de 20 sesiones)*"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Se trata de una modalidad de seguro sin copagos."
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Cobertura dental básica."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Se trata de una modalidad de seguro sin copagos."
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "optical",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Servicio de fisioterapia y rehabilitación funcional."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Se trata de una modalidad de seguro sin copagos."
+        }
+      ],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Seis meses:"
+        },
+        {
+          "page": 2,
+          "quote": "Tratamientos: Diálisis, fisioterapia, logopedia y foniatría, quimioterapia, radioterapia."
+        }
+      ]
+    },
+    {
+      "area": "pharmacy",
+      "status": "excluded",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "El suministro o importe de los productos farmacéuticos (salvo los administrados durante el ingreso hospitalario o en los casos de poliquimioterapia ambulatoria)."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "oncology",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Poliquimioterapia ambulatoria y en clínica u hospital."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Se trata de una modalidad de seguro sin copagos."
+        }
+      ],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Seis meses:"
+        },
+        {
+          "page": 2,
+          "quote": "Tratamientos: Diálisis, fisioterapia, logopedia y foniatría, quimioterapia, radioterapia."
+        }
+      ]
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Asistencia en viaje (15.000 €)."
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 15000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "el capital asegurado máximo es de 15.000€ por asegurado y año."
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Se trata de una modalidad de seguro sin copagos."
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Orientación médica telefónica, segunda opinión médica y descuentos en centros en EEUU."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Se trata de una modalidad de seguro sin copagos."
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "pre_existing",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Todas las enfermedades, lesiones, defectos o deformidades y sus secuelas que ya existiesen en el momento de la inclusión del Asegurado en el Contrato."
+        }
+      ]
+    },
+    {
+      "category": "fertility",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Tratamientos de esterilidad, reproducción asistida u otros estudios como el mapa genético."
+        }
+      ]
+    },
+    {
+      "category": "cosmetic",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Cirugía plástica y reparadora."
+        }
+      ]
+    },
+    {
+      "category": "alcohol_drugs",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Todo lo relacionado con el alcoholismo, tabaquismo, drogadicción y estupefacientes."
+        }
+      ]
+    },
+    {
+      "category": "experimental",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "tratamientos médicos o medios técnicos y/o de diagnóstico que no sean los habituales en las Redes Públicas o Privadas de la Sanidad Española."
+        }
+      ]
+    }
+  ]
+}

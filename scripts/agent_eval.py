@@ -58,6 +58,8 @@ def cases(n: int, seed: int = 20261214) -> list[Case]:
     rng = random.Random(seed)
     found: dict[str, list[Case]] = {"lookup": [], "not_stated": []}
     for plan_id, plan in sorted(tools.plans().items()):
+        if plan["automatic"]:  # nobody reviewed it, so it is not an answer to grade against
+            continue
         for area in LABEL:
             b = tools.get_benefit(plan_id, area)
             name = plan["plan_name"] or plan["product_name"]

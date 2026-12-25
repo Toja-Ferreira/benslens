@@ -1,0 +1,154 @@
+[
+  {
+    "id": "es_axa_vip_pyme",
+    "url": "https://racc.es/wp-content/uploads/2025/02/IPID-Vip-Pyme-2024.pdf",
+    "sha256": "264536e6c8e2fe612bf35b48bcc6468c4af782eced0c60d99d5de88ac8a951c9",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "es_axa_optima_plus",
+    "url": "https://www.racc.es/wp-content/docs/pdf/IPID_OptimaPlus_Cast.pdf",
+    "sha256": "531b48e637d348b92d2a0c76206a5e65f51b11d94f44f03b040371347b1bbf7b",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "es_mgc_as_total",
+    "url": "https://www.mgc.es/wp-content/uploads/2022/03/220307_IPID-AS-TOTAL_es.pdf",
+    "sha256": "0f6ad145d6fee690838a868a5e056c484117fb7c7db187198e35ea5920805745",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "es_imq_vital60",
+    "url": "https://www.imq.es/static-file/Documentaci%C3%B3n%202026/Vital-60/IPID%20%20SALUD%20VITAL%20%2B60%20Asistencia%20Sanitaria.pdf",
+    "sha256": "f18f7cd721c0ae406bf39b9c93c18226100bebad9a97bf04fb690aea562321a4",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "pt_ca_medis_a",
+    "url": "https://www.creditoagricola.pt/-/media/8c7aec9ac6d24512a360ebfa58be9604.pdf",
+    "sha256": "e610a5927200c2f9fc495d799f2ee585d8c7927c2f10ce4f16b5736b0fd81cdd",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "pt_ca_medis_b",
+    "url": "https://www.creditoagricola.pt/-/media/698c0b52bbb44851824660fdf8be9684.pdf",
+    "sha256": "b364e5de8d05ab67ec636563be3ae583dbfc91aaa0e8d640dcf36b6946a6c21e",
+    "pages": 3,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "pt_novobanco_saude_plus",
+    "url": "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/novobanco/dips/Doc%20Informativo%20Sa%C3%BAde%20Plus_out21.pdf.coredownload.inline.pdf",
+    "sha256": "0c90c322b6df21729cb91f6de930f1b23effe9d1ee3ee4fe843d96a087e5ea7e",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "pt_novobanco_acores_saude",
+    "url": "https://www.novobancodosacores.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/seguro-saude/doc-inf-seguro-saude-2025.pdf.coredownload.inline.pdf",
+    "sha256": "a954257fdbe45216c175b4fc748b13e3fd8f0c4f1194a4c063748ba801d2b7a2",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "pt_millennium_medis",
+    "url": "https://investimentos.millenniumbcp.pt/pt/Documents/SC0445-PT.pdf",
+    "sha256": "4645a141b7feef5e82ddc2e90a6c6fb11ef2b1fe710f20fff6d3d1aa62fb9d1b",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "pt_allianz_saude",
+    "url": "https://www.allianz.pt/content/dam/onemarketing/iberolatam/allianz-pt/seguros-/dental/docs/DISPS_Sa%C3%BAde_012020.pdf",
+    "sha256": "071a760464f2216625c0dfaafdf84118d88d124e42af6092da7c78d899bd8dd3",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "pt_mapfre_vintage",
+    "url": "https://www.mapfre.pt/media/dips-222-mapfre-saude-vintage01-04-2020.pdf",
+    "sha256": "b1e30f3303301136d74c841731c9340cf996616ff83ce38ea216eb9f3d874a09",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "pt_medis_dental",
+    "url": "https://medis.pt/media/3362/ipid_medis-dental.pdf",
+    "sha256": "1a3c450f1fc4ef2a409fd3778cde42ee508a5244ac28a3ae4606c15f2155bb86",
+    "pages": 2,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "ie_irishlife_healthguide_1",
+    "url": "https://www.irishlifehealth.ie/mediafiles/pdfs/tables-of-cover/HealthGuide-1-TOC.pdf",
+    "sha256": "8861512edd5ab362ad607efcb17b7951f7449e2c3a2e1d1e9149ca38a2013d97",
+    "pages": 4,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "ie_irishlife_better_select",
+    "url": "https://www.irishlifehealth.ie/mediafiles/pdfs/tables-of-cover/Better-Select-ILH-TOC.pdf",
+    "sha256": "2f1458ac34ab619a619d979eb23b129fe915bf60a8731a474fd4c3e569798b92",
+    "pages": 5,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "ie_irishlife_optimise_silver",
+    "url": "https://www.irishlifehealth.ie/mediafiles/pdfs/tables-of-cover/Optimise-Silver-TOC.pdf",
+    "sha256": "5a4eb4ea08341b65581d53eb6cd3ad41ded45102acfbd4c3bad203ecd3ea14b1",
+    "pages": 3,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "ie_irishlife_benefit_access_300",
+    "url": "https://www.irishlifehealth.ie/mediafiles/pdfs/tables-of-cover/BeneFit-Access-300.pdf",
+    "sha256": "587849b6e824462f26b086c37cf9bd223d41f06ef5529ffe532e0d88d3a1e355",
+    "pages": 3,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "ie_irishlife_ilh_t01",
+    "url": "https://assets-eu-01.kc-usercontent.com/ffd8d21b-ebd4-0151-55d5-297335c8f50f/45f699ab-945b-42ec-adfe-1ccfd0080a8d/ILH_T01_TOC.pdf",
+    "sha256": "b13f51d4f48f98720362c422736298b64136c0b20e52a6e9671e263cd361e7fa",
+    "pages": 7,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "ie_irishlife_myplan_family",
+    "url": "https://assets-eu-01.kc-usercontent.com/ffd8d21b-ebd4-0151-55d5-297335c8f50f/ccd04a1b-3734-4f68-8fb3-99480050423d/MyPlan_Family_TOC.pdf",
+    "sha256": "7d37180b8e59795a46fdd0b375578ee1bc8ad5726c8af62d9004f8215ebb4b0b",
+    "pages": 4,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  },
+  {
+    "id": "ie_irishlife_4d_evolution",
+    "url": "https://www.irishlifehealth.ie/IrishLifeHealth/media/Irish-life-Health/pdfs/tables-of-cover/4D-Evolution-TOC.pdf",
+    "sha256": "6d79c3c2da8abb1d4a972386099c2c8b91ef9179b5020d6be44529fa9f350bf2",
+    "pages": 5,
+    "downloaded": "2026-12-25",
+    "status": "ok"
+  }
+]

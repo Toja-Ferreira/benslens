@@ -2,6 +2,7 @@ import io
 import json
 import urllib.request
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -16,10 +17,14 @@ from labelling import build_prompt
 def fake_add(quote: str, errors: list[str]) -> Any:
     """Stands in for label_chat.add: fail with the queued errors, then save a label citing `quote`."""
 
-    def add(doc_id: str, text: str, model: str, out: Path, log: bool = True) -> str | None:
+    def add(doc_id: str, text: str, model: str, out: Path, log: bool, source: Any, check: Any) -> str | None:
         if errors:
             return errors.pop(0)
         label = {"coverage": [{"evidence": [{"page": 1, "quote": quote}]}]}
+        try:
+            check(SimpleNamespace(model_dump=lambda mode: label))
+        except ValueError as e:
+            return str(e)
         (out / f"{doc_id}.json").write_text(json.dumps(label), encoding="utf-8")
         return None
 
@@ -104,11 +109,16 @@ def test_chat_sends_the_settings(monkeypatch: pytest.MonkeyPatch) -> None:
     sent: dict[str, Any] = {}
 
     def urlopen(request: Any, timeout: int) -> io.BytesIO:
-        sent.update(json.loads(request.data), url=request.full_url)
+        sent.update(json.loads(request.data), url=request.full_url, auth=request.get_header("Authorization"))
         return io.BytesIO(json.dumps({"choices": [{"message": {"content": "{}"}}]}).encode())
 
     monkeypatch.setattr(urllib.request, "urlopen", urlopen)
+    monkeypatch.delenv("LLM_API_KEY", raising=False)
     assert label_local.chat("http://h/v1", "m", [], 0.2, "none") == "{}"
+    assert (sent["auth"], sent["max_tokens"]) == ("Bearer local", 32768)
+    monkeypatch.setenv("LLM_API_KEY", "k")
+    label_local.chat("http://h/v1", "m", [], 0.2, "none", 9)
+    assert (sent["auth"], sent["max_tokens"]) == ("Bearer k", 9)
     assert sent["url"] == "http://h/v1/chat/completions"
     assert (sent["temperature"], sent["reasoning_effort"]) == (0.2, "none")
 
@@ -185,3 +195,27 @@ def test_main_labels_only_the_todo_and_fails_loudly(
     assert "  a" not in shown
     assert (tmp_path / "local").is_dir()
     assert label_local.main(["zzz"]) == 2
+
+
+def test_files_go_with_their_page_and_after_the_purpose(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    seen: list[Any] = []
+
+    def ask(messages: list[Message]) -> str:
+        seen.append(messages[1]["content"])
+        return "{}"
+
+    monkeypatch.setattr("check_quotes.page_texts", lambda doc_id: ["one", "two"])
+    monkeypatch.setattr(label_chat, "add", lambda *a, **k: "bad")
+    label_local.label_doc("doc", ask, "m", tmp_path, 0, ["f1", "f2"])
+    blocks = [b.get("file_id") or b["text"] for b in seen[0]]
+    assert blocks[1:5] == ["--- PAGE 1 ---\none\n", "f1", "--- PAGE 2 ---\ntwo\n", "f2"]
+
+    def urlopen(request: Any, timeout: int) -> io.BytesIO:
+        seen.append(request.data)
+        return io.BytesIO(b'{"id": "f9"}')
+
+    monkeypatch.setattr(urllib.request, "urlopen", urlopen)
+    assert label_local.upload_page("http://h", b"%PDF") == "f9"
+    assert seen[1].index(b'name="purpose"') < seen[1].index(b'name="file"') < seen[1].index(b"%PDF")

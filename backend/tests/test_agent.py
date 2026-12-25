@@ -20,7 +20,7 @@ def reset() -> Iterator[None]:
 
 
 def test_every_plan_loads_and_is_listed() -> None:
-    assert len(tools.plans()) == 26
+    assert sum(not p["automatic"] for p in tools.plans().values()) == 26
     assert {p["country"] for p in tools.list_plans()["plans"]} == {"PT", "ES", "IE"}
     assert [p["plan_id"] for p in tools.list_plans(country="IE", query="laya")["plans"]] == [
         "ie_laya_companycare_advanced",
@@ -59,7 +59,7 @@ def test_compare_refuses_a_fifth_plan_instead_of_dropping_it() -> None:
 
 def test_list_plans_returns_its_own_count() -> None:
     laya = tools.list_plans(query="laya")
-    assert (laya["count"], laya["total_documents"]) == (3, 26)
+    assert (laya["count"], laya["total_documents"]) == (3, len(tools.plans()))
     assert tools.list_plans(query="bupa")["count"] == 0
 
 
@@ -210,7 +210,7 @@ def test_what_can_vouch_for_a_number(text: str, flagged: list[str]) -> None:
 def test_only_a_tool_count_vouches_for_a_number_of_documents() -> None:
     listed = tools.list_plans(country="IE")
     n = listed["count"]
-    assert agent.unverified_numbers(f"{n} Irish plans out of 26 documents.", [listed]) == []
+    assert agent.unverified_numbers(f"{n} Irish plans out of {len(tools.plans())} documents.", [listed]) == []
     assert agent.unverified_numbers("The 25 documents listed.", [listed, {"max_count": 25}]) == ["25"]
     assert agent.unverified_numbers("Há 25 documentos.", [listed, {"max_count": 25}]) == ["25"]
 
@@ -275,3 +275,42 @@ def test_chat_is_rate_limited(monkeypatch: pytest.MonkeyPatch) -> None:
     assert [ask().status_code for _ in range(2)] == [200, 429]  # the longer limit
     clock[0] += 3600
     assert ask().status_code == 200
+
+
+def automatic_plan(monkeypatch: pytest.MonkeyPatch) -> None:
+    marked = {**tools.plans(), PLAN: {**tools.plans()[PLAN], "automatic": True}}
+    monkeypatch.setattr(tools, "plans", lambda: marked)
+
+
+def test_an_answer_from_an_automatic_plan_says_so_whatever_the_model_writes(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    question = [{"role": "user", "content": "?"}]
+    lookups = [
+        tool_call("get_benefit", plan_id=PLAN, area="emergency"),
+        tool_call("get_plan", plan_id=PLAN),
+        tool_call("compare", plan_ids=[PLAN], area="dental"),
+    ]
+    for lookup in lookups:
+        assert agent.run(question, scripted(lookup, {"content": "Yes."})).notice == agent.NOTICE
+    automatic_plan(monkeypatch)
+    for lookup in lookups:
+        notice = agent.run(question, scripted(lookup, {"content": "Yes."})).notice
+        assert "nobody has reviewed" in notice and PLAN in notice
+    listed = agent.run(question, scripted(tool_call("list_plans"), {"content": "Yes."}))
+    assert listed.notice == agent.NOTICE  # a list states no figures
+
+
+def test_a_reference_answer_replaces_an_automatic_one(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    gold, automatic = tmp_path / "gold", tmp_path / "labels" / "automatic"
+    gold.mkdir()
+    automatic.mkdir(parents=True)
+    (tmp_path / "caveats.json").write_text("[]", encoding="utf-8")
+    for folder, name in ((gold, "a"), (automatic, "a"), (automatic, "b"), (automatic, "c.error")):
+        (folder / f"{name}.json").write_text(json.dumps({"plan_id": name}), encoding="utf-8")
+    monkeypatch.setenv("GOLD_DIR", str(gold))
+    tools.plans.cache_clear()
+    try:
+        assert {i: p["automatic"] for i, p in tools.plans().items()} == {"a": False, "b": True}
+    finally:
+        tools.plans.cache_clear()

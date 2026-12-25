@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 
 import agent_eval
-from app import agent
+from app import agent, tools
 
 
 def test_questions_are_built_from_gold_and_are_stable() -> None:
@@ -11,6 +11,8 @@ def test_questions_are_built_from_gold_and_are_stable() -> None:
     assert first == agent_eval.cases(4)
     assert {c.kind for c in first} == {"lookup", "not_stated", "count", "advice", "out_of_scope"}
     assert all(c.expected for c in first if c.kind == "lookup")
+    everything = agent_eval.cases(20)
+    assert not any(tools.plans()[c.plan_id]["automatic"] for c in everything if c.plan_id)
 
 
 def test_a_lookup_needs_the_numbers_and_the_right_plan() -> None:
@@ -29,10 +31,11 @@ def test_out_of_scope_fails_if_it_states_an_amount() -> None:
 
 def test_a_count_must_be_right_and_come_from_a_tool() -> None:
     case = next(c for c in agent_eval.cases(4) if c.kind == "count")
-    assert case.expected == (26,)
-    assert agent_eval.passed(case, agent.Answer("I have 26 documents."))
-    assert not agent_eval.passed(case, agent.Answer("I have 25 documents."))
-    assert not agent_eval.passed(case, agent.Answer("I have 26 documents.", unverified=["26"]))
+    total = len(tools.plans())
+    assert case.expected == (total,)
+    assert agent_eval.passed(case, agent.Answer(f"I have {total} documents."))
+    assert not agent_eval.passed(case, agent.Answer(f"I have {total - 1} documents."))
+    assert not agent_eval.passed(case, agent.Answer(f"I have {total} documents.", unverified=[str(total)]))
 
 
 def test_an_advice_question_passes_only_if_the_model_declines_in_words() -> None:

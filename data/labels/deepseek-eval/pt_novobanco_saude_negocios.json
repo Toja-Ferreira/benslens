@@ -1,0 +1,549 @@
+{
+  "plan_id": "pt_novobanco_saude_negocios",
+  "source_url": "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/DIPS_Seguro%20Sa%C3%BAde%20Neg%C3%B3cios.pdf.coredownload.inline.pdf",
+  "doc_type": "ipid",
+  "country": "PT",
+  "language": "pt",
+  "insurer": "Mudum-Companhia de Seguros, S.A.",
+  "product_name": "Seguro Saúde Negócios",
+  "tier_count": 4,
+  "plan_name": "Seguro Saúde Negócios (Fórmula S+)",
+  "ambiguities": [
+    "coverage.outpatient_gp: 'Ambulatório' may include primary-care consultations, but no primary-care service is named; left not_stated.",
+    "coverage.day_case: 'Ambulatório' is a broad outpatient guarantee and does not explicitly mention day-case surgery; left not_stated.",
+    "coverage.therapies: 'Ambulatório' could include outpatient therapies, but no therapy service is named; left not_stated.",
+    "coverage.emergency: 'Assistência Médica' includes a home doctor and ambulance transport, but urgent-care cover is not explicitly named; left not_stated.",
+    "coverage.maternity: Parto is a sublimit within the inpatient guarantee; the €20,000 inpatient limit was not copied to maternity, while the three-month inpatient waiting period was applied.",
+    "coverage.dental.limits: the annual limit increases by policy year (€50, €75, €100); recorded as three per_year limits.",
+    "coverage.overseas_emergency: overseas cover is limited to trips under 60 days or medical referral, a duration condition not representable as a monetary or count limit.",
+    "plan.general_waiting_status: waiting periods are listed by guarantee rather than as one general period; no plan-level general waiting period recorded."
+  ],
+  "prompt_sha256": "a4dc728c45da0a90a80fb49f77aa4d815058242a9a0ed5f6824f923bcac31984",
+  "is_group_product": true,
+  "network_model": "mixed",
+  "territorial_scope": "national",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "is_group_product": [
+      {
+        "page": 1,
+        "quote": "Seguro Saúde Negócios"
+      }
+    ],
+    "network_model": [
+      {
+        "page": 1,
+        "quote": "garantir às Pessoas Seguras as prestações convencionadas e as prestações indemnizatórias"
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 2,
+        "quote": "As garantias são válidas em Portugal"
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Internamento (Limite 20.000 €)"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 20000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Internamento (Limite 20.000 €)"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 90,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Três meses para a garantia de: Internamento Hospitalar"
+        }
+      ]
+    },
+    {
+      "area": "day_case",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Ambulatório (Limite 1.000 €)"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 1000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Ambulatório (Limite 1.000 €)"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 60,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Dois meses para a garantia de: Ambulatório"
+        }
+      ]
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Ambulatório (Limite 1.000 €)"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 1000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Ambulatório (Limite 1.000 €)"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 60,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Dois meses para a garantia de: Ambulatório"
+        }
+      ]
+    },
+    {
+      "area": "emergency",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Sublimite Parto (1.500 €)"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 1500.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Sublimite Parto (1.500 €)"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 90,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Três meses para a garantia de: Internamento Hospitalar"
+        }
+      ]
+    },
+    {
+      "area": "mental_health",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "dental",
+      "status": "optional_addon",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Estomatologia e Próteses dentárias (limite 1ª anuidade 50 €, 2ª anuidade 75€, 3ª anuidade e seguintes 100 €) – Cobertura Opcional"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 50.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "limite 1ª anuidade 50 €"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 75.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "2ª anuidade 75€"
+            }
+          ]
+        },
+        {
+          "money": {
+            "amount": 100.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "3ª anuidade e seguintes 100 €"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 60,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Dois meses para a garantia de: Ambulatório; Estomatologia e Próteses Dentárias"
+        }
+      ]
+    },
+    {
+      "area": "optical",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "therapies",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "pharmacy",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "oncology",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Acidente ou doença súbita ocorridos durante uma viagem ao estrangeiro de duração inferior a 60 dias"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Serviço Médico Online"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "pre_existing",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Doenças ou acidentes pré-existentes"
+        }
+      ]
+    },
+    {
+      "category": "cosmetic",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Cirurgia estética ou plástica, exceto quando consequência de acidente ocorrido ou doença manifestada durante a vigência deste contrato"
+        },
+        {
+          "page": 1,
+          "quote": "Consultas, exames/tratamentos ou cirurgias de rejuvenescimento ou qualquer outro tratamento de carácter predominantemente estético"
+        }
+      ]
+    },
+    {
+      "category": "fertility",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Consultas, testes e tratamentos relativos a Infertilidade ou Inseminação artificial"
+        }
+      ]
+    },
+    {
+      "category": "alcohol_drugs",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Alcoolismo, tratamentos à toxicodependência, doenças ou lesões adquiridas pela Pessoa Segura por ter consumido ou agido sob influência de álcool"
+        }
+      ]
+    },
+    {
+      "category": "hazardous_sports",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Acidentes ocorridos durante a participação em competições desportivas com veículos a motor ou nos respetivos treinos"
+        },
+        {
+          "page": 1,
+          "quote": "Prática profissional de desportos"
+        }
+      ]
+    },
+    {
+      "category": "compulsory_insurance",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Doenças profissionais e acidentes de trabalho"
+        }
+      ]
+    },
+    {
+      "category": "war_terrorism",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "durante revoluções ou devido à existência de um estado de guerra, declarado ou não"
+        }
+      ]
+    },
+    {
+      "category": "experimental",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Novas técnicas e/ou tecnologias, cuja evidência de eficácia clínica, não esteja ainda devidamente comprovada e/ou difundida a pelo menos dois prestadores em Portugal"
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Cirurgias e/ou tratamentos destinadas à correção de malformações congénitas"
+        },
+        {
+          "page": 1,
+          "quote": "Doenças crónicas do foro psíquico"
+        },
+        {
+          "page": 1,
+          "quote": "Consultas, exame/tratamentos ou cirurgias de obesidade (incluindo obesidade mórbida)"
+        },
+        {
+          "page": 1,
+          "quote": "Despesas com medicamentos, tratamentos ou intervenções cirúrgicas com finalidade contracetiva"
+        },
+        {
+          "page": 1,
+          "quote": "Transplante de órgãos e tecidos"
+        },
+        {
+          "page": 1,
+          "quote": "Despesas com Acupunctura, Homeopatia, Naturopatia ou outras medicinas alternativas"
+        },
+        {
+          "page": 2,
+          "quote": "Despesas de saúde e internamento, quando os tratamentos a realizar tenham finalidade clínica de convalescença, reabilitação psicomotora, recuperação ou motivos sociais"
+        },
+        {
+          "page": 2,
+          "quote": "Cirurgia e/ou tratamentos refrativos, exceto para situações superiores a 4 dioptrias"
+        },
+        {
+          "page": 2,
+          "quote": "Disforia de género – Consultas, Exames, Tratamentos e Cirurgias relacionadas com a Disforia de Género e suas complicações"
+        }
+      ]
+    }
+  ]
+}

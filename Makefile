@@ -1,4 +1,4 @@
-.PHONY: up test download check-quotes
+.PHONY: up test download check-quotes add pair
 
 up:
 	docker compose up --build
@@ -15,6 +15,15 @@ test: .venv/.installed
 
 download: .venv/.installed
 	.venv/bin/python scripts/download.py
+
+# make add   processes everything in data/automatic.yaml without a plan yet
+# make add ID=es_x URL=https://... COUNTRY=ES [TYPE=table_of_cover]   sends the PDF to DeepSeek, costs money
+add: .venv/.installed
+	.venv/bin/python scripts/add_document.py $(if $(ID),$(ID) "$(URL)" $(COUNTRY)) $(if $(TYPE),--type=$(TYPE))
+
+# Publishes what Claude and DeepSeek agree on (docs/decisions.md, trial 3)
+pair: .venv/.installed
+	.venv/bin/python scripts/pair.py
 
 # Run before committing labels or gold. Needs the PDFs (make download).
 check-quotes: .venv/.installed

@@ -11,6 +11,7 @@ label_gemini.py; if the reply is invalid it prints the errors so you can paste t
 
 import sys
 import time
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -58,13 +59,23 @@ def usage_record(doc_id: str, model: str, via: str = "chat", attempt: int = 1) -
     }
 
 
-def add(doc_id: str, text: str, model: str, out: Path, log: bool = True) -> str | None:
+def add(
+    doc_id: str,
+    text: str,
+    model: str,
+    out: Path,
+    log: bool = True,
+    source: dict[str, Any] | None = None,
+    check: Callable[[Plan], None] | None = None,
+) -> str | None:
     """Save a valid reply as the label for doc_id and return None; otherwise return the error to send back.
 
-    log=False leaves the usage record to the caller (label_local logs once, after its own checks)."""
-    source = sources()[doc_id]
+    log=False leaves the usage record to the caller (label_local logs once, with the attempt).
+    `source` is for a document outside sources.yaml. `check` may reject a valid plan by raising ValueError."""
     try:
-        plan = to_plan(text, source, stamp=prompt_sha256())
+        plan = to_plan(text, source or sources()[doc_id], stamp=prompt_sha256())
+        if check:
+            check(plan)
     except ValueError as e:
         return str(e)
     if plan.prompt_sha256 != prompt_sha256():

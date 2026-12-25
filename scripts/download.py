@@ -1,4 +1,5 @@
 """Download every source in data/sources.yaml to data/pdfs/ and record it in data/manifest.json.
+The same for data/automatic.yaml, with its own manifest.
 
 The manifest pins the first version seen of each file. A later download or local file with a
 different hash is reported as "changed" and the pinned values are kept; delete the entry from the
@@ -111,6 +112,7 @@ def run(sources_file: Path, manifest_file: Path, pdf_dir: Path, fetch: Fetch = f
 def main() -> int:
     data = ROOT / "data"
     entries = run(data / "sources.yaml", data / "manifest.json", data / "pdfs")
+    entries += run(data / "automatic.yaml", data / "automatic.manifest.json", data / "pdfs")
     bad = [e for e in entries if e["status"] != "ok"]
     print(f"\n{len(entries) - len(bad)} ok, {len(bad)} failed or changed, {len(entries)} total")
     for e in bad:

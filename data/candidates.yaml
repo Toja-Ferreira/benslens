@@ -1,0 +1,27 @@
+# Documents found on 2026-12-24 that are not in the project yet. scripts/add_document.py
+# refuses everything listed here, because a document shown in the app cannot be a fair test.
+# Checked by script only (valid PDF, pages, readable text, likeness). Nobody opened them, but search results
+# showed short excerpts of some, so skim nothing further from the `holdout` group.
+# likeness: share of five-word runs also found in the closest of our documents (0 = nothing in common).
+#
+# holdout: new insurer or new template. Reserve for docs/holdout-v3.md; do not label, show or read before that.
+# Near-copies of documents we have (19) went to data/automatic.yaml instead: useless as a test.
+# by_hand: the site does not serve the file to a script. Download it in a browser.
+
+holdout:
+  - {id: es_dkv_integral_individual, pages: 2, likeness: 0.10, url: "https://docs.dkv.es/pdf-docs/IP.001-DKV-Integral-individual.pdf"}
+  - {id: es_dkv_top_health, pages: 2, likeness: 0.09, url: "https://docs.dkv.es/pdf-docs/IP.006-DKV-Top-Health.pdf"}  # 0.64 like the one above: use one
+  - {id: es_caser_doctorfy, pages: 2, likeness: 0.06, url: "https://www.wizink.es/public/content/dam/wizink-web-es/landings/doctorfy-landing/assets/IPID_Caser_Doctorfy.pdf"}  # digital and outpatient product
+  - {id: pt_multicare_protecao_padrao, pages: 11, likeness: 0.04, url: "https://multicare.pt/hubfs/2025-Multicare/Documentacao/protecao-padrao/info_pre_contratual_padrao.pdf"}
+  - {id: pt_multicare_123, pages: 17, likeness: 0.04, url: "https://www.cgd.pt/Particulares/Seguros/Documents/Seguro-Saude-Multicare-Informacoes-Pre-Contratuais.pdf"}
+  - {id: pt_multicare_pme, pages: 16, likeness: 0.03, url: "https://www.cgd.pt/Empresas/Seguros/Documents/Seguro-Saude-Multicare-PME_Informacoes-Pre-Contratuais.pdf"}  # 0.77 like multicare_123: use one
+  - {id: pt_multicare_dental_pme, pages: 7, likeness: 0.03, url: "https://www.cgd.pt/Empresas/Seguros/Documents/Multicare-Dental-PME_Informacao-Pre-Contratual.pdf"}
+  - {id: pt_aegon_santander_cuf, pages: 30, likeness: 0.05, url: "https://www.aegon-santander.pt/wp-content/uploads/CUFIPCNRMTV07_190626_site.pdf"}
+  - {id: pt_aegon_santander_saude, pages: 66, likeness: 0.06, url: "https://www.aegon-santander.pt/wp-content/uploads/SSPIPCPRT_V04_170726.pdf"}  # 0.80 like the one above: use one
+
+by_hand:  # all new insurers, so holdout material unless noted
+  - {id: ie_levelhealth, url: "https://levelhealth.ie/plan-b"}  # the only new Irish insurer found
+  - {id: es_adeslas_plena, url: "https://www.segurcaixaadeslas.es/sites/default/files/2025-12/ipid-plena-26.pdf"}
+  - {id: es_adeslas_pymes_total, url: "https://segurcaixaadeslas.es/sites/default/files/documentacion/negocios-y-empresas/es/adeslas-pymes-total/pid-pymes-total-25.pdf"}
+  - {id: es_allianzcare_individual, url: "https://www.allianzcare.com/content/dam/onemarketing/azcare/allianzcare/es/docs/DOC-IPID-IND-ES-1125.pdf"}
+  - {id: es_santalucia_mas_salud, url: "https://www.santalucia.es/documentos_slw4/1574986844059/ipid-mas-salud-sin-copago.pdf"}  # Sanitas may be the insurer: check likeness before using as holdout

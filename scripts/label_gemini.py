@@ -147,8 +147,10 @@ def label(
     post: Post,
     out: Path,
     sleep: Callable[[float], None] = time.sleep,
+    check: Callable[[Plan], None] | None = None,
 ) -> bool:
-    """Ask once, retry once with the validation errors, then save the error. Raises DailyQuota."""
+    """Ask once, retry once with the validation errors, then save the error. Raises DailyQuota.
+    `check` may reject a valid plan by raising ValueError."""
     document = {"inline_data": {"mime_type": "application/pdf", "data": base64.b64encode(pdf).decode()}}
     contents: list[dict[str, Any]] = [{"role": "user", "parts": [document, {"text": "Label this document."}]}]
     body = {
@@ -183,7 +185,10 @@ def label(
         parts = candidate.get("content", {}).get("parts", [])
         text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
         try:
-            write_label(out, to_plan(text, source, stamp=prompt_sha256()))
+            plan = to_plan(text, source, stamp=prompt_sha256())
+            if check:
+                check(plan)
+            write_label(out, plan)
             record["prompt_sha"] = prompt_sha(model)
             record["prompt_sha256"] = prompt_sha256()
             log_usage(out, record)

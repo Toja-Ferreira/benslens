@@ -1,0 +1,3 @@
+{"id": "ie_irishlife_optimise_silver", "model": "deepseek-flash", "attempt": 1, "via": "local", "at": "2026-12-25T12:30:30", "prompt_sha": "1d8bbfd98665", "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c"}
+{"id": "es_axa_vip_pyme", "model": "deepseek-flash", "attempt": 1, "via": "local", "at": "2026-12-25T12:33:30", "prompt_sha": "1d8bbfd98665", "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c"}
+{"id": "ie_irishlife_myplan_family", "model": "deepseek-flash", "attempt": 1, "via": "local", "at": "2026-12-25T12:33:54", "prompt_sha": "1d8bbfd98665", "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c"}
