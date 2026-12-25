@@ -1,0 +1,412 @@
+{
+  "plan_id": "es_asisa_completa_pymes",
+  "source_url": "https://www.asisa.es/content/dam/wasisa/documentos-web/autonomos-pymes/asisa-completa-pymes-plus-plus/DIP-ASISA-COMPLETA-PYMES-PLUS-PLUS-2026-AFR01S0247.pdf",
+  "doc_type": "ipid",
+  "country": "ES",
+  "language": "es",
+  "insurer": "ASISA, Asistencia Sanitaria Interprovincial de Seguros, S.A.U.",
+  "product_name": "ASISA Completa Pymes ++",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "coverage[inpatient].cost_sharing: Da Vinci surgery is listed without an explicit care setting; the €7,000 excess is recorded on inpatient rather than day_case.",
+    "coverage[mental_health].limits: Psychotherapy's 40/20 sessions per year are a subsequent treatment row and are logged rather than labelled.",
+    "coverage[mental_health].limits: The psychiatric hospitalization 50-day cap could also be read as an inpatient limit; it is recorded only on mental_health.",
+    "coverage[overseas_emergency].limits: 'por viaje' has no exact basis; it is recorded as per_event."
+  ],
+  "prompt_sha256": "a4dc728c45da0a90a80fb49f77aa4d815058242a9a0ed5f6824f923bcac31984",
+  "is_group_product": true,
+  "network_model": "network",
+  "territorial_scope": "national",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "is_group_product": [
+      {
+        "page": 1,
+        "quote": "Está dirigido a pymes y trabajadores"
+      }
+    ],
+    "network_model": [
+      {
+        "page": 1,
+        "quote": "da acceso a cualquiera de los profesionales y centros del cuadro médico de ASISA"
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 2,
+        "quote": "En España, salvo lo establecido para la cobertura de asistencia en viaje"
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Hospitalización: en hospital y hospitalización de día"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 7000.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Cirugía Da Vinci con franquicia de 7.000 euros"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "day_case",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Cirugía ambulatoria."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Medicina primaria"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "medicina especializada"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "medios de diagnóstico"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Servicio de urgencias."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Hospitalización: en hospital y hospitalización de día, por maternidad"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "psicoterapia"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 50,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Hospitalización psiquiátrica: hasta 50 días/anualidad de seguro."
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "estomatología"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "optical",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "therapies",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "pharmacy",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "oncology",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Asistencia en Viaje."
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 20000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Asistencia en viaje: gastos médicos hasta 20.000 € por asegurado y viaje."
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "pre_existing",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "patologías anteriores a la contratación del seguro o presentes en el momento de dicha contratación"
+        }
+      ]
+    },
+    {
+      "category": "cosmetic",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "La Cirugía plástica por motivos estéticos."
+        }
+      ]
+    },
+    {
+      "category": "hazardous_sports",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "La asistencia derivada de la atención de patologías producidas por la participación del Asegurado en actividades profesionales o deportivas que impliquen elevada peligrosidad."
+        }
+      ]
+    },
+    {
+      "category": "experimental",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "medios, procedimientos y técnicas de diagnóstico o tratamiento no reconocidos o no universalizados en la práctica médica habitual."
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Cualquier técnica diagnóstica o terapéutica no incluida expresamente en la cobertura de la póliza"
+        },
+        {
+          "page": 1,
+          "quote": "cualquier asistencia prescrita y/o realizada por profesionales o centros no concertados por la entidad."
+        }
+      ]
+    },
+    {
+      "category": "alcohol_drugs",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "los ocurridos bajo la influencia de bebidas alcohólicas o estupefacientes."
+        }
+      ]
+    }
+  ]
+}

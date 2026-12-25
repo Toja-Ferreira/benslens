@@ -104,11 +104,16 @@ def test_chat_sends_the_settings(monkeypatch: pytest.MonkeyPatch) -> None:
     sent: dict[str, Any] = {}
 
     def urlopen(request: Any, timeout: int) -> io.BytesIO:
-        sent.update(json.loads(request.data), url=request.full_url)
+        sent.update(json.loads(request.data), url=request.full_url, auth=request.get_header("Authorization"))
         return io.BytesIO(json.dumps({"choices": [{"message": {"content": "{}"}}]}).encode())
 
     monkeypatch.setattr(urllib.request, "urlopen", urlopen)
+    monkeypatch.delenv("LLM_API_KEY", raising=False)
     assert label_local.chat("http://h/v1", "m", [], 0.2, "none") == "{}"
+    assert (sent["auth"], sent["max_tokens"]) == ("Bearer local", 32768)
+    monkeypatch.setenv("LLM_API_KEY", "k")
+    label_local.chat("http://h/v1", "m", [], 0.2, "none", 9)
+    assert (sent["auth"], sent["max_tokens"]) == ("Bearer k", 9)
     assert sent["url"] == "http://h/v1/chat/completions"
     assert (sent["temperature"], sent["reasoning_effort"]) == (0.2, "none")
 

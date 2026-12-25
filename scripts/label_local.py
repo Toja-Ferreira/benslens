@@ -1,15 +1,19 @@
 """Labeller B on a local model served through an OpenAI-compatible API (e.g. Magnitude).
 
 Usage:  python scripts/label_local.py [ID ...] [--out=local] [--url=URL] [--temperature=0.2]
-                                      [--effort=none|low|high] [--retries=2]
+                                      [--effort=none|low|high] [--retries=2] [--model=NAME]
+                                      [--max-tokens=32768]
 With no ID it labels every document that has no valid label in --out yet.
 The model gets the labelling prompt as the system message and the PDF text with "--- PAGE n ---"
 markers as the user message. A reply the schema rejects, or with quotes that are not on the cited page,
 is sent back with the error, up to --retries times. A document that still fails leaves
 <id>.error.json (and no <id>.json) in --out, so the next run does it again. The text is not stored on disk.
+A hosted server (DeepSeek, for example) needs --url and --model, and its key in LLM_API_KEY. That one is a
+paid call, and .env is not read here on purpose.
 """
 
 import json
+import os
 import sys
 import urllib.request
 from collections.abc import Callable
@@ -25,18 +29,25 @@ BASE = "http://127.0.0.1:10100/inference/v1"
 Message = dict[str, str]
 
 
-def chat(base: str, model: str, messages: list[Message], temperature: float, effort: str) -> str:
+def chat(
+    base: str, model: str, messages: list[Message], temperature: float, effort: str, max_tokens: int = 32768
+) -> str:
     body = {
         "model": model,
         "messages": messages,
         "temperature": temperature,
         "reasoning_effort": effort,
-        "max_tokens": 32768,
+        "max_tokens": max_tokens,
     }
-    headers = {"Content-Type": "application/json", "Authorization": "Bearer local"}
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {os.environ.get('LLM_API_KEY', 'local')}",
+    }
     request = urllib.request.Request(f"{base}/chat/completions", json.dumps(body).encode(), headers)
     with urllib.request.urlopen(request, timeout=1500) as reply:
         data = json.load(reply)
+    if isinstance(data, dict) and data.get("usage"):
+        print(f"  tokens: {json.dumps(data['usage'])}", flush=True)
     try:
         return str(data["choices"][0]["message"]["content"] or "")
     except (KeyError, IndexError, TypeError) as e:
@@ -93,12 +104,13 @@ def main(argv: list[str]) -> int:
         base = label_chat.option(argv, "url", BASE)
         temperature = float(label_chat.option(argv, "temperature", "0.2"))
         retries = int(label_chat.option(argv, "retries", "2"))
-        model = model_name(base)
+        max_tokens = int(label_chat.option(argv, "max-tokens", "32768"))
+        model = label_chat.option(argv, "model", "") or model_name(base)
     except (OSError, ValueError, KeyError, IndexError, TypeError) as e:  # bad option, or the server is down
         print(f"Cannot start: {e!r}")
         return 2
     effort = label_chat.option(argv, "effort", "none")
-    ask = partial(chat, base, model, temperature=temperature, effort=effort)
+    ask = partial(chat, base, model, temperature=temperature, effort=effort, max_tokens=max_tokens)
     out.mkdir(parents=True, exist_ok=True)
     failed = 0
     for doc_id in ids:
