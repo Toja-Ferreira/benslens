@@ -1,6 +1,9 @@
 """Write docs/check-sheet.csv: 50 random values for a person to check against the documents, Portugal first.
 
 Usage:  python scripts/check_sheet.py          refuses if the sheet exists: it may hold a person's answers
+        python scripts/check_sheet.py --add=8 multicare victoria
+                                               adds values from plans whose id has one of the words, after the
+                                               rows already there, which stay as they are
 Only values the app shows from the automatic plans and the public baseline, which nobody has checked. The last
 two columns are left empty for the person. Nothing here says whether a value is right.
 Half of each country's plan rows are figures, more than their share, so the result is not the error rate of
@@ -130,18 +133,44 @@ def build(plans: list[dict[str, Any]], public: dict[str, dict[str, Any]], seed: 
     return chosen
 
 
+def extra(plans: list[dict[str, Any]], count: int, seed: int = SEED) -> list[Row]:
+    """Half figures, half statuses, one from each plan in turn."""
+    rng = random.Random(seed)
+    rows = [r for p in plans for r in plan_rows(p)]
+    figures = pick([r for r in rows if r["o que verificar"] != "estado"], count - count // 2, rng)
+    return figures + pick([r for r in rows if r["o que verificar"] == "estado"], count // 2, rng)
+
+
+def append(path: Path, rows: list[Row]) -> None:
+    with path.open(encoding="utf-8-sig", newline="") as file:
+        there = list(csv.DictReader(file))
+    if {r["ligação"].split("#")[0] for r in there} & {r["ligação"].split("#")[0] for r in rows}:
+        raise ValueError("the sheet already has values from these plans")
+    ends = path.read_bytes().endswith(b"\n")  # a spreadsheet may have saved it without the last line break
+    with path.open("a", encoding="utf-8", newline="") as file:
+        file.write("" if ends else "\r\n")
+        csv.DictWriter(file, HEAD, restval="").writerows(
+            {"n": n, **row} for n, row in enumerate(rows, len(there) + 1)
+        )
+
+
 def load(path: Path) -> dict[str, Any]:
     data: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
     return data
 
 
-def main() -> int:
-    if OUT.exists():
-        print(f"{OUT.name} exists and may hold answers. Move it away to draw a new one.")
-        return 1
+def main(argv: list[str]) -> int:
     plans = [
         load(p) for p in sorted((LABELS / "automatic").glob("*.json")) if not p.name.endswith(".error.json")
     ]
+    if argv and argv[0].startswith("--add="):
+        found = extra([p for p in plans if any(w in p["plan_id"] for w in argv[1:])], int(argv[0][6:]))
+        append(OUT, found)
+        print(f"{len(found)} values added to {OUT.relative_to(ROOT)}")
+        return 0
+    if OUT.exists():
+        print(f"{OUT.name} exists and may hold answers. Move it away to draw a new one.")
+        return 1
     rows = build(plans, {c: load(ROOT / "data" / "baseline" / f"{c}.json") for c in PUBLIC})
     with OUT.open("w", encoding="utf-8-sig", newline="") as file:  # the mark lets Excel read the accents
         writer = csv.DictWriter(file, HEAD, restval="")
@@ -152,4 +181,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

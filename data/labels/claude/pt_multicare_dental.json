@@ -1,0 +1,106 @@
+{
+  "insurer": "Fidelidade - Companhia de Seguros, S.A.",
+  "product_name": "Seguro de Saúde Individual Multicare Dental",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "coverage.dental.limits: the first row (evaluation consultations) has no limit, but later rows are capped at 1 act per year or 1 every 3 years; once used up, the member pays the full negotiated price",
+    "coverage.dental.cost_sharing: listed acts have no member charge, but unlisted acts are only network access at negotiated prices paid in full by the member",
+    "coverage.outpatient_gp.status: general practice is offered only as phone or video consultation, so it is labelled under telemedicine only",
+    "coverage.outpatient_specialist.status: paediatrics is offered only as phone or video consultation, so it is labelled under telemedicine only",
+    "coverage.diagnostics.status: only dental x-rays are covered, as rows of the dental cover, so diagnostics is left not_stated",
+    "coverage.telemedicine.cost_sharing: '0€' in the member-pays column is read as explicitly no cost sharing (none)"
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": false,
+  "network_model": "network",
+  "territorial_scope": "national",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "is_group_product": [{"page": 1, "quote": "Seguro de Saúde Individual Multicare Dental"}],
+    "network_model": [{"page": 2, "quote": "em qualquer caso exclusivamente na Rede Multicare Dental"}],
+    "territorial_scope": [{"page": 5, "quote": "Em Portugal."}]
+  },
+  "coverage": [
+    {"area": "inpatient", "status": "not_stated"},
+    {"area": "day_case", "status": "not_stated"},
+    {"area": "outpatient_gp", "status": "not_stated"},
+    {"area": "outpatient_specialist", "status": "not_stated"},
+    {"area": "diagnostics", "status": "not_stated"},
+    {"area": "emergency", "status": "not_stated"},
+    {"area": "maternity", "status": "not_stated"},
+    {"area": "mental_health", "status": "not_stated"},
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "MULTICARE DENTAL - ATOS INCLUÍDOS"}],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [{"page": 1, "quote": "CONSULTAS DE AVALIAÇÃO (SEM TRATAMENTOS) 2 SEM LIMITE"}],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [{"page": 1, "quote": "SEM VALORES A CARGO DA PESSOA SEGURA"}],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {"page": 1, "quote": "DESTARTARIZAÇÃO COM JATO DE BICARBONATO 3 SEM LIMITE"},
+        {"page": 1, "quote": "EXTRAÇÃO DE DENTES DE LEITE (DECÍDUOS) SEM LIMITE"},
+        {"page": 1, "quote": "RADIOGRAFIA PANORÂMICA (ORTOPANTOMOGRAFIA) OU SERIAÇÃO RADIOLÓGICA 4 1"},
+        {"page": 1, "quote": "RESTAURAÇÃO 1"},
+        {"page": 1, "quote": "ESTUDO DE ORTODONTIA 5 1"},
+        {"page": 1, "quote": "ESTUDO DE IMPLANTOLOGIA 6 1"},
+        {"page": 1, "quote": "APLICAÇÃO DE FLUORETOS 7 1"},
+        {"page": 1, "quote": "APLICAÇÃO DE SELANTES 7, 8 1 A CADA 3 ANUIDADES"}
+      ]
+    },
+    {"area": "optical", "status": "not_stated"},
+    {"area": "therapies", "status": "not_stated"},
+    {"area": "pharmacy", "status": "not_stated"},
+    {"area": "oncology", "status": "not_stated"},
+    {"area": "overseas_emergency", "status": "not_stated"},
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "A COBERTURA DE MEDICINA ONLINE ESTÁ RESTRITA AOS SERVIÇOS: A) CONSULTA POR TELEFONE E B) VIDEOCONSULTA."}],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [{"page": 1, "quote": "MEDICINA ONLINE 9 0€"}],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    }
+  ],
+  "exclusions": [
+    {"category": "self_inflicted", "evidence": [{"page": 1, "quote": "Acidentes ou Doenças provenientes de tentativa de suicídio ou automutilação"}]},
+    {"category": "compulsory_insurance", "evidence": [
+      {"page": 2, "quote": "Acidentes e Doenças que tenham ou devam ter cobertura em seguros obrigatórios"},
+      {"page": 2, "quote": "Acidentes em serviço e Doenças profissionais, até aos limites garantidos pelo Estado"}
+    ]},
+    {"category": "epidemics", "evidence": [{"page": 2, "quote": "Doenças em situação de epidemia ou pandemia declarada pelas autoridades competentes"}]},
+    {"category": "war_terrorism", "evidence": [
+      {"page": 2, "quote": "Doenças ou sequelas resultantes de radioatividade não terapêutica, incluindo consequências de utilização de armas bacteriológicas ou de agentes químicos"},
+      {"page": 2, "quote": "atos de guerra, declarada ou não, de terrorismo, de sabotagem e perturbações da ordem pública"}
+    ]},
+    {"category": "hazardous_sports", "evidence": [
+      {"page": 2, "quote": "Participação em competições desportivas e respetivos treinos, quer como profissional quer como amador"},
+      {"page": 2, "quote": "Prática de desportos perigosos ou radicais"}
+    ]},
+    {"category": "experimental", "evidence": [{"page": 2, "quote": "Serviços que não sejam clinicamente necessários, face ao quadro clínico da Pessoa Segura"}]},
+    {"category": "other", "evidence": [
+      {"page": 1, "quote": "Serviços prestados por Médicos e outros profissionais de saúde que sejam cônjuge, pais, filhos ou irmãos da Pessoa Segura"},
+      {"page": 1, "quote": "Consultas ou exames médicos que sejam necessários para a emissão de atestados, declarações, certificados"},
+      {"page": 1, "quote": "de participação em apostas ou desafios, de intervenção em duelos e rixas"},
+      {"page": 2, "quote": "Cataclismos da natureza"}
+    ]}
+  ]
+}

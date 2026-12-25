@@ -1,0 +1,581 @@
+{
+  "plan_id": "fr_harmonie_idf",
+  "source_url": "https://www.harmonie-mutuelle.fr/sites/default/files/2026-01/TG%20IDF%202026.pdf",
+  "doc_type": "table_of_cover",
+  "country": "FR",
+  "language": "fr",
+  "insurer": "Harmonie mutuelle",
+  "product_name": "AVANÇONS collectif",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "coverage.day_case.status: 'actes de chirurgie' in soins courants may cover day-case surgery, but 'ambulatoire' is not stated; marked not_stated.",
+    "coverage.inpatient.cost_sharing_status: the 'RÉGIME ÎLE DE FRANCE' column (100 % BR) is read as full cover of the base, so the member pays nothing in the base; cost sharing marked 'none'."
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": true,
+  "network_model": "reimbursement",
+  "territorial_scope": "not_stated",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "is_group_product": [
+      {
+        "page": 1,
+        "quote": "AVANÇONS collectif"
+      }
+    ],
+    "network_model": [
+      {
+        "page": 3,
+        "quote": "Les remboursements sont limités aux frais réels et sous réserve de prise en charge par le régime obligatoire (sauf mention contraire)."
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Hospitalisation chirurgicale et médicale (y compris maternité)"
+        },
+        {
+          "page": 2,
+          "quote": "dans un établissement conventionné 80 % BR 100 % BR"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 2,
+          "quote": "dans un établissement conventionné 80 % BR 100 % BR"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 2,
+          "quote": "dans un établissement non conventionné 80 % BR 100% BR"
+        },
+        {
+          "page": 2,
+          "quote": "Médecins adhérents à l'un des DPTAM 80 % BR 125 % BR"
+        },
+        {
+          "page": 2,
+          "quote": "Médecins non adhérents à l'un des DPTAM 80 % BR 100 % BR"
+        },
+        {
+          "page": 2,
+          "quote": "Forfait journalier hospitalier Non pris en charge Frais réels"
+        },
+        {
+          "page": 2,
+          "quote": "Forfait actes lourds Non pris en charge Frais réels"
+        }
+      ]
+    },
+    {
+      "area": "day_case",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Consultation et visite d'un médecin généraliste adhérent à l'un des DPTAM 70 % BR 100 % BR"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Consultation et visite d'un médecin généraliste adhérent à l'un des DPTAM 70 % BR 100 % BR"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "Consultation et visite d'un médecin généraliste non adhérent à l'un des DPTAM 70 % BR 100 % BR"
+        }
+      ]
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Consultation et visite d'un médecin spécialiste adhérent à l'un des DPTAM 70 % BR 125 % BR"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Consultation et visite d'un médecin spécialiste adhérent à l'un des DPTAM 70 % BR 125 % BR"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "Consultation et visite d'un médecin spécialiste non adhérent à l'un des DPTAM 70 % BR 100 % BR"
+        }
+      ]
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Actes d’imagerie, échographies et dopplers pratiqués par un médecin adhérent à l'un des DPTAM 70 % BR 100 % BR"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Actes d’imagerie, échographies et dopplers pratiqués par un médecin adhérent à l'un des DPTAM 70 % BR 100 % BR"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "Actes d’imagerie, échographies et dopplers pratiqués par un médecin non adhérent à l'un des DPTAM 70 % BR 100 % BR"
+        },
+        {
+          "page": 1,
+          "quote": "Analyses et examens de laboratoire pris en charge par la Sécurité sociale 60 % ou 70 % BR 100 % BR"
+        }
+      ]
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Forfait Patient Urgences Non pris en charge Frais réels"
+        }
+      ],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 2,
+          "quote": "Forfait Patient Urgences Non pris en charge Frais réels"
+        }
+      ],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 2,
+          "quote": "Forfait Patient Urgences Non pris en charge Frais réels"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Hospitalisation chirurgicale et médicale (y compris maternité)"
+        },
+        {
+          "page": 2,
+          "quote": "dans un établissement conventionné 80 % BR 100 % BR"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 2,
+          "quote": "dans un établissement conventionné 80 % BR 100 % BR"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 2,
+          "quote": "Forfait maternité (y compris en cas d'adoption) (la prestation est doublée en cas de naissance multiples) (1) Non pris en charge 100 €"
+        }
+      ]
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Séances d'accompagnement réalisées par un psychologue et prise en charge par la Sécurité sociale 60 % BR 100 % TM"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Séances d'accompagnement réalisées par un psychologue et prise en charge par la Sécurité sociale 60 % BR 100 % TM"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 3,
+          "quote": "Ostéopathe, chiropracteur, acupuncteur, psychologue, homéopathe, microkinésie, pédicure, podologue, addictologue* dans la limite globale par année civile et par bénéficiaire"
+        },
+        {
+          "page": 3,
+          "quote": "- de : Non pris en charge max 2 séances"
+        },
+        {
+          "page": 3,
+          "quote": "- d'un forfait de : Non pris en charge 30 €/Séance"
+        }
+      ]
+    },
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Soins et prothèses 100% Santé (2) 60 % BR 100 % PLV"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 2,
+          "quote": "Soins et prothèses 100% Santé (2) 60 % BR 100 % PLV"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 2,
+          "quote": "Consultations, soins courants, radiologie et parodontologie, pris en charge par la Sécurité sociale 60 % BR 100 % BR"
+        },
+        {
+          "page": 2,
+          "quote": "Scellement par sillon sur une prémolaire 60 % BR 100 % BR"
+        },
+        {
+          "page": 2,
+          "quote": "à tarifs limités 60 % BR 125 % Prothèses - 100 % inlay core"
+        },
+        {
+          "page": 3,
+          "quote": "à tarifs libres 60 % BR 125 % Prothèses - 100 % inlay core"
+        },
+        {
+          "page": 3,
+          "quote": "Orthodontie prise en charge par la Sécurité sociale 100 % BR 150 % BR"
+        },
+        {
+          "page": 3,
+          "quote": "Détartrage annuel complet sus et sous gingival, effectué en deux séances maximum 70 % BR 100 % BR"
+        }
+      ]
+    },
+    {
+      "area": "optical",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Équipements 100% Santé (classe A) (7) (9) (10) 60 % BR 100 % PLV"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 2,
+          "quote": "Équipements 100% Santé (classe A) (7) (9) (10) 60 % BR 100 % PLV"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 2,
+          "quote": "Verres et monture à tarifs libres (classe B) (7) (9) (10) (11) 60 % BR"
+        },
+        {
+          "page": 2,
+          "quote": "Équipement avec verres simples y compris monture 50 €"
+        },
+        {
+          "page": 2,
+          "quote": "Équipement avec verres complexes y compris monture 200 €"
+        },
+        {
+          "page": 2,
+          "quote": "Équipement avec verres très complexes y compris monture 200 €"
+        },
+        {
+          "page": 2,
+          "quote": "Équipement avec verre simple et verre complexe y compris monture 125 €"
+        },
+        {
+          "page": 2,
+          "quote": "Équipement avec verre simple et verre très complexe y compris monture 125 €"
+        },
+        {
+          "page": 2,
+          "quote": "Équipement avec verre complexe et verre très complexe y compris monture 200 €"
+        },
+        {
+          "page": 2,
+          "quote": "Dont monture maximum 50 €"
+        },
+        {
+          "page": 2,
+          "quote": "Supplément verres avec filtres 60 % 100 % BR"
+        },
+        {
+          "page": 2,
+          "quote": "Appairage de verre d'indice de réfraction différent, verre avec filtre 60 % 100 % BR"
+        },
+        {
+          "page": 2,
+          "quote": "Adaptation de la correction visuelle 60 % 100 % BR"
+        },
+        {
+          "page": 2,
+          "quote": "Adaptation de la correction visuelle 60 % 100 % BR"
+        },
+        {
+          "page": 2,
+          "quote": "Autres suppléments (prisme, système anti-ptosis, verre iséiconique) 60% 100 % BR"
+        },
+        {
+          "page": 2,
+          "quote": "Les lentilles de contact correctrices prises en charge par la Sécurité sociale, par année civile et par bénéficiaire 60 % 100 % BR"
+        }
+      ]
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "les masseurs kinésithérapeutes, les orthophonistes, les orthoptistes et les pédicures-podologues 60 % BR 100 % BR"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "les masseurs kinésithérapeutes, les orthophonistes, les orthoptistes et les pédicures-podologues 60 % BR 100 % BR"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "pharmacy",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Médicaments à SMR important 65 % BR 100 % BR"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "Médicaments à SMR important 65 % BR 100 % BR"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "Médicaments à SMR modéré 30 % BR 80 % BR"
+        },
+        {
+          "page": 1,
+          "quote": "Médicaments à SMR faible 15 % BR 15 % BR"
+        },
+        {
+          "page": 1,
+          "quote": "Médicaments non pris en charge par la Sécurité sociale"
+        },
+        {
+          "page": 1,
+          "quote": "Non pris en charge 25 € (y compris homéopathie)"
+        },
+        {
+          "page": 1,
+          "quote": "30 € contraception féminine et masculine"
+        }
+      ]
+    },
+    {
+      "area": "oncology",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Prothèses mammaire ou capillaire sur prescription médicale par suite de cancer et chimiothérapie 100 % BR 200 €"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 200.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Prothèses mammaire ou capillaire sur prescription médicale par suite de cancer et chimiothérapie 100 % BR 200 €"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 3,
+          "quote": "Test de dépistage des virus impliqués dans le cancer du col de l’utérus (Test HPV)"
+        }
+      ]
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Assistance santé et assistance à l'étranger (voir notice d'information) Oui Oui"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    }
+  ],
+  "exclusions": []
+}

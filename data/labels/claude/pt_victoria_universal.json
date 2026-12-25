@@ -1,0 +1,125 @@
+{
+  "insurer": "VICTORIA - Seguros, S.A.",
+  "product_name": "VICTORIA Cartão de Saúde",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "coverage.inpatient.limits[0].basis: the capital is printed without a period; a restriction says claims reduce the insured capital until the annual renewal, but the row itself gives no period, so unspecified",
+    "coverage.mental_health.status: only chronic psychiatric illness is listed as not insured; labelled excluded as the reading that claims less cover",
+    "coverage.outpatient_specialist.status: 'Acesso à Rede Médica' may give reduced-price consultations, but no outpatient area is named, so not_stated",
+    "overall_limit_status: 'Sem limites de utilização' could mean no overall limit, but the document also says liability is limited to the maximum in the Condições Particulares, so not_stated",
+    "general_waiting_status: the product description says there are no waiting periods, but a generic restriction mentions one if set in the Condições Particulares; the explicit product statement is used",
+    "territorial_scope: valid in Portugal and also covers medical expenses abroad under the portability terms, which are not given here; labelled worldwide because cover abroad is not limited to emergencies or to a region"
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": null,
+  "network_model": "network",
+  "territorial_scope": "worldwide",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "none",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "network_model": [{"page": 1, "quote": "Acesso à Rede Médica"}],
+    "territorial_scope": [{"page": 2, "quote": "é válido em Portugal e abrange as despesas médicas realizadas no estrangeiro"}],
+    "general_waiting": [{"page": 1, "quote": "sem períodos de carência"}]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Internamento Hospitalar (Capital: € 25.000)"}],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {"amount": 25000, "currency": "EUR"},
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [{"page": 1, "quote": "Internamento Hospitalar (Capital: € 25.000)"}]
+        }
+      ],
+      "other_rows": []
+    },
+    {"area": "day_case", "status": "not_stated"},
+    {"area": "outpatient_gp", "status": "not_stated"},
+    {"area": "outpatient_specialist", "status": "not_stated"},
+    {"area": "diagnostics", "status": "not_stated"},
+    {"area": "emergency", "status": "not_stated"},
+    {"area": "maternity", "status": "not_stated"},
+    {
+      "area": "mental_health",
+      "status": "excluded",
+      "evidence": [{"page": 1, "quote": "Doenças crónicas do foro psíquico"}]
+    },
+    {"area": "dental", "status": "not_stated"},
+    {"area": "optical", "status": "not_stated"},
+    {"area": "therapies", "status": "not_stated"},
+    {"area": "pharmacy", "status": "not_stated"},
+    {"area": "oncology", "status": "not_stated"},
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Assistência em Viagem no Estrangeiro"}],
+      "other_rows": []
+    },
+    {"area": "telemedicine", "status": "not_stated"}
+  ],
+  "exclusions": [
+    {
+      "category": "pre_existing",
+      "evidence": [{"page": 1, "quote": "Doença ou gravidez manifestada ou acidente ocorrido antes da contratação do seguro"}]
+    },
+    {
+      "category": "cosmetic",
+      "evidence": [{"page": 1, "quote": "Todas as despesas enquadráveis no foro estético"}]
+    },
+    {
+      "category": "fertility",
+      "evidence": [{"page": 1, "quote": "Infertilidade e inseminação artificial"}]
+    },
+    {
+      "category": "alcohol_drugs",
+      "evidence": [{"page": 1, "quote": "Alcoolismo e tratamentos relativos a toxicodependência"}]
+    },
+    {
+      "category": "hazardous_sports",
+      "evidence": [{"page": 1, "quote": "Prática profissional de desportos"}]
+    },
+    {
+      "category": "compulsory_insurance",
+      "evidence": [{"page": 1, "quote": "Doenças profissionais e acidentes de trabalho"}]
+    },
+    {
+      "category": "epidemics",
+      "evidence": [{"page": 1, "quote": "situação de pandemia ou epidemia declarada"}]
+    },
+    {
+      "category": "war_terrorism",
+      "evidence": [{"page": 1, "quote": "de atos de terrorismo, durante revoluções"}]
+    },
+    {
+      "category": "experimental",
+      "evidence": [
+        {"page": 1, "quote": "Tratamentos, cirúrgicos ou outros, considerados experimentais ou de investigação"},
+        {"page": 1, "quote": "Despesas com outros serviços que não sejam clinicamente necessários"},
+        {"page": 1, "quote": "que não tenham sido confirmados pelas autoridades competentes"}
+      ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {"page": 1, "quote": "Cirurgia, consultas, exames e tratamentos de obesidade"},
+        {"page": 1, "quote": "Tratamentos de esclerose de varizes"},
+        {"page": 1, "quote": "Interrupção voluntária da gravidez"},
+        {"page": 1, "quote": "Hemodiálise"},
+        {"page": 1, "quote": "Transplante de órgãos"},
+        {"page": 1, "quote": "Sida, suas implicações e doenças dela resultantes"},
+        {"page": 1, "quote": "Tratamentos em Spa, sanatórios, casas de repouso, lares de terceira idade"},
+        {"page": 1, "quote": "especialidades não reconhecidas pela Ordem dos Médicos"},
+        {"page": 1, "quote": "Check-up e exames gerais de saúde"}
+      ]
+    }
+  ]
+}

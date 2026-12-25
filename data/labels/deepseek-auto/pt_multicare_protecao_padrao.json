@@ -1,0 +1,905 @@
+{
+  "plan_id": "pt_multicare_protecao_padrao",
+  "source_url": "https://multicare.pt/hubfs/2025-Multicare/Documentacao/protecao-padrao/info_pre_contratual_padrao.pdf",
+  "doc_type": "ipid",
+  "country": "PT",
+  "language": "pt",
+  "insurer": "Fidelidade - Companhia de Seguros, S.A.",
+  "product_name": "Seguro de Saúde Individual Multicare Proteção Padrão",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "coverage[inpatient].cost_sharing: row states 10% with minimum €250 and maximum €500; these bounds cannot be represented in CostShare, so only coinsurance 10 is recorded.",
+    "coverage[day_case].cost_sharing: shares the inpatient row and its €250 minimum and €500 maximum bounds; only coinsurance 10 is recorded.",
+    "coverage[oncology].cost_sharing: extended-disease inpatient row states 10% with maximum €500; the maximum cannot be represented, so only coinsurance 10 is recorded.",
+    "coverage[diagnostics].cost_sharing: '10 € / PACOTE' has no matching basis; 'other' used.",
+    "coverage[outpatient_gp/outpatient_specialist/diagnostics/therapies/telemedicine].limits: €1.000 outpatient block cap ('CONSULTAS, EXAMES E TRATAMENTOS (AMBULATÓRIO)') is not tied to individual areas, so it is not recorded on them.",
+    "coverage[emergency].status: only 'TRANSPORTE DE URGÊNCIA' is stated; no emergency medical care is described, so it is left not_stated.",
+    "coverage[optical].status: eyeglasses/contact lenses exclusion is printed under 'DOENÇAS DE COBERTURA ALARGADA'; treated as excluded.",
+    "coverage[oncology].limits: €300.000 'DOENÇAS DE COBERTURA ALARGADA' capital also mentions cardiovascular hospitalisation; recorded on oncology only.",
+    "coverage[mental_health].status: psychological consultations are covered but psychotherapy sessions are generally excluded; treated as covered for consultations.",
+    "coverage[telemedicine].waiting_period_days: Medicina Online is listed within the outpatient table; applied the outpatient 60-day period.",
+    "coverage[day_case].waiting_period_days: day surgery is included in the inpatient wording; applied the 180-day inpatient waiting period."
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": false,
+  "network_model": "mixed",
+  "territorial_scope": "worldwide",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "is_group_product": [
+      {
+        "page": 1,
+        "quote": "Produto: Seguro de Saúde Individual Multicare Proteção Padrão."
+      }
+    ],
+    "network_model": [
+      {
+        "page": 1,
+        "quote": "um conjunto de coberturas no domínio da saúde que pode integrar Prestações na Rede, Prestações por Reembolso"
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 10,
+        "quote": "DƵŶĚŽ"
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "INTERNAMENTO HOSPITALAR (HOSPITALIZAÇÃO) 30.000 €"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 30000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "INTERNAMENTO HOSPITALAR (HOSPITALIZAÇÃO) 30.000 €"
+            },
+            {
+              "page": 7,
+              "quote": "em cada anuidade do contrato"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 10.0,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "10%, COM MÍN. DE 250€ E MÁX. DE 500€"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 3,
+          "quote": "INTERNAMENTO HOSPITALAR (HOSPITALIZAÇÃO) 180"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "day_case",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "ainda que realizados em regime de admissão e alta no mesmo dia (Cirurgia em Ambiente Hospitalar Sem Internamento)"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 30000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 4,
+              "quote": "ainda que realizados em regime de admissão e alta no mesmo dia (Cirurgia em Ambiente Hospitalar Sem Internamento)"
+            },
+            {
+              "page": 2,
+              "quote": "INTERNAMENTO HOSPITALAR (HOSPITALIZAÇÃO) 30.000 €"
+            },
+            {
+              "page": 7,
+              "quote": "em cada anuidade do contrato"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 10.0,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 4,
+              "quote": "ainda que realizados em regime de admissão e alta no mesmo dia (Cirurgia em Ambiente Hospitalar Sem Internamento)"
+            },
+            {
+              "page": 2,
+              "quote": "10%, COM MÍN. DE 250€ E MÁX. DE 500€"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 3,
+          "quote": "INTERNAMENTO HOSPITALAR (HOSPITALIZAÇÃO) 180"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "Honorários de consultas médicas, incluindo as domiciliárias"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "copay_fixed",
+          "money": {
+            "amount": 20.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "CONSULTÓRIO 20 €"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 60,
+      "waiting_evidence": [
+        {
+          "page": 3,
+          "quote": "CONSULTAS, EXAMES E TRATAMENTOS (AMBULATÓRIO) 60"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "Honorários de consultas médicas, incluindo as domiciliárias"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "copay_fixed",
+          "money": {
+            "amount": 20.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "CONSULTÓRIO 20 €"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 60,
+      "waiting_evidence": [
+        {
+          "page": 3,
+          "quote": "CONSULTAS, EXAMES E TRATAMENTOS (AMBULATÓRIO) 60"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "MEIOS COMPLEMENTARES DE DIAGNÓSTICO E TERAPÊUTICA (MCDT)"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "copay_fixed",
+          "money": {
+            "amount": 10.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "other",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "ANÁLISES CLÍNICAS 10 € / PACOTE"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 60,
+      "waiting_evidence": [
+        {
+          "page": 3,
+          "quote": "CONSULTAS, EXAMES E TRATAMENTOS (AMBULATÓRIO) 60"
+        }
+      ],
+      "other_rows": [
+        {
+          "page": 2,
+          "quote": "ANATOMIA PATOLÓGICA 10 €"
+        },
+        {
+          "page": 2,
+          "quote": "RAIO X 10 €"
+        },
+        {
+          "page": 2,
+          "quote": "ECOGRAFIA 10 €"
+        },
+        {
+          "page": 2,
+          "quote": "TAC 30 €"
+        },
+        {
+          "page": 2,
+          "quote": "RESSONÂNCIA MAGNÉTICA 70 €"
+        },
+        {
+          "page": 2,
+          "quote": "OUTROS MCDT 15%"
+        }
+      ]
+    },
+    {
+      "area": "emergency",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "PARTO 500 € 1"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 30000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 9,
+              "quote": "Internamento Hospitalar (Hospitalização) e Cirurgias em Ambiente Hospitalar com o capital de 30.000€, incluindo: Parto"
+            },
+            {
+              "page": 7,
+              "quote": "em cada anuidade do contrato"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "copay_fixed",
+          "money": {
+            "amount": 500.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "PARTO 500 € 1"
+            },
+            {
+              "page": 2,
+              "quote": "COPAGAMENTO ANUAL"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 310,
+      "waiting_evidence": [
+        {
+          "page": 3,
+          "quote": "PARTO 310"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "Honorários de consultas de psicologia"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "copay_fixed",
+          "money": {
+            "amount": 20.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "CONSULTÓRIO 20 €"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 60,
+      "waiting_evidence": [
+        {
+          "page": 3,
+          "quote": "CONSULTAS, EXAMES E TRATAMENTOS (AMBULATÓRIO) 60"
+        }
+      ],
+      "other_rows": [
+        {
+          "page": 5,
+          "quote": "Consultas de psiquiatria, psicologia e sessões de psicoterapia"
+        }
+      ]
+    },
+    {
+      "area": "dental",
+      "status": "excluded",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "Com consultas, tratamentos, cirurgia e Próteses e Ortóteses do foro estomatológico ou de Medicina Dentária"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "optical",
+      "status": "excluded",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "Ortóteses oftalmológicas (óculos e lentes de contacto)"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "MEDICINA FÍSICA E DE REABILITAÇÃO 10 € / SESSÃO"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "copay_fixed",
+          "money": {
+            "amount": 10.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "MEDICINA FÍSICA E DE REABILITAÇÃO 10 € / SESSÃO"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 60,
+      "waiting_evidence": [
+        {
+          "page": 3,
+          "quote": "CONSULTAS, EXAMES E TRATAMENTOS (AMBULATÓRIO) 60"
+        }
+      ],
+      "other_rows": [
+        {
+          "page": 5,
+          "quote": "Tratamentos do foro da Medicina Física e de Reabilitação, incluindo terapia da fala"
+        }
+      ]
+    },
+    {
+      "area": "pharmacy",
+      "status": "excluded",
+      "evidence": [
+        {
+          "page": 9,
+          "quote": "Despesas com medicamentos"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "oncology",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "pagamento de despesas relativas a atos de terapêutica de Doença Oncológica"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 300000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "DOENÇAS DE COBERTURA ALARGADA 300.000 €"
+            },
+            {
+              "page": 7,
+              "quote": "em cada anuidade do contrato"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 10.0,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "INTERNAMENTO HOSPITALAR (HOSPITALIZAÇÃO) 10% E MÁX. DE 500€"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 3,
+          "quote": "DOENÇAS DE COBERTURA ALARGADA 180"
+        }
+      ],
+      "other_rows": [
+        {
+          "page": 2,
+          "quote": "CONSULTÓRIO 20 €"
+        },
+        {
+          "page": 2,
+          "quote": "CONSULTAS MÉDICAS DOMICILIÁRIAS 20 €"
+        },
+        {
+          "page": 2,
+          "quote": "SERVIÇO DE ATENDIMENTO PERMANENTE 45 €"
+        },
+        {
+          "page": 2,
+          "quote": "MEDICINA ONLINE 0 €"
+        },
+        {
+          "page": 2,
+          "quote": "ANÁLISES CLÍNICAS 10 € / PACOTE"
+        },
+        {
+          "page": 2,
+          "quote": "ANATOMIA PATOLÓGICA 10 €"
+        },
+        {
+          "page": 2,
+          "quote": "RAIO X 10 €"
+        },
+        {
+          "page": 2,
+          "quote": "ECOGRAFIA 10 €"
+        },
+        {
+          "page": 2,
+          "quote": "TAC 30 €"
+        },
+        {
+          "page": 2,
+          "quote": "RESSONÂNCIA MAGNÉTICA 70 €"
+        },
+        {
+          "page": 2,
+          "quote": "OUTROS MCDT 15%"
+        },
+        {
+          "page": 2,
+          "quote": "MEDICINA FÍSICA E DE REABILITAÇÃO 10 € / SESSÃO"
+        }
+      ]
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "A cobertura garante apoio e aconselhamento remoto de médicos ou de outros profissionais de saúde."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 2,
+          "quote": "MEDICINA ONLINE 0 €"
+        }
+      ],
+      "waiting_status": "stated",
+      "waiting_period_days": 60,
+      "waiting_evidence": [
+        {
+          "page": 3,
+          "quote": "CONSULTAS, EXAMES E TRATAMENTOS (AMBULATÓRIO) 60"
+        }
+      ],
+      "other_rows": []
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "pre_existing",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Doenças, Lesões ou deformações Preexistentes à data da celebração do contrato"
+        }
+      ]
+    },
+    {
+      "category": "cosmetic",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Tratamentos e cirurgias do foro estético, plástico ou reconstrutivo"
+        }
+      ]
+    },
+    {
+      "category": "fertility",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Todos os atos médicos realizados no âmbito da infertilidade e reprodução medicamente assistida"
+        }
+      ]
+    },
+    {
+      "category": "self_inflicted",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Acidentes ou Doenças provenientes de tentativa de suicídio ou automutilação"
+        }
+      ]
+    },
+    {
+      "category": "alcohol_drugs",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Utilização abusiva de medicamentos, incluindo as respetivas consequências"
+        },
+        {
+          "page": 2,
+          "quote": "Alcoolismo e Doenças resultantes do consumo de bebidas alcoólicas"
+        },
+        {
+          "page": 2,
+          "quote": "Utilização de estupefacientes e narcóticos quando não prescritos por Médico, incluindo as respetivas consequências"
+        },
+        {
+          "page": 2,
+          "quote": "Tratamentos relacionados com a toxicodependência"
+        }
+      ]
+    },
+    {
+      "category": "hazardous_sports",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Participação em competições desportivas e respetivos treinos, quer como profissional quer como amador"
+        },
+        {
+          "page": 3,
+          "quote": "Prática de desportos perigosos ou radicais"
+        }
+      ]
+    },
+    {
+      "category": "compulsory_insurance",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Acidentes e Doenças que tenham ou devam ter cobertura em seguros obrigatórios, até aos limites garantidos pelos mesmos"
+        },
+        {
+          "page": 3,
+          "quote": "Acidentes em serviço e Doenças profissionais, até aos limites garantidos pelo Estado"
+        }
+      ]
+    },
+    {
+      "category": "epidemics",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Doenças em situação de epidemia ou pandemia declarada pelas autoridades competentes"
+        }
+      ]
+    },
+    {
+      "category": "war_terrorism",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Cataclismos da natureza, atos de guerra, declarada ou não, de terrorismo, de sabotagem e perturbações da ordem pública"
+        }
+      ]
+    },
+    {
+      "category": "experimental",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Tratamentos experimentais, atos e testes que necessitem de comprovação médica"
+        },
+        {
+          "page": 3,
+          "quote": "Serviços que não sejam clinicamente necessários"
+        },
+        {
+          "page": 3,
+          "quote": "Consultas e tratamentos em áreas não reconhecidas pela Ordem dos Médicos"
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Serviços prestados por Médicos e outros profissionais de saúde que sejam cônjuge, pais, filhos ou irmãos da Pessoa Segura"
+        },
+        {
+          "page": 2,
+          "quote": "Consequências de atraso injustificado ou negligência imputáveis ao prestador de cuidados de saúde"
+        },
+        {
+          "page": 2,
+          "quote": "Assistência hospitalar por razões de caráter estritamente social"
+        },
+        {
+          "page": 2,
+          "quote": "Correção de Doenças ou Malformações Congénitas"
+        },
+        {
+          "page": 2,
+          "quote": "Patologias ou tratamentos relacionados, direta ou indiretamente, com infeção por vírus de imunodeficiência humana (HIV)"
+        },
+        {
+          "page": 2,
+          "quote": "Tratamentos relacionados, direta ou indiretamente, com infeção por vírus da hepatite, excetuando a hepatite A"
+        },
+        {
+          "page": 3,
+          "quote": "Sessões de psicologia, psicanálise, psicoterapia, psicomotricidade, hipnose e terapia do sono, qualquer que seja o diagnóstico"
+        },
+        {
+          "page": 3,
+          "quote": "Disfunções sexuais, exceto em consequência de Doença garantida pela Apólice"
+        },
+        {
+          "page": 3,
+          "quote": "Tratamentos e cirurgia para mudança de sexo e respetivas consequências"
+        },
+        {
+          "page": 3,
+          "quote": "Planeamento familiar e métodos anticoncecionais, cirúrgicos e não cirúrgicos"
+        },
+        {
+          "page": 3,
+          "quote": "Interrupção voluntária da gravidez e respetivas consequências"
+        },
+        {
+          "page": 3,
+          "quote": "Consultas, tratamentos e cirurgia de regularização do peso"
+        },
+        {
+          "page": 3,
+          "quote": "Hemodiálise para tratamento de patologia crónica"
+        },
+        {
+          "page": 3,
+          "quote": "Tratamentos cirúrgicos ou laser para correção de erros de refração da visão"
+        },
+        {
+          "page": 3,
+          "quote": "Intervenções cirúrgicas para correção da roncopatia, exceto em caso de apneia"
+        },
+        {
+          "page": 3,
+          "quote": "Transplantes e Implantes e respetivas consequências"
+        },
+        {
+          "page": 3,
+          "quote": "Tratamentos termais e estadias em termas, sanatórios"
+        },
+        {
+          "page": 3,
+          "quote": "Deslocações e estadias, incluindo as de acompanhantes da Pessoa Segura"
+        }
+      ]
+    }
+  ]
+}

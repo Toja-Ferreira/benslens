@@ -1,0 +1,219 @@
+{
+  "insurer": "Harmonie Mutuelle",
+  "product_name": "Île de France Mutuelle Santé",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "is_group_product: only the brand slogan 'Avançons collectif' hints at a group; no employer or company cue, left null",
+    "network_model: conventionné/non conventionné and DPTAM describe the public system, not an insurer network; labelled reimbursement",
+    "coverage.inpatient.cost_sharing: '100 % BR' is a percentage of the Sécurité sociale base, total including Sécurité sociale, not of the real cost; left not_stated",
+    "coverage.outpatient_gp.cost_sharing: '100 % BR' covers only the reimbursement base, fees above it stay with the member; left not_stated",
+    "coverage.outpatient_specialist.cost_sharing: '125 % BR' is a multiple of the reimbursement base with no euro amount; left not_stated",
+    "coverage.diagnostics.cost_sharing: '100 % BR' covers only the reimbursement base; left not_stated",
+    "coverage.emergency.limits_status: 'Frais réels' refers to the Forfait Patient Urgences charge only, not to all emergency care; labelled none",
+    "coverage.emergency.cost_sharing_status: 'Frais réels' refers to the Forfait Patient Urgences charge only, not to all emergency care; labelled none",
+    "coverage.maternity.limits: the 100 € forfait maternité is a flat grant per child, not a limit on treatment; not recorded",
+    "coverage.maternity.cost_sharing: hospital maternity follows '100 % BR', a percentage of the reimbursement base; left not_stated",
+    "coverage.mental_health.cost_sharing: '100 % TM' covers the ticket modérateur, not explicitly the full cost; left not_stated",
+    "coverage.dental.cost_sharing: '100 % PLV' is cover up to a regulated price limit, not explicitly full cover; left not_stated",
+    "coverage.optical.cost_sharing: '100 % PLV' is cover up to a regulated price limit, not explicitly full cover; left not_stated",
+    "coverage.therapies.cost_sharing: '100 % BR' covers only the reimbursement base; left not_stated",
+    "coverage.pharmacy.cost_sharing: '100 % BR' covers only the reimbursement base; left not_stated",
+    "coverage.oncology.status: only a 200 € breast or hair prosthesis benefit after cancer is mentioned, not cancer treatment; left not_stated",
+    "coverage.day_case.status: 'actes de chirurgie' and hospital surgery are covered but day-case care is not named; left not_stated",
+    "exclusions: there is no general exclusions list; the one plan-wide exclusion in the general conditions is labelled other, and excluded hospital stay types are left out as area-level"
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": null,
+  "network_model": "reimbursement",
+  "territorial_scope": "not_stated",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "network_model": [
+      {"page": 3, "quote": "Les remboursements sont limités aux frais réels et sous réserve de prise en charge par le régime obligatoire"}
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {"page": 2, "quote": "Hospitalisation chirurgicale et médicale (y compris maternité)"},
+        {"page": 2, "quote": "dans un établissement conventionné 80 % BR 100 % BR"}
+      ],
+      "other_rows": [
+        {"page": 2, "quote": "dans un établissement non conventionné 80 % BR 100% BR"},
+        {"page": 2, "quote": "Médecins adhérents à l'un des DPTAM 80 % BR 125 % BR"},
+        {"page": 2, "quote": "Médecins non adhérents à l'un des DPTAM 80 % BR 100 % BR"},
+        {"page": 2, "quote": "Forfait journalier hospitalier Non pris en charge Frais réels"},
+        {"page": 2, "quote": "Forfait actes lourds Non pris en charge Frais réels"}
+      ]
+    },
+    {"area": "day_case", "status": "not_stated"},
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {"page": 1, "quote": "Consultation et visite d'un médecin généraliste adhérent à l'un des DPTAM 70 % BR 100 % BR"}
+      ],
+      "other_rows": [
+        {"page": 1, "quote": "Consultation et visite d'un médecin généraliste non adhérent à l'un des DPTAM 70 % BR 100 % BR"}
+      ]
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {"page": 1, "quote": "Consultation et visite d'un médecin spécialiste adhérent à l'un des DPTAM 70 % BR 125 % BR"}
+      ],
+      "other_rows": [
+        {"page": 1, "quote": "Consultation et visite d'un médecin spécialiste non adhérent à l'un des DPTAM 70 % BR 100 % BR"}
+      ]
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {"page": 1, "quote": "Actes d’imagerie, échographies et dopplers pratiqués par un médecin adhérent à l'un des DPTAM 70 % BR 100 % BR"}
+      ],
+      "other_rows": [
+        {"page": 1, "quote": "Actes d’imagerie, échographies et dopplers pratiqués par un médecin non adhérent à l'un des DPTAM 70 % BR 100 % BR"},
+        {"page": 1, "quote": "Analyses et examens de laboratoire pris en charge par la Sécurité sociale 60 % ou 70 % BR 100 % BR"},
+        {"page": 3, "quote": "Dépistage de l’hépatite B 65 % BR 100 % BR"},
+        {"page": 3, "quote": "Dépistage de l'ostéoporose non pris en charge par la Sécurité sociale, limité par année civile et par bénéficiaire Non pris en charge 30 €"},
+        {"page": 3, "quote": "Dépistage de la drépanocytose non pris en charge par la Sécurité sociale 20 €"},
+        {"page": 3, "quote": "Test de dépistage des virus impliqués dans le cancer du col de l’utérus (Test HPV)"}
+      ]
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {"page": 2, "quote": "Forfait Patient Urgences Non pris en charge Frais réels"}
+      ],
+      "limits_status": "none",
+      "limits_evidence": [
+        {"page": 2, "quote": "Forfait Patient Urgences Non pris en charge Frais réels"}
+      ],
+      "cost_sharing_status": "none",
+      "cost_sharing_evidence": [
+        {"page": 2, "quote": "Forfait Patient Urgences Non pris en charge Frais réels"}
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {"page": 2, "quote": "Hospitalisation chirurgicale et médicale (y compris maternité)"}
+      ],
+      "other_rows": [
+        {"page": 2, "quote": "Forfait maternité (y compris en cas d'adoption)"}
+      ]
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {"page": 1, "quote": "Séances d'accompagnement réalisées par un psychologue et prise en charge par la Sécurité sociale 60 % BR 100 % TM"}
+      ],
+      "other_rows": [
+        {"page": 3, "quote": "Ostéopathe, chiropracteur, acupuncteur, psychologue, homéopathe, microkinésie, pédicure, podologue, addictologue* dans la limite globale par année civile et par bénéficiaire"}
+      ]
+    },
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [
+        {"page": 2, "quote": "Soins et prothèses 100% Santé (2) 60 % BR 100 % PLV"}
+      ],
+      "other_rows": [
+        {"page": 2, "quote": "Consultations, soins courants, radiologie et parodontologie, pris en charge par la Sécurité sociale 60 % BR 100 % BR"},
+        {"page": 2, "quote": "Scellement par sillon sur une prémolaire 60 % BR 100 % BR"},
+        {"page": 2, "quote": "à tarifs limités 60 % BR 125 % Prothèses - 100 % inlay core"},
+        {"page": 3, "quote": "à tarifs libres 60 % BR 125 % Prothèses - 100 % inlay core"},
+        {"page": 3, "quote": "Orthodontie prise en charge par la Sécurité sociale 100 % BR 150 % BR"},
+        {"page": 3, "quote": "Détartrage annuel complet sus et sous gingival, effectué en deux séances maximum 70 % BR 100 % BR"}
+      ]
+    },
+    {
+      "area": "optical",
+      "status": "covered",
+      "evidence": [
+        {"page": 2, "quote": "Équipements 100% Santé (classe A) (7) (9) (10) 60 % BR 100 % PLV"}
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "max_count": 1,
+          "basis": "per_24_months",
+          "evidence": [
+            {"page": 2, "quote": "Prise en charge limitée à un équipement par période de deux ans"}
+          ]
+        }
+      ],
+      "other_rows": [
+        {"page": 2, "quote": "Équipement avec verres simples y compris monture 50 €"},
+        {"page": 2, "quote": "Équipement avec verres complexes y compris monture 200 €"},
+        {"page": 2, "quote": "Équipement avec verres très complexes y compris monture 200 €"},
+        {"page": 2, "quote": "Équipement avec verre simple et verre complexe y compris monture 125 €"},
+        {"page": 2, "quote": "Équipement avec verre simple et verre très complexe y compris monture 125 €"},
+        {"page": 2, "quote": "Équipement avec verre complexe et verre très complexe y compris monture 200 €"},
+        {"page": 2, "quote": "Dont monture maximum 50 €"},
+        {"page": 2, "quote": "Supplément verres avec filtres 60 % 100 % BR"},
+        {"page": 2, "quote": "Appairage de verre d'indice de réfraction différent, verre avec filtre 60 % 100 % BR"},
+        {"page": 2, "quote": "Adaptation de la correction visuelle 60 % 100 % BR"},
+        {"page": 2, "quote": "Autres suppléments (prisme, système anti-ptosis, verre iséiconique) 60% 100 % BR"},
+        {"page": 2, "quote": "Les lentilles de contact correctrices prises en charge par la Sécurité sociale, par année civile et par bénéficiaire 60 % 100 % BR"}
+      ]
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {"page": 1, "quote": "Actes pratiqués par les auxiliaires médicaux : les infirmiers, les masseurs kinésithérapeutes, les orthophonistes, les orthoptistes et les pédicures-podologues 60 % BR 100 % BR"}
+      ],
+      "other_rows": [
+        {"page": 3, "quote": "Ostéopathe, chiropracteur, acupuncteur, psychologue, homéopathe, microkinésie, pédicure, podologue, addictologue* dans la limite globale par année civile et par bénéficiaire"}
+      ]
+    },
+    {
+      "area": "pharmacy",
+      "status": "covered",
+      "evidence": [
+        {"page": 1, "quote": "Médicaments à SMR important 65 % BR 100 % BR"}
+      ],
+      "other_rows": [
+        {"page": 1, "quote": "Médicaments à SMR modéré 30 % BR 80 % BR"},
+        {"page": 1, "quote": "Médicaments à SMR faible 15 % BR 15 % BR"},
+        {"page": 1, "quote": "Médicaments non pris en charge par la Sécurité sociale, médicaments prescrits"},
+        {"page": 1, "quote": "Moyens de contraception non pris en charge par la Sécurité sociale et prescrits par un médecin"},
+        {"page": 3, "quote": "Vaccins pris en charge par la Sécurité sociale 65 % BR 100 % BR"},
+        {"page": 3, "quote": "Médicaments et produits à base de nicotine prescrits par un médecin non pris en charge par la Sécurité sociale"}
+      ]
+    },
+    {"area": "oncology", "status": "not_stated"},
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {"page": 3, "quote": "Assistance santé et assistance à l'étranger (voir notice d'information) Oui Oui"}
+      ],
+      "other_rows": []
+    },
+    {"area": "telemedicine", "status": "not_stated"}
+  ],
+  "exclusions": [
+    {
+      "category": "other",
+      "evidence": [
+        {"page": 3, "quote": "Les dépassements d’honoraires en cas de circonstances exceptionnelles de temps ou de lieu dues à une exigence particulière du bénéficiaire"}
+      ]
+    }
+  ]
+}

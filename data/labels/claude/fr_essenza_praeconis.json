@@ -1,0 +1,57 @@
+{
+  "insurer": "MUTEST et MMC",
+  "product_name": "Essenza Mutuelle",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "insurer: two possible insurers (MUTEST and MMC), the actual one appears only on the membership certificate; PRAECONIS is the broker and manager",
+    "tier_count: the document mentions a chosen level of cover and optional guarantees but describes no separate tiers; labelled as one plan with add-ons",
+    "is_group_product: 'contrat collectif' is a group cue, but it is taken out by an association (ADPRF) with voluntary individual membership, not by an employer",
+    "territorial_scope: cover extends to illness and accidents abroad on temporary stays under 3 months; the narrower reading (national) was chosen",
+    "coverage.outpatient_gp.status: only 'honoraires paramédicaux et médicaux' is stated, GP consultations are not named",
+    "coverage.outpatient_specialist.status: only 'honoraires paramédicaux et médicaux' is stated, specialist consultations are not named",
+    "coverage.therapies.status: 'honoraires paramédicaux' in the compulsory cover may include physiotherapy but does not name it; psychomotricity and osteopathy are named only as optional, so the reading with less cover was chosen",
+    "coverage.overseas_emergency.status: 'Soins à l'étranger' is care abroad in general, emergency care is not named"
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": true,
+  "network_model": "reimbursement",
+  "territorial_scope": "national",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "is_group_product": [{"page": 1, "quote": "L’ADPRF a souscrit le contrat collectif « Essenza Mutuelle »"}],
+    "network_model": [{"page": 1, "quote": "permet le remboursement des dépenses de santé suite à une maladie ou à un accident"}],
+    "territorial_scope": [{"page": 2, "quote": "Les assurés sont couverts en France métropolitaine, en Corse, ainsi que dans les départements et régions d’outre-mer (DROM)"}]
+  },
+  "coverage": [
+    {"area": "inpatient", "status": "covered", "evidence": [{"page": 1, "quote": "Hospitalisation : forfait journalier hospitalier, consultations, frais de séjour et frais de connectivité."}], "other_rows": []},
+    {"area": "day_case", "status": "not_stated"},
+    {"area": "outpatient_gp", "status": "covered", "evidence": [{"page": 1, "quote": "Soins courants : honoraires paramédicaux et médicaux"}], "other_rows": []},
+    {"area": "outpatient_specialist", "status": "covered", "evidence": [{"page": 1, "quote": "Soins courants : honoraires paramédicaux et médicaux"}], "other_rows": []},
+    {"area": "diagnostics", "status": "covered", "evidence": [{"page": 1, "quote": "imagerie médicale et échographie, analyses et examens de laboratoires"}], "other_rows": []},
+    {"area": "emergency", "status": "not_stated"},
+    {"area": "maternity", "status": "not_stated"},
+    {"area": "mental_health", "status": "optional_addon", "evidence": [{"page": 1, "quote": "GARANTIES OPTIONNELLES"}, {"page": 1, "quote": "psychologue"}], "other_rows": []},
+    {"area": "dental", "status": "covered", "evidence": [{"page": 1, "quote": "Dentaire : soins, prothèses, implantologie et paradontologie, orthodontie."}], "other_rows": []},
+    {"area": "optical", "status": "covered", "evidence": [{"page": 1, "quote": "Optique : Équipements classe A, lentilles de contact, prestation d’adaptation, matériel pour amblyopie."}], "other_rows": []},
+    {"area": "therapies", "status": "optional_addon", "evidence": [{"page": 1, "quote": "GARANTIES OPTIONNELLES"}, {"page": 1, "quote": "psychomotricité"}], "other_rows": []},
+    {"area": "pharmacy", "status": "covered", "evidence": [{"page": 1, "quote": "médicaments et matériel médical"}], "other_rows": []},
+    {"area": "oncology", "status": "not_stated"},
+    {"area": "overseas_emergency", "status": "covered", "evidence": [{"page": 1, "quote": "Soins à l’étranger"}, {"page": 2, "quote": "La garantie du contrat s’étend aux maladies et accidents survenus à l’étranger"}], "other_rows": []},
+    {"area": "telemedicine", "status": "covered", "evidence": [{"page": 1, "quote": "téléconsultation et service tchat"}], "other_rows": []}
+  ],
+  "exclusions": [
+    {"category": "pre_existing", "evidence": [{"page": 1, "quote": "Les frais et/ou hospitalisation engendrés par des soins commencés ou prescrits avant l’adhésion."}]},
+    {"category": "other", "evidence": [
+      {"page": 1, "quote": "les actes et/ou interventions non pris en charge par les organismes de base obligatoire"},
+      {"page": 1, "quote": "Les frais engendrés par une hospitalisation codifiée en moyen séjour."},
+      {"page": 1, "quote": "Les frais engendrés par une hospitalisation codifiée en long séjour."},
+      {"page": 1, "quote": "Les actes, produits et matériels médicaux ou chirurgicaux non mentionnés dans le tableau de garanties"}
+    ]}
+  ]
+}

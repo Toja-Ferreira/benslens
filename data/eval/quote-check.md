@@ -5,9 +5,9 @@ Spelling, accents and numbers must match.
 
 | Folder | Files | Quotes | Problems |
 |---|---|---|---|
-| `automatic` | 32 | 1363 | 0 |
-| `claude` | 60 | 2207 | 0 |
-| `deepseek-auto` | 35 | 1426 | 0 |
+| `automatic` | 48 | 2246 | 0 |
+| `claude` | 74 | 2980 | 26 |
+| `deepseek-auto` | 48 | 2166 | 17 |
 | `deepseek-eval` | 6 | 216 | 0 |
 | `deepseek-files-eval` | 26 | 941 | 0 |
 | `files-1` | 3 | 164 | 0 |
@@ -21,5 +21,48 @@ Spelling, accents and numbers must match.
 | `tables-2` | 3 | 160 | 0 |
 | `tables-3` | 3 | 170 | 0 |
 
+- `claude/pt_millennium_medis.json`, not on page 1: 'Hospitalização (internamento hospitalar)'
+- `claude/pt_millennium_medis.json`, not on page 1: 'Internamento Psiquiátrico - 20 dias'
+- `claude/pt_millennium_medis.json`, not on page 1: 'Psicologia e Psicoterapia - 20 sessões'
+- `claude/pt_millennium_medis.json`, not on page 1: 'Estomatologia € 250,00.'
+- `claude/pt_millennium_medis.json`, not on page 1: 'Estomatologia € 250,00.'
+- `claude/pt_millennium_medis.json`, not on page 1: 'Proteção oncológica reforçada – adicional € 50.000,00'
+- `claude/pt_millennium_medis.json`, not on page 1: 'Proteção oncológica reforçada – adicional € 50.000,00'
+- `claude/pt_millennium_medis.json`, not on page 1: 'Proteção oncológica reforçada – adicional € 2.500,00'
+- `claude/pt_millennium_medis.json`, not on page 1: 'Soutiens para prótese mamária - 1 por anuidade até € 40,00'
+- `claude/pt_millennium_medis.json`, not on page 1: 'Prótese mamária bilateral exterior - 1 por anuidade até € 110,00'
+- `claude/pt_millennium_medis.json`, not on page 1: 'Prótese mamária unilateral exterior - 1 por anuidade até € 95,00'
+- `claude/pt_millennium_medis.json`, not on page 1: 'Cabeleiras - 1 por vida até € 500,00'
+- `claude/pt_millennium_medis.json`, not on page 1: 'Enfermagem ao domicílio - 10 utilizações por anuidade'
+- `claude/pt_millennium_medis.json`, not on page 1: 'Doenças que tenha antes de fazer o seguro de saúde'
+- `claude/pt_millennium_medis.json`, not on page 1: 'Doenças infectocontagiosas, quando declarada como epidemia pela Autoridade de Saúde'
+- `claude/pt_millennium_medis.json`, not on page 1: 'Na Proteção Oncológica Reforçada excluem-se tumores benignos.'
+- `claude/pt_multicare_123.json`, not on page 15: 'Em todo o Mundo. No entanto, algumas garantias só são válidas onde exista a Rede Multicare.'
+- `claude/pt_multicare_60mais.json`, not on page 11: 'Em todo o Mundo. No entanto, algumas garantias só são válidas onde exista a Rede Multicare.'
+- `claude/pt_multicare_60mais.json`, not on page 11: 'Os Capitais são por anuidade e Pessoa Segura'
+- `claude/pt_multicare_60mais.json`, not on page 10: 'Internamento Hospitalar e Cirurgias em Ambiente Hospitalar: 60+ Multicare 1: 50.000€'
+- `claude/pt_multicare_60mais.json`, not on page 11: 'Os Capitais são por anuidade e Pessoa Segura'
+- `claude/pt_multicare_60mais.json`, not on page 10: 'Parto, cesariana e interrupção da gravidez'
+- `claude/pt_multicare_60mais.json`, not on page 10: 'Despesas com medicamentos'
+- `claude/pt_multicare_60mais.json`, not on page 11: 'Os Capitais são por anuidade e Pessoa Segura'
+- `claude/pt_multicare_dental.json`, not on page 5: 'Em Portugal.'
+- `claude/pt_multicare_protecao_padrao.json`, not on page 10: 'Em todo o Mundo. No entanto, algumas garantias só são válidas onde exista a Rede Multicare.'
+- `deepseek-auto/fr_harmonie_idf.json`, not on page 1: 'AVANÇONS collectif'
+- `deepseek-auto/pt_multicare_60mais.json`, not on page 12: 'Em todo o Mundo. No entanto, algumas garantias só são válidas onde exista a Rede Multicare.'
+- `deepseek-auto/pt_multicare_60mais.json`, not on page 12: 'Os Capitais são por anuidade e Pessoa Segura'
+- `deepseek-auto/pt_multicare_60mais.json`, not on page 12: 'Os Capitais são por anuidade e Pessoa Segura'
+- `deepseek-auto/pt_multicare_60mais.json`, not on page 11: '10 consultas garantidas apenas na rede de prestadores, sendo 8 programadas de consultório e 2 de Serviço de Atendimento Permanente'
+- `deepseek-auto/pt_multicare_60mais.json`, not on page 11: 'sendo 8 programadas de consultório e 2 de Serviço de Atendimento Permanente'
+- `deepseek-auto/pt_multicare_60mais.json`, not on page 12: 'Os Capitais são por anuidade e Pessoa Segura'
+- `deepseek-auto/pt_multicare_60mais.json`, not on page 11: '10 consultas garantidas apenas na rede de prestadores, sendo 8 programadas de consultório e 2 de Serviço de Atendimento Permanente'
+- `deepseek-auto/pt_multicare_60mais.json`, not on page 11: 'sendo 8 programadas de consultório e 2 de Serviço de Atendimento Permanente'
+- `deepseek-auto/pt_multicare_60mais.json`, not on page 12: 'Os Capitais são por anuidade e Pessoa Segura'
+- `deepseek-auto/pt_multicare_60mais.json`, not on page 11: 'sendo 8 programadas de consultório e 2 de Serviço de Atendimento Permanente'
+- `deepseek-auto/pt_multicare_60mais.json`, not on page 11: 'sendo 8 programadas de consultório e 2 de Serviço de Atendimento Permanente'
+- `deepseek-auto/pt_multicare_60mais.json`, not on page 12: 'Os Capitais são por anuidade e Pessoa Segura'
+- `deepseek-auto/pt_multicare_60mais.json`, not on page 11: '× Parto, cesariana e interrupção da gravidez;'
+- `deepseek-auto/pt_multicare_60mais.json`, not on page 11: '× Perturbações do foro da saúde mental;'
+- `deepseek-auto/pt_multicare_60mais.json`, not on page 11: '× Despesas com medicamentos;'
+- `deepseek-auto/pt_multicare_60mais.json`, not on page 11: 'Medicina Online, serviços de assistência prestados através de telefone ou de canais digitais, incluindo videoconsulta;'
 - `gemini-flash-eval/ie_laya_companycare_plus.json`, not on page 1: 'up to €3,500 per year towards homebirth costs'
 - `gemini-flash-eval/pt_novobanco_saude_negocios.json`, not on page 1: 'Cirurgias e/ou tratamentos destinadas à correcção de malformações congénitas'

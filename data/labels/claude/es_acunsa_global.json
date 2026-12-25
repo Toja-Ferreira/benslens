@@ -1,0 +1,344 @@
+{
+  "insurer": "Asistencia Clínica Universitaria de Navarra, S.A. de Seguros y Reaseguros",
+  "product_name": "GLOBAL",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "overall_annual_limit: \"Importe anual máximo para reembolso de gastos: 300.000 €\" caps reimbursement only, not everything the plan pays, so not recorded as an overall limit",
+    "coverage.inpatient.limits: 250 €/day applies to reimbursement outside the network only; UVI/UCI 400 €/day is printed before it but is a sub-row, so quoted in other_rows",
+    "coverage.inpatient.cost_sharing: 90% reimbursement is national hospitalisation; abroad it is 80% (member pays 20%); applies to reimbursement only",
+    "coverage.day_case.cost_sharing: the document does not say whether day hospital falls under the hospitalisation or outpatient reimbursement percentage",
+    "coverage.outpatient_gp.cost_sharing: 80% applies to reimbursement only; nothing is stated for network use",
+    "coverage.outpatient_specialist.cost_sharing: 80% applies to reimbursement only; nothing is stated for network use",
+    "coverage.diagnostics.cost_sharing: 80% applies to reimbursement only; nothing is stated for network use",
+    "coverage.diagnostics.waiting_period_days: 6 months applies only to high-technology diagnostics; recorded as the reading that claims less cover",
+    "coverage.maternity.status: not in the insured list; covered is inferred from the reimbursement limit for childbirth and the 8-month waiting period",
+    "coverage.maternity.limits: 5.000 € for childbirth has no stated period or unit, so basis is unspecified",
+    "coverage.maternity.cost_sharing: the general reimbursement percentages do not name childbirth, so not recorded",
+    "coverage.mental_health.limits: 60 days per year is for psychiatric hospitalisation, the first row; psychotherapy has 22 sessions per year",
+    "coverage.dental.limits: 85 € per \"acto\" recorded as per_event (per treatment); applies to reimbursement of specific procedures only",
+    "coverage.dental.cost_sharing: the general reimbursement percentages do not name dental, so not recorded",
+    "coverage.optical.status: only refractive correction treatments are excluded; glasses and lenses are not mentioned",
+    "coverage.oncology.limits: proton therapy limit (25.000 € per treatment) belongs to a later row, so not recorded",
+    "coverage.oncology.waiting_status: 6 months applies to day-hospital treatments, which may include chemotherapy, but oncology is not named",
+    "coverage.overseas_emergency.cost_sharing: excess is \"por cada servicio prestado\" (per service provided), which no listed basis expresses, so other",
+    "territorial_scope: network cover is national; worldwide cover is through partial reimbursement"
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": null,
+  "network_model": "mixed",
+  "territorial_scope": "worldwide",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "network_model": [
+      {"page": 2, "quote": "en Cuadro médico nacional concertado"},
+      {"page": 1, "quote": "así como reembolso de gastos médicos en cualquier lugar del mundo"}
+    ],
+    "territorial_scope": [
+      {"page": 2, "quote": "En todo el mundo, a través de la cobertura de reembolso parcial de gastos."}
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Hospitalización (quirúrgica, médica, psiquiátrica, hospital de día y en Unidades Especiales)."}],
+      "limits_status": "stated",
+      "limits": [
+        {"money": {"amount": 250, "currency": "EUR"}, "max_count": null, "basis": "per_day", "evidence": [{"page": 2, "quote": "Hospitalización 250 € / día."}]}
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {"kind": "coinsurance", "money": null, "member_pct": 10, "basis": "unspecified", "evidence": [{"page": 2, "quote": "Nacional hospitalización 90 %"}]}
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [{"page": 2, "quote": "6 meses: Para hospitalizaciones"}],
+      "other_rows": [
+        {"page": 2, "quote": "UVI o UCI 400 € / día."},
+        {"page": 2, "quote": "Límite de 30.000 € en prótesis o material implantable"}
+      ]
+    },
+    {
+      "area": "day_case",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Hospitalización (quirúrgica, médica, psiquiátrica, hospital de día y en Unidades Especiales)."}],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [{"page": 2, "quote": "6 meses: Para hospitalizaciones, medios diagnósticos de alta tecnología, psicología y psiquiatría, tratamientos en hospital de día"}],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Consultas ambulatorias y pruebas diagnósticas."}],
+      "limits_status": "stated",
+      "limits": [
+        {"money": {"amount": 85, "currency": "EUR"}, "max_count": null, "basis": "per_visit", "evidence": [{"page": 2, "quote": "Medicina general y pediatría 85 € / consulta."}]}
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {"kind": "coinsurance", "money": null, "member_pct": 20, "basis": "unspecified", "evidence": [{"page": 2, "quote": "Nacional ambulatorio 80 %"}]}
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Consultas ambulatorias y pruebas diagnósticas."}],
+      "limits_status": "stated",
+      "limits": [
+        {"money": {"amount": 180, "currency": "EUR"}, "max_count": null, "basis": "per_visit", "evidence": [{"page": 2, "quote": "Resto de especialidades 180 € / consulta."}]}
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {"kind": "coinsurance", "money": null, "member_pct": 20, "basis": "unspecified", "evidence": [{"page": 2, "quote": "Nacional ambulatorio 80 %"}]}
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Consultas ambulatorias y pruebas diagnósticas."}],
+      "limits_status": "stated",
+      "limits": [
+        {"money": {"amount": 3000, "currency": "EUR"}, "max_count": null, "basis": "per_year", "evidence": [{"page": 2, "quote": "Pruebas diagnósticas 3.000 € / año."}]}
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {"kind": "coinsurance", "money": null, "member_pct": 20, "basis": "unspecified", "evidence": [{"page": 2, "quote": "Nacional ambulatorio 80 %"}]}
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [{"page": 2, "quote": "6 meses: Para hospitalizaciones, medios diagnósticos de alta tecnología"}],
+      "other_rows": []
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Urgencias ambulatorias y hospitalarias."}],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {"page": 2, "quote": "Parto 5.000 €."},
+        {"page": 2, "quote": "8 meses: Seguimiento del embarazo y partos."}
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {"money": {"amount": 5000, "currency": "EUR"}, "max_count": null, "basis": "unspecified", "evidence": [{"page": 2, "quote": "Parto 5.000 €."}]}
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 240,
+      "waiting_evidence": [{"page": 2, "quote": "8 meses: Seguimiento del embarazo y partos."}],
+      "other_rows": []
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Hospitalización (quirúrgica, médica, psiquiátrica, hospital de día y en Unidades Especiales)."}],
+      "limits_status": "stated",
+      "limits": [
+        {"money": null, "max_count": 60, "basis": "per_year", "evidence": [{"page": 2, "quote": "Límite anual de 60 días para hospitalización psiquiátrica."}]}
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [{"page": 2, "quote": "6 meses: Para hospitalizaciones, medios diagnósticos de alta tecnología, psicología y psiquiatría"}],
+      "other_rows": [{"page": 2, "quote": "Límite de 22 sesiones anuales de psicoterapia."}]
+    },
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Seguro dental o mediante reembolso de gastos para determinadas asistencias en centros dentales no concertados."}],
+      "limits_status": "stated",
+      "limits": [
+        {"money": {"amount": 85, "currency": "EUR"}, "max_count": null, "basis": "per_event", "evidence": [{"page": 2, "quote": "Odontoestomatología: actos médicos concretos con límite de 85 € / acto."}]}
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [{"page": 2, "quote": "Limpieza de boca (tartrectomía) 1 vez / año."}]
+    },
+    {
+      "area": "optical",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [{"page": 2, "quote": "Límite de 50 sesiones anuales de rehabilitación."}],
+      "limits_status": "stated",
+      "limits": [
+        {"money": null, "max_count": 50, "basis": "per_year", "evidence": [{"page": 2, "quote": "Límite de 50 sesiones anuales de rehabilitación."}]}
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {"page": 2, "quote": "6 meses: Para hospitalizaciones"},
+        {"page": 2, "quote": "sesiones de rehabilitación y psicoterapia."}
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "pharmacy",
+      "status": "excluded",
+      "evidence": [{"page": 1, "quote": "Fármacos, medicamentos y productos de parafarmacia fuera del régimen de hospitalización."}],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "oncology",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Tratamiento endovenoso de enfermedades oncológicas:"}],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {"page": 1, "quote": "Tratamiento de Radioterapia oncológica."},
+        {"page": 2, "quote": "Protonterapia para indicaciones oncológicas concretas en Cuadro Médico Concertado y con un límite de 25.000 € por tratamiento."}
+      ]
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {"page": 1, "quote": "Seguro de asistencia en viajes."},
+        {"page": 2, "quote": "Seguro de asistencia en viajes en todo el mundo."}
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {"money": {"amount": 12000, "currency": "EUR"}, "max_count": null, "basis": "unspecified", "evidence": [{"page": 2, "quote": "Límite de 12.000 € en los gastos médicos del seguro de viaje."}]}
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {"kind": "excess", "money": {"amount": 50, "currency": "EUR"}, "member_pct": null, "basis": "other", "evidence": [{"page": 2, "quote": "Con franquicia de 50 € a cargo del Asegurado por cada servicio prestado."}]}
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Servicio de Telemedicina."}],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    }
+  ],
+  "exclusions": [
+    {"category": "pre_existing", "evidence": [{"page": 1, "quote": "Asistencias por patologías que ya existían en el momento de la contratación."}]},
+    {"category": "cosmetic", "evidence": [{"page": 1, "quote": "Tratamientos estéticos o cosméticos, y sus consecuencias."}]},
+    {"category": "self_inflicted", "evidence": [{"page": 1, "quote": "Los suicidios o autolesiones, o cualquier asistencia causada por dolo del asegurado."}]},
+    {"category": "hazardous_sports", "evidence": [{"page": 1, "quote": "Consecuencias de prácticas profesionales de cualquier deporte o actividades consideradas de riesgo."}]},
+    {"category": "epidemics", "evidence": [{"page": 1, "quote": "epidemias declaradas"}]},
+    {"category": "war_terrorism", "evidence": [
+      {"page": 1, "quote": "Hechos de guerra, terrorismo"},
+      {"page": 1, "quote": "daños por explosiones radioactivas o nucleares."}
+    ]},
+    {"category": "experimental", "evidence": [{"page": 1, "quote": "Medios de diagnóstico o técnicas que no estén contrastadas."}]},
+    {"category": "other", "evidence": [
+      {"page": 1, "quote": "Asistencia Sanitaria prestada en centros de la Seguridad Social o centros integrados en el Sistema Nacional de Salud."},
+      {"page": 1, "quote": "La esterilización o interrupción voluntaria del embarazo."},
+      {"page": 1, "quote": "Enfermedades y malformaciones congénitas, salvo en hijos de asegurados"},
+      {"page": 1, "quote": "Asistencias hospitalarias por razones de carácter social, no orientadas a la curación de una patología."},
+      {"page": 1, "quote": "Tratamiento de diálisis y hemodiálisis en pacientes crónicos."},
+      {"page": 1, "quote": "La medicina regenerativa y biológica, la terapia génica y biológica, y los tratamientos mediante radiofármacos."},
+      {"page": 1, "quote": "Asistencias relacionadas con el estudio y/o tratamiento del sobrepeso y la obesidad."},
+      {"page": 1, "quote": "Tratamientos de corrección refractiva"},
+      {"page": 1, "quote": "Reconocimientos médicos generales de carácter preventivo."},
+      {"page": 1, "quote": "Asistencias relacionadas con el cambio de sexo."},
+      {"page": 1, "quote": "Pruebas y análisis genéticos, análisis prenatal y pruebas farmacogenómicas."},
+      {"page": 1, "quote": "Terapias educativas, terapias de mantenimiento y ocupacionales, rehabilitación de enfermedades crónicas."},
+      {"page": 1, "quote": "El chequeo genómico."},
+      {"page": 1, "quote": "Trasplantes alogénicos de donante no emparentado"}
+    ]}
+  ]
+}

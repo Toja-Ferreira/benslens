@@ -5,8 +5,10 @@ Reads data/labels/claude/ID.json and data/labels/deepseek-auto/ID.json, made wit
 writes data/labels/automatic/ID.json. Claude's reading is the base. Where the two differ, the status becomes
 "differs", the value is left out, and the quotes of both are kept so a reader can check. "differs" is not in
 backend/app/schema.py on purpose: it is about our readings, not about what a document says.
-A reading with other rules, or a quote that is not on its page, stops that document, and so does a `hold` in
-the list: agreement does not catch a mistake both make. No model is called.
+The app shows "differs" as "not confirmed", and it has two more causes. A value whose quote is not in the
+PDF's text cannot be checked; those quotes are listed under "uncheckable" and not shown. And agreement does
+not catch a mistake both make, so `unconfirmed` in the list names the kinds of value to leave out of a plan.
+`flags` says why. A reading made with other rules stops that document. No model is called.
 Why it is done this way, with the evidence: docs/decisions.md, Trial 3.
 """
 
@@ -43,6 +45,41 @@ def _slot_quotes(area: Plan, status: str) -> list[dict[str, Any]]:
     items = area[value] if isinstance(area[value], list) else []
     found: list[dict[str, Any]] = [e for item in items for e in item["evidence"]]
     return [*found, *area[evidence]]
+
+
+def strip(plan: Plan, bad: list[list[Any]]) -> Plan:
+    """The reading without what rests on a quote nobody can check: that becomes "differs", never silence."""
+    out = copy.deepcopy(plan)
+
+    def good(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        return [e for e in items if [e["page"], e["quote"]] not in bad]
+
+    for area in out["coverage"]:
+        lost = {s: _slot_quotes(area, s) for s in SLOTS}
+        if area["evidence"] and not good(area["evidence"]):
+            area["status"], area["other_rows"] = DIFFERS, None
+        area["evidence"] = good(area["evidence"])
+        area["other_rows"] = area["other_rows"] and good(area["other_rows"])
+        for status, (value, evidence) in SLOTS.items():
+            if area["status"] == DIFFERS or good(lost[status]) != lost[status]:
+                area[status] = "not_stated" if area["status"] == DIFFERS else DIFFERS
+                area[value] = [] if isinstance(area[value], list) else None
+                area[evidence] = [] if area["status"] == DIFFERS else good(lost[status])
+    facts = out["plan_evidence"]
+    for status, value in PLAN_SLOTS.items():
+        key = EVIDENCE_KEY[status]
+        items = facts.get(key, []) + (out[value]["evidence"] if isinstance(out[value], dict) else [])
+        if good(items) != items:
+            out[status], out[value], facts[key] = DIFFERS, None, good(items)
+    for name in ("network_model", "territorial_scope", "is_group_product"):
+        if good(facts.get(name, [])) != facts.get(name, []):
+            out[name] = None if name == "is_group_product" else DIFFERS
+            facts[name] = good(facts[name])
+    for exclusion in out["exclusions"]:
+        exclusion["evidence"] = good(exclusion["evidence"])
+        if not exclusion["evidence"]:
+            exclusion[DIFFERS] = True
+    return out
 
 
 def pair(claude: Plan, deepseek: Plan) -> tuple[Plan, list[str]]:
@@ -91,8 +128,25 @@ def pair(claude: Plan, deepseek: Plan) -> tuple[Plan, list[str]]:
     return out, different
 
 
+def publish(
+    claude: Plan, deepseek: Plan, source: dict[str, Any], bad: list[list[Any]]
+) -> tuple[Plan, list[str]]:
+    """What `pair` gives, without values that rest on a quote in `bad` or that the list calls unconfirmed."""
+    out, different = pair(strip(claude, bad), strip(deepseek, bad))
+    for slot in source.get("unconfirmed", []):
+        status = f"{slot}_status"
+        value, evidence = SLOTS[status]
+        for area in out["coverage"]:
+            if area["status"] in ("covered", "optional_addon"):
+                area[evidence] = _quotes(_slot_quotes(area, status))
+                area[status], area[value] = DIFFERS, [] if isinstance(area[value], list) else None
+    out["flags"] = sorted({*source.get("flags", []), *(["no_quotes"] if bad else [])})
+    out["uncheckable"] = bad
+    return out, different
+
+
 def reading(folder: Path, source: dict[str, Any]) -> Plan:
-    """One model's reading, validated with its quotes checked. Raises ValueError if it cannot be used."""
+    """One model's reading, validated. Raises ValueError if it cannot be used."""
     path = folder / f"{source['id']}.json"
     if not path.exists():
         raise ValueError(f"no reading in {folder.name}")
@@ -100,35 +154,27 @@ def reading(folder: Path, source: dict[str, Any]) -> Plan:
     plan = to_plan(text, source)
     if plan.prompt_sha256 != prompt_sha256():
         raise ValueError(f"the reading in {folder.name} was made with other rules")
-    data: Plan = plan.model_dump(mode="json")
-    if wrong := check_quotes.missing(data, check_quotes.page_texts(source["id"])):
-        raise ValueError(f"{len(wrong)} quotes in {folder.name} are not on their page: {wrong}")
-    return data
+    return plan.model_dump(mode="json")
 
 
 def main() -> int:
-    published = held = failed = total = 0
+    published = failed = total = 0
     for source in yaml.safe_load(AUTOMATIC.read_text(encoding="utf-8")):
         target = OUT / f"{source['id']}.json"
-        if reason := source.get("hold"):
-            target.unlink(missing_ok=True)
-            print(f"held           {source['id']}: {reason}")
-            held += 1
-            continue
         try:
-            plan, different = pair(reading(CLAUDE, source), reading(DEEPSEEK, source))
+            both = [reading(folder, source) for folder in (CLAUDE, DEEPSEEK)]
+            bad = check_quotes.missing(both, check_quotes.page_texts(source["id"]))
+            plan, different = publish(both[0], both[1], source, [list(q) for q in dict.fromkeys(bad)])
         except (OSError, ValueError) as error:
             target.unlink(missing_ok=True)  # an older plan must not outlive a reading that failed
             print(f"not published  {source['id']}: {error}")
             failed += 1
             continue
         target.write_text(json.dumps(plan, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(f"published      {source['id']}: {len(different)} differ: {', '.join(different)}")
+        print(f"published      {source['id']}: {len(bad)} quotes uncheckable, {len(different)} differ")
         published += 1
         total += len(different)
-    print(
-        f"{published} published with {total} points marked as differing, {held} held, {failed} not published"
-    )
+    print(f"{published} published with {total} points marked as differing, {failed} not published")
     return 1 if failed else 0
 
 

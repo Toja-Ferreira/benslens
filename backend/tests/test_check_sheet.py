@@ -1,3 +1,4 @@
+import csv
 import json
 import random
 from pathlib import Path
@@ -71,4 +72,22 @@ def test_a_sheet_that_may_hold_answers_is_not_replaced(
     sheet = tmp_path / "sheet.csv"
     sheet.write_text("mine")
     monkeypatch.setattr(check_sheet, "OUT", sheet)
-    assert check_sheet.main() == 1 and sheet.read_text() == "mine"
+    assert check_sheet.main([]) == 1 and sheet.read_text() == "mine"
+
+
+def test_added_rows_follow_the_ones_there_and_change_none(tmp_path: Path) -> None:
+    sheet = tmp_path / "sheet.csv"
+    answered = "1,PT,Meu plano,,,,,,https://a/old.pdf#page=1,certo,vi eu"
+    before = "\ufeff" + ",".join(check_sheet.HEAD) + "\r\n" + answered
+    sheet.write_text(before, encoding="utf-8", newline="")  # saved without a last line break
+    rows = check_sheet.extra([plan("PT", n) for n in range(4)], 4)
+    assert len({r["plano"] for r in rows if r["o que verificar"] == "estado"}) == 2
+    check_sheet.append(sheet, rows)
+    text = sheet.read_bytes().decode("utf-8")
+    assert text.startswith(before + "\r\n2,PT,X: P")
+    with sheet.open(encoding="utf-8-sig", newline="") as file:
+        read = list(csv.DictReader(file))
+    assert [r["n"] for r in read] == ["1", "2", "3", "4", "5"]
+    assert [r["certo / errado"] for r in read] == ["certo", "", "", "", ""]
+    with pytest.raises(ValueError, match="already"):
+        check_sheet.append(sheet, rows)

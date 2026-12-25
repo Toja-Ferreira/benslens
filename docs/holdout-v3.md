@@ -1,8 +1,17 @@
 # Holdout for rules v3
 
-**Status: 4 of at least 12 documents chosen on 2026-12-25, nothing labelled, so there is no v3 score.**
+**Status: given up on 2026-12-25, by the owner's decision. There is no v3 test set and no v3 score. A future score
+needs newly chosen documents that nobody has read.**
 
-### How they were chosen (written before any file was downloaded)
+Four documents had been drawn (`es_acunsa_global`, `fr_essenza_praeconis`, `pt_multicare_dental`,
+`pt_victoria_base_vic3`), and seven look-alikes were kept out of the app with them. Nobody had read or scored any. The
+owner decided that no plan is hidden, so two models have now read all eleven and the app shows them
+(`docs/decisions.md`, rows 35 and 36). They can never be a fair test again, nor can other editions of them.
+
+What follows is how they were chosen and the rules for the next set. The next one has to be chosen among documents that
+are not in the app, and stay out of it until it is scored, which needs the owner's agreement.
+
+### How the four were chosen (written before any file was downloaded)
 - Pool: `data/collected.yaml`, every document found on an insurer's own site. The Multicare, Aegon Santander and
   DKV files reserved earlier in `data/candidates.yaml` go back into the pool. Nobody had read them.
 - A file can be drawn if it has readable text, at most 60 pages, and a likeness under 0.2 to every document
@@ -14,11 +23,9 @@
   The files that qualified form only 4 families in Portugal, 3 in Spain, 3 in France and 1 in Italy. The first
   numbers would have kept every new Portuguese insurer out of the app. What was known at this point: page counts,
   likeness and families, not what any file says.
-- **Four documents are not enough for a score.** The rule below asks for 12. They are a start: add more, drawn the
-  same way, before scoring anything on them.
+- Four documents were not enough for a score. The rule below asks for 12.
 - Ireland gets no new documents, so "four per country" no longer applies.
-- The ids are in `data/splits/holdout-v3.txt`, the hashes in `data/collected.json`. They are not in
-  `data/sources.yaml` yet, because that list feeds the published plans.
+- `data/collected.json` keeps their hashes, and under `was` what each file was before it was released.
 - Seen before the draw: only the titles and short excerpts that web searches returned.
 
 The six v2 test documents were read on 2026-12-22 to explain Gemini's misses, and some v3 rules came from

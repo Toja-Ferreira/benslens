@@ -1,0 +1,764 @@
+{
+  "plan_id": "pt_multicare_123",
+  "source_url": "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Multicare-123/seguro_saude_123_infos_pre_contratuais.pdf",
+  "doc_type": "ipid",
+  "country": "PT",
+  "language": "pt",
+  "insurer": "Fidelidade - Companhia de Seguros, S.A.",
+  "product_name": "Seguro de Saúde Individual Multicare 1|2|3",
+  "tier_count": 5,
+  "plan_name": "Multicare 1|2|3 (Multicare 2 Opção 1)",
+  "ambiguities": [
+    "plan_name: Multicare 1 Opção 1 and Opção 2 list only 'Acesso à Rede' for outpatient care (negotiated prices, member pays the full cost), which is a discount and not cover; the first tier that pays for outpatient care is Multicare 2 Opção 1 (8 consultations)",
+    "coverage.inpatient.cost_sharing: network column used (10%, minimum 250 €, maximum 500 €; the minimum and maximum do not fit the schema); by reimbursement the member pays 60%, with the insurer's cost capped at 6,75 € per K",
+    "coverage.day_case.limits: same-day hospital surgery is listed inside the Internamento Hospitalar cover, so that cover's capital, cost share and waiting period are recorded here too",
+    "coverage.day_case.cost_sharing: network column used (10%, minimum 250 €, maximum 500 €); by reimbursement the member pays 60%",
+    "coverage.oncology.status: chemotherapy and radiotherapy are part of the Internamento Hospitalar cover, so covered; the wider Doenças Graves cover (1.000.000 € per year, abroad only, 180 days waiting) is an optional add-on",
+    "coverage.oncology.limits: chemotherapy and radiotherapy are listed inside the Internamento Hospitalar cover, so that cover's capital, cost share and waiting period are recorded here too",
+    "coverage.oncology.cost_sharing: network column used (10%, minimum 250 €, maximum 500 €); by reimbursement the member pays 60%",
+    "coverage.outpatient_gp.cost_sharing: 19 € is printed on the consultations row without 'por consulta'; read as per visit",
+    "coverage.outpatient_specialist.cost_sharing: 19 € is printed on the consultations row without 'por consulta'; read as per visit",
+    "coverage.outpatient_specialist.limits: a footnote limits psychiatry to 6 of the 8 consultations",
+    "coverage.outpatient_gp.waiting_status: the waiting table gives 60 days for 'Consultas, Exames e Tratamentos (Ambulatório)', a different cover from this tier's 'Consultas', which is not listed",
+    "coverage.outpatient_specialist.waiting_status: the waiting table gives 60 days for 'Consultas, Exames e Tratamentos (Ambulatório)', a different cover from this tier's 'Consultas', which is not listed",
+    "coverage.diagnostics.status: marked not included for this tier; only network access at negotiated prices, with the member paying the full cost, is included",
+    "coverage.therapies.status: marked not included for this tier; only network access at negotiated prices, with the member paying the full cost, is included",
+    "coverage.optical.status: the optional Próteses e Ortóteses cover is marked not included for this tier; only access to the optician network at negotiated prices, paid in full by the member, is included",
+    "coverage.mental_health.status: the Saúde Mental cover is marked not included for this tier, but a footnote allows up to 6 psychiatry consultations within the 8 consultations",
+    "coverage.dental.status: Multicare Dental is optional for this tier; without it, only network access at negotiated prices, paid in full by the member, is included",
+    "coverage.dental.cost_sharing_status: the acts table says no charge to the member for included acts, while the main table shows 'Preços Multicare', which applies to acts outside the list or over the limits",
+    "coverage.overseas_emergency.cost_sharing_status: 0 € is for Assistência Clínica em Viagem; Assistência Clínica no Estrangeiro is by reimbursement on the terms of the cover used",
+    "plan_evidence.territorial_scope: the text layer of page 15 is garbled; the quote was read from the page image"
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": false,
+  "network_model": "mixed",
+  "territorial_scope": "differs",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "is_group_product": [
+      {
+        "page": 1,
+        "quote": "Seguro de Saúde Individual Multicare 1|2|3."
+      }
+    ],
+    "network_model": [
+      {
+        "page": 3,
+        "quote": "As garantias deste contrato podem ser utilizadas nas modalidades de Prestação na Rede, Prestação por Reembolso e Acesso à Rede."
+      }
+    ],
+    "territorial_scope": []
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "INTERNAMENTO HOSPITALAR 25.000€ 25.000 € OU 50.000 € 1 50.000 €"
+        }
+      ],
+      "limits_status": "differs",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 2,
+          "quote": "INTERNAMENTO HOSPITALAR 25.000€ 25.000 € OU 50.000 € 1 50.000 €"
+        },
+        {
+          "page": 12,
+          "quote": "vigoram em cada anuidade do contrato"
+        },
+        {
+          "page": 2,
+          "quote": "INTERNAMENTO HOSPITALAR 25.000€ 25.000 € OU 50.000 € 1 50.000 € 50.000 € 100.000 €"
+        },
+        {
+          "page": 12,
+          "quote": "constam das Condições Particulares e vigoram em cada anuidade do contrato"
+        },
+        {
+          "page": 2,
+          "quote": "60%2, COM LIMITE MÁX. A CARGO DA MULTICARE DE 6,75 € POR K"
+        }
+      ],
+      "cost_sharing_status": "differs",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 2,
+          "quote": "10%, COM MÍN. DE 250€ E MÁX. DE 500€"
+        },
+        {
+          "page": 2,
+          "quote": "60%2, COM LIMITE MÁX. A CARGO DA MULTICARE DE 6,75 € POR K"
+        }
+      ],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 4,
+          "quote": "INTERNAMENTO HOSPITALAR 180"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "day_case",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "ainda que realizados em regime de admissão e alta no mesmo dia (Cirurgia em Ambiente Hospitalar Sem Internamento)"
+        }
+      ],
+      "limits_status": "differs",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 5,
+          "quote": "ainda que realizados em regime de admissão e alta no mesmo dia (Cirurgia em Ambiente Hospitalar Sem Internamento)"
+        },
+        {
+          "page": 2,
+          "quote": "INTERNAMENTO HOSPITALAR 25.000€ 25.000 € OU 50.000 € 1 50.000 €"
+        },
+        {
+          "page": 12,
+          "quote": "vigoram em cada anuidade do contrato"
+        },
+        {
+          "page": 2,
+          "quote": "INTERNAMENTO HOSPITALAR 25.000€ 25.000 € OU 50.000 € 1 50.000 € 50.000 € 100.000 €"
+        },
+        {
+          "page": 12,
+          "quote": "constam das Condições Particulares e vigoram em cada anuidade do contrato"
+        },
+        {
+          "page": 2,
+          "quote": "60%2, COM LIMITE MÁX. A CARGO DA MULTICARE DE 6,75 € POR K"
+        }
+      ],
+      "cost_sharing_status": "differs",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 2,
+          "quote": "10%, COM MÍN. DE 250€ E MÁX. DE 500€"
+        },
+        {
+          "page": 5,
+          "quote": "ainda que realizados em regime de admissão e alta no mesmo dia (Cirurgia em Ambiente Hospitalar Sem Internamento)"
+        },
+        {
+          "page": 2,
+          "quote": "60%2, COM LIMITE MÁX. A CARGO DA MULTICARE DE 6,75 € POR K"
+        }
+      ],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {
+          "page": 4,
+          "quote": "INTERNAMENTO HOSPITALAR 180"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "CONSULTAS EM CONSULTÓRIO 8 CONSULTAS"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 8,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "CONSULTAS EM CONSULTÓRIO 8 CONSULTAS"
+            },
+            {
+              "page": 12,
+              "quote": "vigoram em cada anuidade do contrato"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "copay_fixed",
+          "money": {
+            "amount": 19.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "CONSULTAS EM CONSULTÓRIO 8 CONSULTAS 8 19 € EXCLUSIVO DE REDE"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "differs",
+      "waiting_period_days": null,
+      "waiting_evidence": [
+        {
+          "page": 4,
+          "quote": "CONSULTAS, EXAMES E TRATAMENTOS (AMBULATÓRIO) 60"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "CONSULTAS EM CONSULTÓRIO 8 CONSULTAS"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 8,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "CONSULTAS EM CONSULTÓRIO 8 CONSULTAS"
+            },
+            {
+              "page": 12,
+              "quote": "vigoram em cada anuidade do contrato"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "copay_fixed",
+          "money": {
+            "amount": 19.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "CONSULTAS EM CONSULTÓRIO 8 CONSULTAS 8 19 € EXCLUSIVO DE REDE"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "differs",
+      "waiting_period_days": null,
+      "waiting_evidence": [
+        {
+          "page": 4,
+          "quote": "CONSULTAS, EXAMES E TRATAMENTOS (AMBULATÓRIO) 60"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "differs",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "CONSULTAS, EXAMES E TRATAMENTOS (AMBULATÓRIO)"
+        },
+        {
+          "page": 6,
+          "quote": "Para os restantes atos de Ambulatório, o Acesso à Rede."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "emergency",
+      "status": "excluded",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "A cobertura não garante despesas com consultas domiciliárias e consultas de urgência."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "maternity",
+      "status": "excluded",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "PARTO"
+        },
+        {
+          "page": 1,
+          "quote": "Caso seja contratado Capital de Ambulatório, o seguro incluirá o Parto."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "mental_health",
+      "status": "excluded",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "SAÚDE MENTAL"
+        },
+        {
+          "page": 3,
+          "quote": "Tratamentos de perturbações do foro da saúde mental, consequentes ou não de outra Doença ou de Acidente"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "dental",
+      "status": "optional_addon",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "MULTICARE DENTAL - OPCIONAL"
+        }
+      ],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 3,
+          "quote": "CONSULTA DE AVALIAÇÃO (SEM TRATAMENTOS), (INCLUI RADIOGRAFIAS PERIAPICAIS E PRESCRIÇÃO DE MEDICAMENTOS E EXAMES) SEM LIMITE"
+        }
+      ],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 3,
+          "quote": "EXCLUSIVO NA REDE MULTICARE DENTAL E SEM VALORES A CARGO DA PESSOA SEGURA"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 3,
+          "quote": "DESTARTARIZAÇÃO COM JATO DE BICARBONATO"
+        },
+        {
+          "page": 3,
+          "quote": "EXTRAÇÃO DE DENTES DE LEITE (DECIDUOS) SEM LIMITE"
+        },
+        {
+          "page": 3,
+          "quote": "RADIOGRAFIA PANORÂMICA (ORTOPANTOMOGRAFIA) OU SERIAÇÃO RADIOLÓGICA"
+        },
+        {
+          "page": 3,
+          "quote": "RESTAURAÇÃO 1"
+        },
+        {
+          "page": 3,
+          "quote": "ESTUDO DE ORTODONTIA"
+        },
+        {
+          "page": 3,
+          "quote": "ESTUDO DE IMPLANTOLOGIA"
+        },
+        {
+          "page": 3,
+          "quote": "APLICAÇÃO DE FLUORETOS, ATÉ AOS 15 ANOS DE IDADE 1"
+        },
+        {
+          "page": 3,
+          "quote": "APLICAÇÃO DE SELANTES, ATÉ AOS 15 ANOS DE IDADE, APLICAÇÃO BIMAXILAR 1 A CADA 3 ANUIDADES"
+        }
+      ]
+    },
+    {
+      "area": "optical",
+      "status": "differs",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "PRÓTESES E ORTÓTESES - OPCIONAL"
+        },
+        {
+          "page": 8,
+          "quote": "está garantido o Acesso à Rede de Óticas, suportando a Pessoa Segura a totalidade dos custos (Preços Convencionados) dos Aros e Lentes."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "therapies",
+      "status": "differs",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "MEDICINA FÍSICA E DE REABILITAÇÃO"
+        },
+        {
+          "page": 6,
+          "quote": "Para os restantes atos de Ambulatório, o Acesso à Rede."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "pharmacy",
+      "status": "excluded",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "ficando a cargo da Pessoa Segura o custo dos medicamentos entregues"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "oncology",
+      "status": "differs",
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "Tratamentos de Quimioterapia e Radioterapia, ainda que realizados em Ambulatório."
+        },
+        {
+          "page": 2,
+          "quote": "DOENÇAS GRAVES - OPCIONAL"
+        },
+        {
+          "page": 9,
+          "quote": "a) Doença Oncológica"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "ASSISTÊNCIA CLÍNICA EM VIAGEM"
+        },
+        {
+          "page": 8,
+          "quote": "quando a Pessoa Segura se encontre em viagem em Portugal ou em deslocação ao estrangeiro não superior a 60 dias"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 2,
+          "quote": "ASSISTÊNCIA CLÍNICA EM VIAGEM 0 € EXCLUSIVO DE REDE"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": [
+        {
+          "page": 2,
+          "quote": "ASSISTÊNCIA CLÍNICA NO ESTRANGEIRO"
+        }
+      ]
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "MEDICINA ONLINE"
+        },
+        {
+          "page": 6,
+          "quote": "A cobertura garante apoio e aconselhamento remoto de médicos ou de outros profissionais de saúde."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 2,
+          "quote": "MEDICINA ONLINE 10 0 € EXCLUSIVO DE REDE"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "pre_existing",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Doenças, Lesões ou deformações Preexistentes à data da celebração do contrato"
+        }
+      ]
+    },
+    {
+      "category": "cosmetic",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Tratamentos e cirurgias do foro estético, plástico ou reconstrutivo"
+        }
+      ]
+    },
+    {
+      "category": "fertility",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Todos os atos médicos realizados no âmbito da infertilidade e reprodução medicamente assistida"
+        }
+      ]
+    },
+    {
+      "category": "self_inflicted",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Acidentes ou Doenças provenientes de tentativa de suicídio ou automutilação"
+        }
+      ]
+    },
+    {
+      "category": "alcohol_drugs",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Alcoolismo e Doenças resultantes do consumo de bebidas alcoólicas"
+        },
+        {
+          "page": 3,
+          "quote": "Utilização de estupefacientes e narcóticos quando não prescritos por Médico"
+        },
+        {
+          "page": 3,
+          "quote": "Tratamentos relacionados com a toxicodependência"
+        },
+        {
+          "page": 3,
+          "quote": "Utilização abusiva de medicamentos, incluindo as respetivas consequências"
+        }
+      ]
+    },
+    {
+      "category": "hazardous_sports",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "Participação em competições desportivas e respetivos treinos, quer como profissional quer como amador"
+        },
+        {
+          "page": 4,
+          "quote": "Prática de desportos perigosos ou radicais"
+        }
+      ]
+    },
+    {
+      "category": "compulsory_insurance",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "Acidentes e Doenças que tenham ou devam ter cobertura em seguros obrigatórios, até aos limites garantidos pelos mesmos"
+        },
+        {
+          "page": 4,
+          "quote": "Acidentes em serviço e Doenças profissionais, até aos limites garantidos pelo Estado"
+        }
+      ]
+    },
+    {
+      "category": "epidemics",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "Doenças em situação de epidemia ou pandemia declarada pelas autoridades competentes"
+        }
+      ]
+    },
+    {
+      "category": "war_terrorism",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "Cataclismos da natureza, atos de guerra, declarada ou não, de terrorismo, de sabotagem e perturbações da ordem pública"
+        },
+        {
+          "page": 4,
+          "quote": "Doenças ou sequelas resultantes de radioatividade não terapêutica"
+        }
+      ]
+    },
+    {
+      "category": "experimental",
+      "evidence": [
+        {
+          "page": 4,
+          "quote": "Tratamentos experimentais, atos e testes que necessitem de comprovação médica"
+        },
+        {
+          "page": 4,
+          "quote": "Serviços que não sejam clinicamente necessários, face ao quadro clínico da Pessoa Segura"
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "Correção de Doenças ou Malformações Congénitas"
+        },
+        {
+          "page": 3,
+          "quote": "infeção por vírus de imunodeficiência humana (HIV)"
+        },
+        {
+          "page": 3,
+          "quote": "infeção por vírus da hepatite, excetuando a hepatite A"
+        },
+        {
+          "page": 3,
+          "quote": "Consultas, tratamentos e cirurgia de regularização do peso"
+        },
+        {
+          "page": 4,
+          "quote": "Hemodiálise para tratamento de patologia crónica"
+        },
+        {
+          "page": 4,
+          "quote": "Transplantes e Implantes e respetivas consequências"
+        }
+      ]
+    }
+  ],
+  "flags": [
+    "no_quotes"
+  ],
+  "uncheckable": [
+    [
+      15,
+      "Em todo o Mundo. No entanto, algumas garantias só são válidas onde exista a Rede Multicare."
+    ]
+  ]
+}

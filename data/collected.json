@@ -48,7 +48,8 @@
   "readable": true,
   "likeness": 0.04,
   "closest": "pt_medis_dental",
-  "set": "like_test"
+  "set": "app",
+  "was": "like_test"
  },
  {
   "id": "pt_multicare_protecao_padrao",
@@ -65,7 +66,8 @@
   "readable": true,
   "likeness": 0.04,
   "closest": "pt_medis_dental",
-  "set": "like_test"
+  "set": "app",
+  "was": "like_test"
  },
  {
   "id": "pt_multicare_60mais",
@@ -82,7 +84,8 @@
   "readable": true,
   "likeness": 0.03,
   "closest": "pt_novobanco_saude_plus",
-  "set": "like_test"
+  "set": "app",
+  "was": "like_test"
  },
  {
   "id": "pt_multicare_dental",
@@ -99,7 +102,8 @@
   "readable": true,
   "likeness": 0.02,
   "closest": "pt_novobanco_saude_plus",
-  "set": "test"
+  "set": "app",
+  "was": "test"
  },
  {
   "id": "pt_generali_saude_individual",
@@ -202,7 +206,8 @@
   "readable": true,
   "likeness": 0.05,
   "closest": "pt_tranquilidade_saude_empresas",
-  "set": "like_test"
+  "set": "app",
+  "was": "like_test"
  },
  {
   "id": "pt_victoria_essencial",
@@ -219,7 +224,8 @@
   "readable": true,
   "likeness": 0.07,
   "closest": "pt_novobanco_saude_plus",
-  "set": "like_test"
+  "set": "app",
+  "was": "like_test"
  },
  {
   "id": "pt_victoria_base_vic3",
@@ -236,7 +242,8 @@
   "readable": true,
   "likeness": 0.07,
   "closest": "pt_novobanco_saude_plus",
-  "set": "test"
+  "set": "app",
+  "was": "test"
  },
  {
   "id": "pt_victoria_helpe",
@@ -253,7 +260,8 @@
   "readable": true,
   "likeness": 0.06,
   "closest": "pt_novobanco_saude_plus",
-  "set": "like_test"
+  "set": "app",
+  "was": "like_test"
  },
  {
   "id": "pt_realvida_unico",
@@ -281,7 +289,8 @@
   "readable": true,
   "likeness": 0.18,
   "closest": "pt_allianz_saude",
-  "set": "like_test"
+  "set": "app",
+  "was": "like_test"
  },
  {
   "id": "pt_aegon_santander_cuf",
@@ -366,7 +375,8 @@
   "readable": true,
   "likeness": 0.03,
   "closest": "es_sanitas_mas_salud_familias_plus",
-  "set": "test"
+  "set": "app",
+  "was": "test"
  },
  {
   "id": "es_altermutua_salud",
@@ -434,7 +444,8 @@
   "readable": true,
   "likeness": 0.0,
   "closest": "pt_tranquilidade_saude_empresas",
-  "set": "test"
+  "set": "app",
+  "was": "test"
  },
  {
   "id": "fr_mmj_liberte",

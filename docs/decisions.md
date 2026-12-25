@@ -24,8 +24,8 @@ Strength of evidence:
 | 9 | Claude and DeepSeek both read each document, and only figures they agree on are shown | Measured, 20 documents | Trial 3: 133 of 138 agreed figures right (96%), DeepSeek alone 137 of 201 (68%) | New insurers, rules v3, and Claude Opus 5.6: the readings scored were made by the Opus version Claude Code used on 15-17 December |
 | 10 | The same with Gemini and DeepSeek | **Dropped** | Trial 2: Gemini's free daily limit ran out after 14 of 20 documents | Whether it is accurate: not scored |
 | 11 | Nothing new may depend on Gemini | Observed | Its daily limit stopped two runs on 2026-12-25 | |
-| 12 | A document can be kept out of the app by hand (`hold`), with the reason | Observed | Both models misread the same AXA paragraph in 2 of 19 documents, so agreement would have published it | That no other shared mistake is left: these were found because the mistake was already known |
-| 13 | A held or rejected document is left out whole, not shown in part | Unproven | A plan with its charges removed could look like a plan without charges | That readers would be misled |
+| 12 | A document can be kept out of the app by hand (`hold`), with the reason. **Replaced** by 35 to 37 | Observed | Both models misread the same AXA paragraph in 2 of 19 documents, so agreement would have published it | That no other shared mistake is left: these were found because the mistake was already known |
+| 13 | A held or rejected document is left out whole, not shown in part. **Replaced** by 35 to 37 | Unproven | A plan with its charges removed could look like a plan without charges | That readers would be misled |
 | 14 | "differs" is in the published files but not in `schema.py` | Unproven | The schema says what a document can state; this is about our readings | |
 | 15 | The public baseline uses official sources only: laws, health services, regulators and the European Commission's 2026 country guides | Observed | Portugal's ACSS fee list (February 2025) still shows consultation fees that Decreto-Lei 37/2022 ended, so even an official page can be out of date and is left out when a newer one contradicts it | That every source is current: the Estatuto do SNS is the 2022 text, without later changes |
 | 16 | The baseline is for one person: a standard adult with no exemption | Unproven | Entitlement depends on income, age and illness, and one answer per area cannot show all of them | That most readers are like this person |
@@ -38,15 +38,23 @@ Strength of evidence:
 | 23 | Quotes are never translated and carry their language, for screen readers | Unproven | A translated quote could no longer be found in the document | |
 | 24 | "Report a mistake" opens a GitHub issue | Unproven | No server or account of ours is needed. The cost: the reader needs a GitHub account and the report is public, and both are said on the page | |
 | 25 | Only files on insurers' own sites, and only where `robots.txt` allows it; a site that refuses or does not answer is left alone | Unproven | The owner's rule. It cost ASISA Essencial and Plus, Macif and Intériale (refused), and Real Vida and Lusitania (only on banks' and brokers' sites) | |
-| 26 | Test set: 4 documents, each with its whole family of look-alikes kept out of the app | Unproven | Counts were lowered after the download and before the draw, or no new Portuguese insurer could be shown (`docs/holdout-v3.md`) | |
-| 27 | The draw stands although it hid Multicare, the largest health insurer in Portugal, and Victoria | Unproven | Drawing again until the result is convenient would make it no test at all. **The owner can reverse this:** giving up `pt_multicare_dental` as a test document frees four plans (Multicare 1/2/3, 60+, Proteção Padrão, ok! saúde) | |
+| 26 | Test set: 4 documents, each with its whole family of look-alikes kept out of the app. **Replaced** by 35 | Unproven | Counts were lowered after the download and before the draw, or no new Portuguese insurer could be shown (`docs/holdout-v3.md`) | |
+| 27 | The draw stands although it hid Multicare, the largest health insurer in Portugal, and Victoria. **Replaced** by 35 | Unproven | Drawing again until the result is convenient would make it no test at all. **The owner can reverse this:** giving up `pt_multicare_dental` as a test document frees four plans (Multicare 1/2/3, 60+, Proteção Padrão, ok! saúde) | |
 | 28 | France and Italy are added to the schema's countries, but the prompt text keeps its old list of three | Observed | The prompt hash is the same before and after (`61963c26`), so the published readings stay comparable. No reader fills in the country | |
 | 29 | French and Italian plans use the same method, and the app says it was never tested on them | Unproven | All documents with known answers are Portuguese, Spanish or Irish | That the 96% holds in French or Italian |
-| 30 | `fr_harmonie_idf` is left out | Observed | It states its cover as a share of the state tariff: 76 mentions in 3 pages, and the schema cannot hold that. Proposal: `docs/proposals/state-tariff.md` | |
-| 31 | `it_ca_persona_salute` is left out | Unproven | 86 pages of full conditions. The method was tested on summaries of a few pages | That it would have been read badly |
+| 30 | `fr_harmonie_idf` is left out. **Replaced** by 35 to 37 | Observed | It states its cover as a share of the state tariff: 76 mentions in 3 pages, and the schema cannot hold that. Proposal: `docs/proposals/state-tariff.md` | |
+| 31 | `it_ca_persona_salute` is left out. **Replaced** by 35 | Unproven | 86 pages of full conditions. The method was tested on summaries of a few pages | That it would have been read badly |
 | 32 | A document over 20 pages goes to DeepSeek as text, without the page files | Observed | DeepSeek refuses more than 20 files in a request. On the six test documents, text alone scored 30 of 45 exact figures and text with pages 31 of 45 | How either does on a long document: the tests were short ones |
 | 33 | France's and Italy's public data have no answer key and no score | Unproven | See "France and Italy" below. The two readers agreed on 23 of 30 answers in each. One agreed Italian answer was held back because its quote does not support it (`data/baseline/rejected.yaml`) | How often the agreed answers are right |
 | 34 | The check sheet draws from the automatic plans and the public data only, one value per document in turn, half of the plan values being figures | Unproven | Nobody has checked these, and on documents with known answers the figures were wrong more often than the "covered" answers (README). So its result is not the error rate of all values | |
+| 35 | **Owner's decision, 2026-12-25: no plan is hidden from the app. Every plan is shown and flagged.** It replaces rows 26, 27, 30 and 31, and the `hold` that kept the two AXA plans and Millennium out | Owner's decision | Written before any model read the released documents. The new test documents are given up in every country, so a future score needs newly chosen ones (`docs/holdout-v3.md`) | |
+| 36 | **Owner's decision, same day: a flag does not make a wrong value acceptable.** A value known to be wrong, that the models disagree on, whose quote cannot be checked, or that the schema cannot hold is shown as "não confirmado" with a link to the PDF. It is left out of the comparison's conclusions and the public healthcare flags. A plan can be listed with only its name, flag and link | Owner's decision | | |
+| 37 | How row 36 is applied: a script marks a value "not confirmed" when the two readings differ or when its quote is not in the PDF's text. `unconfirmed` in `data/automatic.yaml` does it by hand for a kind of value: charges in the two AXA plans and Previsora, and limits and charges in Acunsa (a known shared mistake: amounts for reimbursement recorded for all care), limits, charges and waiting periods in Millennium (the text lacks the amounts), limits and charges in Harmonie Mutuelle (state tariff) | Unproven | Before this, one uncheckable quote kept the whole document out. Now a reading whose quotes still fail after one correction is kept, and the values resting on them are not shown | That no other shared mistake is left. These were found by looking for a mistake already known. Previsora had been live with it for some hours |
+| 38 | "Old document" means the PDF file was last changed more than two years ago (`data/document_dates.json`). A file without a date is flagged as undated | Unproven | These contracts are usually yearly, so two years is a guess at "probably replaced". The date is the file's own: one saved again later looks newer than it is | |
+| 39 | Plans nobody could read are listed by name, reason and link (`data/listed.json`): sites that refuse downloads, dead links, one document found only on another company's site | Owner's decision (row 35) | Documents found in the searches of 24 and 25 December. For a dead link the app opens the insurer's site instead | That the list is complete: Lusitania, Macif and Intériale are missing because no link of theirs was recorded, and Level Health because Ireland gets nothing new |
+| 40 | In a comparison an area counts as different only if a confirmed value differs, and as the same only if every value is confirmed. The rest is counted as "cannot compare". An unconfirmed plan or public value gives no flag at all | Owner's decision (row 36) | | |
+| 41 | A table of cover may now also be French, not only Irish (`backend/app/schema.py`) | Observed | Harmonie Mutuelle's document is one. The prompt text is unchanged, so its hash is too | |
+| 42 | Eight Multicare and Victoria values are added to the check sheet, after the 50 there, which are unchanged. Drawn by the same script: half figures, one plan at a time | Owner's decision | | |
 
 ## Trial 1: table rows read without a model
 
@@ -187,6 +195,25 @@ Opus 5.6 through the `labeller` agent. `make pair` prints the current counts.
 - **Agreed figures read against the PDF text by Claude:** the doubtful ones only, not all. No person has checked any.
 - **Chat:** its prompt changed to explain "differ", so its test was run again: 19 of 19, one run (`data/eval/`).
 
+## Showing every plan
+
+2026-12-25, after the owner's decision (rows 35 and 36). Both models read the 11 released documents, Harmonie Mutuelle
+and the 86-page Italian one. Claude's readers also read Millennium, which had only one reading.
+
+- **Result:** 48 automatic plans published, 260 points marked as differing, none held back. 10 more are a name and a link.
+- **Uncheckable quotes:** part of the text of the Multicare and Millennium files is garbled or missing. DeepSeek's reading of
+  60+ failed for that reason after its correction and was kept under row 37.
+- **More of the AXA mistake.** Looking for percentages in plans with both a network and reimbursement found it in Acunsa,
+  new, and in Previsora, live since the afternoon. That makes 4 of 48 plans. MútuaTerrassa shows the same wording and is right.
+  A test now looks for that wording; it would not have caught Acunsa.
+- **Two instructions taken back.** Claude's readers of Multicare Dental and Millennium were first asked to turn values with
+  uncheckable quotes into "not stated". That would have claimed the documents are silent, so they were asked to restore
+  their first version, and the script marks those values instead.
+- **Harmonie:** DeepSeek's reply was refused by the rule in row 41 and accepted unchanged once the rule was fixed.
+- **Checked by Claude, not by a person:** the doubtful agreed values of the new Portuguese and Spanish plans, not all of them.
+- **Chat:** its prompt and tools changed (unconfirmed values, name-only plans), and its test was not run again. The 19 of 19
+  in `data/eval/` is from before.
+
 ## Public baseline
 
 Written 2026-12-25, before any model read the sources. Script: `scripts/baseline.py`. Rules given to both readers:
@@ -238,6 +265,9 @@ company, gave the same answer 82 times in 90.
 system covers 13 of those, and the other three are optical in Spain, where the readings differ. Most checks are areas a
 plan's document does not mention. The rule was fixed before this count and was not loosened to produce gaps.
 With 16 more plans and two more countries, the same day: 58 plans, still no gap, 128 checks (64 of them in Portugal).
+After rows 35 to 40, the same day: 74 plans, 2 gaps, 88 checks (55 in Portugal), and 126 of 1,110 areas left
+out because a value is not confirmed. The two gaps are dentist and glasses in Multicare Proteção Padrão.
+Claude read both against the PDF: it excludes them in words, and the SNS answer is "not covered" for a standard adult.
 
 ### France and Italy
 

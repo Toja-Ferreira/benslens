@@ -55,7 +55,18 @@ def test_the_draw_hides_the_family_and_repeats_with_its_seed() -> None:
         collect.choose("PT", groups, 4, random.Random(1))
 
 
-def test_the_committed_draw_is_kept_out_of_the_app() -> None:
+def test_no_plan_we_found_is_hidden() -> None:
+    """Owner's decision of 2026-12-25: every plan is in the app, read or at least listed with its link."""
+    record = json.loads((DATA / "collected.json").read_text(encoding="utf-8"))
+    shown = {p.stem for f in ("gold", "labels/automatic") for p in (DATA / f).glob("*.json")}
+    named = {e["id"]: e for e in json.loads((DATA / "listed.json").read_text(encoding="utf-8"))}
+    listed = {e["id"] for e in yaml.safe_load((DATA / "automatic.yaml").read_text(encoding="utf-8"))}
+    assert {e["id"] for e in record} | listed <= shown | set(named)
+    assert not shown & set(named)
+    assert all(e["url"].startswith("https://") and e["insurer"] and e["plan"] for e in named.values())
+
+
+def test_a_drawn_test_set_is_kept_out_of_the_app() -> None:
     record = json.loads((DATA / "collected.json").read_text(encoding="utf-8"))
     aside = {e["id"] for e in record if e.get("set") in ("test", "like_test")}
     split = (DATA / "splits" / "holdout-v3.txt").read_text(encoding="utf-8").splitlines()

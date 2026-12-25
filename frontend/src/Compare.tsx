@@ -1,19 +1,28 @@
 import { useState } from "react";
-import { AREA_LABEL, COUNTRIES, COUNTRY_LABEL, STATUS_LABEL, costText, limitText, plans, slotText, waitingText, type Area, type Plan } from "./data";
+import { AREA_LABEL, COUNTRIES, COUNTRY_LABEL, STATUS_LABEL, costText, limitText, planFlags, plans, slotText, waitingText, type Area, type Plan } from "./data";
 import { t } from "./i18n";
+import { verdict } from "./same";
 
 // Trading name in brackets if the label has one, else the legal name up to the first comma.
 const name = (p: Plan) => `${/\(([^)]+)\)/.exec(p.insurer)?.[1] ?? p.insurer.split(",")[0]}: ${p.plan_name ?? p.product_name}`;
 
-// Everything a reader would act on; two cells are "the same" only if all of it reads the same.
-function lines(a: Area): [string, string][] {
+// Everything a reader would act on. null where the value is not confirmed: shown as a link, never compared.
+function lines(a: Area): [string, string | null][] {
   if (a.status === "not_stated" || a.status === "excluded" || a.status === "differs") return [];
   return [
-    [t("Limites", "Limits"), slotText(a.limits_status, a.limits.map(limitText)) + (a.other_rows?.length ? t(" (só o primeiro; os outros na página do plano)", " (first item only; others on the plan's page)") : "")],
-    [t("Paga", "You pay"), slotText(a.cost_sharing_status, a.cost_sharing.map(costText))],
-    [t("Carência", "Waiting"), waitingText(a.waiting_status, a.waiting_period_days)],
+    [t("Limites", "Limits"), a.limits_status === "differs" ? null : slotText(a.limits_status, a.limits.map(limitText)) + (a.other_rows?.length ? t(" (só o primeiro; os outros na página do plano)", " (first item only; others on the plan's page)") : "")],
+    [t("Paga", "You pay"), a.cost_sharing_status === "differs" ? null : slotText(a.cost_sharing_status, a.cost_sharing.map(costText))],
+    [t("Carência", "Waiting"), a.waiting_status === "differs" ? null : waitingText(a.waiting_status, a.waiting_period_days)],
   ];
 }
+const facts = (a: Area) => {
+  if (a.status === "differs") return [null, null, null, null];
+  const figures = lines(a).map(([, v]) => v);
+  return [a.status, ...(figures.length ? figures : ["", "", ""])];
+};
+const Unconfirmed = ({ plan }: { plan: Plan }) => (
+  <a className="text-check underline underline-offset-4" href={plan.source_url} target="_blank" rel="noreferrer">{t("Não confirmado: ver PDF", "Not confirmed: see the PDF")}</a>
+);
 
 export default function Compare({ ids }: { ids?: string }) {
   const [onlyDiff, setOnlyDiff] = useState(false);
@@ -26,9 +35,12 @@ export default function Compare({ ids }: { ids?: string }) {
     location.hash = `#/compare/${next.join(",")}`;
   };
   const filtering = onlyDiff && chosen.length > 1; // one plan has nothing to differ from
-  const rows = Object.keys(AREA_LABEL)
-    .map((area) => ({ area, cells: chosen.map((p) => p.coverage.find((c) => c.area === area)!) }))
-    .filter((r) => !filtering || new Set(r.cells.map((c) => JSON.stringify([c.status, lines(c)]))).size > 1);
+  const all = Object.keys(AREA_LABEL).map((area) => {
+    const cells = chosen.map((p) => p.coverage.find((c) => c.area === area)!);
+    return { area, cells, verdict: cells.length ? verdict(cells.map(facts)) : "same" };
+  });
+  const rows = all.filter((r) => !filtering || r.verdict === "different");
+  const unknown = all.filter((r) => r.verdict === "unknown").length;
 
   return (
     <>
@@ -55,7 +67,7 @@ export default function Compare({ ids }: { ids?: string }) {
         </label>
       </div>
       {filtering && (
-        <p role="status" className="mt-3 text-sm text-muted">{t(`Áreas iguais escondidas: ${Object.keys(AREA_LABEL).length - rows.length}.`, `${Object.keys(AREA_LABEL).length - rows.length} areas that read the same are hidden.`)}</p>
+        <p role="status" className="mt-3 text-sm text-muted">{t(`Áreas iguais escondidas: ${all.length - rows.length - unknown}.`, `Areas that read the same, hidden: ${all.length - rows.length - unknown}.`)}{unknown > 0 && t(` Áreas que não podemos comparar, por terem valores não confirmados: ${unknown}.`, ` Areas we cannot compare, because a value is not confirmed: ${unknown}.`)}</p>
       )}
       {new Set(chosen.map((p) => p.country)).size > 1 && (
         <p role="note" className="mt-4 border-l-4 border-check bg-card px-4 py-3 text-sm">{t("Estes planos são de países diferentes, com sistemas públicos diferentes. As mesmas palavras podem não significar a mesma cobertura.", "These plans are from different countries, with different public systems. The same words may not mean the same cover.")}</p>
@@ -71,7 +83,7 @@ export default function Compare({ ids }: { ids?: string }) {
                 {chosen.map((p) => (
                   <th key={p.plan_id} scope="col" className="py-2 pr-3 font-semibold">
                     <a className="underline underline-offset-4" href={`#/plan/${p.plan_id}/benefits`}>{name(p)}</a>
-                    {p.automatic && <span className="block text-xs font-medium text-check">{t("Automático: ninguém reviu", "Automatic: not reviewed")}</span>}
+                    {planFlags(p).map((f) => <span key={f.key} className="block text-xs font-medium text-check">{f.short}</span>)}
                   </th>
                 ))}
               </tr>
@@ -82,15 +94,15 @@ export default function Compare({ ids }: { ids?: string }) {
                   <th scope="row" className="py-3 pr-3 font-medium">{AREA_LABEL[r.area]}</th>
                   {r.cells.map((c, i) => (
                     <td key={chosen[i].plan_id} className="py-3 pr-3">
-                      <span className={c.status === "covered" ? "font-medium text-covered" : c.status === "excluded" ? "font-medium text-excluded" : "text-muted"}>{STATUS_LABEL[c.status]}</span>
+                      {c.status === "differs" ? <Unconfirmed plan={chosen[i]} /> : <span className={c.status === "covered" ? "font-medium text-covered" : c.status === "excluded" ? "font-medium text-excluded" : "text-muted"}>{STATUS_LABEL[c.status]}</span>}
                       {lines(c).map(([k, v]) => (
-                        <span key={k} className={`block ${v === t("Não indicado", "Not stated") ? "text-muted" : ""}`}><span className="text-muted">{k}: </span>{v}</span>
+                        <span key={k} className={`block ${v === t("Não indicado", "Not stated") ? "text-muted" : ""}`}><span className="text-muted">{k}: </span>{v ?? <Unconfirmed plan={chosen[i]} />}</span>
                       ))}
                     </td>
                   ))}
                 </tr>
               ))}
-              {rows.length === 0 && <tr><td colSpan={chosen.length + 1} className="py-6 text-muted">{t("Não há diferenças entre estes planos.", "No differences between these plans.")}</td></tr>}
+              {rows.length === 0 && <tr><td colSpan={chosen.length + 1} className="py-6 text-muted">{unknown ? t("Não há diferenças confirmadas entre estes planos.", "No confirmed differences between these plans.") : t("Não há diferenças entre estes planos.", "No differences between these plans.")}</td></tr>}
             </tbody>
           </table>
         </div>

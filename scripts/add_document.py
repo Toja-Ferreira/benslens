@@ -4,8 +4,9 @@ Usage:  python scripts/add_document.py ID URL COUNTRY [--type=table_of_cover]   
         python scripts/add_document.py                  process every listed document DeepSeek has not read
 
 Each document is downloaded, pinned and read by DeepSeek (asked once more if the reply fails a check), into
-data/labels/deepseek-auto. Claude reads it separately: run the `labeller` agent of Claude Code on each id this
-prints, then `make pair` shows what the two agree on. data/gold is never touched.
+data/labels/deepseek-auto. If only its quotes still fail, it is kept, and what rests on them is shown as "not
+confirmed". Claude reads it separately: run the `labeller` agent of Claude Code on each id this prints, then
+`make pair` shows what the two agree on. data/gold is never touched.
 This sends the PDF to DeepSeek and costs about $0.03 a document, double in peak hours (01-04 and 06-10 UTC on
 weekdays). Reads LLM_API_KEY from the environment or .env.
 """
@@ -24,6 +25,7 @@ import yaml
 
 import check_quotes
 import download
+import label_chat
 import label_local
 from label_gemini import load_env
 from labelling import AUTOMATIC, LABELS, ROOT, sources
@@ -66,6 +68,18 @@ def refuse(entry: dict[str, Any], taken: set[str], held: set[str]) -> None:
         raise ValueError(f"{entry['id']} or its URL is already in the project")
 
 
+def keep(source: dict[str, Any], out: Path) -> bool:
+    """Keep a reading whose only fault, after the retry, is quotes that are not in the PDF's text.
+    The app shows what rests on them as "not confirmed" (scripts/pair.py)."""
+    failed = out / f"{source['id']}.error.json"
+    if not failed.exists():
+        return False
+    last = json.loads(failed.read_text(encoding="utf-8"))
+    if not str(last.get("error")).startswith("These (page, quote) pairs"):
+        return False
+    return label_chat.add(source["id"], last["raw"], DEEPSEEK_MODEL, out, source=source) is None
+
+
 def process(source: dict[str, Any], out: Path) -> str | None:
     """Have DeepSeek read one downloaded document and check it. Returns why it was rejected, or None."""
     doc_id = source["id"]
@@ -78,6 +92,8 @@ def process(source: dict[str, Any], out: Path) -> str | None:
             label_local.chat, DEEPSEEK, DEEPSEEK_MODEL, temperature=0.2, effort="high", max_tokens=100_000
         )
         why = label_local.label_doc(doc_id, ask, DEEPSEEK_MODEL, out, 1, files, source)
+        if why and keep(source, out):
+            return None
         return f"{' '.join(why.split())[:300]} (all of it: {doc_id}.error.json)" if why else None
     except (OSError, ValueError, http.client.HTTPException) as error:
         return repr(error)
@@ -133,9 +149,7 @@ def main(argv: list[str]) -> int:
     print(f"\n{len(todo) - len(rejected)} read, {len(rejected)} not read")
     for doc_id, why in rejected.items():
         print(f"  {doc_id}: {why}")
-    if waiting := [
-        e["id"] for e in listed if "hold" not in e and not (LABELS / "claude" / f"{e['id']}.json").exists()
-    ]:
+    if waiting := [e["id"] for e in listed if not (LABELS / "claude" / f"{e['id']}.json").exists()]:
         print(f"Next: run the labeller agent in Claude Code on {', '.join(waiting)}, then: make pair")
     return 1 if rejected else 0
 
