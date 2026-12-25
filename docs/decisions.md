@@ -34,6 +34,9 @@ Strength of evidence:
 | 19 | A gap is an area the plan excludes and the public system does not fully cover | Unproven | It is the case where a person may have no cover from either side. An area the plan leaves out but the public system covers is not flagged | That readers understand it this way |
 | 20 | The public site has no chat | Observed | `/chat` spends the owner's model credit and its limits are counted in memory, which the README already calls not enough for the public | |
 | 21 | GitHub Pages, deployed from `main` by a workflow that runs the frontend tests first | Unproven | The app reads its data at build time and needs no server; no new account or key | |
+| 22 | Interface in European Portuguese by default, English one tap away, texts side by side in the code (`frontend/src/i18n.ts`) instead of a translation library | Unproven | The goal is people in Portugal; two languages do not need a library. Claude wrote the Portuguese and no native reader has checked it | |
+| 23 | Quotes are never translated and carry their language, for screen readers | Unproven | A translated quote could no longer be found in the document | |
+| 24 | "Report a mistake" opens a GitHub issue | Unproven | No server or account of ours is needed. The cost: the reader needs a GitHub account and the report is public, and both are said on the page | |
 
 ## Trial 1: table rows read without a model
 
