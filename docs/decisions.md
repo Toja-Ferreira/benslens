@@ -37,6 +37,9 @@ Strength of evidence:
 | 22 | Interface in European Portuguese by default, English one tap away, texts side by side in the code (`frontend/src/i18n.ts`) instead of a translation library | Unproven | The goal is people in Portugal; two languages do not need a library. Claude wrote the Portuguese and no native reader has checked it | |
 | 23 | Quotes are never translated and carry their language, for screen readers | Unproven | A translated quote could no longer be found in the document | |
 | 24 | "Report a mistake" opens a GitHub issue | Unproven | No server or account of ours is needed. The cost: the reader needs a GitHub account and the report is public, and both are said on the page | |
+| 25 | Only files on insurers' own sites, and only where `robots.txt` allows it; a site that refuses or does not answer is left alone | Unproven | The owner's rule. It cost ASISA Essencial and Plus, Macif and Intériale (refused), and Real Vida and Lusitania (only on banks' and brokers' sites) | |
+| 26 | Test set: 4 documents, each with its whole family of look-alikes kept out of the app | Unproven | Counts were lowered after the download and before the draw, or no new Portuguese insurer could be shown (`docs/holdout-v3.md`) | |
+| 27 | The draw stands although it hid Multicare, the largest health insurer in Portugal, and Victoria | Unproven | Drawing again until the result is convenient would make it no test at all. **The owner can reverse this:** giving up `pt_multicare_dental` as a test document frees four plans (Multicare 1/2/3, 60+, Proteção Padrão, ok! saúde) | |
 
 ## Trial 1: table rows read without a model
 

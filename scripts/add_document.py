@@ -11,6 +11,7 @@ weekdays). Reads LLM_API_KEY from the environment or .env.
 """
 
 import http.client
+import json
 import os
 import re
 import sys
@@ -39,6 +40,9 @@ def reserved(data: Path) -> set[str]:
     found = {e[key] for group in groups.values() for e in group or [] for key in ("id", "url")}
     for split in (data / "splits").glob("holdout-*.txt"):
         found |= set(split.read_text(encoding="utf-8").split())
+    for e in json.loads((data / "collected.json").read_text(encoding="utf-8")):
+        if e.get("set") in ("test", "like_test"):
+            found |= {e["id"], e["url"]}
     return found
 
 
