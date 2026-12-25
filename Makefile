@@ -1,4 +1,4 @@
-.PHONY: up test download check-quotes add pair
+.PHONY: up test download check-quotes add pair baseline
 
 up:
 	docker compose up --build
@@ -28,3 +28,7 @@ pair: .venv/.installed
 # Run before committing labels or gold. Needs the PDFs (make download).
 check-quotes: .venv/.installed
 	.venv/bin/python scripts/check_quotes.py
+
+# Rebuilds data/baseline/ from the two readings. New sources: scripts/baseline.py fetch, then read (paid)
+baseline: .venv/.installed
+	.venv/bin/python scripts/baseline.py pair

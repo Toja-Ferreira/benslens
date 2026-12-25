@@ -1,0 +1,90 @@
+import json
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+import baseline
+from app.schema import Baseline, CoverageArea
+
+PAGES = {("law", 3): "GP visits are free.", ("site", 1): "Dental care is not covered. Emergency costs €100."}
+
+
+def reading(**changes: dict[str, Any]) -> Baseline:
+    areas = [{"area": a.value, "status": "not_stated", **changes.get(a.value, {})} for a in CoverageArea]
+    return Baseline.model_validate({"country": "IE", "areas": areas})
+
+
+def quote(source: str, page: int, text: str) -> list[dict[str, Any]]:
+    return [{"source": source, "page": page, "quote": text}]
+
+
+GP = {"status": "covered", "evidence": quote("law", 3, "GP visits")}
+FREE = {"charge": "free", "charge_evidence": quote("law", 3, "GP visits are free")}
+
+
+@pytest.mark.parametrize(
+    "area",
+    [
+        {"status": "covered"},
+        {"status": "not_stated", "evidence": quote("law", 3, "GP")},
+        {**GP, "charge": "free"},
+        {"status": "not_covered", "evidence": quote("law", 3, "GP"), **FREE},
+    ],
+)
+def test_answers_need_quotes_and_must_fit_together(area: dict[str, Any]) -> None:
+    with pytest.raises(ValueError):
+        reading(outpatient_gp=area)
+
+
+def test_every_area_is_needed_once() -> None:
+    with pytest.raises(ValueError):
+        Baseline.model_validate({"country": "IE", "areas": [{"area": "dental", "status": "not_stated"}]})
+
+
+def test_a_quote_must_be_on_its_page_and_the_country_must_match() -> None:
+    good = reading(outpatient_gp=GP).model_dump_json()
+    assert baseline.check(f"```json\n{good}\n```", "IE", PAGES).country == "IE"
+    with pytest.raises(ValueError, match="country"):
+        baseline.check(good, "PT", PAGES)
+    wrong = {"status": "covered", "evidence": quote("site", 1, "GP visits")}
+    with pytest.raises(ValueError, match="not in the text"):
+        baseline.check(reading(outpatient_gp=wrong).model_dump_json(), "IE", PAGES)
+
+
+def test_only_agreed_and_right_answers_are_kept_with_the_quotes_of_both() -> None:
+    dental = {"status": "not_covered", "evidence": quote("site", 1, "Dental care is not covered")}
+    claude = reading(outpatient_gp={**GP, **FREE}, dental=dental)
+    deepseek = reading(outpatient_gp={**GP, "evidence": quote("law", 3, "GP visits are free")}, dental=dental)
+    areas = {a["area"]: a for a in baseline.merge(claude, deepseek, {"dental.status": "partial"})}
+    assert areas["outpatient_gp"]["status"] == "covered"
+    assert areas["outpatient_gp"]["charge"] == baseline.UNSETTLED
+    assert [e["quote"] for e in areas["outpatient_gp"]["evidence"]] == ["GP visits", "GP visits are free"]
+    assert areas["dental"]["status"] == baseline.UNSETTLED
+    assert len(areas["dental"]["evidence"]) == 1
+    assert areas["optical"]["status"] == "not_stated"
+
+
+def test_the_score_counts_shared_mistakes() -> None:
+    claude, deepseek = reading(outpatient_gp={**GP, **FREE}), reading(outpatient_gp=GP)
+    answers = {f"{a.value}.{f}": "not_stated" for a in CoverageArea for f in baseline.FIELDS}
+    answers["outpatient_gp.charge"] = "free"  # the status is a mistake both made
+    assert baseline.score(claude, deepseek, answers) == {
+        "answers": 30, "agreed": 29, "agreed_right": 28, "claude_right": 29, "deepseek_right": 28,
+    }  # fmt: skip
+
+
+def test_web_text_drops_menus_and_cuts_to_the_content() -> None:
+    page = "<nav>Menu</nav><p>Skip</p><h1>Start</h1><p>Fee&nbsp;is\n €5</p><script>x()</script><p>End</p>"
+    assert baseline.web_text(page, "Start", "End") == "Start Fee is €5 "
+    with pytest.raises(ValueError):
+        baseline.web_text(page, "Missing")
+
+
+def test_a_bad_reply_is_sent_back_once(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    monkeypatch.setattr(baseline, "DATA", tmp_path)
+    monkeypatch.setattr(baseline, "load_pages", lambda country: PAGES)
+    replies = iter(["nothing", reading(outpatient_gp=GP).model_dump_json()])
+    assert baseline.read("IE", lambda messages: next(replies)) is None
+    assert json.loads((tmp_path / "deepseek" / "IE.json").read_text())["country"] == "IE"
+    assert baseline.read("IE", lambda messages: "nothing")
