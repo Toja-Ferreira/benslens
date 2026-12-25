@@ -62,6 +62,10 @@
   doc_type: ipid
   country: PT
   language: pt
+  evidence:
+    mental_health.evidence:
+      - [1, "Que riscos não são segurados? Para além de outras exclusões constantes nas Condições Gerais e Especiais do contrato, destacam-se"]
+      - [1, "Despesas com o tratamento de perturbações do foro da saúde mental, salvo expressa convenção em contrário relativa a consultas de psiquiatria"]
 - id: pt_mapfre_vintage
   url: https://www.mapfre.pt/media/dips-222-mapfre-saude-vintage01-04-2020.pdf
   doc_type: ipid
@@ -142,6 +146,14 @@
   doc_type: ipid
   country: PT
   language: pt
+  # Maternity: excluded in the hospital covers only (p. 20, 21), and p. 9 gives a waiting period for it.
+  unconfirmed: [maternity]
+  evidence:
+    mental_health.evidence:
+      - [1, "Que riscos não são segurados? Doenças, lesões ou deformações preexistentes à data de celebração desta apólice Perturbações do foro da saúde mental"]
+    pharmacy.evidence:
+      - [11, "ficam excluídas do âmbito da cobertura do seguro as despesas decorrentes de"]
+      - [11, "medicamentos que sejam adquiridos em farmácia ou ministrados fora do âmbito da cobertura de internamento hospitalar"]
 - id: es_cigna_reembolso_titanium
   url: https://www.cignasalud.es/sites/default/files/2026-03/PV-IPID_Reembolso_TITANIUM_Mixto_Asistencia%20Sanitaria_IPMI_26V1_ES.pdf
   doc_type: ipid
@@ -195,16 +207,29 @@
   doc_type: ipid
   country: PT
   language: pt
+  # Emergency: excluded in one cover, "5. Consultas" (p. 6). Maternity and mental health: some options include them,
+  # and the option read has up to 6 psychiatry visits (p. 2, note 8). Medicines: excluded for the whole plan (p. 14),
+  # but that page's text is garbled, so no quote can show it.
+  unconfirmed: [emergency, maternity, mental_health, pharmacy]
+  evidence:
+    day_case.waiting_evidence:
+      - [5, "ainda que realizados em regime de admissão e alta no mesmo dia (Cirurgia em Ambiente Hospitalar Sem Internamento)"]
+      - [4, "INTERNAMENTO HOSPITALAR 180"]
 - id: pt_multicare_protecao_padrao
   url: https://multicare.pt/hubfs/2025-Multicare/Documentacao/protecao-padrao/info_pre_contratual_padrao.pdf
   doc_type: ipid
   country: PT
   language: pt
+  # Dentist and glasses: excluded in single covers (p. 4, 5, 6), not in the list for the whole plan (p. 2, 3, 9).
+  # Medicines: excluded for the whole plan (p. 9), but the heading there is garbled, so no quote can show it.
+  unconfirmed: [dental, optical, pharmacy]
 - id: pt_multicare_60mais
   url: https://multicare.pt/PT/particulares/seguros/seguros/multicare-123/Documents/tabelas/IPC+DIPS_Seguro_Saude_Individual_60+_Multicare.pdf
   doc_type: ipid
   country: PT
   language: pt
+  # The general exclusions name it, but the plan pays for up to 6 psychiatry visits (p. 2, note 3).
+  unconfirmed: [mental_health]
 - id: pt_multicare_dental
   url: https://www.multicare.pt/PT/particulares/seguros/seguros/multicare-dental/Documents/tabela_coberturas_servicos/IPC+DIPS_Seguro_de_Sa%C3%BAde_Individual_Dental.pdf
   doc_type: ipid
@@ -230,11 +255,21 @@
   doc_type: ipid
   country: PT
   language: pt
+  # Only chronic psychiatric illness is excluded.
+  unconfirmed: [mental_health]
 - id: pt_ok_saude
   url: https://okteleseguros.pt/hubfs/documentos/saude/informacoes-pre-contratuais-oksaude.pdf
   doc_type: ipid
   country: PT
   language: pt
+  # Maternity: excluded in the hospital cover only (p. 14).
+  unconfirmed: [maternity]
+  evidence:
+    mental_health.evidence:
+      - [23, "Que riscos não são segurados? Doenças ou lesões preexistentes ou congénitas; Perturbações do foro da saúde mental"]
+    pharmacy.evidence:
+      - [23, "Que riscos não são segurados?"]
+      - [23, "Despesas com medicamentos"]
 - id: es_acunsa_global
   url: https://cdn.acunsa.es/material/descargas/Ipid-Global.pdf
   doc_type: ipid

@@ -34,6 +34,8 @@ were themselves made with models and only partly checked by a person. Details ar
   nobody; the site flags each one. The other 26 are reference answers, partly checked by hand.
 - **Both models can make the same mistake.** It was found in 4 of the 48, all Spanish, and one of them had been
   live for some hours. There may be others.
+  Another: of the 16 areas shown as excluded on Portuguese plans, 9 were not excluded for the whole plan. Those are now
+  "not confirmed". The exclusions of Spanish and Italian plans have not been read again.
 - **France and Italy are new ground.** The method was never tested on French or Italian documents, and their public
   healthcare data has no score. In the Italian plans the models differ on most points.
 - **Every plan found is shown, with flags, even when little of it could be confirmed.** A value the models disagree on, one
@@ -249,9 +251,8 @@ come from laws, health services, regulators and the European Commission's countr
 Claude and DeepSeek read those sources apart, and an answer they differ on shows as "Not confirmed".
 
 A **gap** is an area the plan excludes and the public system does not fully cover. When either side is unclear, or the plan
-has it only as an add-on, the app says "Check". A value that is not confirmed gives no flag. Flags are computed on screen and never stored. Today there are
-two, both in Multicare Proteção Padrão (dentist and glasses). Plans rarely state an exclusion, so an area they leave out
-is a "Check".
+has it only as an add-on, the app says "Check". A value that is not confirmed gives no flag. Flags are computed on screen and never stored. Today no plan
+has a gap: plans rarely state an exclusion for the whole plan, so an area they leave out is a "Check".
 
 For Portugal, Spain and Ireland the two agreed on 81 of 90 answers, and all 81 matched a key written before the readings were opened. Claude wrote
 that key and is also one of the readers, so this is weak evidence. France and Italy have no key: the two agreed

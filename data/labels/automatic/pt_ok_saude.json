@@ -435,7 +435,7 @@
     },
     {
       "area": "maternity",
-      "status": "excluded",
+      "status": "differs",
       "evidence": [
         {
           "page": 14,
@@ -459,11 +459,7 @@
       "evidence": [
         {
           "page": 23,
-          "quote": "Perturbações do foro da saúde mental"
-        },
-        {
-          "page": 6,
-          "quote": "Sessões de psicologia, psicanálise, psicoterapia, psicomotricidade, hipnose e terapia do sono"
+          "quote": "Que riscos não são segurados? Doenças ou lesões preexistentes ou congénitas; Perturbações do foro da saúde mental"
         }
       ],
       "limits_status": "not_stated",
@@ -583,6 +579,10 @@
       "area": "pharmacy",
       "status": "excluded",
       "evidence": [
+        {
+          "page": 23,
+          "quote": "Que riscos não são segurados?"
+        },
         {
           "page": 23,
           "quote": "Despesas com medicamentos"

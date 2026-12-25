@@ -55,6 +55,7 @@ Strength of evidence:
 | 40 | In a comparison an area counts as different only if a confirmed value differs, and as the same only if every value is confirmed. The rest is counted as "cannot compare". An unconfirmed plan or public value gives no flag at all | Owner's decision (row 36) | | |
 | 41 | A table of cover may now also be French, not only Irish (`backend/app/schema.py`) | Observed | Harmonie Mutuelle's document is one. The prompt text is unchanged, so its hash is too | |
 | 42 | Eight Multicare and Victoria values are added to the check sheet, after the 50 there, which are unchanged. Drawn by the same script: half figures, one plan at a time | Owner's decision | | |
+| 43 | On the Portuguese automatic plans, "excluded" is shown only when the exclusion holds for the whole plan and its quotes show that by themselves. Otherwise the area is not confirmed. A test asks for a quote chosen for each one | Owner's decision, 2026-12-25 | All 16 read in the full PDFs (section "Showing every plan"): 9 did not hold for the whole plan | The reading rules are unchanged, so new readings can repeat the mistake; the test stops a Portuguese one from being shown. The exclusions of the other countries were not read again |
 
 ## Trial 1: table rows read without a model
 
@@ -214,6 +215,24 @@ and the 86-page Italian one. Claude's readers also read Millennium, which had on
 - **Chat:** its prompt and tools changed (unconfirmed values, name-only plans), and its test was not run again. The 19 of 19
   in `data/eval/` is from before.
 
+**The 16 Portuguese exclusions, read by Claude in the full PDFs (row 43).** The models' readings are unchanged; the
+corrections are in `data/automatic.yaml`.
+
+| Plan | Area | What the document says | Now |
+|---|---|---|---|
+| Aegon Santander CUF | maternity | Excluded in the hospital covers only (p. 20, 21); p. 9 gives it a waiting period | Not confirmed |
+| Multicare 1\|2\|3 | emergency | Excluded in "5. Consultas" only (p. 6) | Not confirmed |
+| Multicare 1\|2\|3 | maternity | Some options include it (p. 2, 14) | Not confirmed |
+| Multicare 1\|2\|3 | mental health | Some options include it; the one read has up to 6 psychiatry visits (p. 2, 3) | Not confirmed |
+| Multicare 60+ | mental health | A general exclusion, but up to 6 psychiatry visits are paid (p. 2, 3) | Not confirmed |
+| Multicare Proteção Padrão | dentist, glasses | Excluded in single covers (p. 4, 5, 6), not in the general list | Not confirmed (2) |
+| ok! saúde | maternity | Excluded in the hospital cover only (p. 14) | Not confirmed |
+| Victoria Executive | mental health | Only chronic psychiatric illness is excluded | Not confirmed |
+| Multicare 1\|2\|3, Proteção Padrão | medicines | Excluded for the whole plan (p. 14, p. 9), but the text there is garbled, so no quote can show it | Not confirmed (2) |
+| Aegon Santander CUF | mental health, medicines | Excluded for the whole plan | Kept, better quotes (2) |
+| ok! saúde | mental health, medicines | Excluded for the whole plan | Kept, better quotes (2) |
+| Allianz 55 Mais | mental health | Excluded for the whole plan, unless psychiatry visits are agreed | Kept, better quote |
+
 ## Public baseline
 
 Written 2026-12-25, before any model read the sources. Script: `scripts/baseline.py`. Rules given to both readers:
@@ -266,8 +285,9 @@ system covers 13 of those, and the other three are optical in Spain, where the r
 plan's document does not mention. The rule was fixed before this count and was not loosened to produce gaps.
 With 16 more plans and two more countries, the same day: 58 plans, still no gap, 128 checks (64 of them in Portugal).
 After rows 35 to 40, the same day: 74 plans, 2 gaps, 88 checks (55 in Portugal), and 126 of 1,110 areas left
-out because a value is not confirmed. The two gaps are dentist and glasses in Multicare Proteção Padrão.
-Claude read both against the PDF: it excludes them in words, and the SNS answer is "not covered" for a standard adult.
+out because a value is not confirmed. The two gaps were dentist and glasses in Multicare Proteção Padrão.
+After row 43 there is no gap: 88 checks, and 137 areas left out. Claude had called those two gaps right, but the document
+excludes dentist and glasses in single covers, not for the whole plan.
 
 ### France and Italy
 

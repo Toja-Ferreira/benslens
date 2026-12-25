@@ -168,6 +168,10 @@
       "waiting_period_days": 180,
       "waiting_evidence": [
         {
+          "page": 5,
+          "quote": "ainda que realizados em regime de admissão e alta no mesmo dia (Cirurgia em Ambiente Hospitalar Sem Internamento)"
+        },
+        {
           "page": 4,
           "quote": "INTERNAMENTO HOSPITALAR 180"
         }
@@ -314,7 +318,7 @@
     },
     {
       "area": "emergency",
-      "status": "excluded",
+      "status": "differs",
       "evidence": [
         {
           "page": 6,
@@ -334,7 +338,7 @@
     },
     {
       "area": "maternity",
-      "status": "excluded",
+      "status": "differs",
       "evidence": [
         {
           "page": 2,
@@ -358,7 +362,7 @@
     },
     {
       "area": "mental_health",
-      "status": "excluded",
+      "status": "differs",
       "evidence": [
         {
           "page": 2,
@@ -493,7 +497,7 @@
     },
     {
       "area": "pharmacy",
-      "status": "excluded",
+      "status": "differs",
       "evidence": [
         {
           "page": 7,
