@@ -24,8 +24,7 @@ def plan(**gp: Any) -> dict[str, Any]:
     gp_area |= {"status": "covered", "evidence": ev("GP"), "other_rows": [], **gp}
     body = {"plan_id": "x", "source_url": "https://a", "doc_type": "ipid", "country": "IE", "language": "en"}
     made = Plan.model_validate({**body, "insurer": "X", "product_name": "Y", "coverage": areas})
-    data: dict[str, Any] = made.model_dump(mode="json")
-    return data
+    return made.model_dump(mode="json")
 
 
 def limit(amount: int, quote: str) -> dict[str, Any]:
@@ -34,7 +33,8 @@ def limit(amount: int, quote: str) -> dict[str, Any]:
 
 
 def gp(published: dict[str, Any]) -> dict[str, Any]:
-    return next(a for a in published["coverage"] if a["area"] == "outpatient_gp")
+    area: dict[str, Any] = next(a for a in published["coverage"] if a["area"] == "outpatient_gp")
+    return area
 
 
 def test_an_agreed_figure_is_published_unchanged() -> None:
