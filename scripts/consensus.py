@@ -1,0 +1,99 @@
+"""Are the figures two models agree on more reliable than one model's figures?
+
+Usage:  python scripts/consensus.py FIRST SECOND [--split=test|dev]
+Reads data/labels/FIRST and SECOND, compares both with data/gold and writes
+data/eval/consensus-FIRST-SECOND-<split>.md. No model is called. A figure is one area's limits, charges or
+waiting period, counted when the reference or either model has a value for it. The pass rule is in
+docs/decisions.md. There is no holdout option.
+"""
+
+import json
+import sys
+from typing import Any
+
+from compare import _same, flatten, load
+from labelling import ROOT
+from score import SPLITS, made_gold, rules_problems, split_ids
+
+Plan = dict[str, Any]
+SLOTS = ("limits", "cost_sharing", "waiting_period_days")
+KEYS = ("figures", "first_wrong", "second_wrong", "agreed", "agreed_wrong")
+
+
+def tally(gold: Plan, first: Plan, second: Plan) -> dict[str, int]:
+    g, a, b = flatten(gold), flatten(first), flatten(second)
+    counts = dict.fromkeys(KEYS, 0)
+    for path in {*g, *a, *b}:
+        if not path.startswith("coverage.") or path.split(".")[-1] not in SLOTS:
+            continue
+        x, y, z = g[path].value, a[path].value, b[path].value
+        if not (x or y or z):
+            continue
+        agreed = _same(path, y, z)
+        counts["figures"] += 1
+        counts["first_wrong"] += not _same(path, x, y)
+        counts["second_wrong"] += not _same(path, x, z)
+        counts["agreed"] += agreed
+        counts["agreed_wrong"] += agreed and not _same(path, x, y)
+    return counts
+
+
+def verdict(rows: list[dict[str, int]]) -> dict[str, bool]:
+    """The pass rule, on any set of documents."""
+    t = {k: sum(r[k] for r in rows) for k in KEYS}
+    return {
+        "At least 90% of agreed figures are right": t["agreed_wrong"] <= 0.1 * t["agreed"],
+        "At most half as many wrong figures as the first model alone": t["agreed_wrong"] * 2
+        <= t["first_wrong"],
+        "At least 60% of figures are agreed": t["agreed"] >= 0.6 * t["figures"],
+    }
+
+
+def report(first: str, second: str, split: str, rows: dict[str, dict[str, int]]) -> str:
+    total = {k: sum(r[k] for r in rows.values()) for k in KEYS}
+    lines = [f"# Figures `{first}` and `{second}` agree on, {split} split ({len(rows)} documents)", ""]
+    lines += ["Written by `scripts/consensus.py`. Do not edit by hand. Rule: `docs/decisions.md`.", ""]
+    lines += [f"- Split: {SPLITS[split]}.", ""]
+    lines += ["| Document | Figures | First wrong | Second wrong | Agreed | Agreed but wrong |"]
+    lines += ["|---|---|---|---|---|---|"]
+    for name, row in [*rows.items(), ("**All**", total)]:
+        lines.append(f"| {name} | " + " | ".join(str(row[k]) for k in KEYS) + " |")
+    lines += ["", "| Pass rule | All documents | Leaving out any one document |", "|---|---|---|"]
+    without = [verdict([r for other, r in rows.items() if other != d]) for d in rows]
+    for name, ok in verdict(list(rows.values())).items():
+        failing = [d for d, v in zip(rows, without, strict=True) if not v[name]]
+        left_out = f"fails without {', '.join(failing)}" if failing else "yes"
+        lines.append(f"| {name} | {'yes' if ok else '**no**'} | {left_out} |")
+    return "\n".join([*lines, ""])
+
+
+def main(argv: list[str]) -> int:
+    names = [a for a in argv if not a.startswith("--")]
+    split = next((a.split("=", 1)[1] for a in argv if a.startswith("--split=")), "test")
+    if len(names) != 2 or split not in ("test", "dev"):
+        print(__doc__)
+        return 2
+    if helped := [n for n in names if made_gold(n)]:
+        print(f"{helped} helped write the reference answers, so agreeing with them proves nothing.")
+        return 1
+    rows = {}
+    for doc in split_ids(split):
+        gold = json.loads((ROOT / "data" / "gold" / f"{doc}.json").read_text(encoding="utf-8"))
+        first, second = (load(n, doc) for n in names)
+        if not first or not second:
+            print(f"{doc}: missing from {names[0] if not first else names[1]}")
+            return 1
+        if problems := rules_problems([(gold, first), (gold, second)]):
+            print("Reference and outputs must be made with the same rules:", *problems, sep="\n")
+            return 1
+        rows[doc] = tally(gold, first, second)
+    text = report(names[0], names[1], split, rows)
+    (ROOT / "data" / "eval" / f"consensus-{names[0]}-{names[1]}-{split}.md").write_text(
+        text, encoding="utf-8"
+    )
+    print(text)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -2,7 +2,7 @@
 
 Usage:  python scripts/label_local.py [ID ...] [--out=local] [--url=URL] [--temperature=0.2]
                                       [--effort=none|low|high] [--retries=2] [--model=NAME]
-                                      [--max-tokens=32768] [--files | --tables]
+                                      [--max-tokens=32768] [--files]
 With no ID it labels every document that has no valid label in --out yet.
 The model gets the labelling prompt as the system message and the PDF text with "--- PAGE n ---"
 markers as the user message. A reply the schema rejects, or with quotes that are not on the cited page,
@@ -12,7 +12,6 @@ A hosted server (DeepSeek, for example) needs --url and --model, and its key in 
 paid call, and .env is not read here on purpose.
 --files (DeepSeek only) also uploads each PDF page to be parsed on the server, so the model sees the tables as
 well as the plain text. Pages go up one by one to keep their numbers, and expire there after an hour.
---tables adds the rows of each page's ruled tables, read here by pdfplumber with no model and no upload.
 """
 
 import io
@@ -27,7 +26,6 @@ from functools import partial
 from pathlib import Path
 from typing import Any
 
-import pdfplumber
 from pypdf import PdfReader, PdfWriter
 
 import check_quotes
@@ -41,23 +39,6 @@ FILES_NOTE = (
     "Each page comes twice: its plain text, then the same page parsed with its tables. Read values from the "
     "parsed page and copy quotes from the plain text."
 )
-TABLES_NOTE = (
-    "Each page has its plain text, then the rows of its tables with cells split by |. Read values from the "
-    "rows, where a value stands next to its own label, and copy quotes from the plain text."
-)
-
-
-def table_text(rows: list[list[str | None]]) -> str:
-    """One line per row. Columns empty in every row are spacing and go; other empty cells stay."""
-    clean = [[" ".join((cell or "").split()) for cell in row] for row in rows]
-    used = [column for column in zip(*clean, strict=True) if any(column)]
-    return "\n".join(" | ".join(row) for row in zip(*used, strict=True) if any(row))
-
-
-def page_tables(doc_id: str) -> list[str]:
-    """The tables of each page as text, "" for a page with none."""
-    with pdfplumber.open(pdf_path(doc_id)) as pdf:
-        return ["\n\n".join(filter(None, map(table_text, p.extract_tables()))) for p in pdf.pages]
 
 
 def upload_page(base: str, pdf: bytes) -> str:
@@ -93,13 +74,7 @@ def upload(base: str, doc_id: str) -> list[str]:
 
 
 def chat(
-    base: str,
-    model: str,
-    messages: list[Message],
-    temperature: float,
-    effort: str,
-    max_tokens: int = 32768,
-    usage: list[dict[str, Any]] | None = None,
+    base: str, model: str, messages: list[Message], temperature: float, effort: str, max_tokens: int = 32768
 ) -> str:
     body = {
         "model": model,
@@ -117,8 +92,6 @@ def chat(
         data = json.load(reply)
     if isinstance(data, dict) and data.get("usage"):
         print(f"  tokens: {json.dumps(data['usage'])}", flush=True)
-        if usage is not None:
-            usage.append(data["usage"])
     try:
         return str(data["choices"][0]["message"]["content"] or "")
     except (KeyError, IndexError, TypeError) as e:
@@ -138,19 +111,11 @@ def label_doc(
     retries: int,
     files: list[str] | None = None,
     source: dict[str, Any] | None = None,
-    tables: list[str] | None = None,
 ) -> str | None:
     """Label one document and return None, or the last error (then <id>.error.json replaces any label)."""
     pages = check_quotes.page_texts(doc_id)
     texts = [f"--- PAGE {n} ---\n{page}\n" for n, page in enumerate(pages, 1)]
-    if tables:
-        texts = [
-            f"{text}--- TABLES ON PAGE {n} ---\n{rows}\n" if rows else text
-            for n, (text, rows) in enumerate(zip(texts, tables, strict=True), 1)
-        ]
     start, end = f"Document id: {doc_id}\n\n", "\nReply with the JSON object only."
-    if tables:
-        start = f"{TABLES_NOTE}\n{start}"
     content: str | list[dict[str, str]] = start + "".join(texts) + end
     if files:
         content = [{"type": "text", "text": f"{FILES_NOTE}\n{start}"}]
@@ -210,8 +175,7 @@ def main(argv: list[str]) -> int:
     for doc_id in ids:
         try:
             files = upload(base, doc_id) if "--files" in argv else None
-            tables = page_tables(doc_id) if "--tables" in argv else None
-            error = label_doc(doc_id, ask, model, out, retries, files, None, tables)
+            error = label_doc(doc_id, ask, model, out, retries, files)
         except (OSError, ValueError) as e:  # server down or timeout, unreadable or unpinned PDF
             error = repr(e)
         print(f"ok      {doc_id}" if error is None else f"FAILED  {doc_id}: {error[:300]}", flush=True)
