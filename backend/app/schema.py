@@ -323,3 +323,43 @@ class Plan(BaseModel):
 # The LLM fills these; the pipeline adds identity/provenance fields.
 PIPELINE_FIELDS = {"plan_id", "source_url", "doc_type", "country", "language"}
 LLM_FIELDS = set(Plan.model_fields) - PIPELINE_FIELDS
+
+
+# --- What the public system covers. scripts/baseline.py fills it; rules in docs/baseline-rules.md. ---
+
+
+class PublicEvidence(Evidence):
+    source: str = Field(pattern=r"^[a-z0-9_]+$", description="Source id, as printed above its text")
+    page: int = Field(ge=1, description="Page number, as printed in the source text")
+
+
+class PublicArea(BaseModel):
+    """What a standard adult gets from the public system in one area, and whether they pay for it."""
+
+    area: CoverageArea
+    status: Literal["covered", "partial", "not_covered", "not_stated"]
+    evidence: list[PublicEvidence] = []
+    charge: Literal["free", "charged", "not_stated"] = "not_stated"
+    charge_evidence: list[PublicEvidence] = []
+
+    @model_validator(mode="after")
+    def _consistent(self) -> PublicArea:
+        a = self.area.value
+        if (self.status != "not_stated") != bool(self.evidence):
+            raise ValueError(f"{a}: evidence is needed for every status except not_stated, and only then")
+        if (self.charge != "not_stated") != bool(self.charge_evidence):
+            raise ValueError(f"{a}: charge_evidence is needed for free or charged, and only then")
+        if self.charge != "not_stated" and self.status not in ("covered", "partial"):
+            raise ValueError(f"{a}: a '{self.status}' area cannot have a charge")
+        return self
+
+
+class Baseline(BaseModel):
+    country: Country
+    areas: list[PublicArea]
+
+    @model_validator(mode="after")
+    def _every_area_once(self) -> Baseline:
+        if sorted(a.area for a in self.areas) != sorted(CoverageArea):
+            raise ValueError("every area must be given exactly once (use not_stated)")
+        return self

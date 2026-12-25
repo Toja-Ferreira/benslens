@@ -1,0 +1,359 @@
+{
+  "country": "IE",
+  "checked": "2026-12-25",
+  "sources": {
+    "ie_eu_guide": {
+      "title": "Your social security rights in Ireland (European Commission, 2026)",
+      "url": "https://employment-social-affairs.ec.europa.eu/document/download/d19d3105-4ff4-4e45-b8ef-c3a3fbe1abac_en",
+      "pdf": true
+    },
+    "ie_hse_ed": {
+      "title": "HSE: University Hospital Galway Emergency Department",
+      "url": "https://www2.hse.ie/services/find-urgent-emergency-care/university-hospital-galway-emergency-department/",
+      "pdf": false
+    },
+    "ie_hse_injury": {
+      "title": "HSE: When to visit an injury unit",
+      "url": "https://www2.hse.ie/emergencies/when-to-visit-an-injury-unit/",
+      "pdf": false
+    },
+    "ie_hse_maternity": {
+      "title": "HSE: Going public for maternity care",
+      "url": "https://www2.hse.ie/pregnancy-birth/pregnancy-care/public-care/",
+      "pdf": false
+    },
+    "ie_hse_cmht": {
+      "title": "HSE: Community mental health teams",
+      "url": "https://www2.hse.ie/mental-health/services-support/community-mental-health-teams/",
+      "pdf": false
+    },
+    "ie_hse_psychology": {
+      "title": "HSE: Primary Care Psychology",
+      "url": "https://www2.hse.ie/mental-health/services-support/primary-care-psychology/",
+      "pdf": false
+    },
+    "ie_treatment_benefit": {
+      "title": "S.I. 142/2007 as revised: Treatment Benefit (Law Reform Commission)",
+      "url": "https://revisedacts.lawreform.ie/eli/2007/si/142/revised/en/html",
+      "pdf": false
+    }
+  },
+  "areas": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 17,
+          "quote": "Persons with limited eligibility (those not awarded a medical card) are eligible for free in-patient public hospital services in public wards including consultant services",
+          "source": "ie_eu_guide"
+        }
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {
+          "page": 17,
+          "quote": "Persons with limited eligibility (those not awarded a medical card) are eligible for free in-patient public hospital services in public wards including consultant services",
+          "source": "ie_eu_guide"
+        },
+        {
+          "page": 17,
+          "quote": "are eligible for free in-patient public hospital services in public wards including consultant services",
+          "source": "ie_eu_guide"
+        }
+      ]
+    },
+    {
+      "area": "day_case",
+      "status": "unsettled",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "If you have a moderate to severe mental health difficulty, your GP may refer you to a community mental health team (CMHT).",
+          "source": "ie_hse_cmht"
+        },
+        {
+          "page": 1,
+          "quote": "refer you to another another service such as our day hospital, home care team or day centre",
+          "source": "ie_hse_cmht"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "not_covered",
+      "evidence": [
+        {
+          "page": 18,
+          "quote": "Persons who do not hold a medical card or GP visit card access GP services on a private basis.",
+          "source": "ie_eu_guide"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 17,
+          "quote": "Persons with limited eligibility (those not awarded a medical card) are eligible for free in-patient public",
+          "source": "ie_eu_guide"
+        },
+        {
+          "page": 17,
+          "quote": "and outpatient public hospital services subject to certain charges.",
+          "source": "ie_eu_guide"
+        },
+        {
+          "page": 17,
+          "quote": "are eligible for free in-patient public hospital services in public wards including consultant services, and outpatient public hospital services subject to certain charges.",
+          "source": "ie_eu_guide"
+        }
+      ],
+      "charge": "unsettled",
+      "charge_evidence": [
+        {
+          "page": 17,
+          "quote": "outpatient public hospital services subject to certain charges",
+          "source": "ie_eu_guide"
+        }
+      ]
+    },
+    {
+      "area": "diagnostics",
+      "status": "partial",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "You can get treatment such as x-rays, plaster casts, and wound care in an injury unit.",
+          "source": "ie_hse_injury"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 1,
+          "quote": "It costs €75 to attend an injury unit.",
+          "source": "ie_hse_injury"
+        }
+      ]
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Emergency departments deal with serious injuries and life-threatening emergencies.",
+          "source": "ie_hse_ed"
+        },
+        {
+          "page": 1,
+          "quote": "It costs €100 to attend an emergency department.",
+          "source": "ie_hse_ed"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 1,
+          "quote": "It costs €100 to attend an emergency department.",
+          "source": "ie_hse_ed"
+        }
+      ]
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Every pregnant woman can get free maternity care through the Maternity and Infant Care Scheme.",
+          "source": "ie_hse_maternity"
+        }
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {
+          "page": 1,
+          "quote": "You do not need a medical card or a GP visit card to get free maternity care.",
+          "source": "ie_hse_maternity"
+        }
+      ]
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "You can get general adult mental health services through a CMHT.",
+          "source": "ie_hse_cmht"
+        },
+        {
+          "page": 1,
+          "quote": "Primary Care Psychology provides psychological assessments, therapy and treatment.",
+          "source": "ie_hse_psychology"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "dental",
+      "status": "partial",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "\"dental treatment\" means the carrying out of a dental examination by a dentist;",
+          "source": "ie_treatment_benefit"
+        },
+        {
+          "page": 1,
+          "quote": "a person shall be entitled to treatment benefit if he or she satisfies the contribution conditions",
+          "source": "ie_treatment_benefit"
+        },
+        {
+          "page": 1,
+          "quote": "\"treatment benefit\" means dental treatment, optical treatment and medical appliances benefit.",
+          "source": "ie_treatment_benefit"
+        },
+        {
+          "page": 1,
+          "quote": "\"dental treatment\" means the carrying out of a dental examination by a dentist",
+          "source": "ie_treatment_benefit"
+        }
+      ],
+      "charge": "unsettled",
+      "charge_evidence": [
+        {
+          "page": 1,
+          "quote": "and the remainder of the said cost, if any, shall be paid by the claimant.",
+          "source": "ie_treatment_benefit"
+        }
+      ]
+    },
+    {
+      "area": "optical",
+      "status": "partial",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "A person shall be entitled to optical benefit in respect of a sight test, once in any period of two years",
+          "source": "ie_treatment_benefit"
+        },
+        {
+          "page": 1,
+          "quote": "\"optical treatment\" means the carrying out of an optical examination by an ophthalmologist or an optometrist;",
+          "source": "ie_treatment_benefit"
+        },
+        {
+          "page": 1,
+          "quote": "\"optical treatment\" means the carrying out of an optical examination by an ophthalmologist or an optometrist",
+          "source": "ie_treatment_benefit"
+        }
+      ],
+      "charge": "unsettled",
+      "charge_evidence": [
+        {
+          "page": 1,
+          "quote": "and the remainder of the cost, if any, shall be paid by the claimant.",
+          "source": "ie_treatment_benefit"
+        }
+      ]
+    },
+    {
+      "area": "therapies",
+      "status": "unsettled",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "You can get general adult mental health services through a CMHT.",
+          "source": "ie_hse_cmht"
+        },
+        {
+          "page": 1,
+          "quote": "an occupational therapist - who works with you to improve your everyday life at work, home or in the community",
+          "source": "ie_hse_cmht"
+        },
+        {
+          "page": 1,
+          "quote": "a speech and language therapist - who supports people with difficulty communicating or swallowing",
+          "source": "ie_hse_cmht"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "pharmacy",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 18,
+          "quote": "Under the Drugs Payment Scheme, an individual or family in Ireland only has to pay €80 each month for approved prescribed drugs, medicines",
+          "source": "ie_eu_guide"
+        },
+        {
+          "page": 18,
+          "quote": "Under the Drugs Payment Scheme, an individual or family in Ireland only has to pay €80 each month",
+          "source": "ie_eu_guide"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 18,
+          "quote": "Under the Drugs Payment Scheme, an individual or family in Ireland only has to pay €80 each month for approved prescribed drugs, medicines",
+          "source": "ie_eu_guide"
+        },
+        {
+          "page": 18,
+          "quote": "Under the Drugs Payment Scheme, an individual or family in Ireland only has to pay €80 each month",
+          "source": "ie_eu_guide"
+        }
+      ]
+    },
+    {
+      "area": "oncology",
+      "status": "not_stated",
+      "evidence": [],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "partial",
+      "evidence": [
+        {
+          "page": 18,
+          "quote": "entitles a person to necessary healthcare in the public system of any EU/EEA Member State and Switzerland, if they become ill or injured",
+          "source": "ie_eu_guide"
+        },
+        {
+          "page": 18,
+          "quote": "The European Health Insurance Card (EHIC) entitles a person to necessary healthcare in the public system of any EU/EEA Member State and Switzerland",
+          "source": "ie_eu_guide"
+        },
+        {
+          "page": 18,
+          "quote": "if they become ill or injured while on a temporary stay in that country.",
+          "source": "ie_eu_guide"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "not_stated",
+      "evidence": [],
+      "charge": "not_stated",
+      "charge_evidence": []
+    }
+  ]
+}

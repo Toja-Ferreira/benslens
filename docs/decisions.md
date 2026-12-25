@@ -27,6 +27,11 @@ Strength of evidence:
 | 12 | A document can be kept out of the app by hand (`hold`), with the reason | Observed | Both models misread the same AXA paragraph in 2 of 19 documents, so agreement would have published it | That no other shared mistake is left: these were found because the mistake was already known |
 | 13 | A held or rejected document is left out whole, not shown in part | Unproven | A plan with its charges removed could look like a plan without charges | That readers would be misled |
 | 14 | "differs" is in the published files but not in `schema.py` | Unproven | The schema says what a document can state; this is about our readings | |
+| 15 | The public baseline uses official sources only: laws, health services, regulators and the European Commission's 2026 country guides | Observed | Portugal's ACSS fee list (February 2025) still shows consultation fees that Decreto-Lei 37/2022 ended, so even an official page can be out of date and is left out when a newer one contradicts it | That every source is current: the Estatuto do SNS is the 2022 text, without later changes |
+| 16 | The baseline is for one person: a standard adult with no exemption | Unproven | Entitlement depends on income, age and illness, and one answer per area cannot show all of them | That most readers are like this person |
+| 17 | The baseline is read like the plans: Claude and DeepSeek apart, only agreed answers shown | Measured, weak | 81 of 81 agreed answers matched the key, DeepSeek alone 82 of 90 (`data/eval/baseline.md`) | That a person would agree: the key was written by Claude, one of the two readers |
+| 18 | DeepSeek reads the baseline sources as plain text | Measured, too close to call | 3 above: parsed pages gave 31/45 against 30/45, and most sources are web pages with no PDF to parse | |
+| 19 | A gap is an area the plan excludes and the public system does not fully cover | Unproven | It is the case where a person may have no cover from either side. An area the plan leaves out but the public system covers is not flagged | That readers understand it this way |
 
 ## Trial 1: table rows read without a model
 
@@ -166,3 +171,54 @@ Opus 5.6 through the `labeller` agent. `make pair` prints the current counts.
   over 25 words. No value or status was to change.
 - **Agreed figures read against the PDF text by Claude:** the doubtful ones only, not all. No person has checked any.
 - **Chat:** its prompt changed to explain "differ", so its test was run again: 19 of 19, one run (`data/eval/`).
+
+## Public baseline
+
+Written 2026-12-25, before any model read the sources. Script: `scripts/baseline.py`. Rules given to both readers:
+`docs/baseline-rules.md`. Sources: `data/baseline/sources.yaml`.
+
+**Question.** Are the answers Claude and DeepSeek agree on right often enough to replace the placeholder baseline?
+
+**Method.** For each country both get the same prompt: the rules and the text of every source. Each gives a status and a
+charge for 15 areas, 30 answers a country, with quotes. A script rejects any quote that is not in the text. DeepSeek and
+Claude each get one correction. Claude's reader sees only the prompt file.
+
+**Check.** Claude, in the main session, then checks every answer from both readings against the sources, including the ones
+they agree on, and writes the right one to `data/baseline/answers.json`. The script counts from that file.
+
+**Pass rule, for each country:**
+1. At least 90% of agreed answers are right.
+2. At least 60% of the 30 answers are agreed.
+3. Agreement shows no more wrong answers than DeepSeek alone.
+
+A country that fails is not shown, and its plans get no flags. In a country that passes, an agreed answer found wrong is
+shown as "not settled". It is never replaced by the corrected one, so everything shown was read the same by both.
+
+**Limits.** The checker is Claude, the same vendor as one reader, and wrote the rules after seeing the sources. No person has
+checked anything. The score says the answers match these sources, not that the sources are complete.
+
+**Result, 2026-12-25: passed for all three countries** (`data/eval/baseline.md`). Agreed and right: Portugal 27 of 27, Spain
+29 of 29, Ireland 25 of 25. DeepSeek alone was wrong 2, 1 and 5 times, and agreement removed all 8. The other nine
+answers show as "not settled": the eight above and one where Claude's reader differed from the key.
+
+**Why this is weaker than it looks.** The key was written from the sources and committed before either reading was opened
+(commit 2588125), but by Claude, who also wrote the rules and is one of the readers. Claude alone matched it 89 times in 90,
+which says more about one model agreeing with itself than about accuracy. The useful part is that DeepSeek, from another
+company, gave the same answer 82 times in 90.
+
+**Departures from the plan.**
+- Ireland's first DeepSeek reading was rejected, also after its correction: right quotes, wrong page. It got one fresh run,
+  as Trial 2 allows, which this plan had not said. The first run's answers were not looked at.
+- Claude's readers for Spain and Ireland got a prompt with one more word ("and nothing else" for "nothing else") because a
+  download failed halfway. The rules and source text were the same. `fetch` now writes only when every download worked.
+
+**Known limits of the content.**
+- Portugal's "free" rests on the 2019 Lei de Bases, which says fees "must" be waived with an SNS referral, and on the
+  regulator listing only emergency care as charged. No source lists each service as free.
+- Spain's cost is "not stated" for most care: these sources list what is covered, and do not say in words that it is free.
+- Ireland has no source here that names cancer care, day surgery, physiotherapy or remote consultations.
+- Cost: about $0.08 for DeepSeek, five replies.
+
+**What the flags show.** On the 42 plans of 2026-12-25: no gap, 82 checks. The plans state only 16 exclusions. The public
+system covers 13 of those, and the other three are optical in Spain, where the readings differ. Most checks are areas a
+plan's document does not mention. The rule was fixed before this count and was not loosened to produce gaps.

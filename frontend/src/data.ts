@@ -1,6 +1,7 @@
 // Types mirror backend/app/schema.py (the source of truth). Keep them in step by hand until a generated
 // type exists; see README "Known gaps".
 import caveats from "../../data/caveats.json";
+import type { Charge, PublicStatus } from "./gaps";
 
 export type Evidence = { page: number; quote: string };
 export type Basis =
@@ -78,6 +79,18 @@ for (const c of caveats) {
     area[`${slot}_status`] = area[slot].length ? "stated" : "not_stated";
   } else area[slot][c.index].period = c.period;
 }
+
+// What the public system covers for a standard adult, written by scripts/baseline.py.
+export type PublicEvidence = Evidence & { source: string };
+export type PublicArea = { area: string; status: PublicStatus; evidence: PublicEvidence[]; charge: Charge; charge_evidence: PublicEvidence[] };
+export type Baseline = {
+  country: Plan["country"];
+  checked: string;
+  sources: Record<string, { title: string; url: string; pdf: boolean }>;
+  areas: PublicArea[];
+};
+const published = import.meta.glob("../../data/baseline/[A-Z][A-Z].json", { eager: true, import: "default" }) as Record<string, Baseline>;
+export const baselines: Partial<Record<Plan["country"], Baseline>> = Object.fromEntries(Object.values(published).map((b) => [b.country, b]));
 
 export * from "./format";
 

@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import {
-  AREA_LABEL, COUNTRY_LABEL, STATUS_LABEL, costText, covered, evidenceOf, limitText, plans, slotText, waitingText,
-  type Area, type Evidence, type Plan, type Slot, type Status,
+  AREA_LABEL, COUNTRY_LABEL, STATUS_LABEL, costText, baselines, covered, evidenceOf, limitText, plans, slotText, waitingText,
+  type Area, type Baseline, type Evidence, type Plan, type PublicArea, type Slot, type Status,
 } from "./data";
 import Chat from "./Chat";
 import Compare from "./Compare";
-import { EXPECT_LABEL, MOCK_BASELINE, mockFlag, type Flag } from "./baseline.mock";
+import { CHARGE_LABEL, LEVEL_LABEL, PUBLIC_LABEL, gap, type Level } from "./gaps";
 
 const STATUS_COLOR: Record<Status, string> = {
   covered: "var(--color-covered)",
@@ -111,7 +111,7 @@ function PlanList() {
   );
 }
 
-const TABS = [["benefits", "Benefits by area"], ["baseline", "Against the baseline"], ["gaps", "Gap flags"]] as const;
+const TABS = [["benefits", "Benefits by area"], ["baseline", "Against public healthcare"], ["gaps", "Gap flags"]] as const;
 
 function PlanView({ plan, tab }: { plan: Plan; tab: string }) {
   return (
@@ -133,7 +133,7 @@ function PlanView({ plan, tab }: { plan: Plan; tab: string }) {
       </nav>
       <div className="mt-6">
         {tab === "benefits" && <Benefits plan={plan} />}
-        {tab === "baseline" && <Baseline plan={plan} />}
+        {tab === "baseline" && <AgainstPublic plan={plan} />}
         {tab === "gaps" && <Gaps plan={plan} />}
       </div>
     </>
@@ -203,66 +203,89 @@ const NETWORK: Record<string, string> = { network: "Insurer's provider network",
 const SCOPE: Record<string, string> = { national: "In the home country", europe: "Europe", worldwide: "Worldwide", not_stated: "Not stated", differs: "Readings differ" };
 const Fact = ({ k, v }: { k: string; v: string }) => (<div><dt className="text-muted">{k}</dt><dd className="font-medium">{v}</dd></div>);
 
-const MockBanner = () => (
-  <p role="note" className="mb-5 border-l-4 border-check bg-card px-4 py-3 text-sm">
-    <b>Illustrative.</b> There is no statutory baseline in the project yet, so the expectations and the flags below are placeholders built from the labels' own statuses. They are not facts about any country's public system.
+type Row = { plan: Area; system: PublicArea; level: Level; text: string };
+const rowsFor = (plan: Plan, baseline: Baseline): Row[] =>
+  plan.coverage.map((a) => {
+    const system = baseline.areas.find((b) => b.area === a.area)!;
+    return { plan: a, system, ...gap(a.status, system.status) };
+  });
+
+const NoBaseline = () => <p className="text-muted">There is no public healthcare baseline for this country yet, so nothing is flagged.</p>;
+
+const BaselineNote = ({ baseline }: { baseline: Baseline }) => (
+  <p role="note" className="mb-5 max-w-3xl border-l-4 border-check bg-card px-4 py-3 text-sm">
+    <b>For a standard adult in {COUNTRY_LABEL[baseline.country]}:</b> working and insured, with no medical card, exemption, disability or long-term illness. Others may get more or pay less. Two models read official sources apart on {baseline.checked}, and only answers they agree on are shown. No person has checked them, and waiting times are not included.
   </p>
 );
 
-function flagsFor(plan: Plan): (Flag & { areaRow: Area })[] {
-  return plan.coverage.map((a) => {
-    const level = mockFlag(MOCK_BASELINE[a.area].expect, a.status);
-    const text =
-      level === "ok" ? `${STATUS_LABEL[a.status]}.`
-      : a.status === "not_stated" ? "The document does not say whether this is covered."
-      : a.status === "differs" ? "Two models read this differently. Check the source."
-      : a.status === "excluded" ? "The document excludes this."
-      : "Only available as an optional add-on.";
-    return { area: a.area, level, text, areaRow: a };
-  });
+function PublicQuotes({ area, baseline }: { area: PublicArea; baseline: Baseline }) {
+  const unique = new Map([...area.evidence, ...area.charge_evidence].map((e) => [`${e.source}|${e.page}|${e.quote}`, e]));
+  if (!unique.size) return <p className="text-sm text-muted">No quote: our sources do not name this area.</p>;
+  return (
+    <ul className="space-y-2">
+      {[...unique].map(([key, e]) => {
+        const s = baseline.sources[e.source];
+        return (
+          <li key={key} className="text-sm"><q className="italic">{e.quote}</q>{" "}
+            <a href={s.pdf ? `${s.url}#page=${e.page}` : s.url} target="_blank" rel="noreferrer" className="text-accent underline underline-offset-4">{s.title}{s.pdf && `, p.${e.page}`}</a>
+          </li>
+        );
+      })}
+    </ul>
+  );
 }
 
-function Baseline({ plan }: { plan: Plan }) {
+const publicText = (a: PublicArea) => PUBLIC_LABEL[a.status] + (a.status === "covered" || a.status === "partial" ? `, ${CHARGE_LABEL[a.charge]}` : "");
+
+function AgainstPublic({ plan }: { plan: Plan }) {
+  const baseline = baselines[plan.country];
+  if (!baseline) return <NoBaseline />;
   return (
     <>
-      <MockBanner />
+      <BaselineNote baseline={baseline} />
       <ul>
-        {flagsFor(plan).map((f) => (
-          <li key={f.area} className="grid grid-cols-1 gap-x-4 border-b border-rule py-3 md:grid-cols-[1.2fr_1.2fr_1.2fr_auto] md:items-center">
-            <span className="font-medium">{AREA_LABEL[f.area]}</span>
-            <span className="text-sm"><span className="text-muted">Plan: </span>{STATUS_LABEL[f.areaRow.status]}</span>
-            <span className="text-sm"><span className="text-muted">Baseline: </span>{EXPECT_LABEL[MOCK_BASELINE[f.area].expect]}</span>
-            <FlagChip level={f.level} />
+        {rowsFor(plan, baseline).map((r) => (
+          <li key={r.plan.area} className="border-b border-rule py-3">
+            <div className="grid grid-cols-1 gap-x-4 gap-y-1 md:grid-cols-[1fr_1fr_1.6fr_5rem] md:items-center">
+              <span className="font-medium">{AREA_LABEL[r.plan.area]}</span>
+              <span className="text-sm"><span className="text-muted">Plan: </span>{STATUS_LABEL[r.plan.status]}</span>
+              <span className="text-sm"><span className="text-muted">Public: </span>{publicText(r.system)}</span>
+              <FlagChip level={r.level} />
+            </div>
+            <details className="text-sm"><summary className="min-h-11 w-fit cursor-pointer py-3 text-accent">Public sources<span className="sr-only"> for {AREA_LABEL[r.plan.area]}</span></summary><div className="mb-2 bg-card px-4 py-3"><PublicQuotes area={r.system} baseline={baseline} /></div></details>
           </li>
         ))}
       </ul>
     </>
   );
 }
-const FlagChip = ({ level }: { level: Flag["level"] }) => (
+const FlagChip = ({ level }: { level: Level }) => (
   <span className="inline-flex w-fit items-center rounded px-2 py-0.5 text-xs font-medium" style={{
     background: level === "gap" ? "#f4dedb" : level === "check" ? "#f3e6cc" : "#dcebe1",
     color: level === "gap" ? "var(--color-gap)" : level === "check" ? "var(--color-check)" : "var(--color-covered)",
-  }}>{level === "gap" ? "Gap" : level === "check" ? "Check" : "No flag"}</span>
+  }}>{LEVEL_LABEL[level]}</span>
 );
 
 function Gaps({ plan }: { plan: Plan }) {
-  const flags = flagsFor(plan).filter((f) => f.level !== "ok").sort((a, b) => (a.level === b.level ? 0 : a.level === "gap" ? -1 : 1));
+  const baseline = baselines[plan.country];
+  if (!baseline) return <NoBaseline />;
+  const flags = rowsFor(plan, baseline).filter((r) => r.level !== "ok").sort((a, b) => (a.level === b.level ? 0 : a.level === "gap" ? -1 : 1));
   return (
     <>
-      <MockBanner />
+      <BaselineNote baseline={baseline} />
+      <p className="mb-5 max-w-3xl text-sm text-muted">A gap is an area the plan excludes and the public system does not fully cover. "Check" means one of the two is unclear or optional.</p>
       {flags.length === 0 && <p className="text-muted">No flags for this plan.</p>}
       <ul className="space-y-5">
-        {flags.map((f) => {
-          const ev = evidenceOf(f.areaRow);
-          return (
-            <li key={f.area} className="border-b border-rule pb-5">
-              <div className="flex items-center gap-3"><FlagChip level={f.level} /><h2 className="font-semibold">{AREA_LABEL[f.area]}</h2></div>
-              <p className="mt-1 text-sm">{f.text} <span className="text-muted">({EXPECT_LABEL[MOCK_BASELINE[f.area].expect].toLowerCase()})</span></p>
-              <div className="mt-2"><Quotes items={ev.slice(0, 2)} url={plan.source_url} /></div>
-            </li>
-          );
-        })}
+        {flags.map((r) => (
+          <li key={r.plan.area} className="border-b border-rule pb-5">
+            <div className="flex items-center gap-3"><FlagChip level={r.level} /><h2 className="font-semibold">{AREA_LABEL[r.plan.area]}</h2></div>
+            <p className="mt-1 text-sm">{r.text}</p>
+            <h3 className="mb-1 mt-3 text-sm font-medium">The plan</h3>
+            <Quotes items={evidenceOf(r.plan).slice(0, 2)} url={plan.source_url} />
+            <h3 className="mb-1 mt-3 text-sm font-medium">The public system</h3>
+            <PublicQuotes area={r.system} baseline={baseline} />
+          </li>
+        ))}
       </ul>
     </>
   );

@@ -1,0 +1,29 @@
+# Official sources for the public baseline. `pages` picks pages of a PDF. `start` and `end` cut a web page to its content.
+# Left out on purpose: ACSS's fee FAQ (Portugal, February 2025), because it still lists consultation fees that Decreto-Lei
+# 37/2022 ended. citizensinformation.ie and gov.ie refuse automated downloads.
+PT:
+- {id: pt_eu_guide, title: "Os seus direitos de segurança social em Portugal (Comissão Europeia, 2026)", url: "https://employment-social-affairs.ec.europa.eu/document/download/7bb82c27-9a98-4ab5-948c-e875d1d18f02_pt", pages: [22, 23, 24, 25]}
+- {id: pt_lei_bases, title: "Lei n.º 95/2019, Lei de Bases da Saúde", url: "https://files.diariodarepublica.pt/1s/2019/09/16900/0005500066.pdf", pages: [7, 8, 9]}
+- {id: pt_estatuto_sns, title: "Decreto-Lei n.º 52/2022, Estatuto do SNS", url: "https://files.diariodarepublica.pt/1s/2022/08/15000/0000500052.pdf", pages: [3, 4, 5, 12]}
+- {id: pt_ers_taxas, title: "ERS: Taxas moderadoras do SNS", url: "https://www.ers.pt/pt/utentes/perguntas-frequentes/faq/taxas-moderadoras-do-sns/", start: "« Voltar"}
+- {id: pt_ers_tmrg, title: "ERS: Tempos Máximos de Resposta Garantidos", url: "https://www.ers.pt/pt/utentes/perguntas-frequentes/faq/tempos-maximos-de-resposta-garantidos-tmrg/", start: "« Voltar"}
+- {id: pt_ers_teleconsulta, title: "ERS: Direitos dos utentes na prestação de teleconsultas", url: "https://www.ers.pt/pt/utentes/perguntas-frequentes/faq/direitos-dos-utentes-na-prestacao-de-teleconsultas/", start: "« Voltar"}
+- {id: pt_dl118_2026, title: "Decreto-Lei n.º 118/2026, comparticipação de medicamentos", url: "https://files.diariodarepublica.pt/1s/2026/06/11500/0000800044.pdf", pages: [23]}
+- {id: pt_cheque_dentista, title: "SNS 24: Aceder ao cheque-dentista", url: "https://www.sns24.gov.pt/pt/servico/cheques-dentista/"}
+- {id: pt_beneficios, title: "SNS 24: Benefícios adicionais de saúde", url: "https://www.sns24.gov.pt/pt/servico/beneficios-adicionais-de-saude/"}
+ES:
+- {id: es_eu_guide, title: "La Seguridad Social en España (Comisión Europea, 2026)", url: "https://employment-social-affairs.ec.europa.eu/document/download/c4767d73-7286-41ad-bc5a-557aedfff7e1_es", pages: [15, 16]}
+- {id: es_rd1030, title: "Real Decreto 1030/2006, cartera de servicios comunes (BOE, texto consolidado)", url: "https://www.boe.es/buscar/pdf/2006/BOE-A-2006-16212-consolidado.pdf", pages: [7, 8, 23, 24, 25, 27, 28, 29, 30, 31, 32, 33, 34, 35, 46, 47, 48, 49]}
+- {id: es_rdl11_2026, title: "Real Decreto-ley 11/2026, aportación en la prestación farmacéutica", url: "https://boe.es/boe/dias/2026/05/13/pdfs/BOE-A-2026-10324.pdf", pages: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
+- {id: es_tse, title: "Seguridad Social: Tarjeta Sanitaria Europea", url: "https://revista.seg-social.es/-/no-olvide-su-tarjeta-sanitaria-europea", start: "No olvides tu Tarjeta Sanitaria Europea"}
+IE:
+- {id: ie_eu_guide, title: "Your social security rights in Ireland (European Commission, 2026)", url: "https://employment-social-affairs.ec.europa.eu/document/download/d19d3105-4ff4-4e45-b8ef-c3a3fbe1abac_en", pages: [17, 18]}
+- {id: ie_hse_ed, title: "HSE: University Hospital Galway Emergency Department", url: "https://www2.hse.ie/services/find-urgent-emergency-care/university-hospital-galway-emergency-department/"}
+- {id: ie_hse_injury, title: "HSE: When to visit an injury unit", url: "https://www2.hse.ie/emergencies/when-to-visit-an-injury-unit/"}
+- {id: ie_hse_maternity, title: "HSE: Going public for maternity care", url: "https://www2.hse.ie/pregnancy-birth/pregnancy-care/public-care/"}
+- {id: ie_hse_dps, title: "HSE: Drugs Payment Scheme card", url: "https://www2.hse.ie/services/schemes-allowances/drugs-payment-scheme/card/"}
+- {id: ie_hse_medical_card, title: "HSE: What a medical card covers", url: "https://www2.hse.ie/services/schemes-allowances/medical-cards/about-the-medical-card/what-it-covers/"}
+- {id: ie_hse_cmht, title: "HSE: Community mental health teams", url: "https://www2.hse.ie/mental-health/services-support/community-mental-health-teams/"}
+- {id: ie_hse_psychology, title: "HSE: Primary Care Psychology", url: "https://www2.hse.ie/mental-health/services-support/primary-care-psychology/"}
+- {id: ie_hse_counselling, title: "HSE: Accessing counselling if you have a medical card", url: "https://www2.hse.ie/mental-health/services-support/ncs/cipc/"}
+- {id: ie_treatment_benefit, title: "S.I. 142/2007 as revised: Treatment Benefit (Law Reform Commission)", url: "https://revisedacts.lawreform.ie/eli/2007/si/142/revised/en/html", start: "Section 91 Interpretation", end: "PART 3 Social Assistance Payments"}

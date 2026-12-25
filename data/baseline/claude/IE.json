@@ -1,0 +1,147 @@
+{
+  "country": "IE",
+  "areas": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {"source": "ie_eu_guide", "page": 17, "quote": "Persons with limited eligibility (those not awarded a medical card) are eligible for free in-patient public hospital services in public wards including consultant services"}
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {"source": "ie_eu_guide", "page": 17, "quote": "Persons with limited eligibility (those not awarded a medical card) are eligible for free in-patient public hospital services in public wards including consultant services"}
+      ]
+    },
+    {
+      "area": "day_case",
+      "status": "not_stated",
+      "evidence": [],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "not_covered",
+      "evidence": [
+        {"source": "ie_eu_guide", "page": 18, "quote": "Persons who do not hold a medical card or GP visit card access GP services on a private basis."}
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {"source": "ie_eu_guide", "page": 17, "quote": "Persons with limited eligibility (those not awarded a medical card) are eligible for free in-patient public"},
+        {"source": "ie_eu_guide", "page": 17, "quote": "and outpatient public hospital services subject to certain charges."}
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "partial",
+      "evidence": [
+        {"source": "ie_hse_injury", "page": 1, "quote": "You can get treatment such as x-rays, plaster casts, and wound care in an injury unit."}
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {"source": "ie_hse_injury", "page": 1, "quote": "It costs €75 to attend an injury unit."}
+      ]
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {"source": "ie_hse_ed", "page": 1, "quote": "Emergency departments deal with serious injuries and life-threatening emergencies."},
+        {"source": "ie_hse_ed", "page": 1, "quote": "It costs €100 to attend an emergency department."}
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {"source": "ie_hse_ed", "page": 1, "quote": "It costs €100 to attend an emergency department."}
+      ]
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {"source": "ie_hse_maternity", "page": 1, "quote": "Every pregnant woman can get free maternity care through the Maternity and Infant Care Scheme."}
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {"source": "ie_hse_maternity", "page": 1, "quote": "You do not need a medical card or a GP visit card to get free maternity care."}
+      ]
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {"source": "ie_hse_cmht", "page": 1, "quote": "You can get general adult mental health services through a CMHT."},
+        {"source": "ie_hse_psychology", "page": 1, "quote": "Primary Care Psychology provides psychological assessments, therapy and treatment."}
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "dental",
+      "status": "partial",
+      "evidence": [
+        {"source": "ie_treatment_benefit", "page": 1, "quote": "\"dental treatment\" means the carrying out of a dental examination by a dentist;"},
+        {"source": "ie_treatment_benefit", "page": 1, "quote": "a person shall be entitled to treatment benefit if he or she satisfies the contribution conditions"}
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "optical",
+      "status": "partial",
+      "evidence": [
+        {"source": "ie_treatment_benefit", "page": 1, "quote": "A person shall be entitled to optical benefit in respect of a sight test, once in any period of two years"},
+        {"source": "ie_treatment_benefit", "page": 1, "quote": "\"optical treatment\" means the carrying out of an optical examination by an ophthalmologist or an optometrist;"}
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "therapies",
+      "status": "not_stated",
+      "evidence": [],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "pharmacy",
+      "status": "covered",
+      "evidence": [
+        {"source": "ie_eu_guide", "page": 18, "quote": "Under the Drugs Payment Scheme, an individual or family in Ireland only has to pay €80 each month for approved prescribed drugs, medicines"}
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {"source": "ie_eu_guide", "page": 18, "quote": "Under the Drugs Payment Scheme, an individual or family in Ireland only has to pay €80 each month for approved prescribed drugs, medicines"}
+      ]
+    },
+    {
+      "area": "oncology",
+      "status": "not_stated",
+      "evidence": [],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "partial",
+      "evidence": [
+        {"source": "ie_eu_guide", "page": 18, "quote": "entitles a person to necessary healthcare in the public system of any EU/EEA Member State and Switzerland, if they become ill or injured"}
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "not_stated",
+      "evidence": [],
+      "charge": "not_stated",
+      "charge_evidence": []
+    }
+  ]
+}

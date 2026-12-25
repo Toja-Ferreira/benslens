@@ -1,0 +1,17 @@
+{
+  "PT": {
+    "checked": "2026-12-25",
+    "text_sha256": "12d502c43389935aa838351ea9869624857cb3fe7060a4ae3add342179f64652",
+    "prompt_sha256": "b86e5462fb6aea01e0574cd491777ccdbdb344ed34a4bdec97673a63553ff452"
+  },
+  "ES": {
+    "checked": "2026-12-25",
+    "text_sha256": "f4f2c06f9d73450ab039c54aece9ebb4f1c171bce49cf879f2d564357be83069",
+    "prompt_sha256": "008c7182f780a8c15c5646e041660688aceaed0b601c0c21c9cb015297f142d3"
+  },
+  "IE": {
+    "checked": "2026-12-25",
+    "text_sha256": "5793436413c399d1d919697c26021367a46f95661027aacb5dbca3de53809216",
+    "prompt_sha256": "d5c5ad65832a639a42e209ea803b99281b59d15d4dbd8f1915b9a84a10859766"
+  }
+}

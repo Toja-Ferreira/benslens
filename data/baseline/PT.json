@@ -1,0 +1,500 @@
+{
+  "country": "PT",
+  "checked": "2026-12-25",
+  "sources": {
+    "pt_eu_guide": {
+      "title": "Os seus direitos de segurança social em Portugal (Comissão Europeia, 2026)",
+      "url": "https://employment-social-affairs.ec.europa.eu/document/download/7bb82c27-9a98-4ab5-948c-e875d1d18f02_pt",
+      "pdf": true
+    },
+    "pt_lei_bases": {
+      "title": "Lei n.º 95/2019, Lei de Bases da Saúde",
+      "url": "https://files.diariodarepublica.pt/1s/2019/09/16900/0005500066.pdf",
+      "pdf": true
+    },
+    "pt_estatuto_sns": {
+      "title": "Decreto-Lei n.º 52/2022, Estatuto do SNS",
+      "url": "https://files.diariodarepublica.pt/1s/2022/08/15000/0000500052.pdf",
+      "pdf": true
+    },
+    "pt_ers_taxas": {
+      "title": "ERS: Taxas moderadoras do SNS",
+      "url": "https://www.ers.pt/pt/utentes/perguntas-frequentes/faq/taxas-moderadoras-do-sns/",
+      "pdf": false
+    },
+    "pt_ers_tmrg": {
+      "title": "ERS: Tempos Máximos de Resposta Garantidos",
+      "url": "https://www.ers.pt/pt/utentes/perguntas-frequentes/faq/tempos-maximos-de-resposta-garantidos-tmrg/",
+      "pdf": false
+    },
+    "pt_ers_teleconsulta": {
+      "title": "ERS: Direitos dos utentes na prestação de teleconsultas",
+      "url": "https://www.ers.pt/pt/utentes/perguntas-frequentes/faq/direitos-dos-utentes-na-prestacao-de-teleconsultas/",
+      "pdf": false
+    },
+    "pt_dl118_2026": {
+      "title": "Decreto-Lei n.º 118/2026, comparticipação de medicamentos",
+      "url": "https://files.diariodarepublica.pt/1s/2026/06/11500/0000800044.pdf",
+      "pdf": true
+    },
+    "pt_cheque_dentista": {
+      "title": "SNS 24: Aceder ao cheque-dentista",
+      "url": "https://www.sns24.gov.pt/pt/servico/cheques-dentista/",
+      "pdf": false
+    },
+    "pt_beneficios": {
+      "title": "SNS 24: Benefícios adicionais de saúde",
+      "url": "https://www.sns24.gov.pt/pt/servico/beneficios-adicionais-de-saude/",
+      "pdf": false
+    }
+  },
+  "areas": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Procedimentos hospitalares cirúrgicos e procedimentos terapêuticos programados, incluindo nas áreas da oncologia e da cardiologia",
+          "source": "pt_ers_tmrg"
+        },
+        {
+          "page": 25,
+          "quote": "Estes estabelecimentos de saúde oferecem cuidados curativos e de reabilitação em meio hospitalar ou ambulatório",
+          "source": "pt_eu_guide"
+        },
+        {
+          "page": 1,
+          "quote": "Admissão a internamento através da urgência",
+          "source": "pt_ers_taxas"
+        }
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {
+          "page": 9,
+          "quote": "dispensada a cobrança de taxas moderadoras nos cuidados de saúde primários e, se a origem da referenciação for o SNS, nas demais prestações de saúde",
+          "source": "pt_lei_bases"
+        },
+        {
+          "page": 9,
+          "quote": "deve ser dispensada a cobrança de taxas moderadoras nos cuidados de saúde primários e, se a origem da referenciação for o SNS, nas demais prestações",
+          "source": "pt_lei_bases"
+        }
+      ]
+    },
+    {
+      "area": "day_case",
+      "status": "unsettled",
+      "evidence": [
+        {
+          "page": 25,
+          "quote": "Estes estabelecimentos de saúde oferecem cuidados curativos e de reabilitação em meio hospitalar ou ambulatório",
+          "source": "pt_eu_guide"
+        },
+        {
+          "page": 1,
+          "quote": "Procedimentos hospitalares cirúrgicos ou procedimentos terapêuticos programados",
+          "source": "pt_ers_tmrg"
+        }
+      ],
+      "charge": "unsettled",
+      "charge_evidence": [
+        {
+          "page": 9,
+          "quote": "deve ser dispensada a cobrança de taxas moderadoras nos cuidados de saúde primários e, se a origem da referenciação for o SNS, nas demais prestações",
+          "source": "pt_lei_bases"
+        }
+      ]
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Cuidados de saúde prestados nas unidades funcionais dos Cuidados de Saúde Primários (CSP) que integrem entidades do SNS ou equiparadas",
+          "source": "pt_ers_tmrg"
+        },
+        {
+          "page": 22,
+          "quote": "Os cidadãos nacionais ou cidadãos estrangeiros legalmente residentes em Portugal devem inscrever-se no Centro de Saúde/Unidade de Saúde Familiar (USF) da sua área de residência.",
+          "source": "pt_eu_guide"
+        }
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {
+          "page": 9,
+          "quote": "deve ser dispensada a cobrança de taxas moderadoras nos cuidados de saúde primários",
+          "source": "pt_lei_bases"
+        },
+        {
+          "page": 9,
+          "quote": "Com o objetivo de promover a correta orientação dos utentes, deve ser dispensada a cobrança de taxas moderadoras nos cuidados de saúde primários",
+          "source": "pt_lei_bases"
+        }
+      ]
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Primeira consulta de especialidade hospitalar referenciada pelas unidades funcionais dos cuidados de saúde primários",
+          "source": "pt_ers_tmrg"
+        },
+        {
+          "page": 25,
+          "quote": "Cuidados de saúde hospitalares/especializados: são assegurados pelos hospitais",
+          "source": "pt_eu_guide"
+        }
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {
+          "page": 9,
+          "quote": "dispensada a cobrança de taxas moderadoras nos cuidados de saúde primários e, se a origem da referenciação for o SNS, nas demais prestações de saúde",
+          "source": "pt_lei_bases"
+        },
+        {
+          "page": 9,
+          "quote": "deve ser dispensada a cobrança de taxas moderadoras nos cuidados de saúde primários e, se a origem da referenciação for o SNS, nas demais prestações",
+          "source": "pt_lei_bases"
+        }
+      ]
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Exames de Tomografia Computorizada (TAC) 90 dias seguidos contados da indicação clínica. Ressonâncias Magnéticas 90 dias seguidos contados da indicação clínica.",
+          "source": "pt_ers_tmrg"
+        },
+        {
+          "page": 1,
+          "quote": "Realização de determinados Meios Complementares de Diagnóstico e Terapêutica (MCDT) (“exames”)",
+          "source": "pt_ers_tmrg"
+        }
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {
+          "page": 9,
+          "quote": "dispensada a cobrança de taxas moderadoras nos cuidados de saúde primários e, se a origem da referenciação for o SNS, nas demais prestações de saúde",
+          "source": "pt_lei_bases"
+        },
+        {
+          "page": 9,
+          "quote": "deve ser dispensada a cobrança de taxas moderadoras nos cuidados de saúde primários e, se a origem da referenciação for o SNS, nas demais prestações",
+          "source": "pt_lei_bases"
+        }
+      ]
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 25,
+          "quote": "Serviço de urgência: unidade funcional clínica de um estabelecimento de saúde que presta",
+          "source": "pt_eu_guide"
+        },
+        {
+          "page": 1,
+          "quote": "Está previsto o pagamento de taxas moderadoras pelos utentes quando acedem aos serviços de urgência hospitalar, sem referenciação prévia pelo SNS.",
+          "source": "pt_ers_taxas"
+        },
+        {
+          "page": 25,
+          "quote": "Serviço de urgência: unidade funcional clínica de um estabelecimento de saúde que presta cuidados de saúde",
+          "source": "pt_eu_guide"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 23,
+          "quote": "são cobradas taxas moderadoras até um valor máximo de 40 euros",
+          "source": "pt_eu_guide"
+        },
+        {
+          "page": 1,
+          "quote": "Está previsto o pagamento de taxas moderadoras pelos utentes quando acedem aos serviços de urgência hospitalar, sem referenciação prévia pelo SNS.",
+          "source": "pt_ers_taxas"
+        }
+      ]
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "mulheres grávidas em vigilância pré-natal no Serviço Nacional de Saúde",
+          "source": "pt_cheque_dentista"
+        },
+        {
+          "page": 24,
+          "quote": "acompanhamento durante todas as fases do trabalho de parto",
+          "source": "pt_eu_guide"
+        },
+        {
+          "page": 23,
+          "quote": "Cuidados no âmbito da saúde maternoinfantil e saúde reprodutiva",
+          "source": "pt_eu_guide"
+        }
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {
+          "page": 1,
+          "quote": "Estão isentos de pagamento de taxas moderadoras, os utentes que se encontrem numa das situações previstas na lei: a) Grávidas e parturientes",
+          "source": "pt_ers_taxas"
+        },
+        {
+          "page": 23,
+          "quote": "A isenção confere o direito ao não pagamento de taxas moderadoras em todas as prestações de saúde.",
+          "source": "pt_eu_guide"
+        },
+        {
+          "page": 1,
+          "quote": "Estão isentos de pagamento de taxas moderadoras, os utentes que se encontrem numa das situações previstas na lei: a) Grávidas e parturientes;",
+          "source": "pt_ers_taxas"
+        }
+      ]
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "Promovem modelos de integração de níveis de cuidados, de cuidados de saúde física e mental",
+          "source": "pt_estatuto_sns"
+        },
+        {
+          "page": 5,
+          "quote": "Promovem modelos de integração de níveis de cuidados, de cuidados de saúde física e mental e de respostas de saúde e sociais",
+          "source": "pt_estatuto_sns"
+        }
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {
+          "page": 9,
+          "quote": "dispensada a cobrança de taxas moderadoras nos cuidados de saúde primários e, se a origem da referenciação for o SNS, nas demais prestações de saúde",
+          "source": "pt_lei_bases"
+        },
+        {
+          "page": 9,
+          "quote": "deve ser dispensada a cobrança de taxas moderadoras nos cuidados de saúde primários e, se a origem da referenciação for o SNS, nas demais prestações",
+          "source": "pt_lei_bases"
+        }
+      ]
+    },
+    {
+      "area": "dental",
+      "status": "not_covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Os cheques-dentista são atribuídos a grupos populacionais que apresentem particular vulnerabilidade",
+          "source": "pt_cheque_dentista"
+        },
+        {
+          "page": 1,
+          "quote": "Atualmente, os grupos abrangidos pelo Programa Nacional de Promoção da Saúde Oral são:",
+          "source": "pt_cheque_dentista"
+        },
+        {
+          "page": 1,
+          "quote": "crianças e jovens com idade inferior a 18 anos mulheres grávidas em vigilância pré-natal no Serviço Nacional de Saúde beneficiários do Complemento Solidário para Idosos",
+          "source": "pt_cheque_dentista"
+        },
+        {
+          "page": 1,
+          "quote": "que sejam utentes do Serviço Nacional de Saúde utentes portadores do VIH/SIDA utentes em situação de risco aumentado de cancro oral",
+          "source": "pt_cheque_dentista"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "optical",
+      "status": "not_covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "reembolso de uma parcela dos gastos relacionados com medicamentos, óculos e próteses dentárias, atribuído a idosos que recebam o Complemento Solidário para Idosos (CSI)",
+          "source": "pt_beneficios"
+        },
+        {
+          "page": 1,
+          "quote": "Têm direito aos benefícios adicionais de saúde os utentes com complemento solidário para idosos.",
+          "source": "pt_beneficios"
+        },
+        {
+          "page": 1,
+          "quote": "óculos : 75% do valor pago pelo utente, com um valor máximo de 100€ no período de 2 anos",
+          "source": "pt_beneficios"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 25,
+          "quote": "Estes estabelecimentos de saúde oferecem cuidados curativos e de reabilitação em meio hospitalar ou ambulatório",
+          "source": "pt_eu_guide"
+        },
+        {
+          "page": 3,
+          "quote": "Cuidados de saúde, nas vertentes de promoção, prevenção, tratamento, reabilitação e cuidados paliativos",
+          "source": "pt_estatuto_sns"
+        }
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {
+          "page": 9,
+          "quote": "dispensada a cobrança de taxas moderadoras nos cuidados de saúde primários e, se a origem da referenciação for o SNS, nas demais prestações de saúde",
+          "source": "pt_lei_bases"
+        },
+        {
+          "page": 9,
+          "quote": "deve ser dispensada a cobrança de taxas moderadoras nos cuidados de saúde primários e, se a origem da referenciação for o SNS, nas demais prestações",
+          "source": "pt_lei_bases"
+        }
+      ]
+    },
+    {
+      "area": "pharmacy",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 23,
+          "quote": "A comparticipação do Estado, no preço dos medicamentos prescritos aos utentes do SNS e dispensados em regime de ambulatório nas farmácias de oficina",
+          "source": "pt_dl118_2026"
+        },
+        {
+          "page": 23,
+          "quote": "A comparticipação do Estado, no preço dos medicamentos prescritos aos utentes do SNS",
+          "source": "pt_dl118_2026"
+        },
+        {
+          "page": 23,
+          "quote": "dispensados em regime de ambulatório nas farmácias de oficina",
+          "source": "pt_dl118_2026"
+        }
+      ],
+      "charge": "charged",
+      "charge_evidence": [
+        {
+          "page": 23,
+          "quote": "O escalão A é de 90 % do PVP dos medicamentos ou do preço de referência, se aplicável",
+          "source": "pt_dl118_2026"
+        },
+        {
+          "page": 23,
+          "quote": "O escalão D é de 15 % do PVP dos medicamentos ou do preço de referência, se aplicável",
+          "source": "pt_dl118_2026"
+        },
+        {
+          "page": 23,
+          "quote": "O escalão A é de 90 % do PVP dos medicamentos ou do preço de referência, se aplicável;",
+          "source": "pt_dl118_2026"
+        }
+      ]
+    },
+    {
+      "area": "oncology",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Procedimentos hospitalares cirúrgicos ou procedimentos terapêuticos programados na doença oncológica",
+          "source": "pt_ers_tmrg"
+        },
+        {
+          "page": 1,
+          "quote": "Tratamentos de Radioterapia 15 dias seguidos contados da indicação clínica.",
+          "source": "pt_ers_tmrg"
+        },
+        {
+          "page": 1,
+          "quote": "Primeira consulta em situação de doença oncológica suspeita ou confirmada",
+          "source": "pt_ers_tmrg"
+        }
+      ],
+      "charge": "free",
+      "charge_evidence": [
+        {
+          "page": 23,
+          "quote": "A dispensa contempla prestações de saúde específicas (consultas, bem como atos complementares prescritos no decurso destas, no âmbito do tratamento e seguimento da doença oncológica)",
+          "source": "pt_eu_guide"
+        },
+        {
+          "page": 1,
+          "quote": "Contudo, apenas terá de pagar as que não correspondem a tratamento e seguimento de doença oncológica.",
+          "source": "pt_ers_taxas"
+        }
+      ]
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "partial",
+      "evidence": [
+        {
+          "page": 25,
+          "quote": "Quanto aos cuidados de saúde não programados, o Cartão Europeu de Seguro de Doença assegura a prestação destes cuidados",
+          "source": "pt_eu_guide"
+        },
+        {
+          "page": 25,
+          "quote": "Estados do Espaço Económico Europeu ou da Suíça se deslocam temporariamente neste espaço",
+          "source": "pt_eu_guide"
+        },
+        {
+          "page": 25,
+          "quote": "beneficiários de um sistema de segurança social de um dos Estados do Espaço Económico Europeu ou da Suíça se deslocam temporariamente neste espaço",
+          "source": "pt_eu_guide"
+        }
+      ],
+      "charge": "not_stated",
+      "charge_evidence": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "a teleconsulta realizada no âmbito do SNS está sujeita aos Tempos Máximos de Resposta Garantidos (TMRG), nos termos definidos na Lei",
+          "source": "pt_ers_teleconsulta"
+        },
+        {
+          "page": 1,
+          "quote": "a teleconsulta realizada no âmbito do SNS está sujeita aos Tempos Máximos de Resposta Garantidos (TMRG)",
+          "source": "pt_ers_teleconsulta"
+        }
+      ],
+      "charge": "unsettled",
+      "charge_evidence": [
+        {
+          "page": 9,
+          "quote": "deve ser dispensada a cobrança de taxas moderadoras nos cuidados de saúde primários e, se a origem da referenciação for o SNS, nas demais prestações",
+          "source": "pt_lei_bases"
+        }
+      ]
+    }
+  ]
+}
