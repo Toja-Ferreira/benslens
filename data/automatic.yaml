@@ -24,11 +24,29 @@
   doc_type: ipid
   country: ES
   language: es
+  # Medicines: excluded outside hospital, but the plan pays for some of them with chemotherapy (p. 1).
+  unconfirmed: [pharmacy]
+  evidence:
+    optical.evidence:
+      - [1, "¿Qué no está asegurado?"]
+      - [2, "Gafas y lentes de contacto."]
 - id: es_imq_vital60
   url: https://www.imq.es/static-file/Documentaci%C3%B3n%202026/Vital-60/IPID%20%20SALUD%20VITAL%20%2B60%20Asistencia%20Sanitaria.pdf
   doc_type: ipid
   country: ES
   language: es
+  # Glasses: what is excluded is correcting short sight and the like; glasses are not named.
+  unconfirmed: [optical]
+  evidence:
+    inpatient.evidence:
+      - [1, "¿Qué no está asegurado? En el Módulo de Asistencia Sanitaria IMQ Salud Vital +60"]
+      - [1, "Cualquier asistencia que precise internamiento hospitalario o en hospital de día, así como las intervenciones quirúrgicas."]
+    day_case.evidence:
+      - [1, "¿Qué no está asegurado? En el Módulo de Asistencia Sanitaria IMQ Salud Vital +60"]
+      - [1, "Cualquier asistencia que precise internamiento hospitalario o en hospital de día, así como las intervenciones quirúrgicas."]
+    pharmacy.evidence:
+      - [1, "¿Qué no está asegurado? En el Módulo de Asistencia Sanitaria IMQ Salud Vital +60"]
+      - [1, "Los medicamentos y productos químico/farmacéuticos"]
 - id: pt_ca_medis_a
   url: https://www.creditoagricola.pt/-/media/8c7aec9ac6d24512a360ebfa58be9604.pdf
   doc_type: ipid
@@ -164,6 +182,10 @@
   doc_type: ipid
   country: ES
   language: es
+  evidence:
+    pharmacy.evidence:
+      - [1, "¿Qué no está asegurado?"]
+      - [1, "Cualquier tipo de medicación y/o productos farmacéuticos, excepto los administrados en un ingreso hospitalario."]
 - id: es_previsora_previsalud_oro
   url: https://previsorageneral.com/wp-content/uploads/2020/10/IPID-previsalud-oro-CAS.pdf
   doc_type: ipid
@@ -177,6 +199,12 @@
   doc_type: ipid
   country: ES
   language: es
+  # Medicines: excluded outside hospital, but the plan pays for some of them with chemotherapy (p. 1).
+  unconfirmed: [pharmacy]
+  evidence:
+    optical.evidence:
+      - [1, "¿Qué no está asegurado?"]
+      - [2, "Gafas y lentes de contacto."]
 - id: fr_matmut_vous_bien
   url: https://www.matmut.fr/mutuelle/pdf/IPID-Sante-vous-bien.pdf
   doc_type: ipid
@@ -202,6 +230,14 @@
   doc_type: ipid
   country: IT
   language: it
+  evidence:
+    mental_health.evidence:
+      - [5, "Esclusioni comuni ai Settori Rimborso spese di cura, Second Opinion, Crtical Illness e Prestazioni specialistiche extraricovero"]
+      - [5, "Sono inoltre escluse dall’Assicurazione spese per"]
+      - [5, "Trattamenti psicoterapici e per malattie mentali e disturbi psichici in genere"]
+    optical.evidence:
+      - [5, "Esclusioni comuni ai Settori Rimborso spese di cura, Second Opinion, Crtical Illness e Prestazioni specialistiche extraricovero"]
+      - [5, "Sono inoltre escluse dall’Assicurazione spese per: Acquisto di montatura di occhiali e lenti a contatto"]
 - id: pt_multicare_123
   url: https://multicare.pt/hubfs/2025-Multicare/Documentacao/Multicare-123/seguro_saude_123_infos_pre_contratuais.pdf
   doc_type: ipid
@@ -278,6 +314,10 @@
   # The same mistake, and its amounts per visit are "límites parciales del reembolso", not limits on network care.
   unconfirmed: [limits, cost_sharing]
   flags: [known_wrong]
+  evidence:
+    pharmacy.evidence:
+      - [1, "¿Qué no está asegurado?"]
+      - [1, "Fármacos, medicamentos y productos de parafarmacia fuera del régimen de hospitalización."]
 - id: fr_essenza_praeconis
   url: https://essenzamutuelle.fr/wp-content/uploads/2026/04/IPID_ESSENZA-MUTUELLE_PRAECONIS_2026-03-01.pdf
   doc_type: ipid
@@ -296,3 +336,9 @@
   doc_type: ipid
   country: IT
   language: it
+  # Mental illness is excluded, but the optional packages give up to 3 sessions with a psychologist (p. 54, 57).
+  unconfirmed: [mental_health]
+  evidence:
+    optical.evidence:
+      - [5, "l’Assicurazione non è operante per"]
+      - [5, "le lenti ed occhiali"]

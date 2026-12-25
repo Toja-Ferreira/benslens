@@ -353,7 +353,7 @@
     },
     {
       "area": "mental_health",
-      "status": "excluded",
+      "status": "differs",
       "evidence": [
         {
           "page": 1,
@@ -495,7 +495,11 @@
       "status": "excluded",
       "evidence": [
         {
-          "page": 43,
+          "page": 5,
+          "quote": "l’Assicurazione non è operante per"
+        },
+        {
+          "page": 5,
           "quote": "le lenti ed occhiali"
         }
       ],

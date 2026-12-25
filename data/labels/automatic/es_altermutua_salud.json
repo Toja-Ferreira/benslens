@@ -294,6 +294,10 @@
       "status": "excluded",
       "evidence": [
         {
+          "page": 1,
+          "quote": "¿Qué no está asegurado?"
+        },
+        {
           "page": 2,
           "quote": "Gafas y lentes de contacto."
         }
@@ -352,7 +356,7 @@
     },
     {
       "area": "pharmacy",
-      "status": "excluded",
+      "status": "differs",
       "evidence": [
         {
           "page": 2,

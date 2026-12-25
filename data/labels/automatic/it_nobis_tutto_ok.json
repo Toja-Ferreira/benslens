@@ -408,8 +408,16 @@
       "status": "excluded",
       "evidence": [
         {
-          "page": 19,
-          "quote": "i trattamenti psicoterapici e le spese sostenute in conseguenza di malattie mentali ed i disturbi psichici in genere"
+          "page": 5,
+          "quote": "Esclusioni comuni ai Settori Rimborso spese di cura, Second Opinion, Crtical Illness e Prestazioni specialistiche extraricovero"
+        },
+        {
+          "page": 5,
+          "quote": "Sono inoltre escluse dall’Assicurazione spese per"
+        },
+        {
+          "page": 5,
+          "quote": "Trattamenti psicoterapici e per malattie mentali e disturbi psichici in genere"
         }
       ],
       "limits_status": "not_stated",
@@ -452,8 +460,12 @@
       "status": "excluded",
       "evidence": [
         {
-          "page": 19,
-          "quote": "acquisto di montatura di occhiali e lenti anche a contatto"
+          "page": 5,
+          "quote": "Esclusioni comuni ai Settori Rimborso spese di cura, Second Opinion, Crtical Illness e Prestazioni specialistiche extraricovero"
+        },
+        {
+          "page": 5,
+          "quote": "Sono inoltre escluse dall’Assicurazione spese per: Acquisto di montatura di occhiali e lenti a contatto"
         }
       ],
       "limits_status": "not_stated",
