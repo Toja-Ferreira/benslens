@@ -68,22 +68,24 @@ to be decided in writing before any model could be scored on it.
 
 ### Scores on the 6 test documents
 
-| Measure | Gemini 3.8 Flash | DeepSeek V4.1 Flash | Qwen (local) |
-|---|---|---|---|
-| Is the area covered? | 95.6% | 96.7% | 92.2% |
-| Is a limit, charge or waiting period stated? | 98.1% | 97.4% | 90.4% |
-| Exact limits and charges | 88.4% (38/43) | 66.7% (30/45) | 44.4% (24/54) |
-| Waiting periods | 100% (7/7) | 75.0% (6/8) | 57.1% (4/7) |
-| Exclusions (F1) | 100% | 100% | 94.3% |
+| Measure | Gemini 3.8 Flash (PDF) | DeepSeek V4.1 Flash (parsed PDF and text) | DeepSeek V4.1 Flash (text) | Qwen, local (text) |
+|---|---|---|---|---|
+| Is the area covered? | 95.6% | 98.9% | 96.7% | 92.2% |
+| Is a limit, charge or waiting period stated? | 98.1% | 98.5% | 97.4% | 90.4% |
+| Exact limits and charges | 88.4% (38/43) | 68.9% (31/45) | 66.7% (30/45) | 44.4% (24/54) |
+| Waiting periods | 100% (7/7) | 87.5% (7/8) | 75.0% (6/8) | 57.1% (4/7) |
+| Exclusions (F1) | 100% | 100% | 100% | 94.3% |
 
 Gemini and DeepSeek are the fairer figures, as they had no part in the reference answers. The totals differ between models
 because a field counts when either the reference or the model has a value. From `data/eval/`, written by
 `scripts/score.py`. Six documents are too few for a general claim: Gemini's
 "exact limits and charges" runs from 50% to 100% between single documents.
 
-DeepSeek and Qwen read extracted text rather than the PDF, so their gap to Gemini is the model and the input
-together. One DeepSeek document (VHI) was run again before scoring, because the script's output cap had cut
-its first reply short.
+Letting DeepSeek's own parser read the PDF pages barely changed its exact limits and charges, so lost table
+layout does not explain most of its gap to Gemini. Four of its 14 misses there are one real yearly cap that VHI
+sets on a whole section, which it copied to each benefit in it; rules v3 now covers that case, and is not
+scored yet. In the text run, VHI was run again before scoring, because the script's output cap had cut its
+first reply short.
 
 ### Where Gemini misses
 All 17 graded misses on the 6 test documents, by cause (`data/eval/gemini-flash-eval-test-errors.md`,

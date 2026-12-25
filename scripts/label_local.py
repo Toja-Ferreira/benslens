@@ -2,7 +2,7 @@
 
 Usage:  python scripts/label_local.py [ID ...] [--out=local] [--url=URL] [--temperature=0.2]
                                       [--effort=none|low|high] [--retries=2] [--model=NAME]
-                                      [--max-tokens=32768]
+                                      [--max-tokens=32768] [--files]
 With no ID it labels every document that has no valid label in --out yet.
 The model gets the labelling prompt as the system message and the PDF text with "--- PAGE n ---"
 markers as the user message. A reply the schema rejects, or with quotes that are not on the cited page,
@@ -10,23 +10,67 @@ is sent back with the error, up to --retries times. A document that still fails 
 <id>.error.json (and no <id>.json) in --out, so the next run does it again. The text is not stored on disk.
 A hosted server (DeepSeek, for example) needs --url and --model, and its key in LLM_API_KEY. That one is a
 paid call, and .env is not read here on purpose.
+--files (DeepSeek only) also uploads each PDF page to be parsed on the server, so the model sees the tables as
+well as the plain text. Pages go up one by one to keep their numbers, and expire there after an hour.
 """
 
+import io
 import json
 import os
 import sys
 import urllib.request
+import uuid
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from functools import partial
 from pathlib import Path
+from typing import Any
+
+from pypdf import PdfReader, PdfWriter
 
 import check_quotes
 import label_chat
 from label_gemini import log_usage
-from labelling import build_prompt, sources, write_error
+from labelling import build_prompt, pdf_path, sources, write_error
 
 BASE = "http://127.0.0.1:10100/inference/v1"
-Message = dict[str, str]
+Message = dict[str, Any]
+FILES_NOTE = (
+    "Each page comes twice: its plain text, then the same page parsed with its tables. Read values from the "
+    "parsed page and copy quotes from the plain text."
+)
+
+
+def upload_page(base: str, pdf: bytes) -> str:
+    """Upload a one-page PDF to be parsed and return its file id. The server wants `purpose` before `file`."""
+    fields = {
+        "purpose": "rich_layout_recognition",
+        "expires_after[anchor]": "created_at",
+        "expires_after[seconds]": "3600",
+    }
+    edge = uuid.uuid4().hex
+    part = f'--{edge}\r\nContent-Disposition: form-data; name="'
+    head = "".join(f'{part}{name}"\r\n\r\n{value}\r\n' for name, value in fields.items())
+    head += f'{part}file"; filename="page.pdf"\r\nContent-Type: application/pdf\r\n\r\n'
+    headers = {
+        "Content-Type": f"multipart/form-data; boundary={edge}",
+        "Authorization": f"Bearer {os.environ.get('LLM_API_KEY', 'local')}",
+    }
+    body = head.encode() + pdf + f"\r\n--{edge}--\r\n".encode()
+    with urllib.request.urlopen(urllib.request.Request(f"{base}/files", body, headers), timeout=300) as reply:
+        return str(json.load(reply)["id"])
+
+
+def upload(base: str, doc_id: str) -> list[str]:
+    """One file id per page, in page order."""
+    pages = []
+    for page in PdfReader(pdf_path(doc_id)).pages:
+        writer, buffer = PdfWriter(), io.BytesIO()
+        writer.add_page(page)
+        writer.write(buffer)
+        pages.append(buffer.getvalue())
+    with ThreadPoolExecutor(2) as pool:  # the account may have 15 uploads in progress
+        return list(pool.map(partial(upload_page, base), pages))
 
 
 def chat(
@@ -60,14 +104,26 @@ def model_name(base: str) -> str:
 
 
 def label_doc(
-    doc_id: str, ask: Callable[[list[Message]], str], model: str, out: Path, retries: int
+    doc_id: str,
+    ask: Callable[[list[Message]], str],
+    model: str,
+    out: Path,
+    retries: int,
+    files: list[str] | None = None,
 ) -> str | None:
     """Label one document and return None, or the last error (then <id>.error.json replaces any label)."""
     pages = check_quotes.page_texts(doc_id)
-    text = "".join(f"--- PAGE {n} ---\n{page}\n" for n, page in enumerate(pages, 1))
+    texts = [f"--- PAGE {n} ---\n{page}\n" for n, page in enumerate(pages, 1)]
+    start, end = f"Document id: {doc_id}\n\n", "\nReply with the JSON object only."
+    content: str | list[dict[str, str]] = start + "".join(texts) + end
+    if files:
+        content = [{"type": "text", "text": f"{FILES_NOTE}\n{start}"}]
+        for text, file_id in zip(texts, files, strict=True):
+            content += [{"type": "text", "text": text}, {"type": "file", "file_id": file_id}]
+        content.append({"type": "text", "text": end})
     messages: list[Message] = [
         {"role": "system", "content": build_prompt()},
-        {"role": "user", "content": f"Document id: {doc_id}\n\n{text}\nReply with the JSON object only."},
+        {"role": "user", "content": content},
     ]
     error, reply = "", ""
     for attempt in range(1, retries + 2):
@@ -115,7 +171,8 @@ def main(argv: list[str]) -> int:
     failed = 0
     for doc_id in ids:
         try:
-            error = label_doc(doc_id, ask, model, out, retries)
+            files = upload(base, doc_id) if "--files" in argv else None
+            error = label_doc(doc_id, ask, model, out, retries, files)
         except (OSError, ValueError) as e:  # server down or timeout, unreadable or unpinned PDF
             error = repr(e)
         print(f"ok      {doc_id}" if error is None else f"FAILED  {doc_id}: {error[:300]}", flush=True)

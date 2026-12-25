@@ -190,3 +190,27 @@ def test_main_labels_only_the_todo_and_fails_loudly(
     assert "  a" not in shown
     assert (tmp_path / "local").is_dir()
     assert label_local.main(["zzz"]) == 2
+
+
+def test_files_go_with_their_page_and_after_the_purpose(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    seen: list[Any] = []
+
+    def ask(messages: list[Message]) -> str:
+        seen.append(messages[1]["content"])
+        return "{}"
+
+    monkeypatch.setattr("check_quotes.page_texts", lambda doc_id: ["one", "two"])
+    monkeypatch.setattr(label_chat, "add", lambda *a, **k: "bad")
+    label_local.label_doc("doc", ask, "m", tmp_path, 0, ["f1", "f2"])
+    blocks = [b.get("file_id") or b["text"] for b in seen[0]]
+    assert blocks[1:5] == ["--- PAGE 1 ---\none\n", "f1", "--- PAGE 2 ---\ntwo\n", "f2"]
+
+    def urlopen(request: Any, timeout: int) -> io.BytesIO:
+        seen.append(request.data)
+        return io.BytesIO(b'{"id": "f9"}')
+
+    monkeypatch.setattr(urllib.request, "urlopen", urlopen)
+    assert label_local.upload_page("http://h", b"%PDF") == "f9"
+    assert seen[1].index(b'name="purpose"') < seen[1].index(b'name="file"') < seen[1].index(b"%PDF")
