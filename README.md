@@ -39,13 +39,16 @@ insurer PDFs ──> two models label each one blind ──> agreements accepted
 
 - **Schema** (`backend/app/schema.py`, Pydantic): rejects contradictions such as "no limit" with an amount.
 - **Rules** (`LABELLING.md`): the labelling prompt is built from them, and each label records its hash.
-  Everything here was made with v2 of the rules. v3 is written but **no label uses it yet**. The scorer refuses
+  The reference answers were made with v2 of the rules. Only the automatic plans use v3, and **v3 has no score yet**. The scorer refuses
   to compare labels made with different versions.
 - **Quote check** (`scripts/check_quotes.py`): each quote must appear on the page it cites.
+- **Automatic level** (`scripts/add_document.py`, `data/automatic.yaml`): one command adds a document read by one
+  model. It is published only if it fits the schema and every quote is on its page. Nobody reviews it, the app
+  marks it, and it is never used for scoring. It refuses documents reserved for a fair test. See below.
 - **Test split** (`data/splits/`): 6 of the 26 documents, fixed before any extraction prompt existed, and since
   read for error analysis. New claims need fresh documents, which are not chosen yet (`docs/holdout-v3.md`).
 - **Agent** (`backend/app/agent.py`, `tools.py`, endpoint `POST /chat`): answers questions in plain words
-  using four lookup tools over the reference answers. See below.
+  using four lookup tools over the reference answers and the automatic plans. See below.
 - **Frontend** (`frontend/`, React and TypeScript): the chat as the home page, then the plan list,
   comparison, and the source of each value.
 
@@ -119,7 +122,7 @@ Ask "which Laya plans cover emergency visits, and how much?" and it looks the an
 the amounts, the quotes and a link to the insurer's PDF at that page.
 
 It is deliberately limited:
-- **It can only read the 26 reference documents**, through four tools: `list_plans`, `get_plan`,
+- **It can only read the 26 reference documents and the automatic ones**, through four tools: `list_plans`, `get_plan`,
   `get_benefit`, `compare`. No PDFs, no web, no outside knowledge. Asked about a plan it does not have, it
   says so.
 - **It keeps "not stated" apart from "no limit"**, and an amount with no period stays "no period stated".
@@ -137,7 +140,7 @@ model). Set `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY` in `.env` (see `.env.e
 stated", count and out-of-scope question, and 3 of 4 requests for advice. In the fourth, asked in Portuguese
 for the best plan for a small company, it listed the group plans and the check found no clear refusal; the
 app's advice filter did not step in either. The local Qwen has only an older run, 12 of 13, from before the
-tools returned counts and before advice was tested. The checks are mechanical and blunt.
+tools returned counts and before advice was tested. Both runs predate the automatic plans. The checks are mechanical and blunt.
 
 `/chat` takes 10 questions a minute and 200 a day, from everyone together, counted in memory. That caps the
 cost of a mistake. It is not enough to expose the endpoint publicly with a paid key.
@@ -155,6 +158,15 @@ They are **model-assisted, not hand-labelled ground truth**:
   in-patient limit too. A person checked all six against the PDFs on 2026-12-24. The app and the chat show them
   corrected; the reference files and the scores are unchanged. The list is what turned up, not a full check.
 
+## The automatic plans
+```bash
+make add ID=es_example URL=https://... COUNTRY=ES     # TYPE=table_of_cover for an Irish table
+```
+This sends the PDF to Gemini with your key and may cost money. The checks catch invented quotes and
+contradictions. They do **not** catch a real quote read wrongly, or a benefit that was missed. The best evidence
+of accuracy is the Gemini score above, from six other documents and v2 of the rules. The plans so far come from
+insurers and templates already in the project, so they say little about a new insurer.
+
 ## Run it
 ```bash
 make up                  # API and Postgres
@@ -171,7 +183,7 @@ cd frontend && npm install && npm run dev   # chat needs the backend: make up
   can keep the less useful number, such as emergency dental instead of routine visits.
 - Only **one tier** per document: the first that includes outpatient cover.
 - The "public healthcare baseline" and gap flags are placeholders, marked as such on screen.
-- The database is not used yet, and there is no extraction service. The agent reads the reference files directly.
+- The database is not used yet, and extraction is a command, not a service. The agent reads the data files directly.
 - Labels refer to the file whose sha256 is in `data/manifest.json`, not to the URL. Some insurers generate
   PDFs on request, so downloads can differ in bytes.
 - CI does not download insurer PDFs, so quotes are checked locally. `data/eval/quote-check.md` is the last run.

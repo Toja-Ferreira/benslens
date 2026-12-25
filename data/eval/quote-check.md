@@ -5,6 +5,7 @@ Spelling, accents and numbers must match.
 
 | Folder | Files | Quotes | Problems |
 |---|---|---|---|
+| `automatic` | 7 | 142 | 0 |
 | `claude` | 26 | 846 | 0 |
 | `gemini` | 4 | 118 | 0 |
 | `gemini-flash-eval` | 6 | 188 | 1 |

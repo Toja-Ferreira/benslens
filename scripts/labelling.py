@@ -21,6 +21,7 @@ from app.schema import PIPELINE_FIELDS, Plan  # noqa: E402
 __all__ = ["Plan"]  # scripts import it from here, after the sys.path line above
 
 LABELS = ROOT / "data" / "labels"
+AUTOMATIC = ROOT / "data" / "automatic.yaml"  # sources for scripts/add_document.py
 AGENT_FILE = ROOT / ".claude" / "agents" / "labeller.md"
 PROMPT_END = "\n<!-- end of the labelling prompt -->"
 # prompt_sha256 -> rules version (LABELLING.md §12), oldest first. A label with any other hash is stale.
@@ -107,8 +108,9 @@ def sources() -> dict[str, dict[str, Any]]:
 def pdf_path(doc_id: str) -> Path:
     """The PDF to label. Refuses a file that is not the version pinned in the manifest."""
     path = ROOT / "data" / "pdfs" / f"{doc_id}.pdf"
-    manifest = json.loads((ROOT / "data" / "manifest.json").read_text(encoding="utf-8"))
-    pinned = next(e["sha256"] for e in manifest if e["id"] == doc_id)
+    files = (ROOT / "data" / "manifest.json", AUTOMATIC.with_suffix(".manifest.json"))
+    manifest = [e for f in files if f.exists() for e in json.loads(f.read_text(encoding="utf-8"))]
+    pinned = next(e["sha256"] for e in manifest if e["id"] == doc_id and "sha256" in e)
     if hashlib.sha256(path.read_bytes()).hexdigest() != pinned:
         raise ValueError(f"{path.name} differs from data/manifest.json")
     return path

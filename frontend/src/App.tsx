@@ -48,6 +48,10 @@ export default function App() {
   );
 }
 
+const AutomaticChip = () => (
+  <span className="ml-2 inline-block rounded bg-[#f3e6cc] px-2 py-0.5 align-middle text-xs font-medium text-check">Automatic</span>
+);
+
 function Strip({ plan }: { plan: Plan }) {
   return (
     <span className="flex gap-[3px]" role="img" aria-label={`${covered(plan)} of 15 areas covered`}>
@@ -68,7 +72,7 @@ function PlanList() {
   return (
     <>
       <h1 className="max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">What does each plan say it covers, and where does it say so?</h1>
-      <p className="mt-3 max-w-2xl text-muted">{plans.length} health and dental benefit documents from Portugal, Spain and Ireland. Open a plan to see the page and words behind its benefits. These are the reference answers the chat uses. They were made with the help of models and only partly checked by hand, so check the quote. Prices are not included.</p>
+      <p className="mt-3 max-w-2xl text-muted">{plans.length} health and dental benefit documents from Portugal, Spain and Ireland. Open a plan to see the page and words behind its benefits. The chat uses the same data. {plans.filter((p) => !p.automatic).length} are reference answers: two models read each one, differences were settled, and only part was checked by hand. The {plans.filter((p) => p.automatic).length} marked <b>Automatic</b> were read by one model and nobody has reviewed them. Check the quote either way. Prices are not included.</p>
       <div className="mt-8 flex flex-wrap items-center gap-3" role="group" aria-label="Filter plans">
         {["all", "PT", "ES", "IE"].map((c) => (
           <button key={c} onClick={() => setCountry(c)} aria-pressed={country === c}
@@ -92,7 +96,7 @@ function PlanList() {
           <li key={p.plan_id} className="border-b border-rule">
             <a href={`#/plan/${p.plan_id}/benefits`} className="row-hover grid grid-cols-1 items-center gap-x-6 gap-y-2 px-2 py-4 sm:grid-cols-[2fr_1fr_auto]">
               <span>
-                <span className="block font-medium">{p.insurer}</span>
+                <span className="block font-medium">{p.insurer}{p.automatic && <AutomaticChip />}</span>
                 <span className="block text-sm text-muted">{p.plan_name ?? p.product_name}</span>
               </span>
               <span className="text-sm text-muted">{COUNTRY_LABEL[p.country]} · {p.doc_type === "ipid" ? "IPID" : "Table of cover"}{p.is_group_product ? " · Group" : ""}</span>
@@ -114,6 +118,11 @@ function PlanView({ plan, tab }: { plan: Plan; tab: string }) {
       <a href="#/plans" className="text-sm text-accent underline underline-offset-4">← All plans</a>
       <h1 className="mt-3 text-3xl font-semibold tracking-tight">{plan.insurer}</h1>
       <p className="text-muted">{plan.plan_name ?? plan.product_name} · {COUNTRY_LABEL[plan.country]} · <a className="text-accent underline underline-offset-4" href={plan.source_url} target="_blank" rel="noreferrer">source document</a></p>
+      {plan.automatic && (
+        <p role="note" className="mt-4 max-w-2xl border-l-4 border-check bg-card px-4 py-3 text-sm">
+          <b>Automatic: nobody has reviewed this plan.</b> One model read the document. A script checked that every quote is on the page it cites, not that the figures or their meaning are right. Check the source before relying on it.
+        </p>
+      )}
       {plan.tier_count > 1 && <p className="mt-2 max-w-2xl text-sm text-muted">The document describes {plan.tier_count} tiers. Only the labelled tier is shown.</p>}
       <nav className="mt-6 flex gap-1 border-b border-rule" aria-label="Plan views">
         {TABS.map(([key, label]) => (

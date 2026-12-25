@@ -1,4 +1,5 @@
-"""The agent's tools: plain lookups over the reference answers in data/gold. No model is involved.
+"""The agent's tools: plain lookups over the reference answers in data/gold, and over the automatic plans in
+data/labels/automatic (one model, checked by script, reviewed by nobody). No model is involved here.
 
 Every fact is returned with the page and quote it came from, and a link to the insurer's own PDF at that
 page, so an answer can always be checked against the source.
@@ -24,10 +25,15 @@ def gold_dir() -> Path:
     return Path(os.environ.get("GOLD_DIR") or Path(__file__).resolve().parents[2] / "data" / "gold")
 
 
+def _load(folder: Path, automatic: bool) -> dict[str, Plan]:
+    files = [f for f in sorted(folder.glob("*.json")) if not f.name.endswith(".error.json")]
+    return {f.stem: {**json.loads(f.read_text(encoding="utf-8")), "automatic": automatic} for f in files}
+
+
 @lru_cache
 def plans() -> dict[str, Plan]:
-    files = sorted(gold_dir().glob("*.json"))
-    found = {p["plan_id"]: p for p in (json.loads(f.read_text(encoding="utf-8")) for f in files)}
+    """Every document. A reference answer replaces an automatic one with the same id."""
+    found = _load(gold_dir().parent / "labels" / "automatic", True) | _load(gold_dir(), False)
     # Known errors in the reference answers. Shown, not fixed: the gold files stay as they were scored.
     for c in json.loads((gold_dir().parent / "caveats.json").read_text(encoding="utf-8")):
         area = next(a for a in found[c["plan_id"]]["coverage"] if a["area"] == c["area"])
@@ -73,7 +79,7 @@ def list_plans(country: str | None = None, group_only: bool = False, query: str 
             continue
         if query and query.lower() not in text:
             continue
-        keys = ("plan_id", "insurer", "product_name", "plan_name", "country", "language")
+        keys = ("plan_id", "insurer", "product_name", "plan_name", "country", "language", "automatic")
         out.append({k: p[k] for k in keys})
     return {"count": len(out), "total_documents": len(plans()), "plans": out}
 
@@ -94,6 +100,7 @@ def get_plan(plan_id: str) -> Any:
         "plan_id": plan_id,
         "insurer": p["insurer"],
         "product": p["plan_name"] or p["product_name"],
+        "automatic": p["automatic"],
         "source_pdf": p["source_url"],
         "facts": facts,
         "fact_evidence": {k: _evidence(p, v) for k, v in ev.items()},
@@ -116,6 +123,7 @@ def get_benefit(plan_id: str, area: str) -> Any:
     out: dict[str, Any] = {
         "plan_id": plan_id,
         "plan": p["plan_name"] or p["product_name"],
+        "automatic": p["automatic"],
         "area": area,
         "status": c["status"],
         "evidence": _evidence(p, c["evidence"]),

@@ -42,7 +42,7 @@ export default function Compare({ ids }: { ids?: string }) {
               {(["PT", "ES", "IE"] as const).map((c) => (
                 <optgroup key={c} label={COUNTRY_LABEL[c]}>
                   {plans.filter((p) => p.country === c).map((p) => (
-                    <option key={p.plan_id} value={p.plan_id} disabled={chosen.some((x) => x.plan_id === p.plan_id)}>{name(p)}</option>
+                    <option key={p.plan_id} value={p.plan_id} disabled={chosen.some((x) => x.plan_id === p.plan_id)}>{name(p)}{p.automatic ? " (automatic)" : ""}</option>
                   ))}
                 </optgroup>
               ))}
@@ -70,6 +70,7 @@ export default function Compare({ ids }: { ids?: string }) {
                 {chosen.map((p) => (
                   <th key={p.plan_id} scope="col" className="py-2 pr-3 font-semibold">
                     <a className="underline underline-offset-4" href={`#/plan/${p.plan_id}/benefits`}>{name(p)}</a>
+                    {p.automatic && <span className="block text-xs font-medium text-check">Automatic: not reviewed</span>}
                   </th>
                 ))}
               </tr>

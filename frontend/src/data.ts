@@ -34,6 +34,7 @@ export type Area = {
 };
 export type Plan = {
   plan_id: string;
+  automatic: boolean; // set below, not in the file: one model, checked by script, reviewed by nobody
   source_url: string;
   doc_type: "ipid" | "table_of_cover";
   country: "PT" | "ES" | "IE";
@@ -58,8 +59,13 @@ export type Plan = {
 };
 
 // The same reference answers and known errors the chat reads (backend/app/tools.py).
-const files = import.meta.glob("../../data/gold/*.json", { eager: true, import: "default" }) as Record<string, Plan>;
-export const plans: Plan[] = Object.values(files)
+const gold = import.meta.glob("../../data/gold/*.json", { eager: true, import: "default" }) as Record<string, Plan>;
+const automatic = import.meta.glob(["../../data/labels/automatic/*.json", "!**/*.error.json"], { eager: true, import: "default" }) as Record<string, Plan>;
+const reviewed = new Set(Object.values(gold).map((p) => p.plan_id));
+export const plans: Plan[] = [
+  ...Object.values(gold).map((p) => ({ ...p, automatic: false })),
+  ...Object.values(automatic).filter((p) => !reviewed.has(p.plan_id)).map((p) => ({ ...p, automatic: true })),
+]
   .sort((a, b) => a.country.localeCompare(b.country) || a.insurer.localeCompare(b.insurer) || a.plan_id.localeCompare(b.plan_id));
 
 for (const c of caveats) {

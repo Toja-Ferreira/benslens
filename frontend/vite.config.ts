@@ -6,7 +6,7 @@ import { defineConfig } from "vite";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
-    fs: { allow: [".", "../data/gold", "../data/caveats.json"] },
+    fs: { allow: [".", "../data/gold", "../data/labels/automatic", "../data/caveats.json"] },
     proxy: { "/chat": "http://127.0.0.1:8000" }, // the agent runs in the backend (make up)
   },
 });
