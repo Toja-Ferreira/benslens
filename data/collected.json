@@ -14,7 +14,7 @@
   "readable": true,
   "likeness": 0.8,
   "closest": "pt_medis_pme",
-  "set": null
+  "set": "app"
  },
  {
   "id": "pt_medis_light",
@@ -31,7 +31,7 @@
   "readable": true,
   "likeness": 0.91,
   "closest": "pt_medis_dental",
-  "set": null
+  "set": "app"
  },
  {
   "id": "pt_multicare_123",
@@ -48,7 +48,7 @@
   "readable": true,
   "likeness": 0.04,
   "closest": "pt_medis_dental",
-  "set": null
+  "set": "like_test"
  },
  {
   "id": "pt_multicare_protecao_padrao",
@@ -65,7 +65,7 @@
   "readable": true,
   "likeness": 0.04,
   "closest": "pt_medis_dental",
-  "set": null
+  "set": "like_test"
  },
  {
   "id": "pt_multicare_60mais",
@@ -82,7 +82,7 @@
   "readable": true,
   "likeness": 0.03,
   "closest": "pt_novobanco_saude_plus",
-  "set": null
+  "set": "like_test"
  },
  {
   "id": "pt_multicare_dental",
@@ -99,7 +99,7 @@
   "readable": true,
   "likeness": 0.02,
   "closest": "pt_novobanco_saude_plus",
-  "set": null
+  "set": "test"
  },
  {
   "id": "pt_generali_saude_individual",
@@ -116,7 +116,7 @@
   "readable": true,
   "likeness": 0.98,
   "closest": "pt_tranquilidade_saude_empresas",
-  "set": null
+  "set": "app"
  },
  {
   "id": "pt_generali_saude_55",
@@ -133,7 +133,7 @@
   "readable": true,
   "likeness": 0.61,
   "closest": "pt_tranquilidade_saude_empresas",
-  "set": null
+  "set": "app"
  },
  {
   "id": "pt_asisa_essencial",
@@ -159,7 +159,7 @@
   "readable": true,
   "likeness": 0.12,
   "closest": "pt_caravela_medis_pme",
-  "set": null
+  "set": "app"
  },
  {
   "id": "pt_asisa_plus",
@@ -185,7 +185,7 @@
   "readable": true,
   "likeness": 0.12,
   "closest": "pt_caravela_medis_pme",
-  "set": null
+  "set": "app"
  },
  {
   "id": "pt_victoria_universal",
@@ -202,7 +202,7 @@
   "readable": true,
   "likeness": 0.05,
   "closest": "pt_tranquilidade_saude_empresas",
-  "set": null
+  "set": "like_test"
  },
  {
   "id": "pt_victoria_essencial",
@@ -219,7 +219,7 @@
   "readable": true,
   "likeness": 0.07,
   "closest": "pt_novobanco_saude_plus",
-  "set": null
+  "set": "like_test"
  },
  {
   "id": "pt_victoria_base_vic3",
@@ -236,7 +236,7 @@
   "readable": true,
   "likeness": 0.07,
   "closest": "pt_novobanco_saude_plus",
-  "set": null
+  "set": "test"
  },
  {
   "id": "pt_victoria_helpe",
@@ -253,7 +253,7 @@
   "readable": true,
   "likeness": 0.06,
   "closest": "pt_novobanco_saude_plus",
-  "set": null
+  "set": "like_test"
  },
  {
   "id": "pt_realvida_unico",
@@ -281,7 +281,7 @@
   "readable": true,
   "likeness": 0.18,
   "closest": "pt_allianz_saude",
-  "set": null
+  "set": "like_test"
  },
  {
   "id": "pt_aegon_santander_cuf",
@@ -298,7 +298,7 @@
   "readable": true,
   "likeness": 0.04,
   "closest": "pt_novobanco_saude_plus",
-  "set": null
+  "set": "app"
  },
  {
   "id": "es_cigna_reembolso_titanium",
@@ -315,7 +315,7 @@
   "readable": true,
   "likeness": 0.74,
   "closest": "es_cigna_salud_plena",
-  "set": null
+  "set": "app"
  },
  {
   "id": "es_mutuaterrassa_salut_plus",
@@ -332,7 +332,7 @@
   "readable": true,
   "likeness": 0.04,
   "closest": "es_axa_premier_colectivos",
-  "set": null
+  "set": "app"
  },
  {
   "id": "es_previsora_previsalud_oro",
@@ -349,7 +349,7 @@
   "readable": true,
   "likeness": 0.06,
   "closest": "es_axa_premier_colectivos",
-  "set": null
+  "set": "app"
  },
  {
   "id": "es_acunsa_global",
@@ -366,7 +366,7 @@
   "readable": true,
   "likeness": 0.03,
   "closest": "es_sanitas_mas_salud_familias_plus",
-  "set": null
+  "set": "test"
  },
  {
   "id": "es_altermutua_salud",
@@ -383,7 +383,7 @@
   "readable": true,
   "likeness": 0.41,
   "closest": "es_mgc_as_total",
-  "set": null
+  "set": "app"
  },
  {
   "id": "fr_matmut_vous_bien",
@@ -400,7 +400,7 @@
   "readable": true,
   "likeness": 0.0,
   "closest": "pt_tranquilidade_saude_empresas",
-  "set": null
+  "set": "app"
  },
  {
   "id": "fr_harmonie_idf",
@@ -417,7 +417,7 @@
   "readable": true,
   "likeness": 0.0,
   "closest": "pt_tranquilidade_saude_empresas",
-  "set": null
+  "set": "app"
  },
  {
   "id": "fr_essenza_praeconis",
@@ -434,7 +434,7 @@
   "readable": true,
   "likeness": 0.0,
   "closest": "pt_tranquilidade_saude_empresas",
-  "set": null
+  "set": "test"
  },
  {
   "id": "fr_mmj_liberte",
@@ -451,7 +451,7 @@
   "readable": true,
   "likeness": 0.0,
   "closest": "pt_tranquilidade_saude_empresas",
-  "set": null
+  "set": "app"
  },
  {
   "id": "fr_refuge_accessible",
@@ -468,7 +468,7 @@
   "readable": true,
   "likeness": 0.0,
   "closest": "pt_tranquilidade_saude_empresas",
-  "set": null
+  "set": "app"
  },
  {
   "id": "it_axa_protezione_salute",
@@ -485,7 +485,7 @@
   "readable": true,
   "likeness": 0.0,
   "closest": "pt_tranquilidade_saude_empresas",
-  "set": null
+  "set": "app"
  },
  {
   "id": "it_ca_persona_salute",
@@ -502,7 +502,7 @@
   "readable": true,
   "likeness": 0.0,
   "closest": "pt_tranquilidade_saude_empresas",
-  "set": null
+  "set": "app"
  },
  {
   "id": "it_intesa_proteggi_salute",
@@ -541,6 +541,6 @@
   "readable": true,
   "likeness": 0.0,
   "closest": "pt_tranquilidade_saude_empresas",
-  "set": null
+  "set": "app"
  }
 ]
