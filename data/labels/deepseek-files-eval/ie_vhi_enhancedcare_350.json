@@ -1,0 +1,561 @@
+{
+  "plan_id": "ie_vhi_enhancedcare_350",
+  "source_url": "https://www1.vhi.ie/content/dam/vhi/tob/TOB_EnhancedCare%20350_V16_Oct2026.pdf",
+  "doc_type": "table_of_cover",
+  "country": "IE",
+  "language": "en",
+  "insurer": "Vhi Healthcare",
+  "product_name": "EnhancedCare 350",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "network_model: Approved facilities coexist with a pay-and-claim-back MRI option; labelled mixed.",
+    "territorial_scope: Treatment abroad has no geographic restriction and elective treatment abroad is covered; labelled worldwide.",
+    "coverage.inpatient.cost_sharing: Private-hospital excess varies by room type and specified procedures; recorded first inpatient accommodation row at €350 per claim.",
+    "coverage.day_case.cost_sharing: Specified orthopaedic and ophthalmic day-care rows have 60% private-hospital cover; recorded first-row €175 excess.",
+    "coverage.outpatient_specialist.cost_sharing: Vhi 360 consultant/specialist follow-on visits separately state a €75 excess per visit; not recorded.",
+    "coverage.diagnostics.cost_sharing: Pay-and-claim-back MRI has a €125 excess per scan and page-6 diagnostic benefits carry a €100 annual excess; recorded first-row direct-pay MRI.",
+    "coverage.emergency.cost_sharing: Vhi 360 Urgent care separately states a €75 excess per visit; recorded first-listed public A&E benefit.",
+    "coverage.mental_health: Recorded the section 100 in-patient-day limit and first-row day-care €175 excess; the in-patient row has a separate €350 excess and substance-abuse services have 91 days per 5 years.",
+    "coverage.maternity.limits: Additional maternity, screening and scan benefits have separate caps; recorded only the first maternity treatment row.",
+    "coverage.oncology.limits: Cancer Support benefits have separate caps; recorded only the first radiotherapy/chemotherapy row.",
+    "coverage.therapies.limits: Manual lymph drainage and alternative therapies have separate caps; recorded the online physiotherapy/speech row.",
+    "coverage.pharmacy.status: Vaccinations are listed under Family Benefits with their own caps; treated as preventive family benefits rather than outpatient pharmacy.",
+    "coverage.optical.status: Specified ophthalmic procedures are hospital procedures rather than optical lenses or frames."
+  ],
+  "prompt_sha256": "a4dc728c45da0a90a80fb49f77aa4d815058242a9a0ed5f6824f923bcac31984",
+  "is_group_product": null,
+  "network_model": "mixed",
+  "territorial_scope": "worldwide",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "network_model": [
+      {
+        "page": 1,
+        "quote": "Directory of Approved Medical Facilities"
+      },
+      {
+        "page": 5,
+        "quote": "Pay & claim back MRI scan 100% cover, €125 excess per scan"
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 5,
+        "quote": "Elective treatment abroad - surgical procedures available in Ireland (including gender affirmation surgery) up to €100,000 per calendar year"
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Semi-private accommodation 100% cover 100% cover, €350 excess per claim"
+        }
+      ],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "100% cover"
+        }
+      ],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 350.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_claim",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "€350 excess per claim"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "day_case",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Day care; Side room 100% cover 100% cover, €175 excess per claim"
+        }
+      ],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "100% cover"
+        }
+      ],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 175.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_claim",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "€175 excess per claim"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 7,
+          "quote": "Vhi 360 - Primary care practitioners 100% cover, €25 excess per visit"
+        }
+      ],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 7,
+          "quote": "100% cover"
+        }
+      ],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 25.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 7,
+              "quote": "€25 excess per visit"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "Consultant consultation up to €60 per visit"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 60.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 6,
+              "quote": "Consultant consultation up to €60 per visit"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 100.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 6,
+              "quote": "€100 excess per renewal year"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "Direct pay MRI scan 100% cover"
+        }
+      ],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 5,
+          "quote": "Direct pay MRI scan 100% cover"
+        }
+      ],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 5,
+          "quote": "Direct pay MRI scan 100% cover"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "Accident & emergency cover (Public Hospitals only) up to €75 per visit; 1 visit per renewal year"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 75.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 6,
+              "quote": "up to €75 per visit"
+            }
+          ]
+        },
+        {
+          "money": null,
+          "max_count": 1,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 6,
+              "quote": "1 visit per renewal year"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "In-patient maternity hospital stay (for normal confinement) 100% cover, 3 in-patient days per pregnancy"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 3,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "3 in-patient days per pregnancy"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 3,
+          "quote": "100% cover"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Approved day-care programmes 2 - 100% cover, €175 excess per claim"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 100,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "100 in-patient days per calendar year"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 175.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_claim",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "€175 excess per claim"
+            }
+          ]
+        }
+      ],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "dental",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "optical",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "Vhi Online Physiotherapy; Vhi Online Dietitian; Vhi Online Speech & Language Therapy 100% cover"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 12,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 6,
+              "quote": "12 combined visits per renewal year"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 6,
+          "quote": "100% cover"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "pharmacy",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "oncology",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Radiotherapy & Chemotherapy Benefits Public Hospitals Private Hospitals & Treatment Centres Day care; Side room; Semi-private accommodation; Private accommodation 100% cover 100% cover"
+        }
+      ],
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "100% cover"
+        }
+      ],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 1,
+          "quote": "100% cover"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 5,
+          "quote": "Emergency treatment abroad up to €100,000 per calendar year"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 100000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 5,
+              "quote": "Emergency treatment abroad up to €100,000 per calendar year"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 6,
+          "quote": "Vhi Online Doctor 100% cover, 6 visits per renewal year"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 6,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 6,
+              "quote": "6 visits per renewal year"
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 6,
+          "quote": "100% cover"
+        }
+      ],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": []
+    }
+  ],
+  "exclusions": []
+}

@@ -21,8 +21,9 @@ Strength of evidence:
 | 6 | Six DeepSeek plans were held back and five published | Observed | Compared with the PDFs by Claude, not by a person | That the five have no error left |
 | 7 | Table rows read by pdfplumber are given to DeepSeek | Measured, **rejected** | Trial 1: 3 of 12 known mistakes avoided, 9 of 12 with DeepSeek's own parsing | Why the rows did worse |
 | 8 | One reading by DeepSeek is not enough to publish a plan | Measured, 3 documents | Trial 1, unchanged settings: the €125 excess was wrong in 1 run of 3, AXA's charges in 2 of 3 | How often this happens on other documents or with Gemini, which was not repeated |
-| 9 | Claude labels and DeepSeek reviews | Unproven, not adopted | None. It was proposed as the best option without a measurement | Everything. Claude helped write the reference answers, so so they cannot score it |
-| 10 | Two models from different vendors read each document, and only figures they agree on are shown | Under test | Trial 2 below | |
+| 9 | Claude and DeepSeek both read each document, and only figures they agree on are shown | Measured, 20 documents | Trial 3: 133 of 138 agreed figures right (96%), DeepSeek alone 137 of 201 (68%) | New insurers, rules v3, and Claude Opus 5.6: the readings scored were made by the Opus version Claude Code used on 15-17 December |
+| 10 | The same with Gemini and DeepSeek | **Dropped** | Trial 2: Gemini's free daily limit ran out after 14 of 20 documents | Whether it is accurate: not scored |
+| 11 | Nothing new may depend on Gemini | Observed | Its daily limit stopped two runs on 2026-12-25 | |
 
 ## Trial 1: table rows read without a model
 
@@ -98,3 +99,48 @@ The rules were written with these documents at hand, so results may be better th
 rules v3. A document that fails the automatic checks twice is run once more; if it fails again it is left out
 and named.
 **Cost.** DeepSeek about $0.03 a document off-peak. Gemini on its free daily limit, so it may take two days.
+
+**Outcome, 2026-12-25: abandoned, not scored.** Gemini reached its daily limit after 14 documents. That limit had
+stopped work before, and the trial should not have been built on it. DeepSeek read all 20. No score of these
+readings was looked at before the rule for Trial 3 was set.
+
+## Trial 3: only what Claude and DeepSeek agree on
+
+Script: `scripts/consensus.py deepseek-files-eval claude --split=dev --witness=gemini-flash-eval`.
+Result: `data/eval/consensus-deepseek-files-eval-claude-dev.md`.
+
+**A flaw in the record.** This rule was written before scoring, but the edit that should have saved it here failed,
+so it reached this file only after the score was known. Conditions 1 to 3 are the ones Trial 2 used, already
+committed in `verdict()` in the script. Condition 4 has no earlier record: treat it as described afterwards.
+
+**Question.** If the app showed only figures that Claude and DeepSeek both give, would it show fewer wrong ones than
+DeepSeek alone, without hiding too many?
+
+**Data.** The 20 development documents, rules v2, one reading each. Claude's are the blind ones in
+`data/labels/claude`, made before the reference answers. DeepSeek's are new.
+
+**The weak point.** Claude's readings are one of the two the reference answers were made from, and most disputes went
+its way. So the answers favour Claude. Two things limit this: DeepSeek had no part in them, and Gemini's saved
+readings of 13 of these documents, which had no part either, are used as a witness.
+
+**Pass rule.** 1 to 3 must also hold when any one document is left out:
+1. At least 90% of agreed figures are right.
+2. Agreement shows at most half as many wrong figures as DeepSeek alone.
+3. At least 60% of figures are agreed.
+4. The witness gives at least 80% of the agreed figures too.
+
+**Result, 2026-12-25: passed.**
+1. 133 of 138 agreed figures right (96%).
+2. 5 wrong figures against DeepSeek's 64.
+3. 138 of 201 agreed (69%).
+4. The witness gave the same figure for 84 of 92 (91%).
+
+One of the five wrong ones is a mistake in the reference answers, already listed in `data/caveats.json`.
+Where the two differed, the witness sided with Claude on 38, DeepSeek on 8 and neither on 3. So Claude reads better
+than DeepSeek here, on evidence that does not come from Claude's own answers.
+
+**Against it.** On the six test documents the same pair got 36 of 40 agreed figures right: exactly 90%, and less if any
+of five documents is left out. All four misses are in one Vhi plan. The pair can share a mistake and nobody would see it.
+
+**Adopted.** Both read every plan outside `data/gold`. Claude's reading is the base, and a figure the two differ on is
+shown as "readings differ" instead of a value.

@@ -41,17 +41,23 @@ def tally(gold: Plan, first: Plan, second: Plan) -> dict[str, int]:
 
 
 def seconded(first: Plan, second: Plan, witness: Plan) -> list[int]:
-    """[figures the witness gives too, figures the pair agrees on and gives a value for]"""
+    """[agreed figures the witness gives too, agreed figures with a value,
+    then where the pair differs: the witness sides with the first, with the second, with neither]"""
     a, b, w = flatten(first), flatten(second), flatten(witness)
-    agreed = [
-        p
-        for p in {*a, *b}
-        if p.startswith("coverage.")
-        and p.split(".")[-1] in SLOTS
-        and a[p].value
-        and _same(p, a[p].value, b[p].value)
-    ]
-    return [sum(_same(p, a[p].value, w[p].value) for p in agreed), len(agreed)]
+    counts = [0] * 5
+    for path in {*a, *b}:
+        if not path.startswith("coverage.") or path.split(".")[-1] not in SLOTS:
+            continue
+        x, y, z = a[path].value, b[path].value, w[path].value
+        if not (x or y):
+            continue
+        with_first, with_second = _same(path, x, z), _same(path, y, z)
+        if _same(path, x, y):
+            counts[0] += with_first
+            counts[1] += 1
+        else:
+            counts[2 if with_first else 3 if with_second else 4] += 1
+    return counts
 
 
 def verdict(rows: list[dict[str, int]]) -> dict[str, bool]:
@@ -91,12 +97,18 @@ def report(
         lines.append(f"| {name} | {'yes' if ok else '**no**'} | {left_out} |")
     if witness:
         name, seen = witness
-        same, agreed = (sum(v[i] for v in seen.values()) for i in (0, 1))
-        lines += ["", f"`{name}`, which had no part in the reference answers, gives the same figure for"]
+        same, agreed, one, two, neither = (sum(v[i] for v in seen.values()) for i in range(5))
         lines += [
-            f"{same} of {agreed} agreed figures ({same / (agreed or 1):.0%}), on the {len(seen)} documents"
+            "",
+            f"`{name}` had no part in the reference answers. On the {len(seen)} documents it has read,",
         ]
-        lines += [f"it has read: {', '.join(seen)}."]
+        lines += [
+            f"it gives the same figure for {same} of {agreed} agreed figures ({same / (agreed or 1):.0%})."
+        ]
+        lines += [
+            f"Where the two differ, it sides with `{first}` on {one}, with `{second}` on {two} and with"
+        ]
+        lines += [f"neither on {neither}. Documents: {', '.join(seen)}."]
     return "\n".join([*lines, ""])
 
 

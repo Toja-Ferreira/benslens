@@ -39,12 +39,12 @@ def test_one_document_that_carries_the_result_is_named() -> None:
 
 
 def test_witness_counts_only_figures_the_pair_agrees_on() -> None:
-    assert consensus.seconded(reading(240), reading(240), reading(240)) == [1, 1]
-    assert consensus.seconded(reading(240), reading(240), reading(None)) == [0, 1]
-    assert consensus.seconded(reading(240), reading(300), reading(240)) == [0, 0]
-    assert consensus.seconded(reading(None), reading(None), reading(240)) == [0, 0]
+    assert consensus.seconded(reading(240), reading(240), reading(240)) == [1, 1, 0, 0, 0]
+    assert consensus.seconded(reading(240), reading(240), reading(None)) == [0, 1, 0, 0, 0]
+    assert consensus.seconded(reading(240), reading(300), reading(240)) == [0, 0, 1, 0, 0]
+    assert consensus.seconded(reading(None), reading(None), reading(240)) == [0] * 5
     rows = {"d": dict(zip(consensus.KEYS, (1, 0, 0, 1, 0), strict=True))}
-    text = consensus.report("a", "claude", "dev", rows, ("w", {"d": [1, 2]}))
+    text = consensus.report("a", "claude", "dev", rows, ("w", {"d": [1, 2, 0, 0, 0]}))
     assert "1 of 2 agreed figures (50%)" in text
     assert "not a fair score" in text
 
