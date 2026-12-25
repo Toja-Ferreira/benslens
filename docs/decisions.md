@@ -32,6 +32,8 @@ Strength of evidence:
 | 17 | The baseline is read like the plans: Claude and DeepSeek apart, only agreed answers shown | Measured, weak | 81 of 81 agreed answers matched the key, DeepSeek alone 82 of 90 (`data/eval/baseline.md`) | That a person would agree: the key was written by Claude, one of the two readers |
 | 18 | DeepSeek reads the baseline sources as plain text | Measured, too close to call | 3 above: parsed pages gave 31/45 against 30/45, and most sources are web pages with no PDF to parse | |
 | 19 | A gap is an area the plan excludes and the public system does not fully cover | Unproven | It is the case where a person may have no cover from either side. An area the plan leaves out but the public system covers is not flagged | That readers understand it this way |
+| 20 | The public site has no chat | Observed | `/chat` spends the owner's model credit and its limits are counted in memory, which the README already calls not enough for the public | |
+| 21 | GitHub Pages, deployed from `main` by a workflow that runs the frontend tests first | Unproven | The app reads its data at build time and needs no server; no new account or key | |
 
 ## Trial 1: table rows read without a model
 
