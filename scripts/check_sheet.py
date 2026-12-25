@@ -4,8 +4,10 @@ Usage:  python scripts/check_sheet.py          refuses if the sheet exists: it m
         python scripts/check_sheet.py --add=8 multicare victoria
                                                adds values from plans whose id has one of the words, after the
                                                rows already there, which stay as they are
-Only values the app shows from the automatic plans and the public baseline, which nobody has checked. The last
-two columns are left empty for the person. Nothing here says whether a value is right.
+Only values the app shows from the automatic plans and the public baseline, which nobody has checked.
+"certo / errado" and "notas" are left empty for the person. Nothing here says whether a value is right.
+"alterado depois" is written by hand when a value on the sheet was looked at again or changed in the app; the
+row itself stays as it was drawn.
 Half of each country's plan rows are figures, more than their share, so the result is not the error rate of
 all values.
 """
@@ -25,7 +27,7 @@ SEED = 20261225
 PLAN = {"PT": 30, "ES": 5, "FR": 4, "IT": 3}  # and PUBLIC from the public systems: 50 in all
 PUBLIC = {"PT": 6, "FR": 1, "IT": 1}
 HEAD = ["n", "país", "plano", "área", "o que verificar", "valor", "citação", "página", "ligação",
-        "certo / errado", "notas"]  # fmt: skip
+        "certo / errado", "notas", "alterado depois"]  # fmt: skip
 STATUS = {"covered": "coberto", "excluded": "excluído", "optional_addon": "opcional, pago à parte"}
 PUBLIC_STATUS = {"covered": "coberto", "partial": "coberto em parte", "not_covered": "não coberto"}
 AREA = {

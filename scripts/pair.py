@@ -7,8 +7,9 @@ writes data/labels/automatic/ID.json. Claude's reading is the base. Where the tw
 backend/app/schema.py on purpose: it is about our readings, not about what a document says.
 The app shows "differs" as "not confirmed", and it has two more causes. A value whose quote is not in the
 PDF's text cannot be checked; those quotes are listed under "uncheckable" and not shown. And agreement does
-not catch a mistake both make, so `unconfirmed` in the list names the kinds of value to leave out of a plan.
-`flags` says why. A reading made with other rules stops that document. No model is called.
+not catch a mistake both make, so `unconfirmed` in the list names the kinds of value, or the areas, to leave
+out of a plan. `flags` says why. `evidence` gives a better quote for a value that stays the same.
+A reading made with other rules stops that document. No model is called.
 Why it is done this way, with the evidence: docs/decisions.md, Trial 3.
 """
 
@@ -133,8 +134,18 @@ def publish(
 ) -> tuple[Plan, list[str]]:
     """What `pair` gives, without values that rest on a quote in `bad` or that the list calls unconfirmed."""
     out, different = pair(strip(claude, bad), strip(deepseek, bad))
+    areas = {a["area"]: a for a in out["coverage"]}
+    for place, items in source.get("evidence", {}).items():  # "area.field": [[page, quote], ...]
+        name, field = place.split(".")
+        areas[name][field] = [{"page": page, "quote": quote} for page, quote in items]
     for slot in source.get("unconfirmed", []):
         status = f"{slot}_status"
+        if status not in SLOTS:
+            areas[slot].update(status=DIFFERS, other_rows=None)
+            for status, (value, evidence) in SLOTS.items():
+                areas[slot][status], areas[slot][evidence] = "not_stated", []
+                areas[slot][value] = [] if isinstance(areas[slot][value], list) else None
+            continue
         value, evidence = SLOTS[status]
         for area in out["coverage"]:
             if area["status"] in ("covered", "optional_addon"):

@@ -107,6 +107,25 @@ def test_a_value_with_an_uncheckable_quote_is_not_confirmed_and_not_called_silen
     assert both == before
 
 
+def test_the_list_can_leave_out_an_area_or_give_a_better_quote() -> None:
+    both = plan(**limit(20, "€20"))
+    quote = {"evidence": {"outpatient_gp.evidence": [[3, "better"]]}}
+    out, _ = pair.publish(both, both, quote, [])
+    assert (gp(out)["status"], gp(out)["evidence"]) == ("covered", [{"page": 3, "quote": "better"}])
+    out, _ = pair.publish(both, both, {"unconfirmed": ["outpatient_gp"]}, [])
+    assert (gp(out)["status"], gp(out)["limits_status"], gp(out)["limits"]) == ("differs", "not_stated", [])
+    with pytest.raises(KeyError):
+        pair.publish(both, both, {"unconfirmed": ["no_such_area"]}, [])
+
+
+@pytest.mark.parametrize("path", [p for p in PLANS if p.stem.startswith("pt_")], ids=lambda p: p.stem)
+def test_a_portuguese_exclusion_shows_only_with_a_quote_chosen_for_the_whole_plan(path: Path) -> None:
+    """Both models took an exclusion from one cover for one of the whole plan, so each is read by itself."""
+    chosen = LISTED[path.stem].get("evidence", {})
+    for area in json.loads(path.read_text(encoding="utf-8"))["coverage"]:
+        assert area["status"] != "excluded" or f"{area['area']}.evidence" in chosen, area["area"]
+
+
 @pytest.mark.parametrize("path", PLANS, ids=lambda p: p.stem)
 def test_a_reimbursement_share_is_not_shown_as_the_charge_for_all_care(path: Path) -> None:
     """The mistake both models made in four Spanish plans that have a network and reimbursement.

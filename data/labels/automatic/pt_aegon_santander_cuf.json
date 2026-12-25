@@ -164,7 +164,7 @@
     },
     {
       "area": "maternity",
-      "status": "excluded",
+      "status": "differs",
       "evidence": [
         {
           "page": 20,
@@ -188,7 +188,7 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Perturbações do foro da saúde mental"
+          "quote": "Que riscos não são segurados? Doenças, lesões ou deformações preexistentes à data de celebração desta apólice Perturbações do foro da saúde mental"
         }
       ],
       "limits_status": "not_stated",
@@ -256,6 +256,10 @@
       "area": "pharmacy",
       "status": "excluded",
       "evidence": [
+        {
+          "page": 11,
+          "quote": "ficam excluídas do âmbito da cobertura do seguro as despesas decorrentes de"
+        },
         {
           "page": 11,
           "quote": "medicamentos que sejam adquiridos em farmácia ou ministrados fora do âmbito da cobertura de internamento hospitalar"
