@@ -81,6 +81,11 @@ because a field counts when either the reference or the model has a value. From 
 `scripts/score.py`. Six documents are too few for a general claim: Gemini's
 "exact limits and charges" runs from 50% to 100% between single documents.
 
+**These scores do not show that Gemini is the better reader.** Most of its lead on exact amounts comes from one Vhi
+plan; on the other five documents it has 23 of 27 and DeepSeek 21 of 27. Each document was read once, and DeepSeek
+later gave different answers to the same document with the same settings. `docs/decisions.md` lists every choice
+of method in this project with its evidence, including the ones that have none and the ideas that failed.
+
 Letting DeepSeek's own parser read the PDF pages barely changed its exact limits and charges, so lost table
 layout does not explain most of its gap to Gemini. Four of its 14 misses there are one real yearly cap that VHI
 sets on a whole section, which it copied to each benefit in it; rules v3 now covers that case, and is not
