@@ -7,6 +7,9 @@ import Chat from "./Chat";
 import Compare from "./Compare";
 import { CHARGE_LABEL, LEVEL_LABEL, PUBLIC_LABEL, gap, type Level } from "./gaps";
 
+// The public site has no server, so `npm run build:static` leaves the chat out and opens on the plans.
+const HAS_CHAT = import.meta.env.VITE_STATIC !== "1";
+
 const STATUS_COLOR: Record<Status, string> = {
   covered: "var(--color-covered)",
   optional_addon: "var(--color-optional)",
@@ -36,15 +39,20 @@ export default function App() {
         <div className="mx-auto flex max-w-6xl items-baseline justify-between px-5 py-4">
           <a href="#/" className="text-lg font-semibold tracking-tight">benslens</a>
           <nav className="flex gap-5 text-sm" aria-label="Main">
-            <a className="py-2.5" href="#/" aria-current={route === "" ? "page" : undefined}>Ask</a>
-            <a className="py-2.5" href="#/plans" aria-current={route === "plans" || route === "plan" ? "page" : undefined}>All plans</a>
+            {HAS_CHAT && <a className="py-2.5" href="#/" aria-current={route === "" ? "page" : undefined}>Ask</a>}
+            <a className="py-2.5" href="#/plans" aria-current={route === "plans" || route === "plan" || (!HAS_CHAT && route === "") ? "page" : undefined}>All plans</a>
             <a className="py-2.5" href="#/compare" aria-current={route === "compare" ? "page" : undefined}>Compare plans</a>
           </nav>
         </div>
       </header>
       <main id="main" className="mx-auto max-w-6xl px-5 pb-24 pt-8">
-        {route === "compare" ? <Compare ids={id} /> : plan ? <PlanView plan={plan} tab={tab || "benefits"} /> : route === "plans" ? <PlanList /> : <Chat />}
+        {route === "compare" ? <Compare ids={id} /> : plan ? <PlanView plan={plan} tab={tab || "benefits"} /> : route === "plans" || !HAS_CHAT ? <PlanList /> : <Chat />}
       </main>
+      <footer className="border-t border-rule">
+        <p className="mx-auto max-w-6xl px-5 py-6 text-sm text-muted">
+          <b>This is not advice.</b> benslens is a personal project, not linked to any insurer. Its data was read by software and can be wrong or out of date. Confirm with the insurer before you decide. Each value links to the document it came from.
+        </p>
+      </footer>
     </>
   );
 }
@@ -73,7 +81,7 @@ function PlanList() {
   return (
     <>
       <h1 className="max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">What does each plan say it covers, and where does it say so?</h1>
-      <p className="mt-3 max-w-2xl text-muted">{plans.length} health and dental benefit documents from Portugal, Spain and Ireland. Open a plan to see the page and words behind its benefits. The chat uses the same data. {plans.filter((p) => !p.automatic).length} are reference answers: two models read each one, differences were settled, and only part was checked by hand. The {plans.filter((p) => p.automatic).length} marked <b>Automatic</b> were read by two models apart and nobody has reviewed them; where the two differ, no figure is shown. Check the quote either way. Prices are not included.</p>
+      <p className="mt-3 max-w-2xl text-muted">{plans.length} health and dental benefit documents from Portugal, Spain and Ireland. Open a plan to see the page and words behind its benefits. {HAS_CHAT && "The chat uses the same data. "}{plans.filter((p) => !p.automatic).length} are reference answers: two models read each one, differences were settled, and only part was checked by hand. The {plans.filter((p) => p.automatic).length} marked <b>Automatic</b> were read by two models apart and nobody has reviewed them; where the two differ, no figure is shown. Check the quote either way. Prices are not included.</p>
       <div className="mt-8 flex flex-wrap items-center gap-3" role="group" aria-label="Filter plans">
         {["all", "PT", "ES", "IE"].map((c) => (
           <button key={c} onClick={() => setCountry(c)} aria-pressed={country === c}
@@ -118,7 +126,7 @@ function PlanView({ plan, tab }: { plan: Plan; tab: string }) {
     <>
       <a href="#/plans" className="text-sm text-accent underline underline-offset-4">← All plans</a>
       <h1 className="mt-3 text-3xl font-semibold tracking-tight">{plan.insurer}</h1>
-      <p className="text-muted">{plan.plan_name ?? plan.product_name} · {COUNTRY_LABEL[plan.country]} · <a className="text-accent underline underline-offset-4" href={plan.source_url} target="_blank" rel="noreferrer">source document</a></p>
+      <p className="text-muted">{plan.plan_name ?? plan.product_name} · {COUNTRY_LABEL[plan.country]} · <a className="text-accent underline underline-offset-4" href={plan.source_url} target="_blank" rel="noreferrer">source PDF</a></p>
       {plan.automatic && (
         <p role="note" className="mt-4 max-w-2xl border-l-4 border-check bg-card px-4 py-3 text-sm">
           <b>Automatic: nobody has reviewed this plan.</b> Two models from different companies read the document apart. A figure is shown only where they agree; "Readings differ" means they did not, and the source has both quotes. They can still make the same mistake. Check the source before relying on it.
