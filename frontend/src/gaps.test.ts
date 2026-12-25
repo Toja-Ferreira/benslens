@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { setLang } from "./i18n.ts";
 import { gap } from "./gaps.ts";
+
+setLang("en");
 
 test("a gap needs the plan to exclude it and the public system not to cover all of it", () => {
   assert.equal(gap("excluded", "not_covered").level, "gap");

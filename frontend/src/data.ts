@@ -2,6 +2,7 @@
 // type exists; see README "Known gaps".
 import caveats from "../../data/caveats.json";
 import type { Charge, PublicStatus } from "./gaps";
+import { labels } from "./i18n";
 
 export type Evidence = { page: number; quote: string };
 export type Basis =
@@ -94,24 +95,35 @@ export const baselines: Partial<Record<Plan["country"], Baseline>> = Object.from
 
 export * from "./format";
 
-export const AREA_LABEL: Record<string, string> = {
-  inpatient: "In-patient",
-  day_case: "Day case",
-  outpatient_gp: "GP",
-  outpatient_specialist: "Specialist",
-  diagnostics: "Diagnostics",
-  emergency: "Emergency",
-  maternity: "Maternity",
-  mental_health: "Mental health",
-  dental: "Dental",
-  optical: "Optical",
-  therapies: "Therapies",
-  pharmacy: "Pharmacy",
-  oncology: "Oncology",
-  overseas_emergency: "Overseas emergency",
-  telemedicine: "Telemedicine",
-};
-export const COUNTRY_LABEL = { PT: "Portugal", ES: "Spain", IE: "Ireland" } as const;
+export const AREA_LABEL: Record<string, string> = labels({
+  inpatient: ["Internamento", "In-patient"],
+  day_case: ["Cirurgia de ambulatório", "Day case"],
+  outpatient_gp: ["Clínica geral", "GP"],
+  outpatient_specialist: ["Consultas de especialidade", "Specialist"],
+  diagnostics: ["Exames e análises", "Diagnostics"],
+  emergency: ["Urgência", "Emergency"],
+  maternity: ["Gravidez e parto", "Maternity"],
+  mental_health: ["Saúde mental", "Mental health"],
+  dental: ["Medicina dentária", "Dental"],
+  optical: ["Óculos e lentes", "Optical"],
+  therapies: ["Fisioterapia e outras terapias", "Therapies"],
+  pharmacy: ["Medicamentos", "Pharmacy"],
+  oncology: ["Cancro", "Oncology"],
+  overseas_emergency: ["Urgência no estrangeiro", "Overseas emergency"],
+  telemedicine: ["Consultas à distância", "Telemedicine"],
+});
+export const COUNTRIES = ["PT", "ES", "IE"] as const; // Portugal first: it is the focus
+export const COUNTRY_LABEL = labels<Plan["country"]>({ PT: ["Portugal", "Portugal"], ES: ["Espanha", "Spain"], IE: ["Irlanda", "Ireland"] });
+// What people call the public system. Readers in Portugal know theirs as the SNS.
+export const PUBLIC_NAME = labels<Plan["country"]>({
+  PT: ["SNS", "SNS (public healthcare)"],
+  ES: ["sistema público", "public healthcare"],
+  IE: ["sistema público", "public healthcare"],
+});
+export const DOC_LABEL = labels<Plan["doc_type"]>({
+  ipid: ["Documento de informação (DIPS)", "IPID"],
+  table_of_cover: ["Tabela de coberturas", "Table of cover"],
+});
 export const covered = (p: Plan) => p.coverage.filter((a) => a.status === "covered").length;
 export const evidenceOf = (a: Area): Evidence[] => [
   ...a.evidence,

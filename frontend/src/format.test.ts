@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { setLang } from "./i18n.ts";
 import { costText, limitText, slotText, waitingText } from "./format.ts";
+
+setLang("en");
 
 test("silence is never shown as none", () => {
   assert.equal(slotText("not_stated", []), "Not stated");
