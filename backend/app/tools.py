@@ -1,5 +1,6 @@
 """The agent's tools: plain lookups over the reference answers in data/gold, and over the automatic plans in
-data/labels/automatic (one model, checked by script, reviewed by nobody). No model is involved here.
+data/labels/automatic (read by two models apart, reviewed by nobody; "differs" where they do not agree).
+No model is involved here.
 
 Every fact is returned with the page and quote it came from, and a link to the insurer's own PDF at that
 page, so an answer can always be checked against the source.
@@ -106,7 +107,8 @@ def get_plan(plan_id: str) -> Any:
         "fact_evidence": {k: _evidence(p, v) for k, v in ev.items()},
         "areas": {c["area"]: c["status"] for c in p["coverage"]},
         "exclusions": [
-            {"category": e["category"], "evidence": _evidence(p, e["evidence"])} for e in p["exclusions"]
+            {k: e[k] for k in ("category", "differs") if k in e} | {"evidence": _evidence(p, e["evidence"])}
+            for e in p["exclusions"]
         ],
         "note": NOTE,
     }
@@ -139,8 +141,8 @@ def get_benefit(plan_id: str, area: str) -> Any:
     if c["waiting_status"] == "stated":
         out["waiting"] = {"days": c["waiting_period_days"], "evidence": _evidence(p, c["waiting_evidence"])}
     for slot in ("limits", "cost_sharing", "waiting"):
-        if c[f"{slot}_status"] == "none":  # the document says so: show where
-            out[f"{slot}_none_evidence"] = _evidence(p, c[f"{slot}_evidence"])
+        if (status := c[f"{slot}_status"]) in ("none", "differs"):  # show where it says so, or both readings
+            out[f"{slot}_{status}_evidence"] = _evidence(p, c[f"{slot}_evidence"])
     if c.get("other_rows") is not None:
         out["other_rows"] = _evidence(p, c["other_rows"])
     return out

@@ -100,7 +100,7 @@ export default function Chat() {
       <h1 className="text-3xl font-semibold tracking-tight">Ask about the plans</h1>
       <p className="mt-2 text-muted">
         Questions about {plans.length} health insurance documents from Portugal, Spain and Ireland. Every figure comes with the quote
-        and page it was taken from. It does not recommend plans. Prototype: the data is only partly audited, and {plans.filter((p) => p.automatic).length} of the documents were read by one model without review, so check each quote against the PDF.
+        and page it was taken from. It does not recommend plans. Prototype: the data is only partly audited, and {plans.filter((p) => p.automatic).length} of the documents were read by two models without review, so check each quote against the PDF.
       </p>
       <div className="mt-8 space-y-6" aria-live="polite">
         {turns.map((t, i) => t.role === "user" ? (

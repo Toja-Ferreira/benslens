@@ -8,8 +8,9 @@ export type Basis =
   | "per_prescription" | "lifetime" | "other" | "unspecified";
 // Set from data/caveats.json where the recorded period is known to be wrong.
 type Caveat = { period?: string };
-export type Slot = "stated" | "none" | "not_stated";
-export type Status = "covered" | "excluded" | "optional_addon" | "not_stated";
+// "differs" is not in the schema: scripts/pair.py sets it on automatic plans where the two readings disagree.
+export type Slot = "stated" | "none" | "not_stated" | "differs";
+export type Status = "covered" | "excluded" | "optional_addon" | "not_stated" | "differs";
 export type Limit = { money: { amount: number } | null; max_count: number | null; basis: Basis; evidence: Evidence[] } & Caveat;
 export type CostShare = Caveat & {
   kind: "copay_fixed" | "coinsurance" | "excess";
@@ -31,10 +32,11 @@ export type Area = {
   waiting_status: Slot;
   waiting_period_days: number | null;
   waiting_evidence: Evidence[];
+  other_rows?: Evidence[] | null; // rules v3 only: rows for this benefit beyond the one recorded
 };
 export type Plan = {
   plan_id: string;
-  automatic: boolean; // set below, not in the file: one model, checked by script, reviewed by nobody
+  automatic: boolean; // set below, not in the file: two models apart, reviewed by nobody
   source_url: string;
   doc_type: "ipid" | "table_of_cover";
   country: "PT" | "ES" | "IE";
@@ -55,7 +57,7 @@ export type Plan = {
   general_waiting_period_days: number | null;
   plan_evidence: Record<string, Evidence[]>;
   coverage: Area[];
-  exclusions: { category: string; evidence: Evidence[] }[];
+  exclusions: { category: string; evidence: Evidence[]; differs?: boolean }[];
 };
 
 // The same reference answers and known errors the chat reads (backend/app/tools.py).

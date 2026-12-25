@@ -8,7 +8,15 @@
   "product_name": "IMQ Salud Vital +60",
   "tier_count": 1,
   "plan_name": null,
-  "ambiguities": [],
+  "ambiguities": [
+    "coverage.dental.limits: the one-cleaning-per-year count applies only to cleanings, but it is printed inside the area's single row, so it is recorded",
+    "coverage.optical.status: the exclusion names correction of refractive errors, not glasses or lenses explicitly; read as excluding optical (less cover)",
+    "coverage.mental_health.status: only personality disorders are excluded and psychiatry or psychology is not named; left not_stated",
+    "coverage.telemedicine.status: 'Línea de atención 24 horas' does not say it is a medical consultation; left not_stated",
+    "coverage.therapies.other_rows: podiatry (3 sessions per year) matches no area cue, so it is not labelled",
+    "general_waiting_period_days: waiting periods of 6, 8 or 12 months apply to some unnamed services; left not_stated",
+    "general_excess: copayments and excesses are mentioned only conditionally and without amounts; left not_stated"
+  ],
   "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
   "is_group_product": null,
   "network_model": "network",
@@ -29,7 +37,7 @@
     "territorial_scope": [
       {
         "page": 2,
-        "quote": "En España, de acuerdo con lo establecido en las Condiciones Generales del Seguro de Asistencia Sanitaria en vigor."
+        "quote": "En España, de acuerdo con lo establecido en las Condiciones Generales"
       }
     ]
   },
@@ -199,7 +207,7 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Odontología: curas estomatológicas, extracciones, y radiografías destinadas para estos fines, así como una limpieza de boca por cada periodo anual de seguro."
+          "quote": "Odontología: curas estomatológicas, extracciones, y radiografías destinadas para estos fines"
         }
       ],
       "limits_status": "stated",
@@ -211,7 +219,7 @@
           "evidence": [
             {
               "page": 1,
-              "quote": "una limpieza de boca por cada periodo anual de seguro."
+              "quote": "una limpieza de boca por cada periodo anual de seguro"
             }
           ]
         }
@@ -283,7 +291,7 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Los medicamentos y productos químico/farmacéuticos así como las vacunas de todo tipo, la determinación y empleo de alérgenos recombinantes y el tratamiento de la Hemofilia."
+          "quote": "Los medicamentos y productos químico/farmacéuticos"
         }
       ],
       "limits_status": "not_stated",
@@ -349,7 +357,7 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Toxicomanías o drogodependencia, trastornos de personalidad y autolesiones."
+          "quote": "Toxicomanías o drogodependencia"
         }
       ]
     },
@@ -358,7 +366,7 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Toxicomanías o drogodependencia, trastornos de personalidad y autolesiones."
+          "quote": "trastornos de personalidad y autolesiones"
         }
       ]
     },
@@ -388,6 +396,20 @@
           "quote": "Procedimientos que no sean práctica general y aceptada en el Sistema Nacional de Salud."
         }
       ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "trastornos de personalidad"
+        },
+        {
+          "page": 1,
+          "quote": "las vacunas de todo tipo, la determinación y empleo de alérgenos recombinantes y el tratamiento de la Hemofilia"
+        }
+      ],
+      "differs": true
     }
   ]
 }

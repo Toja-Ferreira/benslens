@@ -1,4 +1,5 @@
-# Documents shown at the "automatic" level: read by one model, checked by script, reviewed by nobody.
+# Documents for the "automatic" level: read by Claude and DeepSeek apart, reviewed by nobody.
+# `hold` keeps a document out of the app, with the reason.
 # Written by scripts/add_document.py. To drop a document, delete its entry and its file in data/labels/automatic/.
 # Irish Life lists 111 more tables: https://www.irishlife.ie/health-insurance/help/tables-of-cover
 - id: es_axa_vip_pyme
@@ -6,11 +7,13 @@
   doc_type: ipid
   country: ES
   language: es
+  hold: "both models record the 20% and 10% for reimbursement as the charge for all care; the document says network care has none"
 - id: es_axa_optima_plus
   url: https://www.racc.es/wp-content/docs/pdf/IPID_OptimaPlus_Cast.pdf
   doc_type: ipid
   country: ES
   language: es
+  hold: "both models record the 20% and 10% for reimbursement as the charge for all care; the document says network care has none"
 - id: es_mgc_as_total
   url: https://www.mgc.es/wp-content/uploads/2022/03/220307_IPID-AS-TOTAL_es.pdf
   doc_type: ipid
@@ -46,6 +49,7 @@
   doc_type: ipid
   country: PT
   language: pt
+  hold: "the PDF shows its amounts but its text does not contain them, so no quote can be checked"
 - id: pt_allianz_saude
   url: https://www.allianz.pt/content/dam/onemarketing/iberolatam/allianz-pt/seguros-/dental/docs/DISPS_Sa%C3%BAde_012020.pdf
   doc_type: ipid

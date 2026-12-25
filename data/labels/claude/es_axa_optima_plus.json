@@ -1,0 +1,215 @@
+{
+  "insurer": "AXA Seguros Generales, S.A. de Seguros y Reaseguros",
+  "product_name": "Óptima Plus",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "overall_annual_limit: the annual cap is worded as a cap on expense reimbursement only, not on care through the approved network",
+    "coverage.inpatient.cost_sharing: 10% applies to reimbursement; the document also says the plan has no copayments (network care)",
+    "coverage.outpatient_gp.cost_sharing: 20% applies to reimbursement; the document also says the plan has no copayments (network care)",
+    "coverage.outpatient_specialist.cost_sharing: the row is asterisked as covered by the network and/or provided by AXA, so 'sin copagos' was used; the 80% outpatient reimbursement could also apply",
+    "coverage.diagnostics.cost_sharing: 20% applies to reimbursement; the document also says the plan has no copayments (network care)",
+    "coverage.diagnostics.waiting_period_days: the six months apply only to 'determinadas pruebas diagnósticas'; BRCA PLUS test has 24 months",
+    "coverage.emergency.cost_sharing: 20% taken from the general outpatient reimbursement rate; the 24-hour emergency centre row is asterisked as network only",
+    "coverage.maternity.cost_sharing: pregnancy care read as outpatient (20%) and delivery as hospital care (10%); the document does not tie the rates to maternity by name",
+    "coverage.maternity.waiting_period_days: eight months for delivery and postnatal care used; birth preparation has six months",
+    "coverage.mental_health.cost_sharing: the row is asterisked as covered by the network and/or provided by AXA, so 'sin copagos' was used; the 80% outpatient reimbursement could also apply",
+    "coverage.dental.status: basic dental cover is included; extended dental cover is optional",
+    "coverage.dental.cost_sharing: 20% taken from the general outpatient reimbursement rate; the document does not tie it to dental by name",
+    "coverage.dental.waiting_status: seven months applies only to fillings when dental cover is contracted, not to the basic cover as a whole",
+    "coverage.therapies.cost_sharing: 20% applies to reimbursement; the document also says the plan has no copayments (network care)",
+    "coverage.therapies.waiting_status: 12 and 24 month periods apply only to specific therapies (urinary incontinence rehabilitation, cognitive telerehabilitation, physiotherapy after stroke)",
+    "coverage.oncology.cost_sharing: chemotherapy is outpatient (20%) and in hospital (10%), so both reimbursement rates are recorded",
+    "coverage.overseas_emergency.limits: the 15,000 euro figure is for travel assistance as a whole, with no period and no separate medical expenses cap",
+    "coverage.overseas_emergency.cost_sharing: 20% is the general reimbursement rate for care abroad, not stated for travel assistance specifically",
+    "coverage.telemedicine.status: only telephone medical guidance is mentioned, not an online or video consultation",
+    "exclusions.fertility: assisted reproduction is listed as excluded but also has a 24 month waiting period"
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": null,
+  "network_model": "mixed",
+  "territorial_scope": "worldwide",
+  "overall_limit_status": "stated",
+  "overall_annual_limit": {
+    "money": {"amount": 767963.85, "currency": "EUR"},
+    "max_count": null,
+    "basis": "per_year",
+    "evidence": [{"page": 1, "quote": "Total anual reembolso de gastos hasta 767.963,85 €"}]
+  },
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "network_model": [
+      {"page": 1, "quote": "Garantías incluidas por Cuadro Médico y Reembolsos"}
+    ],
+    "territorial_scope": [
+      {"page": 2, "quote": "El seguro tiene validez mundial"}
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Hospitalización médica, quirúrgica y Unidad de cuidados intensivos (UCI)."}],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {"kind": "coinsurance", "member_pct": 10, "basis": "unspecified", "evidence": [{"page": 1, "quote": "del 90% en asistencia hospitalaria"}]}
+      ],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [{"page": 2, "quote": "Seis meses: Intervenciones quirúrgicas de cualquier clase, la hospitalización por causas quirúrgicas o no quirúrgicas"}],
+      "other_rows": []
+    },
+    {"area": "day_case", "status": "not_stated"},
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Medicina general, pediatría y puericultura."}],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {"kind": "coinsurance", "member_pct": 20, "basis": "unspecified", "evidence": [{"page": 1, "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"}]}
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Amplia gama de especialidades médicas y quirúrgicas."}],
+      "cost_sharing_status": "none",
+      "cost_sharing_evidence": [{"page": 1, "quote": "Se trata de una modalidad de seguro sin copagos."}],
+      "other_rows": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Servicios y medios de diagnóstico y tratamiento."}],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {"kind": "coinsurance", "member_pct": 20, "basis": "unspecified", "evidence": [{"page": 1, "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"}]}
+      ],
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
+      "waiting_evidence": [
+        {"page": 2, "quote": "Seis meses: Intervenciones quirúrgicas de cualquier clase"},
+        {"page": 2, "quote": "Determinadas pruebas diagnósticas y tratamientos."}
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Servicio de urgencia de asistencia primaria y enfermería a domicilio."}],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {"kind": "coinsurance", "member_pct": 20, "basis": "unspecified", "evidence": [{"page": 1, "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"}]}
+      ],
+      "other_rows": [{"page": 1, "quote": "Centro de urgencias 24 horas."}]
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Embarazo y parto."}],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {"kind": "coinsurance", "member_pct": 20, "basis": "unspecified", "evidence": [{"page": 1, "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"}]},
+        {"kind": "coinsurance", "member_pct": 10, "basis": "unspecified", "evidence": [{"page": 1, "quote": "del 90% en asistencia hospitalaria"}]}
+      ],
+      "waiting_status": "stated",
+      "waiting_period_days": 240,
+      "waiting_evidence": [{"page": 2, "quote": "Ocho meses: Asistencia al parto"}],
+      "other_rows": []
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Consultas de psicología."}],
+      "cost_sharing_status": "none",
+      "cost_sharing_evidence": [{"page": 1, "quote": "Se trata de una modalidad de seguro sin copagos."}],
+      "other_rows": []
+    },
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Cobertura dental básica"}],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {"kind": "coinsurance", "member_pct": 20, "basis": "unspecified", "evidence": [{"page": 1, "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"}]}
+      ],
+      "other_rows": [{"page": 1, "quote": "Cobertura dental ampliada."}]
+    },
+    {"area": "optical", "status": "not_stated"},
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Servicio de fisioterapia y rehabilitación funcional."}],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {"kind": "coinsurance", "member_pct": 20, "basis": "unspecified", "evidence": [{"page": 1, "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"}]}
+      ],
+      "other_rows": []
+    },
+    {"area": "pharmacy", "status": "not_stated"},
+    {
+      "area": "oncology",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Poliquimioterapia ambulatoria y en clínica u hospital."}],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {"kind": "coinsurance", "member_pct": 20, "basis": "unspecified", "evidence": [{"page": 1, "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"}]},
+        {"kind": "coinsurance", "member_pct": 10, "basis": "unspecified", "evidence": [{"page": 1, "quote": "del 90% en asistencia hospitalaria"}]}
+      ],
+      "other_rows": [
+        {"page": 1, "quote": "Da Vinci para cirugía oncológica abdominal."},
+        {"page": 1, "quote": "Mastectomía y Ooforectomía preventiva."},
+        {"page": 1, "quote": "Firmas genéticas (Oncotype®, Prosigna®)."}
+      ]
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Asistencia en viaje (15.000 €)."}],
+      "limits_status": "stated",
+      "limits": [
+        {"money": {"amount": 15000, "currency": "EUR"}, "basis": "unspecified", "evidence": [{"page": 1, "quote": "Asistencia en viaje (15.000 €)."}]}
+      ],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {"kind": "coinsurance", "member_pct": 20, "basis": "unspecified", "evidence": [{"page": 1, "quote": "del 80% en el extranjero en ambos casos"}]}
+      ],
+      "other_rows": []
+    },
+    {"area": "telemedicine", "status": "not_stated"}
+  ],
+  "exclusions": [
+    {
+      "category": "pre_existing",
+      "evidence": [{"page": 1, "quote": "Todas las enfermedades, lesiones, defectos o deformidades y las secuelas que ya existían en el momento de la inclusión del Asegurado"}]
+    },
+    {
+      "category": "fertility",
+      "evidence": [{"page": 1, "quote": "tratamiento esterilidad y reproducción asistida."}]
+    },
+    {
+      "category": "cosmetic",
+      "evidence": [{"page": 1, "quote": "Cirugía plástica y reparadora."}]
+    },
+    {
+      "category": "alcohol_drugs",
+      "evidence": [{"page": 1, "quote": "Todo lo relacionado con el alcoholismo, tabaquismo, drogadicción, entre otros."}]
+    },
+    {
+      "category": "experimental",
+      "evidence": [{"page": 1, "quote": "tratamientos médicos o medios técnicos y/o de diagnóstico que no sean los habituales en las Redes Públicas o Privadas de la Sanidad Española."}]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {"page": 1, "quote": "Diálisis y hemodiálisis en afecciones crónicas."},
+        {"page": 1, "quote": "Interrupción voluntaria del embarazo (incluido pruebas)"},
+        {"page": 1, "quote": "La asistencia en centros privados no concertados y en centros de titularidad pública."}
+      ]
+    }
+  ]
+}

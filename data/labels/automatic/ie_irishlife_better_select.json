@@ -4,21 +4,32 @@
   "doc_type": "table_of_cover",
   "country": "IE",
   "language": "en",
-  "insurer": "Irish Life Health",
+  "insurer": "Irish Life Health dac",
   "product_name": "Better Select ILH",
   "tier_count": 1,
   "plan_name": null,
   "ambiguities": [
-    "overall_limit_status: 'Maximum amount of outpatient benefits per member per policy year €4,000' is a cap on a block of benefits without named areas, so it is not recorded as a plan or area limit.",
-    "coverage[inpatient].cost_sharing: used first private-hospital semi-private row (€75 excess per claim; €2,000 orthopaedic co-payment); public has no excess, private room has €100 nightly excess, and High-tech values differ.",
-    "coverage[day_case].cost_sharing: Public Hospital day case has no excess; used Private Hospital day-case €75 excess per claim.",
-    "coverage[diagnostics].limits: treated 'Inpatient scans' as the first diagnostics row; later approved/non-approved scan, pathology and radiology rows are quoted only in other_rows.",
-    "coverage[maternity].limits: '3 nights’ accommodation in a private room' treated as a room-class/accommodation benefit and not recorded as a limit.",
-    "coverage[oncology].status: 'Oncotype DX' not treated as oncology without external knowledge; coverage taken from the explicit cancer-treatment genetic test row."
+    "coverage.inpatient.cost_sharing: excess differs by hospital and room; used the first private-hospital row (semi-private, €75 per claim). Others: public hospital 'Covered'; private room €100 nightly excess; high-tech Beacon €75 per claim or €100 nightly; Mater Private and Blackrock Clinic 50% cover; listed special procedures there 90% cover with €150 excess per claim",
+    "coverage.inpatient.cost_sharing: the €2,000 co-payment applies only to certain orthopaedic procedures and has no stated period or unit, so basis is unspecified",
+    "coverage.day_case.cost_sharing: used the private-hospital value (€75 per claim); public hospital day case is 'Covered', high-tech is also €75 per claim",
+    "coverage.outpatient_specialist: used 'Consultant fees (non-maternity)'; 'Female Health Consultation' (50% x 4 per year) and 'Female Fertility Assessment and Consultation' (€60 co-payment) are printed earlier but are provider-partner services not described as consultant visits",
+    "coverage.diagnostics.cost_sharing: first row (Mammogram) is a bare 'Covered' in the section not subject to excess; the €125 outpatient excess applies only to later rows (pathology, radiology, non-approved scans), so it is not recorded",
+    "coverage.diagnostics: genetic testing rows on page 2 are printed earlier but are treated as special benefits, not the area's first row",
+    "coverage.emergency: used 'Public A&E Cover'; ExpressCare Clinic and Minor Injury Clinic (each up to €200 per visit, no excess) are printed earlier but are not named as emergency or A&E; chose the reading with less cover",
+    "coverage.maternity.limits: '3 nights' accommodation' is read as a cap on the maternity hospital stay; no period or unit is stated, so basis is unspecified",
+    "coverage.maternity.cost_sharing: the €1 day-to-day excess applies only to the later pre/post natal row, so it is not recorded",
+    "coverage.mental_health.limits: 100 days has no stated period, so basis is unspecified; the later substance abuse row is 91 days per 5 years",
+    "coverage.mental_health.cost_sharing: the €125 outpatient excess and €1 day-to-day excess apply only to later rows (Dean Clinic, Psychologist), so they are not recorded",
+    "coverage.optical.limits: first row is the grouped 'Dental & Optical' visits row; the later row that names glasses/lenses gives up to €100 per policy year",
+    "coverage.therapies: the first printed row is Pelvic Health Physiotherapy (no excess); the general physiotherapist row is later (€40 per visit, subject to the €1 day-to-day excess)",
+    "coverage.pharmacy.status: only hormone therapy for gender dysphoria and vaccines are mentioned, no prescription cover, so not_stated",
+    "coverage.oncology.status: only cancer genetic tests and a cancer accommodation benefit are listed, not cancer treatment itself; labelled covered from the first cancer row",
+    "overall_annual_limit: 'Maximum amount of outpatient benefits per member per policy year €4,000' caps a block of benefits, so it is not recorded",
+    "network_model: a hospital list and approved centres show a network, and submitting receipts shows reimbursement, but neither word is used; labelled mixed"
   ],
   "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
   "is_group_product": null,
-  "network_model": "not_stated",
+  "network_model": "differs",
   "territorial_scope": "not_stated",
   "overall_limit_status": "not_stated",
   "overall_annual_limit": null,
@@ -26,7 +37,18 @@
   "general_excess": null,
   "general_waiting_status": "not_stated",
   "general_waiting_period_days": null,
-  "plan_evidence": {},
+  "plan_evidence": {
+    "network_model": [
+      {
+        "page": 1,
+        "quote": "The hospitals and treatment centres covered on this plan are set out in List A"
+      },
+      {
+        "page": 5,
+        "quote": "You may submit receipts across any combination of practitioners showing a combined benefit."
+      }
+    ]
+  },
   "coverage": [
     {
       "area": "inpatient",
@@ -34,69 +56,47 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Private Hospital Semi-private room Covered subject to €75 excess per claim subject to €2,000 co-payment on certain orthopaedic procedures1"
+          "quote": "Semi-private room Covered subject to €75 excess per claim"
         }
       ],
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "stated",
-      "cost_sharing": [
+      "cost_sharing_status": "differs",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
         {
-          "kind": "excess",
-          "money": {
-            "amount": 75.0,
-            "currency": "EUR"
-          },
-          "member_pct": null,
-          "basis": "per_claim",
-          "evidence": [
-            {
-              "page": 1,
-              "quote": "subject to €75 excess per claim"
-            }
-          ]
+          "page": 1,
+          "quote": "Semi-private room Covered subject to €75 excess per claim"
         },
         {
-          "kind": "copay_fixed",
-          "money": {
-            "amount": 2000.0,
-            "currency": "EUR"
-          },
-          "member_pct": null,
-          "basis": "per_event",
-          "evidence": [
-            {
-              "page": 1,
-              "quote": "subject to €2,000 co-payment on certain orthopaedic procedures1"
-            }
-          ]
+          "page": 1,
+          "quote": "€2,000 co-payment on certain orthopaedic procedures"
+        },
+        {
+          "page": 1,
+          "quote": "subject to €75 excess per claim"
+        },
+        {
+          "page": 1,
+          "quote": "subject to €2,000 co-payment on certain orthopaedic procedures1"
         }
       ],
-      "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
       "other_rows": [
         {
           "page": 1,
-          "quote": "Private room Covered subject to €100 nightly excess subject to €2,000 co-payment on certain orthopaedic procedures1"
+          "quote": "Private room Covered subject to €100 nightly excess"
         },
         {
           "page": 1,
-          "quote": "Semi-private room Covered (Beacon Only) subject to €75 excess per claim. Mater Private and Blackrock Clinic 50% cover."
+          "quote": "Listed cardiac procedures"
         },
         {
           "page": 1,
-          "quote": "Private room Covered (Beacon only) subject to €100 nightly excess. Mater Private and Blackrock Clinic 50% of Semi-Private Rate."
-        },
-        {
-          "page": 1,
-          "quote": "Listed cardiac procedures1 Covered"
-        },
-        {
-          "page": 1,
-          "quote": "Listed special procedures1 Covered (Beacon Only) subject to €75 excess per claim."
+          "quote": "Listed special procedures"
         }
       ]
     },
@@ -134,12 +134,7 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": [
-        {
-          "page": 1,
-          "quote": "Day case Covered subject to €75 excess per claim."
-        }
-      ]
+      "other_rows": []
     },
     {
       "area": "outpatient_gp",
@@ -257,8 +252,8 @@
       "status": "covered",
       "evidence": [
         {
-          "page": 1,
-          "quote": "Inpatient scans Covered"
+          "page": 3,
+          "quote": "Mammogram Covered"
         }
       ],
       "limits_status": "not_stated",
@@ -271,10 +266,6 @@
       "waiting_period_days": null,
       "waiting_evidence": [],
       "other_rows": [
-        {
-          "page": 3,
-          "quote": "Mammogram Covered"
-        },
         {
           "page": 3,
           "quote": "MRI Scan: approved centre Covered"
@@ -318,6 +309,22 @@
         {
           "page": 3,
           "quote": "PET-CT scan: non approved centre Covered up to €250"
+        },
+        {
+          "page": 4,
+          "quote": "Health screening & allergy testing Up to €400 per policy year"
+        },
+        {
+          "page": 4,
+          "quote": "Smear Testing €40 contribution"
+        },
+        {
+          "page": 4,
+          "quote": "Prostate Check / Screen €40 contribution"
+        },
+        {
+          "page": 4,
+          "quote": "Testicular Check / Screen €40 contribution"
         }
       ]
     },
@@ -393,9 +400,14 @@
           "quote": "Public hospital cover for maternity 3 nights’ accommodation in a private room"
         }
       ],
-      "limits_status": "not_stated",
+      "limits_status": "differs",
       "limits": [],
-      "limits_evidence": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "Public hospital cover for maternity 3 nights’ accommodation in a private room"
+        }
+      ],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -405,7 +417,7 @@
       "other_rows": [
         {
           "page": 1,
-          "quote": "Inpatient maternity consultant fees As per schedule of benefits for professional fees2"
+          "quote": "Inpatient maternity consultant fees As per schedule of benefits for professional fees"
         },
         {
           "page": 1,
@@ -423,7 +435,7 @@
       "evidence": [
         {
           "page": 2,
-          "quote": "Not related to substance abuse 100 days (up to the level of Hospital Cover provided under your plan)"
+          "quote": "Not related to substance abuse 100 days"
         }
       ],
       "limits_status": "stated",
@@ -435,7 +447,7 @@
           "evidence": [
             {
               "page": 2,
-              "quote": "Not related to substance abuse 100 days (up to the level of Hospital Cover provided under your plan)"
+              "quote": "Not related to substance abuse 100 days"
             }
           ]
         }
@@ -450,19 +462,27 @@
       "other_rows": [
         {
           "page": 2,
-          "quote": "Related to substance abuse 91 days per 5 years (up to the level of Hospital Cover provided under your plan)"
+          "quote": "Related to substance abuse 91 days per 5 years"
         },
         {
           "page": 2,
-          "quote": "Healthy Minds Online access to mental health assessments and content and up to 6 counselling sessions via phone, chat, video or face to face"
+          "quote": "up to 6 counselling sessions via phone, chat, video or face to face"
         },
         {
           "page": 2,
-          "quote": "Mental Health Guide Covered (refer to Membership Handbook)"
+          "quote": "Mental Health Guide Covered"
         },
         {
           "page": 3,
-          "quote": "Psychotherapy and counselling benefit (including practitioners at the Dean Clinic) 50% up to 12 visits capped at €1,000 per policy year"
+          "quote": "50% up to 12 visits capped at €1,000 per policy year"
+        },
+        {
+          "page": 3,
+          "quote": "Child Development Benefit"
+        },
+        {
+          "page": 3,
+          "quote": "Adult Neurodiversity Benefit 75% up to €2,500 for a neurodiversity assessment"
         },
         {
           "page": 3,
@@ -629,7 +649,7 @@
           "evidence": [
             {
               "page": 3,
-              "quote": "Pelvic Health Physiotherapy Covered up to €150 for initial consultation, once per policy year"
+              "quote": "Covered up to €150 for initial consultation, once per policy year"
             }
           ]
         },
@@ -640,7 +660,7 @@
           "evidence": [
             {
               "page": 3,
-              "quote": "Pelvic Health Physiotherapy Covered up to €150 for initial consultation, once per policy year"
+              "quote": "Covered up to €150 for initial consultation, once per policy year"
             }
           ]
         }
@@ -654,20 +674,16 @@
       "waiting_evidence": [],
       "other_rows": [
         {
-          "page": 3,
-          "quote": "Manual Lymph Drainage Up to €300"
-        },
-        {
           "page": 4,
           "quote": "Physiotherapist or Physical therapist €40 per visit"
         },
         {
           "page": 4,
-          "quote": "Speech therapist €25 x 5 combined visits4"
+          "quote": "Speech therapist €25 x 5 combined visits"
         },
         {
           "page": 4,
-          "quote": "Occupational therapist €25 x 5 combined visits4"
+          "quote": "Occupational therapist €25 x 5 combined visits"
         }
       ]
     },
@@ -692,6 +708,10 @@
       "evidence": [
         {
           "page": 2,
+          "quote": "Oncotype DX Covered"
+        },
+        {
+          "page": 2,
           "quote": "Genetic Testing for Cancer Treatment Options - Foundation One CDx Covered"
         }
       ],
@@ -704,7 +724,12 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": []
+      "other_rows": [
+        {
+          "page": 2,
+          "quote": "Genetic Testing for Cancer Treatment Options - Foundation One CDx Covered"
+        }
+      ]
     },
     {
       "area": "overseas_emergency",

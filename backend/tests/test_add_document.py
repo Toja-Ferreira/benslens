@@ -14,72 +14,53 @@ from labelling import sources
 
 DATA = Path(__file__).resolve().parents[2] / "data"
 LISTED = yaml.safe_load((DATA / "automatic.yaml").read_text(encoding="utf-8"))
-PLANS = sorted(p for p in add_document.OUT.glob("*.json") if not p.name.endswith(".error.json"))
 SOURCE = add_document.new_entry("es_x", "https://example.com/x.pdf", "ES", "ipid")
 
 
-def reply(quote: str) -> dict[str, Any]:
+def reply(quote: str) -> str:
     areas: list[dict[str, Any]] = [{"area": a.value, "status": "not_stated"} for a in CoverageArea]
     areas[0] = {"area": "inpatient", "status": "covered", "evidence": [{"page": 1, "quote": quote}]}
-    text = json.dumps({"insurer": "X", "product_name": "Y", "coverage": areas})
-    return {"candidates": [{"content": {"role": "model", "parts": [{"text": text}]}}]}
+    return json.dumps({"insurer": "X", "product_name": "Y", "coverage": areas})
 
 
 def process(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, quotes: list[str], pages: list[str]
-) -> tuple[str | None, list[dict[str, Any]]]:
-    (tmp_path / "x.pdf").write_bytes(b"%PDF-")
-    monkeypatch.setattr(check_quotes, "page_texts", lambda _: pages)
-    monkeypatch.setattr(add_document, "pdf_path", lambda _: tmp_path / "x.pdf")
-    sent: list[dict[str, Any]] = []
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, quotes: list[str], page: str = "Hospitalización incluida"
+) -> tuple[str | None, list[list[dict[str, Any]]]]:
+    sent: list[list[dict[str, Any]]] = []
 
-    def post(body: dict[str, Any]) -> dict[str, Any]:
-        sent.append(json.loads(json.dumps(body)))
+    def chat(base: str, model: str, messages: list[dict[str, Any]], **_: Any) -> str:
+        assert not (tmp_path / "es_x.json").exists()  # nothing is saved while a bad quote is being corrected
+        sent.append(list(messages))
         return reply(quotes[len(sent) - 1])
 
-    return add_document.process(SOURCE, "m", post, tmp_path), sent
+    monkeypatch.setattr(check_quotes, "page_texts", lambda _: [page])
+    monkeypatch.setattr(label_local, "upload", lambda *_: ["f1"])
+    monkeypatch.setattr(label_local, "chat", chat)
+    return add_document.process(SOURCE, tmp_path), sent
 
 
-def test_a_plan_whose_quotes_are_on_the_page_is_published(
+def test_a_reading_whose_quotes_are_on_the_page_is_saved(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    why, sent = process(tmp_path, monkeypatch, ["Hospitalización"], ["Hospitalización incluida"])
+    why, sent = process(tmp_path, monkeypatch, ["Hospitalización"])
     assert (why, len(sent)) == (None, 1)
     assert Plan.model_validate_json((tmp_path / "es_x.json").read_text(encoding="utf-8")).plan_id == "es_x"
 
 
 def test_a_bad_quote_is_sent_back_once_with_its_text(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    why, sent = process(tmp_path, monkeypatch, ["made up", "Hospitalización"], ["Hospitalización incluida"])
+    why, sent = process(tmp_path, monkeypatch, ["made up", "Hospitalización"])
     assert (why, len(sent)) == (None, 2)
-    assert "made up" in sent[1]["contents"][-1]["parts"][0]["text"]
+    assert "made up" in sent[1][-1]["content"]
 
 
 def test_a_second_bad_quote_rejects_the_document(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    why, sent = process(tmp_path, monkeypatch, ["made up", "again"], ["Hospitalización incluida"])
+    why, sent = process(tmp_path, monkeypatch, ["made up", "again"])
     assert why is not None and "again" in why and len(sent) == 2
     assert not (tmp_path / "es_x.json").exists() and (tmp_path / "es_x.error.json").exists()
 
 
-def test_deepseek_never_publishes_a_plan_with_a_bad_quote(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    replies = ["made up", "Hospitalización"]
-    published: list[bool] = []
-
-    def chat(*_: Any, **__: Any) -> str:
-        published.append((tmp_path / "es_x.json").exists())
-        return str(reply(replies.pop(0))["candidates"][0]["content"]["parts"][0]["text"])
-
-    monkeypatch.setattr(check_quotes, "page_texts", lambda _: ["Hospitalización incluida"])
-    monkeypatch.setattr(label_local, "upload", lambda *_: ["f1"])
-    monkeypatch.setattr(label_local, "chat", chat)
-    assert add_document.process(SOURCE, "m", None, tmp_path) is None
-    assert published == [False, False]  # nothing is live while the bad quote is being corrected
-    assert (tmp_path / "es_x.json").exists()
-
-
 def test_a_scan_is_rejected_before_anything_is_sent(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    why, sent = process(tmp_path, monkeypatch, [], ["", " "])
+    why, sent = process(tmp_path, monkeypatch, [], " ")
     assert why is not None and "no readable text" in why and not sent
 
 
@@ -115,8 +96,7 @@ def test_a_refused_document_is_not_listed_downloaded_or_sent(
     listing = tmp_path / "automatic.yaml"
     listing.write_text("[]\n", encoding="utf-8")
     monkeypatch.setattr(add_document, "AUTOMATIC", listing)
-    monkeypatch.setenv("GEMINI_API_KEY", "k")
-    monkeypatch.setenv("GEMINI_MODEL", "m")
+    monkeypatch.setenv("LLM_API_KEY", "k")
     monkeypatch.setattr(download, "run", lambda *_: pytest.fail("downloaded"))
     assert add_document.main([held["id"], "https://example.com/other.pdf", "ES"]) == 2
     assert "holdout" in capsys.readouterr().out and listing.read_text(encoding="utf-8") == "[]\n"
@@ -128,9 +108,3 @@ def test_nothing_listed_is_reserved_or_already_a_reference_document() -> None:
     for entry in LISTED:
         add_document.refuse(entry, known, add_document.reserved(DATA))
     assert len({e["id"] for e in LISTED}) == len({e["url"] for e in LISTED}) == len(LISTED)
-
-
-@pytest.mark.parametrize("path", PLANS, ids=lambda p: p.stem)
-def test_published_plans_are_valid_and_listed(path: Path) -> None:
-    plan = Plan.model_validate_json(path.read_text(encoding="utf-8"))
-    assert plan.plan_id == path.stem and path.stem in {e["id"] for e in LISTED}

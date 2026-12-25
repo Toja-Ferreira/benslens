@@ -42,9 +42,10 @@ insurer PDFs ──> two models label each one blind ──> agreements accepted
   The reference answers were made with v2 of the rules. Only the automatic plans use v3, and **v3 has no score yet**. The scorer refuses
   to compare labels made with different versions.
 - **Quote check** (`scripts/check_quotes.py`): each quote must appear on the page it cites.
-- **Automatic level** (`scripts/add_document.py`, `data/automatic.yaml`): one command adds a document read by one
-  model. It is published only if it fits the schema and every quote is on its page. Nobody reviews it, the app
-  marks it, and it is never used for scoring. It refuses documents reserved for a fair test. See below.
+- **Automatic level** (`scripts/add_document.py`, `scripts/pair.py`, `data/automatic.yaml`): Claude and DeepSeek each
+  read the document without seeing the other, and only what they agree on is shown. Nobody reviews it, the app marks
+  it, and it is never used for scoring. It refuses documents reserved for a fair test. See below.
+- **Decisions** (`docs/decisions.md`): each choice of method, its evidence, and what is still unproven.
 - **Test split** (`data/splits/`): 6 of the 26 documents, fixed before any extraction prompt existed, and since
   read for error analysis. New claims need fresh documents, which are not chosen yet (`docs/holdout-v3.md`).
 - **Agent** (`backend/app/agent.py`, `tools.py`, endpoint `POST /chat`): answers questions in plain words
@@ -147,11 +148,10 @@ It is deliberately limited:
 The model is any server that speaks the OpenAI chat protocol with tool calls (DeepSeek, Gemini, a local
 model). Set `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY` in `.env` (see `.env.example`).
 `scripts/agent_eval.py` asks questions whose answers are known from the reference data and writes
-`data/eval/agent-<model>.md`. DeepSeek passed 18 of 19 on 2026-12-24, in a single run: every lookup, "not
-stated", count and out-of-scope question, and 3 of 4 requests for advice. In the fourth, asked in Portuguese
-for the best plan for a small company, it listed the group plans and the check found no clear refusal; the
-app's advice filter did not step in either. The local Qwen has only an older run, 12 of 13, from before the
-tools returned counts and before advice was tested. Both runs predate the automatic plans. The checks are mechanical and blunt.
+`data/eval/agent-<model>.md`. DeepSeek passed 19 of 19 on 2026-12-25, in a single run, and 18 of
+19 the day before: asked in Portuguese for the best plan for a small company, it listed the group plans and the
+check found no clear refusal. The app's advice filter did not step in either, so expect this to happen again. The local Qwen has only an older run, 12 of 13, from before the
+tools returned counts and before advice was tested. The Qwen run predates the automatic plans. The checks are mechanical and blunt.
 
 `/chat` takes 10 questions a minute and 200 a day, from everyone together, counted in memory. That caps the
 cost of a mistake. It is not enough to expose the endpoint publicly with a paid key.
@@ -173,11 +173,17 @@ They are **model-assisted, not hand-labelled ground truth**:
 ```bash
 make add ID=es_example URL=https://... COUNTRY=ES     # TYPE=table_of_cover for an Irish table
 ```
-This sends the PDF to Gemini with your key and may cost money. `DEEPSEEK=1` uses DeepSeek instead, which scored
-lower on exact amounts; `data/labels/automatic/usage.jsonl` says which model read each plan. The checks catch invented quotes and
-contradictions. They do **not** catch a real quote read wrongly, or a benefit that was missed. The best evidence
-of accuracy is each model's score above, from six other documents and v2 of the rules. The plans so far come from
-insurers and templates already in the project, so they say little about a new insurer.
+This sends the PDF to DeepSeek with your key (about $0.03). Then run the `labeller` agent of Claude Code on the same
+id, and `make pair`. Where the two readings differ, the app says "Readings differ" and shows both quotes, no value.
+
+**Why two readings:** on 20 documents with known answers, 133 of the 138 figures the two agreed on were right (96%),
+against 137 of 201 for DeepSeek alone. The price is that about a third of the figures are not shown. On the six test
+documents it was 36 of 40. The full test, and what speaks against it, is in `docs/decisions.md`.
+
+**What it does not catch:** a mistake both models make. It happened in 2 of the 19 documents listed, both from AXA:
+each model gave the charge for using your own doctor as the charge for all care. Those two are kept out of the app by
+a `hold` in `data/automatic.yaml`, and were found only because that mistake was already known. No person has checked
+the rest. The plans come from insurers and templates already in the project, so they say little about a new insurer.
 
 ## Run it
 ```bash

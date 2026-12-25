@@ -9,8 +9,10 @@
   "tier_count": 2,
   "plan_name": "Saúde Médis Vintage (Vintage)",
   "ambiguities": [
-    "coverage.therapies: Fisioterapia ao domicílio is under Serviços de Assistência while Ambulatório includes tratamentos",
-    "coverage.pharmacy: Vacina contra a Gripe and Entrega de medicamentos may or may not constitute outpatient pharmacy cover"
+    "coverage.outpatient_gp.status: the row says only \"consultas\", without naming general practice or specialties; read as a grouped row covering both GP and specialist",
+    "coverage.outpatient_specialist.status: the row says only \"consultas\", without naming general practice or specialties; read as a grouped row covering both GP and specialist",
+    "coverage.therapies.status: physiotherapy appears only as a home assistance service (5 sessions); labelled covered because it is treatment. The generic \"tratamentos\" in the Ambulatório row does not name therapies, so its €150 is not recorded here",
+    "coverage.pharmacy.status: only delivery of medicines (1 entrega) is listed, not the cost of medicines; labelled not_stated"
   ],
   "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
   "is_group_product": null,
@@ -27,6 +29,10 @@
       {
         "page": 1,
         "quote": "Este seguro funciona através de prestações convencionadas nos prestadores da Rede Médis."
+      },
+      {
+        "page": 1,
+        "quote": "Não estão garantidas despesas fora da rede de prestadores convencionados."
       }
     ],
     "territorial_scope": [
@@ -43,7 +49,7 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Hospitalização (internamento hospitalar) - € 2.500,00;"
+          "quote": "Hospitalização (internamento hospitalar) - € 2.500,00"
         }
       ],
       "limits_status": "stated",
@@ -58,7 +64,7 @@
           "evidence": [
             {
               "page": 1,
-              "quote": "Hospitalização (internamento hospitalar) - € 2.500,00;"
+              "quote": "Hospitalização (internamento hospitalar) - € 2.500,00"
             }
           ]
         }
@@ -93,7 +99,7 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Ambulatório (consultas, exames e tratamentos) - € 150,00;"
+          "quote": "Ambulatório (consultas, exames e tratamentos) - € 150,00"
         }
       ],
       "limits_status": "stated",
@@ -108,7 +114,7 @@
           "evidence": [
             {
               "page": 1,
-              "quote": "Ambulatório (consultas, exames e tratamentos) - € 150,00;"
+              "quote": "Ambulatório (consultas, exames e tratamentos) - € 150,00"
             }
           ]
         }
@@ -128,7 +134,7 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Ambulatório (consultas, exames e tratamentos) - € 150,00;"
+          "quote": "Ambulatório (consultas, exames e tratamentos) - € 150,00"
         }
       ],
       "limits_status": "stated",
@@ -143,7 +149,7 @@
           "evidence": [
             {
               "page": 1,
-              "quote": "Ambulatório (consultas, exames e tratamentos) - € 150,00;"
+              "quote": "Ambulatório (consultas, exames e tratamentos) - € 150,00"
             }
           ]
         }
@@ -163,7 +169,7 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Ambulatório (consultas, exames e tratamentos) - € 150,00;"
+          "quote": "Ambulatório (consultas, exames e tratamentos) - € 150,00"
         }
       ],
       "limits_status": "stated",
@@ -178,7 +184,7 @@
           "evidence": [
             {
               "page": 1,
-              "quote": "Ambulatório (consultas, exames e tratamentos) - € 150,00;"
+              "quote": "Ambulatório (consultas, exames e tratamentos) - € 150,00"
             }
           ]
         }
@@ -193,7 +199,7 @@
       "other_rows": [
         {
           "page": 1,
-          "quote": "Análises clínicas no domicílio - 1 recolha;"
+          "quote": "Análises clínicas no domicílio - 1 recolha"
         }
       ]
     },
@@ -278,24 +284,21 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Fisioterapia ao domicílio - 5 sessões;"
+          "quote": "Fisioterapia ao domicílio - 5 sessões"
         }
       ],
-      "limits_status": "stated",
-      "limits": [
+      "limits_status": "differs",
+      "limits": [],
+      "limits_evidence": [
         {
-          "money": null,
-          "max_count": 5,
-          "basis": "unspecified",
-          "evidence": [
-            {
-              "page": 1,
-              "quote": "Fisioterapia ao domicílio - 5 sessões;"
-            }
-          ]
+          "page": 1,
+          "quote": "Fisioterapia ao domicílio - 5 sessões"
+        },
+        {
+          "page": 1,
+          "quote": "Ambulatório (consultas, exames e tratamentos) - € 150,00;"
         }
       ],
-      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -371,7 +374,7 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Doenças que tenha antes de fazer o seguro de saúde;"
+          "quote": "Doenças que tenha antes de fazer o seguro de saúde"
         }
       ]
     },
@@ -380,7 +383,7 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Acidentes ou doenças que estejam abrangidas por seguros obrigatórios (acidentes de trabalho e de viação);"
+          "quote": "Acidentes ou doenças que estejam abrangidas por seguros obrigatórios (acidentes de trabalho e de viação)"
         }
       ]
     },
@@ -389,7 +392,7 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Acidentes com a prática profissional de desportos e participação como amador;"
+          "quote": "Acidentes com a prática profissional de desportos e participação como amador"
         }
       ]
     },
@@ -398,7 +401,7 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Doenças infectocontagiosas, quando declarada como epidemia pela Autoridade de Saúde."
+          "quote": "Doenças infectocontagiosas, quando declarada como epidemia pela Autoridade de Saúde"
         }
       ]
     }

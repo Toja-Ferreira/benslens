@@ -1,0 +1,525 @@
+{
+  "plan_id": "es_mgc_as_total",
+  "source_url": "https://www.mgc.es/wp-content/uploads/2022/03/220307_IPID-AS-TOTAL_es.pdf",
+  "doc_type": "ipid",
+  "country": "ES",
+  "language": "es",
+  "insurer": "MGC Insurance, Mutua de Seguros y Reaseguros a Prima Fija",
+  "product_name": "Seguro de salud A-S TOTAL",
+  "tier_count": 1,
+  "plan_name": null,
+  "ambiguities": [
+    "coverage.outpatient_specialist.status: 'asistencia médica en consultorio' could be read broadly to include specialist consultations; chose not_stated to claim less cover.",
+    "coverage.inpatient.limits: the €42,000 per process limit on 'intervenciones u hospitalizaciones' may also apply to day-case surgery; recorded only on inpatient.",
+    "coverage.pharmacy.status: specific oncology pharmaceuticals are listed as insured but general outpatient pharmacy is excluded; treated pharmacy as excluded.",
+    "coverage.outpatient_gp.waiting_period_days: the 10-month wait is stated only for preventive outpatient visits in network centres; applied to the GP area.",
+    "coverage.maternity.waiting_period_days: the separate 6-year waiting period for assisted reproduction was not recorded because assisted reproduction is not clearly within the maternity area."
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": null,
+  "network_model": "network",
+  "territorial_scope": "national",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "none",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "network_model": [
+      {
+        "page": 1,
+        "quote": "a través de los profesionales y centros sanitarios del Cuadro Facultativo y de Servicios Asistenciales Autorizados"
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 2,
+        "quote": "En el territorio nacional, a través de los servicios autorizados por la entidad"
+      }
+    ],
+    "general_waiting": [
+      {
+        "page": 2,
+        "quote": "La cobertura de las prestaciones se otorgará desde la fecha de entrada en vigor del contrato"
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "hospitalización médica."
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 42000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_event",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Intervenciones u hospitalizaciones que no puedan ser practicadas por ninguno de los servicios autorizados de la Mutua: 42.000 euros por proceso."
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "day_case",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "cirugía de día o ambulatoria."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "asistencia médica en consultorio."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 300,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Visita ambulatoria preventiva en centros concertados: 10 meses"
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "pruebas diagnósticas."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "asistencia médica de urgencia en el propio domicilio."
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 12000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Asistencias de urgencia que haya sido imposible practicar, por razones justificadas, por los servicios autorizados: 12.000 euros."
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "maternity",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "parto o cesárea."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "stated",
+      "waiting_period_days": 300,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Parto: 10 meses."
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "mental_health",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "visitas de psicología."
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 90,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Hospitalización psiquiátrica: 90 días naturales al año."
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "dental",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "asistencia odontológica, extracciones"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "optical",
+      "status": "excluded",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Gafas y lentes de contacto."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Rehabilitación."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "pharmacy",
+      "status": "excluded",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Productos farmacéuticos no distribuidos ni administrados en régimen de hospitalización."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    },
+    {
+      "area": "oncology",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "utilizados en quimioterapia antineoplásica."
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "overseas_emergency",
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Gastos médicos, quirúrgicos, farmacéuticos"
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 12000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Gastos médicos, quirúrgicos, farmacéuticos y de hospitalización: 12.000 euros."
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
+    },
+    {
+      "area": "telemedicine",
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": null
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "pre_existing",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Patologías previas a la contratación del seguro o derivadas de la valoración técnica de la declaración de salud."
+        },
+        {
+          "page": 2,
+          "quote": "Las enfermedades, lesiones o afectaciones previas al inicio del viaje."
+        }
+      ]
+    },
+    {
+      "category": "cosmetic",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Consultas, servicios y tratamientos con finalidades puramente estéticas o cosméticas."
+        }
+      ]
+    },
+    {
+      "category": "self_inflicted",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Patologías derivadas de autolesiones o de intentos de suicidio"
+        }
+      ]
+    },
+    {
+      "category": "alcohol_drugs",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "derivadas de drogadicciones, incluida la embriaguez."
+        }
+      ]
+    },
+    {
+      "category": "hazardous_sports",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "práctica profesional o competitiva de cualquier deporte o actividad deportiva"
+        },
+        {
+          "page": 1,
+          "quote": "deportes de aventura, de actividades de riesgo o que comporten una especial peligrosidad."
+        }
+      ]
+    },
+    {
+      "category": "epidemics",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "catástrofes naturales y epidemias declaradas oficialmente"
+        }
+      ]
+    },
+    {
+      "category": "war_terrorism",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "guerras, revoluciones, actos de terrorismo, maniobras militares"
+        },
+        {
+          "page": 1,
+          "quote": "derivadas de radiación nuclear o de contaminación radioactiva."
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Interrupción voluntaria del embarazo sin causa médica justificada o fuera de los supuestos legales."
+        },
+        {
+          "page": 1,
+          "quote": "Determinaciones del mapa genético."
+        },
+        {
+          "page": 1,
+          "quote": "Corrección quirúrgica de la presbicia (vista cansada)."
+        },
+        {
+          "page": 1,
+          "quote": "Tratamientos que requieran la utilización de la cámara hiperbárica."
+        },
+        {
+          "page": 2,
+          "quote": "Técnica quirúrgica asistida por robótica."
+        },
+        {
+          "page": 2,
+          "quote": "Asistencias prestadas por hospitales, centros y otros establecimientos de titularidad pública, integrados en el sistema de la Seguridad Social."
+        },
+        {
+          "page": 2,
+          "quote": "Prótesis y ortodoncias odontoestomatológicas y cualquier material relacionado con la implantología dental."
+        },
+        {
+          "page": 2,
+          "quote": "Ortosis y aparatos ortopédicos externos."
+        },
+        {
+          "page": 2,
+          "quote": "Rescate de personas en el mar, la montaña, la selva, el desierto o cualquier otro extenso territorio deshabitado."
+        }
+      ]
+    }
+  ]
+}

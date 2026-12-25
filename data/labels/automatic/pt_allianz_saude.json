@@ -8,11 +8,20 @@
   "product_name": "Allianz Saúde 55 Mais e Dental",
   "tier_count": 1,
   "plan_name": null,
-  "ambiguities": [],
+  "ambiguities": [
+    "tier_count: cover depends on 'a opção contratada' and the age table lists '55 Mais' and 'Dental' separately, but the document does not describe the cover of separate tiers; labelled as one.",
+    "territorial_scope: Portugal in full, Spain by reimbursement only (dental by network only) and Italy only for the dental network; neither national nor europe fits exactly, the narrower one was chosen.",
+    "coverage.outpatient_gp.status: only the generic 'Assistência Ambulatória' (outpatient care) is listed; general practice is not named.",
+    "coverage.outpatient_specialist.status: only the generic 'Assistência Ambulatória' (outpatient care) is listed; specialist consultations are not named.",
+    "coverage.diagnostics.status: 'Assistência Ambulatória' may include diagnostic tests, but the document does not name them; labelled not_stated.",
+    "coverage.day_case.status: 'Hospitalização e Cirurgia' may include day surgery, but the document does not name it; labelled not_stated.",
+    "coverage.mental_health.status: excluded unless psychiatry consultations are expressly agreed; labelled excluded as the reading with less cover.",
+    "coverage.inpatient.waiting_period_days: the 90-day waiting period applies only to the daily hospital cash benefit (Subsídio Diário de Hospitalização), a side benefit, so it is not recorded."
+  ],
   "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
   "is_group_product": false,
   "network_model": "mixed",
-  "territorial_scope": "europe",
+  "territorial_scope": "differs",
   "overall_limit_status": "not_stated",
   "overall_annual_limit": null,
   "general_excess_status": "not_stated",
@@ -29,17 +38,21 @@
     "network_model": [
       {
         "page": 2,
-        "quote": "Dentro da rede: • Selecionar um prestador da rede de saúde indicada pela Allianz Portugal;"
+        "quote": "Selecionar um prestador da rede de saúde indicada pela Allianz Portugal"
       },
       {
         "page": 2,
-        "quote": "Fora da rede: • Apresentar as despesas para reembolso no prazo máximo de 180 dias após a sua realização;"
+        "quote": "Apresentar as despesas para reembolso no prazo máximo de 180 dias após a sua realização"
       }
     ],
     "territorial_scope": [
       {
         "page": 2,
-        "quote": "Portugal. Espanha, apenas em regime de reembolso, salvo no que diz respeito à cobertura dental que apenas se garante em regime de rede"
+        "quote": "Portugal."
+      },
+      {
+        "page": 2,
+        "quote": "Espanha, apenas em regime de reembolso"
       }
     ]
   },
@@ -62,7 +75,12 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": []
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "Próteseses Intracirúrgicas"
+        }
+      ]
     },
     {
       "area": "day_case",
@@ -81,7 +99,7 @@
     },
     {
       "area": "outpatient_gp",
-      "status": "covered",
+      "status": "differs",
       "evidence": [
         {
           "page": 1,
@@ -97,11 +115,11 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": []
+      "other_rows": null
     },
     {
       "area": "outpatient_specialist",
-      "status": "covered",
+      "status": "differs",
       "evidence": [
         {
           "page": 1,
@@ -117,7 +135,7 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": []
+      "other_rows": null
     },
     {
       "area": "diagnostics",
@@ -170,7 +188,7 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Despesas com o tratamento de perturbações do foro da saúde mental, salvo expressa convenção em contrário relativa a consultas de psiquiatria;"
+          "quote": "Despesas com o tratamento de perturbações do foro da saúde mental, salvo expressa convenção em contrário relativa a consultas de psiquiatria"
         }
       ],
       "limits_status": "not_stated",
@@ -206,7 +224,7 @@
     },
     {
       "area": "optical",
-      "status": "covered",
+      "status": "differs",
       "evidence": [
         {
           "page": 1,
@@ -222,7 +240,7 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": []
+      "other_rows": null
     },
     {
       "area": "therapies",
@@ -295,7 +313,7 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Médico Online: Consulta Online, Consulta de Nutrição e Teste de Hábitos Saudáveis"
+          "quote": "Médico Online: Consulta Online"
         }
       ],
       "limits_status": "not_stated",
@@ -316,7 +334,7 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Suicídio ou tentativa de suicídio da Pessoa Segura, bem como outros atos intencionais praticados sobre si própria;"
+          "quote": "Suicídio ou tentativa de suicídio da Pessoa Segura, bem como outros atos intencionais praticados sobre si própria"
         }
       ]
     },
@@ -325,7 +343,7 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Despesas médicas relacionadas com uma doença pré-existente, declarada ou não, bem como das doenças e/ou sintomas que clinicamente se comprove serem relacionadas com ela;"
+          "quote": "Despesas médicas relacionadas com uma doença pré-existente, declarada ou não"
         }
       ]
     },
@@ -334,16 +352,20 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "centros de tratamento de toxicodependentes e alcoólicos,"
+          "quote": "centros de tratamento de toxicodependentes e alcoólicos"
         }
       ]
     },
     {
-      "category": "experimental",
+      "category": "other",
       "evidence": [
         {
           "page": 1,
-          "quote": "consultas ou tratamentos realizados no âmbito de especialidades não reconhecidas pela Ordem dos Médicos, tais como, entre outras, homeopatia, osteopatia, fitoterapia, quiroterapia;"
+          "quote": "Despesas resultantes de tratamentos em termas, sanatórios, casas de repouso, lares de terceira idade"
+        },
+        {
+          "page": 1,
+          "quote": "tratamentos realizados no âmbito de especialidades não reconhecidas pela Ordem dos Médicos"
         }
       ]
     }

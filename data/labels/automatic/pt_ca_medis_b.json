@@ -9,8 +9,12 @@
   "tier_count": 5,
   "plan_name": "CA Saúde Empresas (Opção A)",
   "ambiguities": [
-    "coverage.therapies: 'tratamentos' in 'Ambulatório (consultas, exames e tratamentos)' labelled as therapies",
-    "tier_count: 5 options described (Hospitalização, A, B, C, D); Opção A is first with outpatient cover"
+    "coverage.outpatient_gp.status: the document says only 'consultas', without separating GP and specialist; the grouped row is applied to both areas",
+    "coverage.outpatient_specialist.status: the document says only 'consultas', without separating GP and specialist; the grouped row is applied to both areas",
+    "coverage.therapies.status: 'tratamentos' under Ambulatório may include physiotherapy but no therapy is named; labelled not_stated as the reading that claims less cover",
+    "coverage.day_case.status: 'Ambulatório (consultas, exames e tratamentos)' does not name day surgery; labelled not_stated as the reading that claims less cover",
+    "coverage.dental.status: Estomatologia is optional in Opções B and C and included in Opção D, but is not mentioned for the labelled Opção A; labelled not_stated",
+    "exclusions: the benign tumours exclusion applies only to Proteção Oncológica Reforçada, which Opção A does not include; not recorded"
   ],
   "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
   "is_group_product": true,
@@ -26,19 +30,19 @@
     "is_group_product": [
       {
         "page": 1,
-        "quote": "Produto: CA Saúde Empresas"
+        "quote": "CA Saúde Empresas"
       }
     ],
     "network_model": [
       {
         "page": 1,
-        "quote": "indemnização de despesas quando utilizados prestadores não pertencentes à Rede Médis ou prestações convencionadas"
+        "quote": "indemnização de despesas quando utilizados prestadores não pertencentes à Rede Médis ou prestações convencionadas quando utilizados prestadores da Rede Médis"
       }
     ],
     "territorial_scope": [
       {
         "page": 2,
-        "quote": "✓ Portugal Continental e Ilhas."
+        "quote": "Portugal Continental e Ilhas."
       }
     ]
   },
@@ -49,7 +53,7 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "✓ Hospitalização (internamento hospitalar) - € 20.000,00;"
+          "quote": "Hospitalização (internamento hospitalar) - € 20.000,00"
         }
       ],
       "limits_status": "stated",
@@ -64,7 +68,7 @@
           "evidence": [
             {
               "page": 1,
-              "quote": "✓ Hospitalização (internamento hospitalar) - € 20.000,00;"
+              "quote": "Hospitalização (internamento hospitalar) - € 20.000,00"
             }
           ]
         }
@@ -99,27 +103,17 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "✓ Ambulatório (consultas, exames e tratamentos) - € 1.000,00;"
+          "quote": "Ambulatório (consultas, exames e tratamentos) - € 1.000,00"
         }
       ],
-      "limits_status": "stated",
-      "limits": [
+      "limits_status": "differs",
+      "limits": [],
+      "limits_evidence": [
         {
-          "money": {
-            "amount": 1000.0,
-            "currency": "EUR"
-          },
-          "max_count": null,
-          "basis": "unspecified",
-          "evidence": [
-            {
-              "page": 1,
-              "quote": "✓ Ambulatório (consultas, exames e tratamentos) - € 1.000,00;"
-            }
-          ]
+          "page": 1,
+          "quote": "Ambulatório (consultas, exames e tratamentos) - € 1.000,00"
         }
       ],
-      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -134,27 +128,17 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "✓ Ambulatório (consultas, exames e tratamentos) - € 1.000,00;"
+          "quote": "Ambulatório (consultas, exames e tratamentos) - € 1.000,00"
         }
       ],
-      "limits_status": "stated",
-      "limits": [
+      "limits_status": "differs",
+      "limits": [],
+      "limits_evidence": [
         {
-          "money": {
-            "amount": 1000.0,
-            "currency": "EUR"
-          },
-          "max_count": null,
-          "basis": "unspecified",
-          "evidence": [
-            {
-              "page": 1,
-              "quote": "✓ Ambulatório (consultas, exames e tratamentos) - € 1.000,00;"
-            }
-          ]
+          "page": 1,
+          "quote": "Ambulatório (consultas, exames e tratamentos) - € 1.000,00"
         }
       ],
-      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -169,27 +153,17 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "✓ Ambulatório (consultas, exames e tratamentos) - € 1.000,00;"
+          "quote": "Ambulatório (consultas, exames e tratamentos) - € 1.000,00"
         }
       ],
-      "limits_status": "stated",
-      "limits": [
+      "limits_status": "differs",
+      "limits": [],
+      "limits_evidence": [
         {
-          "money": {
-            "amount": 1000.0,
-            "currency": "EUR"
-          },
-          "max_count": null,
-          "basis": "unspecified",
-          "evidence": [
-            {
-              "page": 1,
-              "quote": "✓ Ambulatório (consultas, exames e tratamentos) - € 1.000,00;"
-            }
-          ]
+          "page": 1,
+          "quote": "Ambulatório (consultas, exames e tratamentos) - € 1.000,00"
         }
       ],
-      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -219,7 +193,7 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "✓ Parto (incluído no capital de hospitalização);"
+          "quote": "Parto (incluído no capital de hospitalização)"
         }
       ],
       "limits_status": "stated",
@@ -234,7 +208,7 @@
           "evidence": [
             {
               "page": 1,
-              "quote": "✓ Parto (incluído no capital de hospitalização);"
+              "quote": "Parto (incluído no capital de hospitalização)"
             }
           ]
         }
@@ -254,7 +228,7 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "✓ Saúde Mental"
+          "quote": "Internamento Psiquiátrico - 20 dias"
         }
       ],
       "limits_status": "stated",
@@ -266,7 +240,7 @@
           "evidence": [
             {
               "page": 1,
-              "quote": "• Internamento Psiquiátrico - 20 dias;"
+              "quote": "Internamento Psiquiátrico - 20 dias"
             }
           ]
         }
@@ -281,7 +255,7 @@
       "other_rows": [
         {
           "page": 1,
-          "quote": "• Psicologia e Psicoterapia – 20 sessões;"
+          "quote": "Psicologia e Psicoterapia – 20 sessões"
         }
       ]
     },
@@ -317,30 +291,10 @@
     },
     {
       "area": "therapies",
-      "status": "covered",
-      "evidence": [
-        {
-          "page": 1,
-          "quote": "✓ Ambulatório (consultas, exames e tratamentos) - € 1.000,00;"
-        }
-      ],
-      "limits_status": "stated",
-      "limits": [
-        {
-          "money": {
-            "amount": 1000.0,
-            "currency": "EUR"
-          },
-          "max_count": null,
-          "basis": "unspecified",
-          "evidence": [
-            {
-              "page": 1,
-              "quote": "✓ Ambulatório (consultas, exames e tratamentos) - € 1.000,00;"
-            }
-          ]
-        }
-      ],
+      "status": "not_stated",
+      "evidence": [],
+      "limits_status": "not_stated",
+      "limits": [],
       "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
@@ -348,7 +302,7 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": []
+      "other_rows": null
     },
     {
       "area": "pharmacy",
@@ -417,7 +371,7 @@
       "evidence": [
         {
           "page": 2,
-          "quote": "Doenças que tenha antes de fazer o seguro de saúde;"
+          "quote": "Doenças que tenha antes de fazer o seguro de saúde"
         }
       ]
     },
@@ -426,7 +380,7 @@
       "evidence": [
         {
           "page": 2,
-          "quote": "Acidentes ou doenças que estejam abrangidas por seguros obrigatórios (acidentes de trabalho e de viação);"
+          "quote": "Acidentes ou doenças que estejam abrangidas por seguros obrigatórios (acidentes de trabalho e de viação)"
         }
       ]
     },
@@ -435,7 +389,7 @@
       "evidence": [
         {
           "page": 2,
-          "quote": "Acidentes com a prática profissional de desportos e participação como amador;"
+          "quote": "Acidentes com a prática profissional de desportos e participação como amador"
         }
       ]
     },
@@ -444,7 +398,7 @@
       "evidence": [
         {
           "page": 2,
-          "quote": "Doenças infectocontagiosas, quando declarada como epidemia pela Autoridade de Saúde."
+          "quote": "Doenças infectocontagiosas, quando declarada como epidemia pela Autoridade de Saúde"
         }
       ]
     },
@@ -455,7 +409,8 @@
           "page": 2,
           "quote": "Na Proteção Oncológica Reforçada excluem-se tumores benignos."
         }
-      ]
+      ],
+      "differs": true
     }
   ]
 }

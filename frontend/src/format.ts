@@ -6,6 +6,7 @@ export const STATUS_LABEL: Record<Status, string> = {
   optional_addon: "Optional add-on",
   excluded: "Excluded",
   not_stated: "Not stated",
+  differs: "Readings differ",
 };
 const BASIS: Record<Basis, string> = {
   per_year: "per year",
@@ -28,7 +29,7 @@ export const costText = (c: CostShare) => {
     c.kind === "coinsurance" ? `${c.member_pct}% you pay` : `${c.money ? eur(c.money.amount) : "?"} ${c.kind === "excess" ? "excess" : "co-pay"}`;
   return `${what} · ${period(c)}`;
 };
-// "none" is something the document says; "not_stated" is silence. Never merge the two.
+// "none" is something the document says; "not_stated" is silence; "differs" is two readings. Never merge them.
 export const slotText = (status: Slot, items: string[]) =>
-  status === "none" ? "None: the document says so" : status === "stated" ? items.join("; ") : "Not stated";
+  status === "none" ? "None: the document says so" : status === "differs" ? "Readings differ: check the source" : status === "stated" ? items.join("; ") : "Not stated";
 export const waitingText = (status: Slot, days: number | null) => slotText(status, [`${days} days`]);

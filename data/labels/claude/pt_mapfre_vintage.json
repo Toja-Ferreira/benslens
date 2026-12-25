@@ -1,0 +1,146 @@
+{
+  "insurer": "MAPFRE SEGUROS GERAIS, S.A.",
+  "product_name": "MAPFRE Saúde – Vintage",
+  "tier_count": 2,
+  "plan_name": "MAPFRE Saúde – Vintage (Vintage)",
+  "ambiguities": [
+    "coverage.outpatient_gp.status: the row says only \"Consultas\", without naming general practice; read as covering both GP and specialist consultations",
+    "coverage.outpatient_specialist.status: the row says only \"Consultas\", without naming specialties; read as covering both GP and specialist consultations",
+    "coverage.therapies.status: physiotherapy is named only as a home assistance service; \"Tratamentos\" in the Ambulatório row does not name physiotherapy, so its €150 limit is not recorded here",
+    "coverage.pharmacy.status: \"Entrega de medicamentos – 1 entrega\" is a delivery service, not cover for the cost of medicines; labelled not_stated"
+  ],
+  "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
+  "is_group_product": null,
+  "network_model": "network",
+  "territorial_scope": "national",
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
+  "general_excess_status": "not_stated",
+  "general_excess": null,
+  "general_waiting_status": "not_stated",
+  "general_waiting_period_days": null,
+  "plan_evidence": {
+    "network_model": [
+      {"page": 1, "quote": "funciona através de prestações convencionadas nos prestadores da Rede Médis"},
+      {"page": 1, "quote": "Não estão garantidas despesas fora da rede de prestadores convencionados."}
+    ],
+    "territorial_scope": [
+      {"page": 2, "quote": "Em Portugal Continental e Ilhas."}
+    ]
+  },
+  "coverage": [
+    {
+      "area": "inpatient",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Hospitalização (Internamento Hospitalar) - € 2.500,00"}],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {"amount": 2500, "currency": "EUR"},
+          "basis": "per_year",
+          "evidence": [
+            {"page": 1, "quote": "Hospitalização (Internamento Hospitalar) - € 2.500,00"},
+            {"page": 1, "quote": "Os limites de capital e de serviços de Assistência indicados, são por anuidade."}
+          ]
+        }
+      ],
+      "other_rows": []
+    },
+    {"area": "day_case", "status": "not_stated"},
+    {
+      "area": "outpatient_gp",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Ambulatório (Consultas, Exames e Tratamentos) - € 150,00"}],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {"amount": 150, "currency": "EUR"},
+          "basis": "per_year",
+          "evidence": [
+            {"page": 1, "quote": "Ambulatório (Consultas, Exames e Tratamentos) - € 150,00"},
+            {"page": 1, "quote": "Os limites de capital e de serviços de Assistência indicados, são por anuidade."}
+          ]
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "outpatient_specialist",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Ambulatório (Consultas, Exames e Tratamentos) - € 150,00"}],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {"amount": 150, "currency": "EUR"},
+          "basis": "per_year",
+          "evidence": [
+            {"page": 1, "quote": "Ambulatório (Consultas, Exames e Tratamentos) - € 150,00"},
+            {"page": 1, "quote": "Os limites de capital e de serviços de Assistência indicados, são por anuidade."}
+          ]
+        }
+      ],
+      "other_rows": []
+    },
+    {
+      "area": "diagnostics",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Ambulatório (Consultas, Exames e Tratamentos) - € 150,00"}],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {"amount": 150, "currency": "EUR"},
+          "basis": "per_year",
+          "evidence": [
+            {"page": 1, "quote": "Ambulatório (Consultas, Exames e Tratamentos) - € 150,00"},
+            {"page": 1, "quote": "Os limites de capital e de serviços de Assistência indicados, são por anuidade."}
+          ]
+        }
+      ],
+      "other_rows": [{"page": 1, "quote": "Análises clínicas no domicílio – 1 recolha"}]
+    },
+    {"area": "emergency", "status": "not_stated"},
+    {"area": "maternity", "status": "not_stated"},
+    {"area": "mental_health", "status": "not_stated"},
+    {"area": "dental", "status": "not_stated"},
+    {"area": "optical", "status": "not_stated"},
+    {
+      "area": "therapies",
+      "status": "covered",
+      "evidence": [{"page": 1, "quote": "Fisioterapia ao domicílio – 5 sessões"}],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "max_count": 5,
+          "basis": "per_year",
+          "evidence": [
+            {"page": 1, "quote": "Fisioterapia ao domicílio – 5 sessões"},
+            {"page": 1, "quote": "Os limites de capital e de serviços de Assistência indicados, são por anuidade."}
+          ]
+        }
+      ],
+      "other_rows": []
+    },
+    {"area": "pharmacy", "status": "not_stated"},
+    {"area": "oncology", "status": "not_stated"},
+    {"area": "overseas_emergency", "status": "not_stated"},
+    {"area": "telemedicine", "status": "not_stated"}
+  ],
+  "exclusions": [
+    {
+      "category": "pre_existing",
+      "evidence": [{"page": 1, "quote": "Doenças que tenha antes de fazer o seguro de Saúde"}]
+    },
+    {
+      "category": "compulsory_insurance",
+      "evidence": [{"page": 1, "quote": "Acidentes ou Doenças que estejam abrangidas por seguros obrigatórios (Acidentes de trabalho e de viação)"}]
+    },
+    {
+      "category": "hazardous_sports",
+      "evidence": [{"page": 1, "quote": "Acidentes com a prática profissional de desportos e participação como amador"}]
+    },
+    {
+      "category": "epidemics",
+      "evidence": [{"page": 1, "quote": "Doenças infetocontagiosas, quando declarada como epidemia pela autoridade da saúde."}]
+    }
+  ]
+}

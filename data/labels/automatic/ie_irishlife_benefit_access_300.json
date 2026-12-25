@@ -4,19 +4,29 @@
   "doc_type": "table_of_cover",
   "country": "IE",
   "language": "en",
-  "insurer": "Irish Life Health",
+  "insurer": "Irish Life Health dac",
   "product_name": "BeneFit Access 300",
   "tier_count": 1,
   "plan_name": null,
   "ambiguities": [
-    "overall_annual_limit: 'Maximum amount of outpatient benefits per member per policy year €2000' is a block cap on outpatient benefits not tied to named areas, so it is not recorded as an area or plan limit.",
-    "coverage.inpatient.cost_sharing: Public Hospital is Covered with no stated excess, while High-tech Hospital is Covered (Beacon Only) subject to €300 excess per claim and €2,000 co-payment; first private-hospital column used.",
-    "day_case.cost_sharing: Public Hospital is Covered with no stated excess, while High-tech Hospital is Covered (Beacon Only) subject to €100 excess per claim; first private-hospital column used.",
-    "coverage.diagnostics.cost_sharing: The section heading says 'Out-patient Benefits not subject to excess', but the first row is a bare 'Covered'; treated as not_stated for cost sharing."
+    "coverage.inpatient.cost_sharing: excess differs by hospital; first private-hospital column used (€300). Public hospital is 'Covered' with no excess; High-tech (Beacon Only) is €300 per claim.",
+    "coverage.inpatient.cost_sharing[0].basis: the Semi Private Room row gives €300 excess with no period in the private-hospital column, while the Private Room row and the High-tech column say per claim; first row followed, so unspecified.",
+    "coverage.inpatient.cost_sharing[1]: the €2,000 co-payment applies only to certain cardiac and orthopaedic procedures and has no stated period.",
+    "coverage.day_case.cost_sharing: excess differs by hospital; first private-hospital column used (€100 per claim). Public hospital is 'Covered' with no excess; High-tech (Beacon Only) is also €100 per claim.",
+    "coverage.day_case.cost_sharing[1]: the €2,000 co-payment applies only to certain cardiac procedures and has no stated period.",
+    "coverage.outpatient_specialist.limits: 'Consultant fees' taken as the area's first row; the earlier Female Health Consultation row (50% x 4 per year with provider partner) does not name a specialist.",
+    "coverage.diagnostics.cost_sharing: the first row (MRI) is in the section not subject to excess, but pathology and radiology are in the section subject to the €250 outpatient excess; excess recorded as the reading with less cover.",
+    "coverage.emergency.limits: Public A&E Cover taken as the area's main row; the ExpressCare and Minor Injury Clinic rows (70% up to €200 per visit) are printed earlier but do not name emergency care.",
+    "coverage.mental_health.cost_sharing: the €250 outpatient excess applies only to the later Psycho-oncology Counselling row, not to the first row, so it is not recorded.",
+    "coverage.mental_health.other_rows: the substance abuse row limit is 91 days per 5 years, a period no basis expresses; later row, so not recorded as a limit.",
+    "coverage.therapies.status: Manual Lymph Drainage (€50 x 5 visits) and Sports Massage are listed, but no physiotherapy, occupational or speech therapy; not_stated chosen as the reading with less cover.",
+    "coverage.oncology.status: only genetic testing for cancer treatment options is named as cancer care; no general cancer treatment row.",
+    "overall_annual_limit: 'Maximum amount of outpatient benefits per member per policy year €2000' caps a block of benefits, so it is neither an area limit nor the overall limit.",
+    "network_model: based on the listed hospitals and approved centres; the document also has one 'Pay & Claim' row but does not describe reimbursement as a plan model."
   ],
   "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
   "is_group_product": null,
-  "network_model": "mixed",
+  "network_model": "differs",
   "territorial_scope": "not_stated",
   "overall_limit_status": "not_stated",
   "overall_annual_limit": null,
@@ -27,12 +37,8 @@
   "plan_evidence": {
     "network_model": [
       {
-        "page": 2,
-        "quote": "Covered in approved clinics with our approved consultant"
-      },
-      {
-        "page": 2,
-        "quote": "Minor Injury Clinic Cover (Pay & Claim) 70% up to €200 per visit"
+        "page": 1,
+        "quote": "The hospitals and treatment centres covered on this plan are set out in List 1"
       }
     ]
   },
@@ -43,61 +49,47 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Semi Private Room Covered"
+          "quote": "Covered subject to €300 excess;"
         }
       ],
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "stated",
-      "cost_sharing": [
+      "cost_sharing_status": "differs",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
         {
-          "kind": "excess",
-          "money": {
-            "amount": 300.0,
-            "currency": "EUR"
-          },
-          "member_pct": null,
-          "basis": "unspecified",
-          "evidence": [
-            {
-              "page": 1,
-              "quote": "Covered subject to €300 excess"
-            }
-          ]
+          "page": 1,
+          "quote": "Covered subject to €300 excess;"
         },
         {
-          "kind": "copay_fixed",
-          "money": {
-            "amount": 2000.0,
-            "currency": "EUR"
-          },
-          "member_pct": null,
-          "basis": "per_event",
-          "evidence": [
-            {
-              "page": 1,
-              "quote": "subject to a €2,000 co-payment on certain cardiac & orthopaedic procedures"
-            }
-          ]
+          "page": 1,
+          "quote": "subject to a €2,000 co-payment on certain cardiac & orthopaedic"
+        },
+        {
+          "page": 1,
+          "quote": "Covered subject to €300 excess"
+        },
+        {
+          "page": 1,
+          "quote": "subject to a €2,000 co-payment on certain cardiac & orthopaedic procedures"
         }
       ],
-      "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
       "other_rows": [
         {
           "page": 1,
-          "quote": "Private Room Covered Semi-Private Rate subject to €300 excess per claim"
+          "quote": "Private Room"
         },
         {
           "page": 1,
-          "quote": "Listed Cardiac Procedures1 - - Covered (Beacon Only) subject to €300 excess per claim"
+          "quote": "Listed Cardiac Procedures"
         },
         {
           "page": 1,
-          "quote": "Listed Special Procedures1 - - Covered (Beacon Only) subject to €300 excess per claim"
+          "quote": "Listed Special Procedures"
         }
       ]
     },
@@ -107,46 +99,32 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Day Case Covered"
+          "quote": "Covered subject to €100 excess per claim"
         }
       ],
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "stated",
-      "cost_sharing": [
+      "cost_sharing_status": "differs",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [
         {
-          "kind": "excess",
-          "money": {
-            "amount": 100.0,
-            "currency": "EUR"
-          },
-          "member_pct": null,
-          "basis": "per_claim",
-          "evidence": [
-            {
-              "page": 1,
-              "quote": "subject to €100 excess per claim"
-            }
-          ]
+          "page": 1,
+          "quote": "Covered subject to €100 excess per claim"
         },
         {
-          "kind": "copay_fixed",
-          "money": {
-            "amount": 2000.0,
-            "currency": "EUR"
-          },
-          "member_pct": null,
-          "basis": "per_event",
-          "evidence": [
-            {
-              "page": 1,
-              "quote": "subject to €2,000 co-payment on certain cardiac procedures"
-            }
-          ]
+          "page": 1,
+          "quote": "€100 excess per claim subject to €2,000"
+        },
+        {
+          "page": 1,
+          "quote": "subject to €100 excess per claim"
+        },
+        {
+          "page": 1,
+          "quote": "subject to €2,000 co-payment on certain cardiac procedures"
         }
       ],
-      "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
@@ -230,9 +208,14 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "not_stated",
+      "cost_sharing_status": "differs",
       "cost_sharing": [],
-      "cost_sharing_evidence": [],
+      "cost_sharing_evidence": [
+        {
+          "page": 3,
+          "quote": "Outpatient excess per person €250"
+        }
+      ],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
@@ -323,7 +306,16 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": []
+      "other_rows": [
+        {
+          "page": 2,
+          "quote": "Irish Life Health ExpressCare Clinic Cover 70% up to €200 per visit"
+        },
+        {
+          "page": 2,
+          "quote": "Minor Injury Clinic Cover (Pay & Claim) 70% up to €200 per visit"
+        }
+      ]
     },
     {
       "area": "maternity",
@@ -334,24 +326,14 @@
           "quote": "Public hospital cover for maternity Covered up to €385"
         }
       ],
-      "limits_status": "stated",
-      "limits": [
+      "limits_status": "differs",
+      "limits": [],
+      "limits_evidence": [
         {
-          "money": {
-            "amount": 385.0,
-            "currency": "EUR"
-          },
-          "max_count": null,
-          "basis": "per_event",
-          "evidence": [
-            {
-              "page": 1,
-              "quote": "Public hospital cover for maternity Covered up to €385"
-            }
-          ]
+          "page": 1,
+          "quote": "Public hospital cover for maternity Covered up to €385"
         }
       ],
-      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -362,6 +344,10 @@
         {
           "page": 1,
           "quote": "Inpatient maternity consultant fees Covered up to €296"
+        },
+        {
+          "page": 1,
+          "quote": "GentleBirth App See handbook for details"
         }
       ]
     },
@@ -383,7 +369,7 @@
           "evidence": [
             {
               "page": 2,
-              "quote": "Not related to substance abuse 110 days (up to the level of Hospital Cover provided under your plan)"
+              "quote": "Not related to substance abuse 110 days"
             }
           ]
         }
@@ -398,7 +384,7 @@
       "other_rows": [
         {
           "page": 2,
-          "quote": "Related to substance abuse 91 days per 5 years (up to the level of Hospital Cover provided under your plan)"
+          "quote": "Related to substance abuse 91 days per 5 years"
         },
         {
           "page": 2,
@@ -478,65 +464,23 @@
     },
     {
       "area": "therapies",
-      "status": "covered",
+      "status": "differs",
       "evidence": [
         {
           "page": 3,
           "quote": "Manual Lymph Drainage €50 x 5 visits"
         }
       ],
-      "limits_status": "stated",
-      "limits": [
-        {
-          "money": {
-            "amount": 50.0,
-            "currency": "EUR"
-          },
-          "max_count": null,
-          "basis": "per_visit",
-          "evidence": [
-            {
-              "page": 3,
-              "quote": "Manual Lymph Drainage €50 x 5 visits"
-            }
-          ]
-        },
-        {
-          "money": null,
-          "max_count": 5,
-          "basis": "unspecified",
-          "evidence": [
-            {
-              "page": 3,
-              "quote": "Manual Lymph Drainage €50 x 5 visits"
-            }
-          ]
-        }
-      ],
+      "limits_status": "not_stated",
+      "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "stated",
-      "cost_sharing": [
-        {
-          "kind": "excess",
-          "money": {
-            "amount": 250.0,
-            "currency": "EUR"
-          },
-          "member_pct": null,
-          "basis": "unspecified",
-          "evidence": [
-            {
-              "page": 3,
-              "quote": "Outpatient excess per person €250"
-            }
-          ]
-        }
-      ],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
       "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": []
+      "other_rows": null
     },
     {
       "area": "pharmacy",
@@ -571,12 +515,7 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": [
-        {
-          "page": 3,
-          "quote": "Psycho-oncology Counselling €40 x 5 visits"
-        }
-      ]
+      "other_rows": []
     },
     {
       "area": "overseas_emergency",
@@ -587,31 +526,38 @@
           "quote": "Hospital bill for inpatient treatment Covered up to €55,000"
         }
       ],
-      "limits_status": "stated",
-      "limits": [
+      "limits_status": "differs",
+      "limits": [],
+      "limits_evidence": [
         {
-          "money": {
-            "amount": 55000.0,
-            "currency": "EUR"
-          },
-          "max_count": null,
-          "basis": "per_event",
-          "evidence": [
-            {
-              "page": 1,
-              "quote": "Hospital bill for inpatient treatment Covered up to €55,000"
-            }
-          ]
+          "page": 1,
+          "quote": "Hospital bill for inpatient treatment Covered up to €55,000"
         }
       ],
-      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": []
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "Repatriation expenses Covered up to €1 million"
+        },
+        {
+          "page": 1,
+          "quote": "Expenses for companion who remains with you Covered up to €1,000"
+        },
+        {
+          "page": 1,
+          "quote": "Companion repatriation expenses Covered up to €1,000"
+        },
+        {
+          "page": 1,
+          "quote": "24 hour telephone assistance Covered"
+        }
+      ]
     },
     {
       "area": "telemedicine",
@@ -636,7 +582,12 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": []
+      "other_rows": [
+        {
+          "page": 2,
+          "quote": "Nurse on call Covered"
+        }
+      ]
     }
   ],
   "exclusions": []

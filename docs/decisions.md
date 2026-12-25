@@ -14,16 +14,19 @@ Strength of evidence:
 | # | Choice | Strength | Evidence | Not proven |
 |---|---|---|---|---|
 | 1 | Two blind labellers from different vendors made the reference answers, a person settled the disputes | Observed | 39 sampled agreed fields all correct (`data/labels/compare-local/agreement.md`); six wrong limits found later (`data/caveats.json`) | That one labeller, or another pair, would have been worse |
-| 2 | Gemini Flash is the default reader for new documents | Measured, small | 38/43 exact limits and charges, DeepSeek 31/45 (`data/eval/`), 6 documents, rules v2, one run each. Five of the seven fields between them come from one Vhi plan: without it, 23/27 against 21/27 | That Gemini is better at all: one document carries the lead. Nor that it holds under rules v3 or on a second run |
+| 2 | Gemini Flash was the default reader for new documents. **Replaced** by 9 | Measured, small | 38/43 exact limits and charges, DeepSeek 31/45 (`data/eval/`), 6 documents, rules v2, one run each. Five of the seven fields between them come from one Vhi plan: without it, 23/27 against 21/27 | That Gemini is better at all: one document carries the lead. Nor that it holds under rules v3 or on a second run |
 | 3 | DeepSeek reads parsed pages, not plain text | Measured, too close to call | 31/45 against 30/45 | Any real difference: one field, one run |
 | 4 | Rules v3 for new plans | Unproven | v3 closes gaps found in v2 disputes (`LABELLING.md` §12) | That v3 gives more accurate plans: it has no score |
 | 5 | Every quote must be on its cited page before a plan is saved | Observed | Rejected a misquoting plan (Novobanco Açores) | It cannot catch a real quote read wrongly: it missed six wrong plans in the run of 2026-12-25 |
-| 6 | Six DeepSeek plans were held back and five published | Observed | Compared with the PDFs by Claude, not by a person | That the five have no error left |
+| 6 | Six DeepSeek plans were held back and five published. **Replaced** by 9 and 12 | Observed | Compared with the PDFs by Claude, not by a person | That the five had no error left |
 | 7 | Table rows read by pdfplumber are given to DeepSeek | Measured, **rejected** | Trial 1: 3 of 12 known mistakes avoided, 9 of 12 with DeepSeek's own parsing | Why the rows did worse |
 | 8 | One reading by DeepSeek is not enough to publish a plan | Measured, 3 documents | Trial 1, unchanged settings: the €125 excess was wrong in 1 run of 3, AXA's charges in 2 of 3 | How often this happens on other documents or with Gemini, which was not repeated |
 | 9 | Claude and DeepSeek both read each document, and only figures they agree on are shown | Measured, 20 documents | Trial 3: 133 of 138 agreed figures right (96%), DeepSeek alone 137 of 201 (68%) | New insurers, rules v3, and Claude Opus 5.6: the readings scored were made by the Opus version Claude Code used on 15-17 December |
 | 10 | The same with Gemini and DeepSeek | **Dropped** | Trial 2: Gemini's free daily limit ran out after 14 of 20 documents | Whether it is accurate: not scored |
 | 11 | Nothing new may depend on Gemini | Observed | Its daily limit stopped two runs on 2026-12-25 | |
+| 12 | A document can be kept out of the app by hand (`hold`), with the reason | Observed | Both models misread the same AXA paragraph in 2 of 19 documents, so agreement would have published it | That no other shared mistake is left: these were found because the mistake was already known |
+| 13 | A held or rejected document is left out whole, not shown in part | Unproven | A plan with its charges removed could look like a plan without charges | That readers would be misled |
+| 14 | "differs" is in the published files but not in `schema.py` | Unproven | The schema says what a document can state; this is about our readings | |
 
 ## Trial 1: table rows read without a model
 
@@ -144,3 +147,22 @@ of five documents is left out. All four misses are in one Vhi plan. The pair can
 
 **Adopted.** Both read every plan outside `data/gold`. Claude's reading is the base, and a figure the two differ on is
 shown as "readings differ" instead of a value.
+
+## First use of the adopted method
+
+2026-12-25, the 19 documents in `data/automatic.yaml`, rules v3. Claude's readings are new and blind, made with Claude
+Opus 5.6 through the `labeller` agent. `make pair` prints the current counts.
+
+- **Result:** 16 published with 57 points marked as differing, 3 held, 0 rejected in the end.
+- **Left out:** the two AXA plans (12 above), Millennium (its amounts are visible in the PDF but missing from its text, so
+  no quote can be checked).
+- **Rerun:** DeepSeek misquoted Novobanco Saúde Plus twice and passed on the one extra run Trial 2 allows.
+- **Cost:** at most $0.15 for DeepSeek on the last eight documents; the other eleven were read earlier.
+- **Known earlier mistakes.** DeepSeek's €125 excess on MyPlan Family's diagnostics, therapies and mental health, and its
+  "50% x 4" on Optimise Silver's Digital Doctor now show as "readings differ". So does MGC's 10-month GP wait, which
+  the document gives for childbirth. AXA's charges did not: both models make that mistake.
+- **Corrections asked of Claude.** Two of its readings failed the automatic checks and were sent back with the error, as
+  DeepSeek's are: 11 quotes in AXA VIP, spelled correctly where the PDF's text has lost letters, and one MGC quote
+  over 25 words. No value or status was to change.
+- **Agreed figures read against the PDF text by Claude:** the doubtful ones only, not all. No person has checked any.
+- **Chat:** its prompt changed to explain "differ", so its test was run again: 19 of 19, one run (`data/eval/`).

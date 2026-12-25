@@ -1,18 +1,16 @@
-"""Add a document at the "automatic" level: read by one model, checked by script, reviewed by nobody.
+"""Add a document at the "automatic" level: read by Claude and DeepSeek apart, reviewed by nobody.
 
 Usage:  python scripts/add_document.py ID URL COUNTRY [--type=table_of_cover]   list it, then process it
-        python scripts/add_document.py                  process every listed document without a plan yet
-        --deepseek: read with DeepSeek instead of Gemini
+        python scripts/add_document.py                  process every listed document DeepSeek has not read
 
-Each document is downloaded and pinned, sent to the model once (twice if the reply fails a check), and written
-to data/labels/automatic/ID.json only if it fits the schema and every quote is on the page it cites. Anything
-else is rejected with the reason. The app shows these plans marked as automatic. data/gold is never touched.
-This sends the PDF to Google, or to DeepSeek, and may cost money. Reads GEMINI_API_KEY and GEMINI_MODEL, or
-LLM_API_KEY, from the environment or .env.
+Each document is downloaded, pinned and read by DeepSeek (asked once more if the reply fails a check), into
+data/labels/deepseek-auto. Claude reads it separately: run the `labeller` agent of Claude Code on each id this
+prints, then `make pair` shows what the two agree on. data/gold is never touched.
+This sends the PDF to DeepSeek and costs about $0.03 a document, double in peak hours (01-04 and 06-10 UTC on
+weekdays). Reads LLM_API_KEY from the environment or .env.
 """
 
 import http.client
-import json
 import os
 import re
 import sys
@@ -26,13 +24,13 @@ import yaml
 import check_quotes
 import download
 import label_local
-from label_gemini import AuthError, DailyQuota, Post, label, load_env, make_post
-from labelling import AUTOMATIC, LABELS, ROOT, Plan, pdf_path, sources
+from label_gemini import load_env
+from labelling import AUTOMATIC, LABELS, ROOT, sources
 
-OUT = LABELS / "automatic"
+OUT = LABELS / "deepseek-auto"
 DEEPSEEK, DEEPSEEK_MODEL = "https://api.deepseek.com", "deepseek-flash"  # settings as scored in data/eval
 LANGUAGE = {"PT": "pt", "ES": "es", "IE": "en"}
-WORKERS = 4  # a reply takes minutes; eight at once ran into the free tier's per-minute limit
+WORKERS = 4  # a reply takes minutes
 
 
 def reserved(data: Path) -> set[str]:
@@ -63,37 +61,18 @@ def refuse(entry: dict[str, Any], taken: set[str], held: set[str]) -> None:
         raise ValueError(f"{entry['id']} or its URL is already in the project")
 
 
-def quotes_on_page(plan: Plan, pages: list[str]) -> None:
-    """Raise ValueError naming each quote that is not on its page, so the model can correct it."""
-    wrong = check_quotes.missing(plan.model_dump(mode="json"), pages)
-    if wrong:
-        listed = "; ".join(f"page {page}: {quote!r}" for page, quote in wrong)
-        raise ValueError(f"{len(wrong)} quotes are not word for word on the page they cite: {listed}")
-
-
-def process(source: dict[str, Any], model: str, post: Post | None, out: Path) -> str | None:
-    """Extract, check and publish one downloaded document. Returns why it was rejected, or None.
-    Without `post` (Gemini) it is read by DeepSeek."""
+def process(source: dict[str, Any], out: Path) -> str | None:
+    """Have DeepSeek read one downloaded document and check it. Returns why it was rejected, or None."""
     doc_id = source["id"]
     try:
-        pages = check_quotes.page_texts(doc_id)
-        if not any(p.strip() for p in pages):
+        if not any(p.strip() for p in check_quotes.page_texts(doc_id)):
             return "the PDF has no readable text, so its quotes could not be checked"
-        if post is None:
-            files = label_local.upload(DEEPSEEK, doc_id)
-            ask = partial(
-                label_local.chat, DEEPSEEK, model, temperature=0.2, effort="high", max_tokens=100_000
-            )
-            why = label_local.label_doc(doc_id, ask, model, out, 1, files, source)
-            return f"{' '.join(why.split())[:300]} (all of it: {doc_id}.error.json)" if why else None
-        pdf = pdf_path(doc_id).read_bytes()
-        if label(doc_id, source, pdf, model, post, out, check=lambda plan: quotes_on_page(plan, pages)):
-            return None
-        error_file = out / f"{doc_id}.error.json"
-        reason = json.loads(error_file.read_text(encoding="utf-8"))["error"]
-        return f"{' '.join(reason.split())[:300]} (all of it: {error_file.name})"
-    except (AuthError, DailyQuota) as error:
-        return f"not tried, run the command again later: {error}"
+        files = label_local.upload(DEEPSEEK, doc_id)
+        ask = partial(
+            label_local.chat, DEEPSEEK, DEEPSEEK_MODEL, temperature=0.2, effort="high", max_tokens=100_000
+        )
+        why = label_local.label_doc(doc_id, ask, DEEPSEEK_MODEL, out, 1, files, source)
+        return f"{' '.join(why.split())[:300]} (all of it: {doc_id}.error.json)" if why else None
     except (OSError, ValueError, http.client.HTTPException) as error:
         return repr(error)
 
@@ -101,15 +80,12 @@ def process(source: dict[str, Any], model: str, post: Post | None, out: Path) ->
 def main(argv: list[str]) -> int:
     args = [a for a in argv if not a.startswith("--")]
     types = [a.split("=", 1)[1] for a in argv if a.startswith("--type=")]
-    deepseek = "--deepseek" in argv
-    if len(args) not in (0, 3) or len(types) + deepseek != len(argv) - len(args):
+    if len(args) not in (0, 3) or len(types) != len(argv) - len(args):
         print(__doc__)
         return 2
     load_env(ROOT / ".env")
-    key = os.environ.get("LLM_API_KEY" if deepseek else "GEMINI_API_KEY")
-    model = DEEPSEEK_MODEL if deepseek else os.environ.get("GEMINI_MODEL")
-    if not key or not model:
-        print("Set GEMINI_API_KEY and GEMINI_MODEL, or LLM_API_KEY for DeepSeek, in .env (see .env.example).")
+    if not os.environ.get("LLM_API_KEY"):
+        print("Set LLM_API_KEY to your DeepSeek key in .env (see .env.example).")
         return 2
 
     listed = yaml.safe_load(AUTOMATIC.read_text(encoding="utf-8")) or []
@@ -137,20 +113,24 @@ def main(argv: list[str]) -> int:
         if state[e["id"]]["status"] != "ok"
     }
     ready = [e for e in todo if e["id"] not in rejected]
-    print(f"{len(ready)} documents to send to {model}", flush=True)
+    print(f"{len(ready)} documents to send to DeepSeek", flush=True)
 
     def one(source: dict[str, Any]) -> str | None:
-        why = process(source, model, None if deepseek else make_post(model, key), OUT)
-        print(("not added " if why else "added     ") + source["id"], flush=True)
+        why = process(source, OUT)
+        print(("not read  " if why else "read      ") + source["id"], flush=True)
         return why
 
     with ThreadPoolExecutor(WORKERS) as pool:
         for source, why in zip(ready, pool.map(one, ready), strict=True):
             if why:
                 rejected[source["id"]] = why
-    print(f"\n{len(todo) - len(rejected)} added, {len(rejected)} not added")
+    print(f"\n{len(todo) - len(rejected)} read, {len(rejected)} not read")
     for doc_id, why in rejected.items():
         print(f"  {doc_id}: {why}")
+    if waiting := [
+        e["id"] for e in listed if "hold" not in e and not (LABELS / "claude" / f"{e['id']}.json").exists()
+    ]:
+        print(f"Next: run the labeller agent in Claude Code on {', '.join(waiting)}, then: make pair")
     return 1 if rejected else 0
 
 

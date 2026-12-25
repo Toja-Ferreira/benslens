@@ -6,9 +6,9 @@ const name = (p: Plan) => `${/\(([^)]+)\)/.exec(p.insurer)?.[1] ?? p.insurer.spl
 
 // Everything a reader would act on; two cells are "the same" only if all of it reads the same.
 function lines(a: Area): [string, string][] {
-  if (a.status === "not_stated" || a.status === "excluded") return [];
+  if (a.status === "not_stated" || a.status === "excluded" || a.status === "differs") return [];
   return [
-    ["Limits", slotText(a.limits_status, a.limits.map(limitText))],
+    ["Limits", slotText(a.limits_status, a.limits.map(limitText)) + (a.other_rows?.length ? " (first item only; others on the plan's page)" : "")],
     ["You pay", slotText(a.cost_sharing_status, a.cost_sharing.map(costText))],
     ["Waiting", waitingText(a.waiting_status, a.waiting_period_days)],
   ];

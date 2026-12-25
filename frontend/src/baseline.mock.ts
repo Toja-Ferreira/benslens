@@ -29,6 +29,7 @@ export const EXPECT_LABEL: Record<Expect, string> = {
 export type Flag = { area: string; level: "gap" | "check" | "ok"; text: string };
 // Mock rule, deliberately plain: it only reads the area status already in the label.
 export function mockFlag(expect: Expect, status: Status): Flag["level"] {
+  if (status === "differs") return "check";
   if (expect === "extra") return status === "excluded" ? "check" : "ok";
   if (status === "covered") return "ok";
   if (status === "not_stated") return expect === "expected" ? "gap" : "check";

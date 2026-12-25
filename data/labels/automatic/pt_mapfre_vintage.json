@@ -9,7 +9,10 @@
   "tier_count": 2,
   "plan_name": "MAPFRE Saúde – Vintage (Vintage)",
   "ambiguities": [
-    "coverage.therapies: labelled 'Fisioterapia ao domicílio' as therapies; 'Tratamentos' in 'Ambulatório' may also encompass therapies"
+    "coverage.outpatient_gp.status: the row says only \"Consultas\", without naming general practice; read as covering both GP and specialist consultations",
+    "coverage.outpatient_specialist.status: the row says only \"Consultas\", without naming specialties; read as covering both GP and specialist consultations",
+    "coverage.therapies.status: physiotherapy is named only as a home assistance service; \"Tratamentos\" in the Ambulatório row does not name physiotherapy, so its €150 limit is not recorded here",
+    "coverage.pharmacy.status: \"Entrega de medicamentos – 1 entrega\" is a delivery service, not cover for the cost of medicines; labelled not_stated"
   ],
   "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
   "is_group_product": null,
@@ -25,7 +28,11 @@
     "network_model": [
       {
         "page": 1,
-        "quote": "funciona através de prestações convencionadas nos prestadores da Rede Médis."
+        "quote": "funciona através de prestações convencionadas nos prestadores da Rede Médis"
+      },
+      {
+        "page": 1,
+        "quote": "Não estão garantidas despesas fora da rede de prestadores convencionados."
       }
     ],
     "territorial_scope": [
@@ -390,7 +397,7 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Doenças que tenha antes de fazer o seguro de Saúde;"
+          "quote": "Doenças que tenha antes de fazer o seguro de Saúde"
         }
       ]
     },
@@ -399,7 +406,7 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Acidentes ou Doenças que estejam abrangidas por seguros obrigatórios (Acidentes de trabalho e de viação);"
+          "quote": "Acidentes ou Doenças que estejam abrangidas por seguros obrigatórios (Acidentes de trabalho e de viação)"
         }
       ]
     },
@@ -408,7 +415,7 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Acidentes com a prática profissional de desportos e participação como amador;"
+          "quote": "Acidentes com a prática profissional de desportos e participação como amador"
         }
       ]
     },

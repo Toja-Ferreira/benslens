@@ -208,5 +208,6 @@ each version. Changing a rule above the end-of-prompt marker, or the schema, mak
 - **v3** (2026-12-24): those rulings moved into §4 and §5; new bases `per_month`, `per_24_months`,
   `per_prescription` and `other` instead of "use the closest"; `other_rows`; which figure a period belongs to.
   Some of these came from reading the v2 test documents, so a v3 score on those six would mean nothing.
-  Only the automatic plans (`data/labels/automatic/`, one model, unreviewed) use v3, and v2 gold is not rewritten. Where a v2 limit is known to be wrong,
+  Only the automatic plans (`data/labels/automatic/`, two models, unreviewed) use v3, and v2 gold is not rewritten.
+  Where the two models differ, those files say `differs`, which is not a label. Where a v2 limit is known to be wrong,
   `data/caveats.json` says so and the app shows it corrected.
