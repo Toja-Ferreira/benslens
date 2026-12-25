@@ -1,9 +1,10 @@
-"""Download the documents listed in data/collected.yaml, and set a random test set aside before anyone reads them.
+"""Download the documents in data/collected.yaml and set a random test set aside before anyone reads them.
 
 Usage:  python scripts/collect.py fetch    download, record date and hash, measure likeness
         python scripts/collect.py draw     draw the test set once (docs/holdout-v3.md); refuses to draw again
 
-It prints no text from the documents. A site whose robots.txt forbids the file, or cannot be read, is left alone.
+It prints no text from the documents. A site whose robots.txt forbids the file, or cannot be read, is
+left alone.
 """
 
 import io
@@ -21,13 +22,12 @@ from urllib.parse import urlsplit
 import yaml
 from pypdf import PdfReader
 
-import check_quotes
 import download
 from labelling import AUTOMATIC, ROOT, sources
 
 LISTED, RECORD = ROOT / "data" / "collected.yaml", ROOT / "data" / "collected.json"
 SPLIT = ROOT / "data" / "splits" / "holdout-v3.txt"
-SEED, TEST = 20261225, {"PT": 4, "ES": 3, "IT": 3, "FR": 2}  # fixed before any file was downloaded
+SEED, TEST = 20261225, {"PT": 2, "ES": 1, "FR": 1}  # fixed before the draw (docs/holdout-v3.md)
 ALIKE, MAX_PAGES = 0.2, 60
 AGENT = "Mozilla/5.0 (benslens downloader)"
 
@@ -58,7 +58,8 @@ def document_date(path: Path) -> str | None:
 
 
 def runs(doc_id: str) -> set[tuple[str, ...]]:
-    words = " ".join(check_quotes.page_texts(doc_id)).lower().split()
+    pages = PdfReader(ROOT / "data" / "pdfs" / f"{doc_id}.pdf").pages
+    words = " ".join(page.extract_text() or "" for page in pages).lower().split()
     return set(zip(*(words[i:] for i in range(5)), strict=False))
 
 
@@ -81,7 +82,7 @@ def families(ids: list[str], text: dict[str, set[Any]]) -> list[list[str]]:
 
 
 def choose(country: str, groups: list[list[str]], count: int, rng: random.Random) -> dict[str, str]:
-    """One random document from each of `count` random families is the test; the rest of the family is hidden."""
+    """One random document from each of `count` random families is the test; the rest are hidden."""
     if len(groups) < count:
         raise ValueError(f"{country}: {len(groups)} families, {count} needed")
     chosen: dict[str, str] = {}
@@ -123,7 +124,8 @@ def fetch() -> int:
             record.append(entry | {"set": old.get(doc_id, {}).get("set")})
         print(
             f"{record[-1]['status']:22} {doc_id:32} pages {entry.get('pages', '-')!s:4} "
-            f"likeness {entry.get('likeness', '-')} {entry.get('closest', '')} {entry.get('error', '')[:80]}"
+            f"likeness {entry.get('likeness', '-')} {entry.get('closest', '')} {entry.get('error', '')[:80]}",
+            flush=True,
         )
     RECORD.write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return 0

@@ -1,6 +1,6 @@
 # Holdout for rules v3
 
-**Status: documents chosen on 2026-12-25, nothing labelled, so there is no v3 score.**
+**Status: 4 of at least 12 documents chosen on 2026-12-25, nothing labelled, so there is no v3 score.**
 
 ### How they were chosen (written before any file was downloaded)
 - Pool: `data/collected.yaml`, every document found on an insurer's own site. The Multicare, Aegon Santander and
@@ -10,7 +10,13 @@
 - Files with a likeness of 0.2 or more to each other form a family. `scripts/collect.py draw` picks families at
   random (seed 20261225): 4 for Portugal, 3 for Spain, 3 for Italy, 2 for France. One random document of each is
   the test. The rest of its family is kept out of the app too.
-- This replaces "four per country" for Portugal, Spain and Ireland: Ireland gets no new documents.
+- **Changed after the download and before the draw:** 2 for Portugal, 1 for Spain, 1 for France, none for Italy.
+  The files that qualified form only 4 families in Portugal, 3 in Spain, 3 in France and 1 in Italy. The first
+  numbers would have kept every new Portuguese insurer out of the app. What was known at this point: page counts,
+  likeness and families, not what any file says.
+- **Four documents are not enough for a score.** The rule below asks for 12. They are a start: add more, drawn the
+  same way, before scoring anything on them.
+- Ireland gets no new documents, so "four per country" no longer applies.
 - The ids are in `data/splits/holdout-v3.txt`, the hashes in `data/collected.json`. They are not in
   `data/sources.yaml` yet, because that list feeds the published plans.
 - Seen before the draw: only the titles and short excerpts that web searches returned.
