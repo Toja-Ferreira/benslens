@@ -48,6 +48,10 @@
       "evidence": [
         {
           "page": 1,
+          "quote": "¿Qué no está asegurado? En el Módulo de Asistencia Sanitaria IMQ Salud Vital +60"
+        },
+        {
+          "page": 1,
           "quote": "Cualquier asistencia que precise internamiento hospitalario o en hospital de día, así como las intervenciones quirúrgicas."
         }
       ],
@@ -66,6 +70,10 @@
       "area": "day_case",
       "status": "excluded",
       "evidence": [
+        {
+          "page": 1,
+          "quote": "¿Qué no está asegurado? En el Módulo de Asistencia Sanitaria IMQ Salud Vital +60"
+        },
         {
           "page": 1,
           "quote": "Cualquier asistencia que precise internamiento hospitalario o en hospital de día, así como las intervenciones quirúrgicas."
@@ -235,7 +243,7 @@
     },
     {
       "area": "optical",
-      "status": "excluded",
+      "status": "differs",
       "evidence": [
         {
           "page": 1,
@@ -289,6 +297,10 @@
       "area": "pharmacy",
       "status": "excluded",
       "evidence": [
+        {
+          "page": 1,
+          "quote": "¿Qué no está asegurado? En el Módulo de Asistencia Sanitaria IMQ Salud Vital +60"
+        },
         {
           "page": 1,
           "quote": "Los medicamentos y productos químico/farmacéuticos"

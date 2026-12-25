@@ -34,8 +34,7 @@ were themselves made with models and only partly checked by a person. Details ar
   nobody; the site flags each one. The other 26 are reference answers, partly checked by hand.
 - **Both models can make the same mistake.** It was found in 4 of the 48, all Spanish, and one of them had been
   live for some hours. There may be others.
-  Another: of the 16 areas shown as excluded on Portuguese plans, 9 were not excluded for the whole plan. Those are now
-  "not confirmed". The exclusions of Spanish and Italian plans have not been read again.
+  Another: of the 30 areas shown as excluded, 13 were not excluded for the whole plan. Those are now "not confirmed".
 - **France and Italy are new ground.** The method was never tested on French or Italian documents, and their public
   healthcare data has no score. In the Italian plans the models differ on most points.
 - **Every plan found is shown, with flags, even when little of it could be confirmed.** A value the models disagree on, one

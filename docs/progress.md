@@ -18,7 +18,8 @@ values, still not filled in. Every plan was opened at 375 px in Portuguese, thre
 
 **Exclusions checked** (row 43): the 16 areas shown as excluded on Portuguese automatic plans were read in the full PDFs.
 9 were wrong as whole-plan exclusions, 2 cannot be shown by a quote, 5 stay with better quotes. Rows 5, 16, 51, 55 and 57 of
-the check sheet have a note in a new last column; their values are as drawn. No model call was paid for.
+the check sheet have a note in a new last column; their values are as drawn. The 14 on Spanish and Italian plans followed (row 44): 4 were
+wrong, 10 stay with better quotes. No model call was paid for.
 
 **Spent on model calls:** about $0.86 of 5 EUR, worked out from the token counts at the off-peak price (31 readings by
 DeepSeek and their corrections, 25 December).

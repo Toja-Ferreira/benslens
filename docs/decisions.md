@@ -55,7 +55,8 @@ Strength of evidence:
 | 40 | In a comparison an area counts as different only if a confirmed value differs, and as the same only if every value is confirmed. The rest is counted as "cannot compare". An unconfirmed plan or public value gives no flag at all | Owner's decision (row 36) | | |
 | 41 | A table of cover may now also be French, not only Irish (`backend/app/schema.py`) | Observed | Harmonie Mutuelle's document is one. The prompt text is unchanged, so its hash is too | |
 | 42 | Eight Multicare and Victoria values are added to the check sheet, after the 50 there, which are unchanged. Drawn by the same script: half figures, one plan at a time | Owner's decision | | |
-| 43 | On the Portuguese automatic plans, "excluded" is shown only when the exclusion holds for the whole plan and its quotes show that by themselves. Otherwise the area is not confirmed. A test asks for a quote chosen for each one | Owner's decision, 2026-12-25 | All 16 read in the full PDFs (section "Showing every plan"): 9 did not hold for the whole plan | The reading rules are unchanged, so new readings can repeat the mistake; the test stops a Portuguese one from being shown. The exclusions of the other countries were not read again |
+| 43 | On the Portuguese automatic plans, "excluded" is shown only when the exclusion holds for the whole plan and its quotes show that by themselves. Otherwise the area is not confirmed. A test asks for a quote chosen for each one | Owner's decision, 2026-12-25 | All 16 read in the full PDFs (section "Showing every plan"): 9 did not hold for the whole plan | The reading rules are unchanged, so new readings can repeat the mistake; the test stops one from being shown |
+| 44 | The same rule for the Spanish and Italian automatic plans | Owner's decision, 2026-12-25 | All 14 read in the full PDFs: 4 did not hold | |
 
 ## Trial 1: table rows read without a model
 
@@ -232,6 +233,16 @@ corrections are in `data/automatic.yaml`.
 | Aegon Santander CUF | mental health, medicines | Excluded for the whole plan | Kept, better quotes (2) |
 | ok! saúde | mental health, medicines | Excluded for the whole plan | Kept, better quotes (2) |
 | Allianz 55 Mais | mental health | Excluded for the whole plan, unless psychiatry visits are agreed | Kept, better quote |
+
+**The 14 Spanish and Italian exclusions (row 44).** 10 stay, with better quotes: medicines in Acunsa, IMQ and MútuaTerrassa,
+hospital and day surgery in IMQ, glasses in Alter Mutua, MGC, Nobis and Crédit Agricole, and mental health in Nobis.
+4 are now not confirmed. After this there is no gap, and 88 areas say "Check" and 139 are left out.
+
+| Plan | Area | What the document says |
+|---|---|---|
+| Alter Mutua, MGC | medicines | Excluded outside hospital, but the plan pays for some medicines with chemotherapy (p. 1) |
+| IMQ Vital +60 | glasses | Excludes correcting short sight and the like; glasses are not named |
+| Crédit Agricole | mental health | Mental illness is excluded, but optional packages give sessions with a psychologist (p. 54, 57) |
 
 ## Public baseline
 
