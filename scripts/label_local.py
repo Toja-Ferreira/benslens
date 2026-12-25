@@ -31,7 +31,7 @@ from pypdf import PdfReader, PdfWriter
 import check_quotes
 import label_chat
 from label_gemini import log_usage
-from labelling import build_prompt, pdf_path, sources, write_error
+from labelling import Plan, build_prompt, pdf_path, sources, write_error
 
 BASE = "http://127.0.0.1:10100/inference/v1"
 Message = dict[str, Any]
@@ -110,6 +110,7 @@ def label_doc(
     out: Path,
     retries: int,
     files: list[str] | None = None,
+    source: dict[str, Any] | None = None,
 ) -> str | None:
     """Label one document and return None, or the last error (then <id>.error.json replaces any label)."""
     pages = check_quotes.page_texts(doc_id)
@@ -125,14 +126,16 @@ def label_doc(
         {"role": "system", "content": build_prompt()},
         {"role": "user", "content": content},
     ]
+
+    def check(plan: Plan) -> None:
+        bad = check_quotes.missing(plan.model_dump(mode="json"), pages)
+        if bad:
+            raise ValueError(f"These (page, quote) pairs are not on the page you cited: {bad}")
+
     error, reply = "", ""
     for attempt in range(1, retries + 2):
         reply = ask(messages)
-        error = label_chat.add(doc_id, reply, model, out, log=False) or ""
-        if not error:
-            label = json.loads((out / f"{doc_id}.json").read_text(encoding="utf-8"))
-            bad = check_quotes.missing(label, pages)
-            error = f"These (page, quote) pairs are not on the page you cited: {bad}" if bad else ""
+        error = label_chat.add(doc_id, reply, model, out, log=False, source=source, check=check) or ""
         if not error:
             log_usage(out, label_chat.usage_record(doc_id, model, "local", attempt))
             return None

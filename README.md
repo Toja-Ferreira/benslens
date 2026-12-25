@@ -168,9 +168,10 @@ They are **model-assisted, not hand-labelled ground truth**:
 ```bash
 make add ID=es_example URL=https://... COUNTRY=ES     # TYPE=table_of_cover for an Irish table
 ```
-This sends the PDF to Gemini with your key and may cost money. The checks catch invented quotes and
+This sends the PDF to Gemini with your key and may cost money. `DEEPSEEK=1` uses DeepSeek instead, which scored
+lower on exact amounts; `data/labels/automatic/usage.jsonl` says which model read each plan. The checks catch invented quotes and
 contradictions. They do **not** catch a real quote read wrongly, or a benefit that was missed. The best evidence
-of accuracy is the Gemini score above, from six other documents and v2 of the rules. The plans so far come from
+of accuracy is each model's score above, from six other documents and v2 of the rules. The plans so far come from
 insurers and templates already in the project, so they say little about a new insurer.
 
 ## Run it

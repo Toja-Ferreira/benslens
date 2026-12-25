@@ -8,6 +8,7 @@ import yaml
 import add_document
 import check_quotes
 import download
+import label_local
 from app.schema import CoverageArea, Plan
 from labelling import sources
 
@@ -57,6 +58,24 @@ def test_a_second_bad_quote_rejects_the_document(tmp_path: Path, monkeypatch: py
     why, sent = process(tmp_path, monkeypatch, ["made up", "again"], ["Hospitalización incluida"])
     assert why is not None and "again" in why and len(sent) == 2
     assert not (tmp_path / "es_x.json").exists() and (tmp_path / "es_x.error.json").exists()
+
+
+def test_deepseek_never_publishes_a_plan_with_a_bad_quote(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    replies = ["made up", "Hospitalización"]
+    published: list[bool] = []
+
+    def chat(*_: Any, **__: Any) -> str:
+        published.append((tmp_path / "es_x.json").exists())
+        return str(reply(replies.pop(0))["candidates"][0]["content"]["parts"][0]["text"])
+
+    monkeypatch.setattr(check_quotes, "page_texts", lambda _: ["Hospitalización incluida"])
+    monkeypatch.setattr(label_local, "upload", lambda *_: ["f1"])
+    monkeypatch.setattr(label_local, "chat", chat)
+    assert add_document.process(SOURCE, "m", None, tmp_path) is None
+    assert published == [False, False]  # nothing is live while the bad quote is being corrected
+    assert (tmp_path / "es_x.json").exists()
 
 
 def test_a_scan_is_rejected_before_anything_is_sent(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

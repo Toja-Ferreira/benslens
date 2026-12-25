@@ -2,6 +2,7 @@ import io
 import json
 import urllib.request
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -16,10 +17,14 @@ from labelling import build_prompt
 def fake_add(quote: str, errors: list[str]) -> Any:
     """Stands in for label_chat.add: fail with the queued errors, then save a label citing `quote`."""
 
-    def add(doc_id: str, text: str, model: str, out: Path, log: bool = True) -> str | None:
+    def add(doc_id: str, text: str, model: str, out: Path, log: bool, source: Any, check: Any) -> str | None:
         if errors:
             return errors.pop(0)
         label = {"coverage": [{"evidence": [{"page": 1, "quote": quote}]}]}
+        try:
+            check(SimpleNamespace(model_dump=lambda mode: label))
+        except ValueError as e:
+            return str(e)
         (out / f"{doc_id}.json").write_text(json.dumps(label), encoding="utf-8")
         return None
 

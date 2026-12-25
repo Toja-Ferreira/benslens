@@ -2,11 +2,13 @@
 
 Usage:  python scripts/add_document.py ID URL COUNTRY [--type=table_of_cover]   list it, then process it
         python scripts/add_document.py                  process every listed document without a plan yet
+        --deepseek: read with DeepSeek instead of Gemini
 
-Each document is downloaded and pinned, sent to Gemini once (twice if the reply fails a check), and written
+Each document is downloaded and pinned, sent to the model once (twice if the reply fails a check), and written
 to data/labels/automatic/ID.json only if it fits the schema and every quote is on the page it cites. Anything
 else is rejected with the reason. The app shows these plans marked as automatic. data/gold is never touched.
-This sends the PDF to Google and may cost money. Reads GEMINI_API_KEY and GEMINI_MODEL like label_gemini.py.
+This sends the PDF to Google, or to DeepSeek, and may cost money. Reads GEMINI_API_KEY and GEMINI_MODEL, or
+LLM_API_KEY, from the environment or .env.
 """
 
 import http.client
@@ -15,6 +17,7 @@ import os
 import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -22,10 +25,12 @@ import yaml
 
 import check_quotes
 import download
+import label_local
 from label_gemini import AuthError, DailyQuota, Post, label, load_env, make_post
 from labelling import AUTOMATIC, LABELS, ROOT, Plan, pdf_path, sources
 
 OUT = LABELS / "automatic"
+DEEPSEEK, DEEPSEEK_MODEL = "https://api.deepseek.com", "deepseek-flash"  # settings as scored in data/eval
 LANGUAGE = {"PT": "pt", "ES": "es", "IE": "en"}
 WORKERS = 4  # a reply takes minutes; eight at once ran into the free tier's per-minute limit
 
@@ -66,13 +71,21 @@ def quotes_on_page(plan: Plan, pages: list[str]) -> None:
         raise ValueError(f"{len(wrong)} quotes are not word for word on the page they cite: {listed}")
 
 
-def process(source: dict[str, Any], model: str, post: Post, out: Path) -> str | None:
-    """Extract, check and publish one downloaded document. Returns why it was rejected, or None."""
+def process(source: dict[str, Any], model: str, post: Post | None, out: Path) -> str | None:
+    """Extract, check and publish one downloaded document. Returns why it was rejected, or None.
+    Without `post` (Gemini) it is read by DeepSeek."""
     doc_id = source["id"]
     try:
         pages = check_quotes.page_texts(doc_id)
         if not any(p.strip() for p in pages):
             return "the PDF has no readable text, so its quotes could not be checked"
+        if post is None:
+            files = label_local.upload(DEEPSEEK, doc_id)
+            ask = partial(
+                label_local.chat, DEEPSEEK, model, temperature=0.2, effort="high", max_tokens=100_000
+            )
+            why = label_local.label_doc(doc_id, ask, model, out, 1, files, source)
+            return f"{' '.join(why.split())[:300]} (all of it: {doc_id}.error.json)" if why else None
         pdf = pdf_path(doc_id).read_bytes()
         if label(doc_id, source, pdf, model, post, out, check=lambda plan: quotes_on_page(plan, pages)):
             return None
@@ -88,13 +101,15 @@ def process(source: dict[str, Any], model: str, post: Post, out: Path) -> str | 
 def main(argv: list[str]) -> int:
     args = [a for a in argv if not a.startswith("--")]
     types = [a.split("=", 1)[1] for a in argv if a.startswith("--type=")]
-    if len(args) not in (0, 3) or len(types) != len(argv) - len(args):
+    deepseek = "--deepseek" in argv
+    if len(args) not in (0, 3) or len(types) + deepseek != len(argv) - len(args):
         print(__doc__)
         return 2
     load_env(ROOT / ".env")
-    key, model = os.environ.get("GEMINI_API_KEY"), os.environ.get("GEMINI_MODEL")
+    key = os.environ.get("LLM_API_KEY" if deepseek else "GEMINI_API_KEY")
+    model = DEEPSEEK_MODEL if deepseek else os.environ.get("GEMINI_MODEL")
     if not key or not model:
-        print("Set GEMINI_API_KEY and GEMINI_MODEL in .env (see .env.example).")
+        print("Set GEMINI_API_KEY and GEMINI_MODEL, or LLM_API_KEY for DeepSeek, in .env (see .env.example).")
         return 2
 
     listed = yaml.safe_load(AUTOMATIC.read_text(encoding="utf-8")) or []
@@ -125,7 +140,7 @@ def main(argv: list[str]) -> int:
     print(f"{len(ready)} documents to send to {model}", flush=True)
 
     def one(source: dict[str, Any]) -> str | None:
-        why = process(source, model, make_post(model, key), OUT)
+        why = process(source, model, None if deepseek else make_post(model, key), OUT)
         print(("not added " if why else "added     ") + source["id"], flush=True)
         return why
 
