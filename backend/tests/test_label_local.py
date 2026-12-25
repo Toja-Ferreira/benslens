@@ -219,3 +219,21 @@ def test_files_go_with_their_page_and_after_the_purpose(
     monkeypatch.setattr(urllib.request, "urlopen", urlopen)
     assert label_local.upload_page("http://h", b"%PDF") == "f9"
     assert seen[1].index(b'name="purpose"') < seen[1].index(b'name="file"') < seen[1].index(b"%PDF")
+
+
+def test_table_rows_keep_each_value_with_its_label(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    rows = [["", None, "Public"], ["Digital\nDoctor", None, "Unlimited"], ["GP", None, ""], ["", None, ""]]
+    assert label_local.table_text(rows) == " | Public\nDigital Doctor | Unlimited\nGP | "
+    assert label_local.table_text([["", None]]) == ""
+
+    seen: list[str] = []
+
+    def ask(messages: list[Message]) -> str:
+        seen.append(messages[1]["content"])
+        return "{}"
+
+    monkeypatch.setattr("check_quotes.page_texts", lambda doc_id: ["one", "two"])
+    monkeypatch.setattr(label_chat, "add", lambda *a, **k: "bad")
+    label_local.label_doc("doc", ask, "m", tmp_path, 0, tables=["a | b", ""])
+    assert "--- PAGE 1 ---\none\n--- TABLES ON PAGE 1 ---\na | b\n--- PAGE 2 ---\ntwo\n" in seen[0]
+    assert "TABLES ON PAGE 2" not in seen[0]

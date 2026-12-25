@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["httpx2", "mypy", "pytest", "ruff", "types-PyYAML"]
+dev = ["httpx2", "mypy", "pdfplumber", "pytest", "ruff", "types-PyYAML"]
 
 [tool.setuptools]
 packages = []  # nothing to package: install only the dependencies
