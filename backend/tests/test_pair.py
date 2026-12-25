@@ -24,7 +24,8 @@ def plan(**gp: Any) -> dict[str, Any]:
     gp_area |= {"status": "covered", "evidence": ev("GP"), "other_rows": [], **gp}
     body = {"plan_id": "x", "source_url": "https://a", "doc_type": "ipid", "country": "IE", "language": "en"}
     made = Plan.model_validate({**body, "insurer": "X", "product_name": "Y", "coverage": areas})
-    return made.model_dump(mode="json")
+    data: dict[str, Any] = made.model_dump(mode="json")
+    return data
 
 
 def limit(amount: int, quote: str) -> dict[str, Any]:
