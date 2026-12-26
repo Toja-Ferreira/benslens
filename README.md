@@ -241,7 +241,7 @@ documents it was 36 of 40. The full test, and what speaks against it, is in `doc
 **What it does not catch:** a mistake both models make. It was found in 4 of the 48 plans (two from AXA, Previsora
 and Acunsa): each model gave the charge for using your own doctor as the charge for all care. Their charges show as
 "not confirmed" (`unconfirmed` in `data/automatic.yaml`), and were found only because that mistake was already known. No person has checked
-the rest. `docs/check-sheet.csv` has 58 values drawn for a person to check, still empty. The 20 test documents came from
+the rest. `docs/check-sheet.csv` has 58 values drawn for a person to check; 14 are answered so far. The 20 test documents came from
 Portuguese, Spanish and Irish insurers, and say little about a new one.
 
 ## Against public healthcare
