@@ -58,6 +58,19 @@ def test_only_health_pdfs_are_picked_from_a_page() -> None:
     assert watch.links("https://x.pt/p", down) is None
 
 
+def test_a_site_that_does_not_answer_is_asked_only_twice() -> None:
+    urls = {str(i): f"https://down.pt/{i}" for i in range(5)} | {"up": "https://up.pt/a"}
+    asked = []
+
+    def ask(key: str) -> str:
+        asked.append(key)
+        return "same" if key == "up" else "unknown"
+
+    states = watch.by_site(urls, ask, "unknown")
+    assert sorted(asked) == ["0", "1", "up"]
+    assert states == {**dict.fromkeys("01234", "unknown"), "up": "same"}
+
+
 def test_every_document_is_pinned_as_it_was_read() -> None:
     saved = json.loads(watch.PINNED.read_text(encoding="utf-8"))["documents"]
     files = [watch.DATA / f for f in ("manifest.json", "automatic.manifest.json")]
