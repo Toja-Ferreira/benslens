@@ -5,7 +5,7 @@
   "country": "PT",
   "language": "pt",
   "insurer": "Médis - Companhia Portuguesa de Seguros de Saúde, S.A.",
-  "product_name": "Seguros Médis Light e Médis Dental",
+  "product_name": "Seguro Médis Light",
   "tier_count": 1,
   "plan_name": null,
   "ambiguities": [
@@ -214,93 +214,23 @@
     },
     {
       "area": "dental",
-      "status": "covered",
+      "status": "differs",
       "evidence": [
         {
           "page": 1,
           "quote": "Consultas de medicina dentária – ilimitado"
         }
       ],
-      "limits_status": "none",
+      "limits_status": "not_stated",
       "limits": [],
-      "limits_evidence": [
-        {
-          "page": 1,
-          "quote": "Consultas de medicina dentária – ilimitado"
-        }
-      ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": [
-        {
-          "page": 1,
-          "quote": "Compósitos para selar fissuras - 1 de 2 em 2 anos"
-        },
-        {
-          "page": 1,
-          "quote": "Aplicação tópica de fluoretos - 1 de 6 em 6 meses"
-        },
-        {
-          "page": 1,
-          "quote": "Destartarização bimaxilar - 1 de 6 em 6 meses"
-        },
-        {
-          "page": 1,
-          "quote": "Remoção pigmento dentário com jato - 1 de 6 em 6 meses"
-        },
-        {
-          "page": 1,
-          "quote": "Ortopantomografia - 1 por anuidade"
-        },
-        {
-          "page": 1,
-          "quote": "Restauração - 3 por anuidade"
-        },
-        {
-          "page": 1,
-          "quote": "Proteção pulpar - 3 por anuidade"
-        },
-        {
-          "page": 1,
-          "quote": "Primeira sessão de endodontia - 1 por anuidade"
-        },
-        {
-          "page": 1,
-          "quote": "Sessões seguintes endodontia - 2 por anuidade"
-        },
-        {
-          "page": 1,
-          "quote": "Exodontia de dente decíduo - ilimitado"
-        },
-        {
-          "page": 1,
-          "quote": "Exodontia dente com odontosecção e osteotomia. - ilimitado"
-        },
-        {
-          "page": 1,
-          "quote": "Exodontia dente multirradicular - ilimitado"
-        },
-        {
-          "page": 1,
-          "quote": "Exodontia dente monorradicular - ilimitado"
-        },
-        {
-          "page": 1,
-          "quote": "Estudo para tratamento de implantologia - 1 por anuidade"
-        },
-        {
-          "page": 1,
-          "quote": "Estudo para ortodontia - 1 por anuidade"
-        },
-        {
-          "page": 1,
-          "quote": "Controle aparelho fixo - 3 por ano 6 ao longo do contrato"
-        }
-      ]
+      "other_rows": null
     },
     {
       "area": "optical",
@@ -394,27 +324,15 @@
     },
     {
       "area": "telemedicine",
-      "status": "covered",
+      "status": "differs",
       "evidence": [
         {
           "page": 1,
           "quote": "Consulta médico online - 2 por anuidade"
         }
       ],
-      "limits_status": "stated",
-      "limits": [
-        {
-          "money": null,
-          "max_count": 2,
-          "basis": "per_year",
-          "evidence": [
-            {
-              "page": 1,
-              "quote": "Consulta médico online - 2 por anuidade"
-            }
-          ]
-        }
-      ],
+      "limits_status": "not_stated",
+      "limits": [],
       "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
@@ -422,7 +340,7 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": []
+      "other_rows": null
     }
   ],
   "exclusions": [

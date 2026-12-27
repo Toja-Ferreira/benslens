@@ -163,6 +163,22 @@ def merge(claude: Baseline, deepseek: Baseline, answers: dict[str, str]) -> list
     return areas
 
 
+def better_quotes(areas: list[Json], chosen: dict[str, list[Json]]) -> None:
+    """Replace quotes, never answers (data/baseline/evidence.yaml). Each must be on the page it cites."""
+    by_name = {a["area"]: a for a in areas}
+    for place, items in chosen.items():
+        area, field = place.split(".")
+        for item in items:
+            kept = TEXT / "evidence" / f"{item['id']}.{item['page']}.txt"
+            if not kept.exists():
+                pages = source_pages({"id": item["id"], "pages": [item["page"]]}, fetch_url(item["url"]))
+                kept.parent.mkdir(parents=True, exist_ok=True)
+                kept.write_text(pages[item["id"], item["page"]], encoding="utf-8")
+            if not contains(normalise(kept.read_text(encoding="utf-8")), normalise(item["quote"])):
+                raise ValueError(f"{place}: the quote is not on page {item['page']} of {item['id']}")
+        by_name[area][field] = [{"page": i["page"], "quote": i["quote"], "source": i["id"]} for i in items]
+
+
 def score(claude: Baseline, deepseek: Baseline, answers: dict[str, str]) -> dict[str, int]:
     """Counts over the 30 answers of one country (status and charge of 15 areas)."""
     a, b = (
@@ -198,6 +214,7 @@ def pair(sources: dict[str, list[Json]]) -> int:
     checked = DATA / "answers.json"
     answers = json.loads(checked.read_text(encoding="utf-8")) if checked.exists() else {}
     dropped = yaml.safe_load((DATA / "rejected.yaml").read_text(encoding="utf-8"))
+    chosen = yaml.safe_load((DATA / "evidence.yaml").read_text(encoding="utf-8"))
     rows = {}
     for country, entries in sources.items():
         pages = load_pages(country)
@@ -210,6 +227,9 @@ def pair(sources: dict[str, list[Json]]) -> int:
         mine = answers.get(country, {})
         # Without a key, only answers whose quotes were found not to support them are held back.
         areas = merge(claude, deepseek, mine or dict.fromkeys(dropped.get(country, {}), "rejected"))
+        extra = chosen.get(country, {})
+        better_quotes(areas, extra)
+        entries = [*entries, *({**i, "pages": [i["page"]]} for items in extra.values() for i in items)]
         if mine:
             rows[country] = score(claude, deepseek, mine)
         used = {e["source"] for a in areas for f in FIELDS.values() for e in a[f]}

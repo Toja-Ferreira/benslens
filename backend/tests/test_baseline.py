@@ -108,6 +108,21 @@ def test_a_rejected_answer_is_not_shown() -> None:
     assert areas["outpatient_gp"]["charge"] == baseline.UNSETTLED
 
 
+def test_a_better_quote_replaces_the_quotes_and_must_be_on_its_page(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.setattr(baseline, "TEXT", tmp_path)
+    (tmp_path / "evidence").mkdir()
+    (tmp_path / "evidence" / "act.2.txt").write_text("The service provides GP care.", encoding="utf-8")
+    areas = baseline.merge(reading(outpatient_gp=GP), reading(outpatient_gp=GP), {})
+    item = {"id": "act", "title": "Act", "url": "x", "page": 2, "quote": "provides GP care"}
+    baseline.better_quotes(areas, {"outpatient_gp.evidence": [item]})
+    gp = next(a for a in areas if a["area"] == "outpatient_gp")
+    assert (gp["status"], gp["evidence"]) == ("covered", quote("act", 2, "provides GP care"))
+    with pytest.raises(ValueError, match="not on page"):
+        baseline.better_quotes(areas, {"outpatient_gp.evidence": [{**item, "quote": "invented"}]})
+
+
 def test_a_failed_download_changes_nothing(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.setattr(baseline, "DATA", tmp_path)
     monkeypatch.setattr(baseline, "TEXT", tmp_path / "text")

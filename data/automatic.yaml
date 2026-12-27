@@ -139,6 +139,10 @@
   doc_type: ipid
   country: PT
   language: pt
+  # One PDF for two products sold apart or together. Dentist and online doctor are in its Médis Dental list, and Médis
+  # Dental has its own entry. Médis's proposal form gives Light no dentist, and an online doctor without the "2 por ano".
+  product_name: Seguro Médis Light
+  unconfirmed: [dental, telemedicine]
 - id: pt_generali_saude_individual
   url: https://www.generalitranquilidade.pt/-/media/files/particulares-saude-individual/ficha-produto-dds-saude-individual.pdf
   doc_type: ipid

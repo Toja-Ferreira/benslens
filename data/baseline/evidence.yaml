@@ -1,0 +1,12 @@
+# Better quotes for answers both readings already agree on. The answer never changes; only the quotes shown do.
+# The readers did not see these sources, so they are not in sources.yaml (that would change the prompt).
+# `make baseline` downloads each one once and stops if a quote is not on its page.
+# Form: COUNTRY: {area.evidence or area.charge_evidence: [{id, title, url, page, quote}]}
+PT:
+  # The quote both readings gave is about joining up physical and mental care, not about who provides it.
+  mental_health.evidence:
+    - id: pt_dl113_2021
+      title: Decreto-Lei n.º 113/2021, serviços de saúde mental
+      url: https://files.diariodarepublica.pt/1s/2021/12/24000/0010400118.pdf
+      page: 3
+      quote: Os cuidados de saúde mental são prestados por instituições do SNS e por entidades privadas ou do setor social, nos termos da lei

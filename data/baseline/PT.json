@@ -56,6 +56,12 @@
       "url": "https://www.sns24.gov.pt/pt/servico/beneficios-adicionais-de-saude/",
       "pdf": false,
       "lang": "pt"
+    },
+    "pt_dl113_2021": {
+      "title": "Decreto-Lei n.º 113/2021, serviços de saúde mental",
+      "url": "https://files.diariodarepublica.pt/1s/2021/12/24000/0010400118.pdf",
+      "pdf": true,
+      "lang": "pt"
     }
   },
   "areas": [
@@ -282,14 +288,9 @@
       "status": "covered",
       "evidence": [
         {
-          "page": 5,
-          "quote": "Promovem modelos de integração de níveis de cuidados, de cuidados de saúde física e mental",
-          "source": "pt_estatuto_sns"
-        },
-        {
-          "page": 5,
-          "quote": "Promovem modelos de integração de níveis de cuidados, de cuidados de saúde física e mental e de respostas de saúde e sociais",
-          "source": "pt_estatuto_sns"
+          "page": 3,
+          "quote": "Os cuidados de saúde mental são prestados por instituições do SNS e por entidades privadas ou do setor social, nos termos da lei",
+          "source": "pt_dl113_2021"
         }
       ],
       "charge": "free",
