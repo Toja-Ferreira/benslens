@@ -1,0 +1,38 @@
+# Insurers' pages that link to their health documents, checked daily by scripts/watch.py for links not seen before.
+# Portugal only. After adding a page, or once a new link has been dealt with: .venv/bin/python scripts/watch.py pin
+# Not here, because a script finds no health documents there: Allianz (refuses programs), Victoria,
+# Generali Tranquilidade, Crédito Agrícola and Millennium. Their known files are still checked for changes where they answer.
+- https://www.medis.pt/seguros-de-saude/saude-medis/
+- https://www.medis.pt/seguros-de-saude/medis-dental/
+- https://www.medis.pt/seguros-de-saude/vintage/
+- https://seguros.medis.pt/simuladores/dental/
+- https://www.mapfre.pt/particulares/seguros-saude/saude/
+- https://www.mapfre.pt/particulares/seguros-saude/mapfre-saude-light/
+- https://www.mapfre.pt/particulares/seguros-saude/seguro-dental/
+- https://www.mapfre.pt/particulares/seguros-saude/saude-vintage/
+- https://www.mapfre.pt/empresas/colaboradores/seguros-saude/
+- https://www.mapfre.pt/empresas/seguro-saude-empresas/
+- https://www.novobanco.pt/particulares/seguros/seguro-saude
+- https://www.novobanco.pt/particulares/seguros/seguro-saude-plus
+- https://www.novobanco.pt/particulares/seguros/seguro-saude-senior
+- https://www.novobanco.pt/particulares/seguros/seguro-dental
+- https://www.novobanco.pt/particulares/seguros/seguro-saude-negocios
+- https://www.novobancodosacores.pt/particulares/seguros/seguro-saude
+- https://caravelaseguros.pt/seguros/seguros-saude/saude-medis-vintage/
+- https://caravelaseguros.pt/seguros/seguros-saude/saude-medis-light/
+- https://caravelaseguros.pt/seguros/seguros-saude/saude-medis-individual/
+- https://caravelaseguros.pt/seguros/seguros-saude/saude-medis-dental/
+- https://www.asisa.pt/seguros/saude/
+- https://www.asisa.pt/seguros/saude-pmes/
+- https://www.asisa.pt/seguros/dental/
+- https://multicare.pt/proteger/saude-oral/multicare-dental
+- https://multicare.pt/proteger/saude-individual-e-familiar/multicare-1-2-3
+- https://multicare.pt/proteger/saude-individual-e-familiar/multicare-60-mais
+- https://multicare.pt/proteger/saude-individual-e-familiar/multicare-protecao-extra
+- https://multicare.pt/proteger/saude-individual-e-familiar/multicare-protecao-vital
+- https://multicare.pt/proteger/saude-individual-e-familiar/multicare-vital
+- https://multicare.pt/proteger/saude-individual-e-familiar/protecao-padrao
+- https://multicare.pt/proteger/colaboradores-e-empresas/multicare-dental-empresas
+- https://okteleseguros.pt/documentos-contratuais
+- https://okteleseguros.pt/seguros/saude/medicina-online
+- https://www.aegon-santander.pt/seguros-saude/safecare-saude/

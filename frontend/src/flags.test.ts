@@ -6,7 +6,7 @@ import { setLang } from "./i18n.ts";
 import { verdict } from "./same.ts";
 
 const today = new Date("2026-12-25");
-const keys = (p: Parameters<typeof flagsOf>[0], date?: string) => flagsOf(p, date, today).map((f) => f.key);
+const keys = (p: Parameters<typeof flagsOf>[0], date?: string, now?: string) => flagsOf(p, date, now, today).map((f) => f.key);
 
 test("each plan says why it needs care", () => {
   assert.deepEqual(keys({ automatic: true, country: "PT" }, "2020-06-27"), ["automatic", "old"]);
@@ -15,12 +15,20 @@ test("each plan says why it needs care", () => {
   assert.deepEqual(keys({ automatic: true, country: "FR", flags: ["tariff"] }, "2026-01-01"), ["automatic", "tariff", "untested"]);
 });
 
+test("what the daily check found at the link is shown", () => {
+  const plan = { automatic: false, country: "PT" };
+  assert.deepEqual(keys(plan, "2026-01-01", "changed"), ["changed"]);
+  assert.deepEqual(keys(plan, "2020-01-01", "gone"), ["gone", "old"]);
+  assert.deepEqual(keys(plan, "2020-01-01", "same"), ["old_same"]);
+  assert.deepEqual(keys(plan, "2020-01-01", "unknown"), ["old"]);
+});
+
 test("every reason in the data has words in both languages", () => {
   const listed = JSON.parse(readFileSync("../data/listed.json", "utf8")) as { why: string }[];
   const inList = [...readFileSync("../data/automatic.yaml", "utf8").matchAll(/flags: \[(\w+)\]/g)].map((m) => m[1]);
   for (const lang of ["pt", "en"] as const) {
     setLang(lang);
-    for (const why of [...listed.map((p) => p.why), ...inList, "no_quotes"]) assert.ok(whyUnread(why).short && whyUnread(why).long, why);
+    for (const why of [...listed.map((p) => p.why), ...inList, "no_quotes", "two_products", "changed", "gone"]) assert.ok(whyUnread(why).short && whyUnread(why).long, why);
   }
 });
 
