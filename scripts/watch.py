@@ -20,6 +20,7 @@ from collections import defaultdict
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
+from functools import partial
 from html import unescape
 from pathlib import Path
 from typing import Any
@@ -38,6 +39,8 @@ WORKERS = 12  # sites at once; each site gets one request at a time
 
 Fetch = Callable[[str], bytes]
 logging.getLogger("pypdf").setLevel(logging.CRITICAL)  # its warnings about fonts would fill the log
+
+fetch = partial(fetch_url, timeout=20)
 
 
 def words(pdf: bytes) -> str:
@@ -71,14 +74,22 @@ def links(page: str, fetch: Fetch) -> list[str] | None:
     return sorted(u for u in found if ".pdf" in u.lower() and HEALTH.search(unquote(urlsplit(u).path)))
 
 
-def by_site[T](urls: dict[str, str], ask: Callable[[str], T]) -> dict[str, T]:
-    """Ask about every URL, one at a time on each site."""
+def by_site[T](urls: dict[str, str], ask: Callable[[str], T], silent: T) -> dict[str, T]:
+    """Ask about every URL, one at a time on each site. After two answers in a row that are `silent`, the rest
+    of that site counts as silent too: Médis does not answer GitHub's servers, and each try waits."""
     sites: dict[str, list[str]] = defaultdict(list)
     for key, url in urls.items():
         sites[urlsplit(url).netloc].append(key)
+
+    def one(keys: list[str]) -> list[T]:
+        answers: list[T] = []
+        for key in keys:
+            answers.append(silent if len(answers) > 1 and answers[-2:] == [silent] * 2 else ask(key))
+        return answers
+
     with ThreadPoolExecutor(WORKERS) as pool:
-        groups = pool.map(lambda keys: [(k, ask(k)) for k in keys], sites.values())
-        return {k: v for group in groups for k, v in group}
+        groups = zip(sites.values(), pool.map(one, sites.values()), strict=True)
+        return {k: v for keys, answers in groups for k, v in zip(keys, answers, strict=True)}
 
 
 def documents() -> dict[str, str]:
@@ -94,7 +105,7 @@ def pin() -> int:
         pdf = (DATA / "pdfs" / f"{doc_id}.pdf").read_bytes()
         texts[doc_id] = {"file": hashlib.sha256(pdf).hexdigest(), "text": words(pdf)}
     pages = yaml.safe_load(PAGES.read_text(encoding="utf-8"))
-    found = by_site({p: p for p in pages}, lambda p: links(p, fetch_url))
+    found = by_site({p: p for p in pages}, lambda p: links(p, fetch), None)
     unread = [p for p, urls in found.items() if urls is None]
     seen = sorted({u for urls in found.values() for u in urls or []})
     saved: dict[str, Any] = {"documents": texts, "seen": seen}
@@ -110,9 +121,9 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 2
     urls, pinned = documents(), json.loads(PINNED.read_text(encoding="utf-8"))
-    states = by_site(urls, lambda i: state(urls[i], pinned["documents"][i], fetch_url))
+    states = by_site(urls, lambda i: state(urls[i], pinned["documents"][i], fetch), "unknown")
     pages = yaml.safe_load(PAGES.read_text(encoding="utf-8"))
-    found = by_site({p: p for p in pages}, lambda p: links(p, fetch_url))
+    found = by_site({p: p for p in pages}, lambda p: links(p, fetch), None)
     OUT.write_text(json.dumps({"checked": date.today().isoformat(), "documents": states}), encoding="utf-8")
     for doc_id, what in states.items():
         if what in ("changed", "gone"):

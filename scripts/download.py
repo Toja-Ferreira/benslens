@@ -27,11 +27,11 @@ Entry = dict[str, Any]
 Fetch = Callable[[str], bytes]
 
 
-def fetch_url(url: str) -> bytes:
+def fetch_url(url: str, timeout: int = 60) -> bytes:
     if not url.startswith("https://"):
         raise ValueError("only https URLs are downloaded")
     request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (benslens downloader)"})
-    with urllib.request.urlopen(request, timeout=60) as response:
+    with urllib.request.urlopen(request, timeout=timeout) as response:
         if not response.geturl().startswith("https://"):
             raise ValueError("redirected away from https")
         data: bytes = response.read(MAX_BYTES + 1)
