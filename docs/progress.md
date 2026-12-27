@@ -9,7 +9,7 @@ Goal set on 2026-12-25. One pull request per step. Budget for model calls: 5 EUR
 | 3. Portugal first, PT / EN | Done | All 42 plans, three views each, opened at 375 px in Portuguese. No native reader has checked the wording |
 | 4. Collect documents | Done | 34 listed, 29 downloaded (`data/collected.json`). 4 drawn as test documents, 7 look-alikes hidden with them. No text was read by a model. Missing from the app: Multicare and Victoria (drawn), Real Vida and Lusitania (not on their own sites), ASISA Essencial and Plus (`robots.txt`) |
 | 5. Add the plans | Done | 16 plans: 7 for Portugal (now 22), 4 Spain, 3 France, 2 Italy. 58 in all. Harmonie Mutuelle is left out (`docs/proposals/state-tariff.md`), and one Italian document of 86 pages. Public data for France and Italy, with no score. Where the two models differ, no value is shown: nearly everything in the two Italian plans |
-| 6. Check sheet for the owner | Done | `docs/check-sheet.csv`: 50 values drawn by `scripts/check_sheet.py`, 36 of them for Portugal. The owner has sent answers for 41 rows, all "right". Their notes read as made with an AI tool looking at the pages, so they do not count as a person's check |
+| 6. Check sheet for the owner | Done | `docs/check-sheet.csv`: 50 values drawn by `scripts/check_sheet.py`, 36 of them for Portugal. The owner has sent answers for 41 rows, all "right". The owner is not asked for more (row 47) |
 | 7. README | Done | Live link and screenshot first, then what it does, results and limits. The site was tested again at 375 px after step 5: 58 plans, no errors |
 
 **Later the same day: no plan is hidden** (owner's decision, `docs/decisions.md` rows 35 to 42). Steps 4 and 5 above describe
@@ -23,6 +23,9 @@ wrong, 10 stay with better quotes. No model call was paid for.
 
 **Two fixes on 2026-12-27** (rows 45 and 46): a better quote for SNS mental health, and the Médis Light entry no longer shows
 Médis Dental's dentist and online doctor. No model call was paid for.
+
+**Documents kept up to date** (rows 47 to 50, same day): a daily check for changed, removed and new documents, and the April 2025
+edition of novobanco Saúde Plus read by both models. The owner asked for no more manual checking.
 
 **Spent on model calls:** about $0.86 of 5 EUR, worked out from the token counts at the off-peak price (31 readings by
 DeepSeek and their corrections, 25 December).

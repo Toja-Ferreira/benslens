@@ -37,6 +37,9 @@ def plans() -> dict[str, Plan]:
     found = _load(gold_dir().parent / "labels" / "automatic", True) | _load(gold_dir(), False)
     # Known errors in the reference answers. Shown, not fixed: the gold files stay as they were scored.
     for c in json.loads((gold_dir().parent / "caveats.json").read_text(encoding="utf-8")):
+        if "flag" in c:  # about the whole plan
+            found[c["plan_id"]].setdefault("flags", []).append(c["flag"])
+            continue
         area = next(a for a in found[c["plan_id"]]["coverage"] if a["area"] == c["area"])
         if c.get("remove"):  # the figure belongs to another area
             del area[c["slot"]][c["index"]]

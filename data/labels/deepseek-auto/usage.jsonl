@@ -46,3 +46,4 @@
 {"id": "es_acunsa_global", "model": "deepseek-flash", "attempt": 1, "via": "local", "at": "2026-12-25T20:08:20", "prompt_sha": "1d8bbfd98665", "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c"}
 {"id": "fr_harmonie_idf", "model": "deepseek-flash", "attempt": 1, "via": "chat", "at": "2026-12-25T20:09:35", "prompt_sha": "1d8bbfd98665", "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c"}
 {"id": "it_ca_persona_salute", "model": "deepseek-flash", "attempt": 1, "via": "local", "at": "2026-12-25T20:10:33", "prompt_sha": "1d8bbfd98665", "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c"}
+{"id": "pt_novobanco_saude_plus", "model": "deepseek-flash", "attempt": 1, "via": "local", "at": "2026-12-27T17:24:02", "prompt_sha": "1d8bbfd98665", "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c"}

@@ -3,8 +3,12 @@ name: Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "23 5 * * *" # daily, to look for changed documents
+  workflow_dispatch:
 permissions:
   contents: read
+  issues: write
   pages: write
   id-token: write
 concurrency: pages
@@ -19,6 +23,25 @@ jobs:
         working-directory: frontend
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      # A failure here must not stop the site: it is then built without the news.
+      - name: Look for changed documents
+        working-directory: .
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install -q pyyaml "pypdf[crypto]"
+          python scripts/watch.py > news.md
+          cat news.md
+          title="Documents to read again"
+          open=$(gh issue list --state open --search "in:title \"$title\"" --json number -q ".[0].number")
+          if [ -s news.md ] && [ -z "$open" ]; then gh issue create --title "$title" --body-file news.md
+          elif [ -s news.md ]; then gh issue edit "$open" --body-file news.md
+          elif [ -n "$open" ]; then gh issue close "$open" --comment "Nothing left to read again."; fi
       - uses: actions/setup-node@v4
         with:
           node-version: "22"

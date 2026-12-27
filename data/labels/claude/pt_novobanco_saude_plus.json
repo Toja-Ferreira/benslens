@@ -4,13 +4,12 @@
   "tier_count": 1,
   "plan_name": null,
   "ambiguities": [
-    "coverage.inpatient.limits: 150.000 € is given with no period, so the basis is unspecified",
-    "coverage.inpatient.waiting_period_days: three months for Internamento Hospitalar, extended to twelve months in certain cases identified only in the policy conditions; recorded 90",
-    "coverage.mental_health.status: chronic psychiatric illness is excluded, but all other psychiatric illness is said to be subject to a 15-day yearly inpatient limit, so labelled covered",
-    "coverage.mental_health.waiting_status: the three-month waiting period names Internamento Hospitalar, not psychiatric cover, so left not_stated",
-    "coverage.oncology.status: Doenças Graves – Best Doctors (1.000.000 €, twelve-month waiting period) does not name cancer, so left not_stated",
-    "coverage.overseas_emergency.status: cover abroad for accident or sudden illness is stated only under Onde estou coberto, not in the list of insured risks",
-    "network_model: the document says prestações convencionadas and prestações indemnizatórias, without the word reembolso; read as mixed"
+    "coverage.mental_health.status: listed under the risks not insured, but only chronic psychiatric illness is excluded; other psychiatric illness is covered up to 15 hospital days a year, so labelled covered",
+    "coverage.inpatient.waiting_period_days: three months is the stated period; it is extended to twelve months in certain cases identified only in the policy conditions",
+    "coverage.oncology.status: 'Doenças Graves – Best Doctors (1.000.000 €)' may include cancer, but the document does not name it, so not_stated",
+    "coverage.therapies.status: only psychomotor rehabilitation and convalescence treatment is excluded, not physiotherapy in general, so not_stated",
+    "coverage.diagnostics.status: only check-ups and general health exams are excluded, not diagnostics in general, so not_stated",
+    "network_model: 'prestações indemnizatórias' is read as reimbursement, although the word reembolso is not used"
   ],
   "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
   "is_group_product": null,
@@ -39,7 +38,6 @@
       "limits": [
         {
           "money": {"amount": 150000, "currency": "EUR"},
-          "max_count": null,
           "basis": "unspecified",
           "evidence": [{"page": 1, "quote": "Internamento (150.000 €)"}]
         }
@@ -62,7 +60,6 @@
       "limits_status": "stated",
       "limits": [
         {
-          "money": null,
           "max_count": 15,
           "basis": "per_year",
           "evidence": [{"page": 1, "quote": "Internamento hospitalar: 15 dias por anuidade"}]
@@ -102,7 +99,7 @@
     {
       "category": "hazardous_sports",
       "evidence": [
-        {"page": 1, "quote": "Acidentes ocorridos durante a participação em competições desportivas com veículos a motor"},
+        {"page": 1, "quote": "participação em competições desportivas com veículos a motor"},
         {"page": 1, "quote": "Prática profissional de desportos"}
       ]
     },
@@ -125,7 +122,6 @@
       "category": "other",
       "evidence": [
         {"page": 1, "quote": "Cirurgias e/ou tratamentos destinadas à correção de malformações congénitas"},
-        {"page": 1, "quote": "Doenças crónicas do foro psíquico"},
         {"page": 1, "quote": "Exames/tratamentos ou cirurgias de obesidade (incluindo obesidade mórbida)"},
         {"page": 1, "quote": "Despesas com medicamentos, tratamentos ou intervenções cirúrgicas com finalidade contracetiva"},
         {"page": 1, "quote": "Hemodiálise"},

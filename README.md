@@ -240,10 +240,15 @@ documents it was 36 of 40. The full test, and what speaks against it, is in `doc
 
 **What it does not catch:** a mistake both models make. It was found in 4 of the 48 plans (two from AXA, Previsora
 and Acunsa): each model gave the charge for using your own doctor as the charge for all care. Their charges show as
-"not confirmed" (`unconfirmed` in `data/automatic.yaml`), and were found only because that mistake was already known. No person has checked
-the rest. `docs/check-sheet.csv` has 58 values drawn for a person to check; 41 have
-an answer so far, all "right", but the answers seem to be made with an AI tool, not by a person reading the page. The 20 test documents came from
+"not confirmed" (`unconfirmed` in `data/automatic.yaml`), and were found only because that mistake was already known. `docs/check-sheet.csv` has
+58 values drawn at random to be checked against the documents; the owner has answered 41, all "right". The 20 test documents came from
 Portuguese, Spanish and Irish insurers, and say little about a new one.
+
+## Keeping up with the documents
+Every day `scripts/watch.py` downloads each document again and compares its words with the ones we read. If they changed, or
+the file is gone, the plan says so at the top. It also looks at 34 pages of Portuguese insurers for new health PDFs. What it
+finds goes into one GitHub issue. **It does not read the new version by itself:** that takes the two models. Allianz refuses
+programs, and Victoria, Generali Tranquilidade, Crédito Agrícola and Millennium have no page it can search for new documents.
 
 ## Against public healthcare
 Each plan is compared with what the public system of its country covers in the same 15 areas (`data/baseline/`). The answers

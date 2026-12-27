@@ -85,6 +85,9 @@ def test_no_excess_is_told_apart_from_silence_and_none_carries_its_quote() -> No
 def test_caveats_match_the_gold_they_correct_and_reach_the_answer() -> None:
     raw = json.loads((tools.gold_dir().parent / "caveats.json").read_text(encoding="utf-8"))
     for c in raw:
+        if "flag" in c:
+            assert c["flag"] in tools.plans()[c["plan_id"]]["flags"]
+            continue
         gold = json.loads((tools.gold_dir() / f"{c['plan_id']}.json").read_text(encoding="utf-8"))
         item = next(a for a in gold["coverage"] if a["area"] == c["area"])[c["slot"]][c["index"]]
         assert item["basis"] == c["recorded"], c["plan_id"]  # gold was fixed: drop the caveat

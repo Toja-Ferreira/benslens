@@ -2,6 +2,7 @@
 // type exists; see README "Known gaps".
 import caveats from "../../data/caveats.json";
 import dates from "../../data/document_dates.json";
+import watched from "../../data/watch.json";
 import unread from "../../data/listed.json";
 import { flagsOf } from "./flags";
 import type { Charge, PublicStatus } from "./gaps";
@@ -41,7 +42,7 @@ export type Area = {
 };
 export type Plan = {
   plan_id: string;
-  flags?: string[]; // automatic plans only: why some values are not confirmed (data/automatic.yaml)
+  flags?: string[]; // why some values need care (data/automatic.yaml, data/caveats.json)
   automatic: boolean; // set below, not in the file: two models apart, reviewed by nobody
   source_url: string;
   doc_type: "ipid" | "table_of_cover";
@@ -79,15 +80,23 @@ export const plans: Plan[] = [
 // Plans whose document nobody could read: name, reason and link only.
 export type Unread = { id: string; country: Plan["country"]; insurer: string; plan: string; url: string; why: string };
 export const unreadPlans = unread as Unread[];
-export const planFlags = (p: Plan) => flagsOf(p, (dates as Record<string, string>)[p.plan_id]);
+// Written by scripts/watch.py just before the site is built. In a local copy it is empty.
+const watch = watched as { checked: string | null; documents: Record<string, string> };
+export const lastCheck = watch.checked;
+export const planFlags = (p: Plan) => flagsOf(p, (dates as Record<string, string>)[p.plan_id], watch.documents[p.plan_id]);
 
 for (const c of caveats) {
-  const area = plans.find((p) => p.plan_id === c.plan_id)!.coverage.find((a) => a.area === c.area)!;
+  const plan = plans.find((p) => p.plan_id === c.plan_id)!;
+  if (c.flag) {
+    plan.flags = [...(plan.flags ?? []), c.flag];
+    continue;
+  }
+  const area = plan.coverage.find((a) => a.area === c.area)!;
   const slot = c.slot as "limits" | "cost_sharing";
   if (c.remove) {
-    area[slot].splice(c.index, 1); // the figure belongs to another area
+    area[slot].splice(c.index!, 1); // the figure belongs to another area
     area[`${slot}_status`] = area[slot].length ? "stated" : "not_stated";
-  } else area[slot][c.index].period = c.period;
+  } else area[slot][c.index!].period = c.period;
 }
 
 // What the public system covers for a standard adult, written by scripts/baseline.py.

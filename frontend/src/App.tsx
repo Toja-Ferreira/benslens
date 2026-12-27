@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
-  AREA_LABEL, COUNTRIES, COUNTRY_LABEL, DOC_LABEL, PUBLIC_NAME, STATUS_LABEL, costText, baselines, covered, daysText, evidenceOf, limitText, planFlags, plans, slotText, unconfirmed, unreadPlans, waitingText,
+  AREA_LABEL, COUNTRIES, COUNTRY_LABEL, DOC_LABEL, PUBLIC_NAME, STATUS_LABEL, costText, baselines, covered, daysText, evidenceOf, lastCheck, limitText, planFlags, plans, slotText, unconfirmed, unreadPlans, waitingText,
   type Area, type Baseline, type Evidence, type Plan, type PublicArea, type Slot, type Status,
 } from "./data";
 import Chat from "./Chat";
@@ -76,6 +76,7 @@ export default function App() {
             "O benslens é um projeto pessoal, sem ligação a nenhuma seguradora. Os dados foram lidos por software e podem estar errados ou desatualizados. Confirme com a seguradora antes de decidir. Cada valor tem uma ligação para o documento de onde veio.",
             "benslens is a personal project, not linked to any insurer. Its data was read by software and can be wrong or out of date. Confirm with the insurer before you decide. Each value links to the document it came from.",
           )}
+          {lastCheck && t(` Última procura de alterações nos documentos: ${lastCheck}.`, ` Documents last checked for changes on ${lastCheck}.`)}
         </p>
       </footer>
     </>

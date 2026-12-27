@@ -1,0 +1,448 @@
+{
+ "documents": {
+  "pt_medis_pme": {
+   "file": "7b9ef13be337dcd9fc5b4cdfe209689f23258c95f0f0a8fa90f753edbbe7c65f",
+   "text": "9d2f8496e64d8aa0dd5c7e5cdebf7e64d85a87af5d297a7f98e24cc535ec4409"
+  },
+  "pt_caravela_medis_pme": {
+   "file": "1be40d3eb43fb3117a299175c7423c5530000a33f07234ebe15c32fb9c223705",
+   "text": "9553e9b1ef54efba3351091cdb430613aa7a0c24de0e307f299661086442b70f"
+  },
+  "pt_ageas_medis_light_dental_empresas": {
+   "file": "727f14dfc4c7b57f192cd88d2ed285e0b4136098b26fb7c45db38361203470df",
+   "text": "7cd7f6700d93052c4e82012dcd2ae50ea46d2bd1a288036fd8ed333bcca95fe9"
+  },
+  "pt_mapfre_saude_empresas": {
+   "file": "0058d34233813d667bc9b2453d51f59b46c7fa626f06385cd1c6a0314d7d5c8e",
+   "text": "c7cfac4e0bf4ff3ca87058254f702735162d5c6b34714cec137ba4949c1c8778"
+  },
+  "pt_allianz_saude_empresas": {
+   "file": "952f6d90a38de0427b9c942c5b27e501716c6edbe813c9b2d4bac088c61afade",
+   "text": "1c0d8406aff5c9727dae564d58d4d3bc294682d0814036102cba9f3884d7ff74"
+  },
+  "pt_tranquilidade_saude_empresas": {
+   "file": "99c8a8386302c9176aa42f1a4d9f8193ca49a23408a438b3c34adb8df45edf8a",
+   "text": "e8f1bdea188fb11740819c8718dc209aa991084ae5fc580b313516e879a5d1ed"
+  },
+  "pt_novobanco_saude_negocios": {
+   "file": "10ab538482da4d74fceb2d756f89faeb5a42b95a3ed630af04f0635efefa9048",
+   "text": "9cf99815fc31a41b012f5c4a1a61974f9d09be93d2a831305c515c718573a8a2"
+  },
+  "pt_mapfre_saude_individual": {
+   "file": "021b7e09501be77d476c4ef8558b5eb7c7344d6730912047294e484ac78af6fd",
+   "text": "b79b42df4c1e4da5df5ef0552c8991b395cc19d518f9f241ed2a7faae2d78ea9"
+  },
+  "es_imq_azul": {
+   "file": "354d35fbf5d6468e16209a945371855c92415e0a23a63f8fb941b7aa8f80d6f8",
+   "text": "f2d5966b8ae1ca31fc7dcfaae1084d3aa06d59bd10374011c665e970d4769215"
+  },
+  "es_mgc_as_ideal": {
+   "file": "dfe05858e6406ce5bf49acc2464b98dbdc8c27ded494b6ca3af73e49aab5e74c",
+   "text": "f72b95ecb3165b16bd2b1b27ed8e71d1bec6247ddbb042756c1f2d340099d717"
+  },
+  "es_axa_premier_colectivos": {
+   "file": "d8406252f1a09f0ba67d65b59e257426208921d7ca3b338b157758c381e5e978",
+   "text": "56d40f8bd7023b78849021c611f8b58e2fe12b95be909fb585b7b0d82e2cf3cc"
+  },
+  "es_axa_complet_colectivos": {
+   "file": "7901d9c095285fe6a769bd3aa074e90eed7dc05c587bdfd484bc1baa9d001397",
+   "text": "9740259799b039a74ed5e127c436e712aa0ef7c4509238d20129514df6099eb2"
+  },
+  "es_cigna_salud_plena": {
+   "file": "6ab074e2309bb97dcb29bc5286fd3277cde26d4446a55fbedd655d46ae096a3f",
+   "text": "7a9188f58780043725b15139df07d3e8aecf85c4af5fdf2bd7c7b25b0643744e"
+  },
+  "es_asisa_completa_pymes": {
+   "file": "9764d0da6dc9373669db841fe916c134a8866af9acf76f92dbadd0c65bf6e444",
+   "text": "4e27ce0a00bab67303446f33172f4fb16005a10d946244c628597686c6434a8f"
+  },
+  "es_asisa_proxima_pymes": {
+   "file": "db8735f54b3f0b3c7ef87f9c7f83aa0885d60ecb143845071163001a9c241a27",
+   "text": "5d4999c867fd90d4b8264b732ded0de0613e66ef5710088deade64ea057c62b8"
+  },
+  "es_sanitas_mas_salud_familias_plus": {
+   "file": "4c7fcecebb44b4d0d0846eb8adba7b8443a0cfd24b432f301e1eaa15a5b392a9",
+   "text": "d3d42b8cb1406ae6f5e4a6decbd53011043951b0229508dbf862c78d88c201ee"
+  },
+  "ie_irishlife_first_cover": {
+   "file": "dee80c240d286a50cda2164f799ef6b7250bc1b3424b497702628b9755386aa7",
+   "text": "7fc9537dae0a4b09c8b7ebf943d504ff3846fa2f69efc719e646007d537ef11c"
+  },
+  "ie_irishlife_business_plan_extra": {
+   "file": "9a790dd0bb1fc1098435877263c1889918262180334c42a32635fac80d4d5728",
+   "text": "4e30657b90715da93596b4df21804286dc22630b4a074ddb807e32567a832587"
+  },
+  "ie_laya_companycare_advanced": {
+   "file": "66ed157ec98716ccd32769f4484961cc3baaa70e73f8d81d2137b9c964921c22",
+   "text": "38d4606463100f34fd4be2d0455517423aa9f99f73701e3232a42761592e5382"
+  },
+  "ie_laya_companycare_plus": {
+   "file": "dcdd4fd9f4d04289aad46ae731f20c0e89ab1c52c7f803b9b997e179aab2b21d",
+   "text": "e815ab87f89ce978b463bd3d53ba2aee5b27a05bf054475730020b47bf13f8e3"
+  },
+  "ie_laya_companyhealth": {
+   "file": "e0aa68843bc14fa42010e98f62ad1c401c3fdebd4101c2b96e5208c9df13e9ce",
+   "text": "67f9215504770e46f4874a5f4fffecab8327898f7c7d5d31f086d86a46bf62bc"
+  },
+  "ie_irishlife_4d_health_5": {
+   "file": "bc5b7b196b4cfe265ff2227379dce7f1bd4c964b5eaf5d7c8b5e1b472ad2e694",
+   "text": "bc701c03f3b9eec85c3f76a28769034776a642fdb396cb8d761d388c0d1c1128"
+  },
+  "ie_vhi_publicplus_care": {
+   "file": "1ebd24b66a825f1c0b0cfbec64494a1f0b4155118fe211aeb4707d9242d60fb4",
+   "text": "00f0a0657a01b3d2885102d5314de1169c95563221b802f4d195048c122475d7"
+  },
+  "ie_vhi_company_plan": {
+   "file": "08db012661985f643991170a31396e191e6abb55e0a0e49957a04102518ca6f1",
+   "text": "af8e20e5552563fc739cdc34a64aefde698867e18d000dd5e0e494bcfc0491b0"
+  },
+  "ie_vhi_enhancedcare_350": {
+   "file": "aca5c392f3cd4a15be111ad078d96bb7d3b1378796e3ea97e60bca047e73522d",
+   "text": "cf569dd60fe1496198d1beb9a7fe3051a63e0314ed4c6b6f69763ff0cec1014c"
+  },
+  "ie_vhi_company_plan_extra_l2": {
+   "file": "b4922442dfa4ebb8c3864723c1febf09a400593ba72847d10febd657d2c4a9ca",
+   "text": "1561dd7b5742dd0c0371134bf689b08ac7e6e9a5a11baf90169fb3be7b59401a"
+  },
+  "es_axa_vip_pyme": {
+   "file": "264536e6c8e2fe612bf35b48bcc6468c4af782eced0c60d99d5de88ac8a951c9",
+   "text": "381f1cfbbb9c9fa52ca32db095ba26931b57a71e33a92bbc1a66f2ba134f78a1"
+  },
+  "es_axa_optima_plus": {
+   "file": "531b48e637d348b92d2a0c76206a5e65f51b11d94f44f03b040371347b1bbf7b",
+   "text": "e0a87b24ff2e2c62281a0061389442b0f83bdb14f1b451878335bb5a70558181"
+  },
+  "es_mgc_as_total": {
+   "file": "0f6ad145d6fee690838a868a5e056c484117fb7c7db187198e35ea5920805745",
+   "text": "1392f89eeeb12f8391f639a7d1b3e9b96fa41970e5cb08a5b16fb9d31c46973f"
+  },
+  "es_imq_vital60": {
+   "file": "f18f7cd721c0ae406bf39b9c93c18226100bebad9a97bf04fb690aea562321a4",
+   "text": "244d03b1ca0ba41641a1fe0a938c375d93ac18ed589669a5290e3f60140b6677"
+  },
+  "pt_ca_medis_a": {
+   "file": "e610a5927200c2f9fc495d799f2ee585d8c7927c2f10ce4f16b5736b0fd81cdd",
+   "text": "426468c0250599ba2dd1d32935299f44574ba82227ff1af05ba23e3f9e708d56"
+  },
+  "pt_ca_medis_b": {
+   "file": "b364e5de8d05ab67ec636563be3ae583dbfc91aaa0e8d640dcf36b6946a6c21e",
+   "text": "726903efa3df02fa3dcb7419d1c58d8eed80e66c8f3e5b39d02e6e3500403c41"
+  },
+  "pt_novobanco_saude_plus": {
+   "file": "0c5ef8feac92c399a5f8c537504f510a8732c1a3166d3e05a8cde66228edeaf8",
+   "text": "9cffd42fce7118b310b6b6aa73f97ba06a4f465503b980c04b54699e91a30210"
+  },
+  "pt_novobanco_acores_saude": {
+   "file": "a954257fdbe45216c175b4fc748b13e3fd8f0c4f1194a4c063748ba801d2b7a2",
+   "text": "301d4a0522dd31adab28d51058e0e26fc05122ee664a98eaa21f5a5dfd09a5de"
+  },
+  "pt_millennium_medis": {
+   "file": "4645a141b7feef5e82ddc2e90a6c6fb11ef2b1fe710f20fff6d3d1aa62fb9d1b",
+   "text": "92ac84d643d0164127897add4480ba0086f0d6f9edef7cdca879713545dca253"
+  },
+  "pt_allianz_saude": {
+   "file": "071a760464f2216625c0dfaafdf84118d88d124e42af6092da7c78d899bd8dd3",
+   "text": "cc7494293451e3272bdc72a387b142f8fa04530c657243a34467117ed1dfba63"
+  },
+  "pt_mapfre_vintage": {
+   "file": "b1e30f3303301136d74c841731c9340cf996616ff83ce38ea216eb9f3d874a09",
+   "text": "7cc8aa3cc8c10dcee32bfa70c0fc79900aa9b6c286b5262e3a95e505df1ca5bc"
+  },
+  "pt_medis_dental": {
+   "file": "1a3c450f1fc4ef2a409fd3778cde42ee508a5244ac28a3ae4606c15f2155bb86",
+   "text": "7be1316f928d2172587e129fe297923e103eaa692c94527dcab318fab8df10c9"
+  },
+  "ie_irishlife_healthguide_1": {
+   "file": "8861512edd5ab362ad607efcb17b7951f7449e2c3a2e1d1e9149ca38a2013d97",
+   "text": "2b065f575fe42ff4b416748dc79f8d1c0a440ca4bf004b173dec63a68815c9d8"
+  },
+  "ie_irishlife_better_select": {
+   "file": "2f1458ac34ab619a619d979eb23b129fe915bf60a8731a474fd4c3e569798b92",
+   "text": "a34600c6a602c2d7b1a95a8dfcce8db44310135de8027d46dd2863a9f40c6e8c"
+  },
+  "ie_irishlife_optimise_silver": {
+   "file": "5a4eb4ea08341b65581d53eb6cd3ad41ded45102acfbd4c3bad203ecd3ea14b1",
+   "text": "3bf0f5b387ce55a658d55af506ff255838616e54d2f5c26007620f4101975184"
+  },
+  "ie_irishlife_benefit_access_300": {
+   "file": "587849b6e824462f26b086c37cf9bd223d41f06ef5529ffe532e0d88d3a1e355",
+   "text": "58545454351bfd28d4cdfa48a121945014b49cc4340d855642491617ab54928d"
+  },
+  "ie_irishlife_ilh_t01": {
+   "file": "b13f51d4f48f98720362c422736298b64136c0b20e52a6e9671e263cd361e7fa",
+   "text": "e023a2742800ae2f3e514963408b9027aaae86a871960443061840e669e0672b"
+  },
+  "ie_irishlife_myplan_family": {
+   "file": "7d37180b8e59795a46fdd0b375578ee1bc8ad5726c8af62d9004f8215ebb4b0b",
+   "text": "e83dd49660476f5fd79ec3b4d8913628b65ffb8fdf3bdfb0c1329a4e3b2fce72"
+  },
+  "ie_irishlife_4d_evolution": {
+   "file": "6d79c3c2da8abb1d4a972386099c2c8b91ef9179b5020d6be44529fa9f350bf2",
+   "text": "ef60b01d839196fb66a48997d94abda4d45c2a632cc0812c3c1d2e18998d3b0d"
+  },
+  "pt_medis_individual": {
+   "file": "09b775750abeed513ed0d5bff24562856a527a73eb1144c6898ecf2e3a694606",
+   "text": "22958d15f5e461ccdce3a6d45767db3c0e439feb4078b7c7f137116051e52ee7"
+  },
+  "pt_medis_light": {
+   "file": "0712c4721933b8f2364c8ee9024b25a72b37ca16a435e96b5b6a6b25ce703153",
+   "text": "55131be9df2424b1dc63e667aed7838c350d0e8557a2637ce4ef9d7ee447fa19"
+  },
+  "pt_generali_saude_individual": {
+   "file": "3579ae5230a872f3136340524031dd6bc69a417dc5585f0d90b3db5cc7503c84",
+   "text": "c24aaa8e4004a608633843cf6b5949b27d95417b76482e2c201204becf95fae8"
+  },
+  "pt_generali_saude_55": {
+   "file": "f3b7eb17ee5363dabf4c7576b6645f616916995a5e15f2b005090f0b255fb852",
+   "text": "bdca8cc9f49da96ec603a4f0f5bd6c4975436e9d4c6b224de1d53f1b4c0f114e"
+  },
+  "pt_asisa_comfort": {
+   "file": "17479efc7a8738347ef33eadc7aef0ba96019d0e84b97119ecb44a474a88d9ba",
+   "text": "968668ca8e9e3b5517cf78f998f27f47760cbec700501db2dfc968e4a497541d"
+  },
+  "pt_asisa_premium": {
+   "file": "1e955de0fd4928ae9876e181fae5dc5f3f7f1eac938e3183e1db8c353c83c59f",
+   "text": "1899955c52dff749bc34b090fe205681f8c65a03b64902b7fde16526cd6472d4"
+  },
+  "pt_aegon_santander_cuf": {
+   "file": "2f6c64e36885e2caf8da85a3d9e017fdb353791dd334b2066e4c86562f1b6499",
+   "text": "2527fe2332e97efdb1de6797b5c9833bc9e33510c918210d66bddb171c31d0aa"
+  },
+  "es_cigna_reembolso_titanium": {
+   "file": "40ccb568165303692017356fcff7508a7b494d7487b8c18f33d634efcbcde37a",
+   "text": "00fa86ad85cffb6552bab9a5fa919c3f31911e2e06b9b199c8755bbe046c4854"
+  },
+  "es_mutuaterrassa_salut_plus": {
+   "file": "5744509319ea1209b1953ca3132292ca8a343232a1352c7939ddffc6f23e478c",
+   "text": "ed52039184b9fc694bc5e8537b9c0307fae357392c1e48671dc7d6f345b6d2b5"
+  },
+  "es_previsora_previsalud_oro": {
+   "file": "be7fc77e15d3d170eea0e95f3cd0dbaa465321b66ec87461212c4d96568ec5b0",
+   "text": "7420c1fa5914d548880acdca2df60b72b6c330ee24d9f5884131ff268c60f758"
+  },
+  "es_altermutua_salud": {
+   "file": "07b20adc4faec27ff6cba54c58a8689c83db4b1363ae73955d421384afd57b35",
+   "text": "449c5305e6deeb0892ae69057c7bc6a4d606160f272a5fe8ed688a00439d23ba"
+  },
+  "fr_matmut_vous_bien": {
+   "file": "51be581d6a8a2841a45af9e5e4cf975d5780edb7a5747e18dbd961789166483c",
+   "text": "f9b104d891969576b01913e55aed8b26b78654941b6ce0ed5cf22676bbc366b7"
+  },
+  "fr_mmj_liberte": {
+   "file": "1d1f26bf468f9dc47a05357549bf259ab027b3bac4de1f21465f1f7690362352",
+   "text": "aadac452f6eaafb206e8938450354bdeaa3f28c5e100d65895d46da1e1dafe91"
+  },
+  "fr_refuge_accessible": {
+   "file": "96ec9b4e9f3090cac950b0940934c7a6fd1efd9c294dbcabdd68058a526d2d49",
+   "text": "0e39c640d6bbaca47076f2f81cffd64ebb165b82993b85581ad06aec5bf9d690"
+  },
+  "it_axa_protezione_salute": {
+   "file": "4db975b710e52b3f6171d4f32ce41b4914ed8b3c3cb37d34d258ba77b3206a45",
+   "text": "57735d099063ca4d546fbc7ce02aa22e8ea671a46575159b670beb4dec8221b3"
+  },
+  "it_nobis_tutto_ok": {
+   "file": "b2f6b9046385490e99dbaa695d2ab96779474f2ff7d8d53e52940e34cc8ca5ff",
+   "text": "dcb4b3babbd9380c1746dea352fbcfb68a0e64207d83dfbf680ded46d41bb50d"
+  },
+  "pt_multicare_123": {
+   "file": "6c8c41d34a871ec782ff952a9272e207f2469e945477828ef2d230c013f618d1",
+   "text": "adda5f1861ad22d98af33b7986086573ac116fc60ea8b823eee24776e90e4978"
+  },
+  "pt_multicare_protecao_padrao": {
+   "file": "2ba59edd795787433fe9dabb5e546d0d4ad66f47cc3db1a6be2e2544cb2ee822",
+   "text": "d7cbbabdb2b329e86a4235a3a9db44ae22efa37b482d31057b814cdc5cc30d62"
+  },
+  "pt_multicare_60mais": {
+   "file": "562c84f2f6875da4a999077ad18bc7029932774a0bda77d05944b1c07e8a51a2",
+   "text": "aa773bd82ae32fd8c9dc135d4658403426025b1f673b14ad83342a7e21121705"
+  },
+  "pt_multicare_dental": {
+   "file": "59d50f331128102e5d7beb2c84bb3f1dc555808414b77dec98ee794e4addbf13",
+   "text": "bc2eba9b40e5d936da136151ac24ac924dea6d0c747178e466f65be3cb6fca73"
+  },
+  "pt_victoria_universal": {
+   "file": "a25a4fef8edd47023bf2b5e71ba99479c59be80f86ff176081ddbcf2454fc57e",
+   "text": "786dd44bf846ecf67533bb041317ca99e475465477e781a018d41dbb0fcffd0f"
+  },
+  "pt_victoria_essencial": {
+   "file": "d46b662f229f6078890c719660b1b568730f7d293101d38d3cc1c7d7d9b9bc38",
+   "text": "d83aec5a8c46c8f844c5c4339512e70092554dab29e76e9ac30edd6cfe5bdc70"
+  },
+  "pt_victoria_base_vic3": {
+   "file": "7d2d4be0d7aed4e3d42d125b5c0def2437232ba4d1ff931a37468a8330262260",
+   "text": "83ad770ee763cf707ebb54cc635039ea38cfaba2ccfca5f325089f1f7291fb52"
+  },
+  "pt_victoria_helpe": {
+   "file": "7a2fcb66b0f022c070baf0cc2cefd98058aa1589f46622dab09ed48c35bcbc85",
+   "text": "ca6b5ce7b6c1fdb1073800097927ed59109a9d3a0e1b12b186ee835fe02fd023"
+  },
+  "pt_ok_saude": {
+   "file": "2336c2a332d0fd74311a3c6aff60245b777273bf8ba12243699dea9f3aff06e7",
+   "text": "cba084a78b1ffed7c4296b23822b3fd8a1f09d1a9ec9603875d3085d4c73fa52"
+  },
+  "es_acunsa_global": {
+   "file": "c79a415fcaccda0905832e670faf2f52fcf33fcd4e09af90e95aa920a13df5e9",
+   "text": "530c242dd89b8a7e24be4135969cb2d2a3739a12db1eb07d4107562743486c78"
+  },
+  "fr_essenza_praeconis": {
+   "file": "8542130f06dc1697e6ef6e0d2d86f87c5e6ecd7be60eb3b75ae5274e525b3c81",
+   "text": "21df594d9ac64f97fd5ee20c9c26f1bae70d8f3d45e9fe93a31e504e70682212"
+  },
+  "fr_harmonie_idf": {
+   "file": "32e90d17585971d5d5e99866ddd6c714ea4dccfb2e3f39f4c2bfeb5ce8e363e2",
+   "text": "0caac1a1f10231c9d08f830b8ebcb0eae9099123a942e7d4e27d54de365fcd8f"
+  },
+  "it_ca_persona_salute": {
+   "file": "ea7f803197fd1bd69ac9b78b6400a3c67a61d9d293b241e6d6b0bc8da69d22b5",
+   "text": "b8b8af99f2c02bd47c6f63dc0c68e2d2c9b563121997920767a53127e1d0dbd4"
+  }
+ },
+ "seen": [
+  "https://caravelaseguros.pt/wp-content/uploads/2025/02/CGE-Medis-Light-e-Medis-Dental-CARAVELA.pdf",
+  "https://caravelaseguros.pt/wp-content/uploads/2025/02/DISPS-Light-e-Dental-Caravela.pdf",
+  "https://caravelaseguros.pt/wp-content/uploads/2025/02/DISPS-Medis-Individual.pdf",
+  "https://caravelaseguros.pt/wp-content/uploads/2025/02/DISPS-Medis-Vintage.pdf",
+  "https://caravelaseguros.pt/wp-content/uploads/2025/02/Monofolha-Medis-Dental.pdf",
+  "https://caravelaseguros.pt/wp-content/uploads/2025/02/Monofolha-Medis-Light.pdf",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/123-Empresas/seguro_saude_123_empresas_rastreio_infantil.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/123-Empresas/seguro_saude_123_empresas_rastreio_masculino.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Dental-Empresas/seguro_saude_coberturas_autorizacao_previa.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Dental-Empresas/seguro_saude_dental_empresas_condicoes_gerais_28.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Dental-Empresas/seguro_saude_dental_empresas_infos_pre_contratuais.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Dental-Empresas/seguro_saude_dental_empresas_infos_pre_contratuais_pt_en.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Dental-Empresas/seguro_saude_dental_empresas_precos_rede.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Dental-Empresas/seguro_saude_dental_pme_cond_gerais_pt_en.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Dental/seguro_saude_coberturas_autorizacao_previa.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Dental/seguro_saude_dental_condicoes_gerais_21_pt_en.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Dental/seguro_saude_dental_condicoes_gerais_28.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Dental/seguro_saude_dental_informacoes_pre_contratuais.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Dental/seguro_saude_dental_informacoes_pre_contratuais_pt_en.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Dental/seguro_saude_dental_tabela_precos_prestadores_rede.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Multicare-123/seguro_saude_123_condicoes_gerais.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Multicare-123/seguro_saude_123_condicoes_gerais_pt_en.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Multicare-123/seguro_saude_123_infos_pre_contratuais.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Multicare-123/seguro_saude_123_infos_pre_contratuais_pt_en.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Multicare-123/seguro_saude_123_medicina_preventiva_feminino.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Multicare-123/seguro_saude_123_medicina_preventiva_masculino.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Multicare-123/seguro_saude_123_preco_estomatologia_medicina_dent.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Multicare-123/seguro_saude_123_precos_referencia_ambulatorio.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Multicare-60%2B/seguro_saude_60_mais_estomatologia_medicina_dent.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Multicare-60%2B/seguro_saude_60_mais_precos_ambulatorio_cartoes.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Multicare-60%2B/seguro_saude_60_mais_rastreios_feminino.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Multicare-60%2B/seguro_saude_60_mais_rastreios_masculino.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Multicare-60mais/seguro_saude_60_mais_activcare_infos_pre_contrat.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Multicare-60mais/seguro_saude_60_mais_activcare_infos_pre_contrat_pt_en.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Multicare-60mais/seguro_saude_60_mais_condicoes_gerais_28.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Multicare-60mais/seguro_saude_60_mais_condicoes_gerais_pt_en.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Multicare-60mais/seguro_saude_60_mais_multicare_infos_pre_contrat.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Multicare-60mais/seguro_saude_60_mais_multicare_infos_pre_contrat_pt_en.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Multicare-60mais/seguro_saude_60_mais_precos_referencia_ambulatorio.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Multicare-60mais/seguro_saude_coberturas_autorizacao_previa.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Prote%C3%A7%C3%A3o%20Extra/seguro_saude_protecao_extra_infos_pre_contratuais.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Prote%C3%A7%C3%A3o-Extra/seguro_saude_coberturas_autorizacao_previa.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Prote%C3%A7%C3%A3o-Extra/seguro_saude_protecao_extra_condicoes_gerais_pt_en.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Prote%C3%A7%C3%A3o-Extra/seguro_saude_protecao_extra_infos_pre_contratuais_pt_en.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Prote%C3%A7%C3%A3o-Vital/seguro_saude_coberturas_autorizacao_previa.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Prote%C3%A7%C3%A3o-Vital/seguro_saude_mpv_informacoes_pre_contratuais.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Prote%C3%A7%C3%A3o-Vital/seguro_saude_mpv_informacoes_pre_contratuais_pt_en.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Prote%C3%A7%C3%A3o-Vital/seguro_saude_mpv_preco_estomatologia_medicina_dent.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Prote%C3%A7%C3%A3o-Vital/seguro_saude_mpv_precos_ambulatorio.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Prote%C3%A7%C3%A3o-Vital/seguro_saude_mpv_rastreios_feminino.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Prote%C3%A7%C3%A3o-Vital/seguro_saude_protecao_vital_condicoes_gerais_29.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/Prote%C3%A7%C3%A3o-Vital/seguro_saude_protecao_vital_condicoes_gerais_pt_en.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/multicare-vital/seguro_saude_mv_condicoes_gerais.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/multicare-vital/seguro_saude_mv_condicoes_gerais_pt_en.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/multicare-vital/seguro_saude_mv_monofolha_rastreios_feminino.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/multicare-vital/seguro_saude_mv_monofolha_rastreios_infantil.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/multicare-vital/seguro_saude_mv_monofolha_rastreios_masculino.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/multicare-vital/seguro_saude_vital_infos_pre_contrat_pt_en.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/protecao-padrao/seguro_saude_coberturas_autorizacao_previa.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/protecao-padrao/seguro_saude_protecao_padrao_check_up_feminino.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/protecao-padrao/seguro_saude_protecao_padrao_check_up_infantil.pdf?hsLang=pt",
+  "https://multicare.pt/hubfs/2025-Multicare/Documentacao/protecao-padrao/seguro_saude_protecao_padrao_check_up_masculino.pdf?hsLang=pt",
+  "https://okteleseguros.pt/hubfs/documentos/saude/CGE-oksaude-70.pdf",
+  "https://okteleseguros.pt/hubfs/documentos/saude/CGE-oksaude-78.pdf",
+  "https://okteleseguros.pt/hubfs/documentos/saude/CGE-oksaude-88.pdf",
+  "https://okteleseguros.pt/hubfs/documentos/saude/IPC-oksaude.pdf",
+  "https://okteleseguros.pt/hubfs/documentos/saude/condicoes-gerais-e-especiais-oksaude-78.pdf",
+  "https://okteleseguros.pt/hubfs/documentos/saude/f-dgs-01-estomatologia-observacao.pdf",
+  "https://okteleseguros.pt/hubfs/documentos/saude/f-dgs-04-informacoes-adicionais-multicare.pdf",
+  "https://okteleseguros.pt/hubfs/documentos/saude/f-dgs-12-reembolso-despesas-medicas-multicare-versao-a.pdf",
+  "https://okteleseguros.pt/hubfs/documentos/saude/f-dpk-01-autorizacao-de-debito-direto-sepa.pdf",
+  "https://okteleseguros.pt/hubfs/documentos/saude/informacoes-pre-contratuais-oksaude.pdf",
+  "https://seguros.medis.pt/media/kipov4fy/documento-de-informacao-sobre-o-produto-de-seguros-medis-light-1.pdf",
+  "https://seguros.medis.pt/media/pjtfp50z/condicoes-gerais-medis-light-1.pdf",
+  "https://stportalportugalpro.blob.core.windows.net/asisapt/assets/dental/AsisaDental2023.pdf",
+  "https://stportalportugalpro.blob.core.windows.net/asisapt/assets/dental/AsisaDentalEssencial.pdf",
+  "https://stportalportugalpro.blob.core.windows.net/asisapt/assets/dental/W0010420-Nota-Informativa-Individual.pdf",
+  "https://stportalportugalpro.blob.core.windows.net/asisapt/assets/dental/W0010421-Asisa-Dental.pdf",
+  "https://stportalportugalpro.blob.core.windows.net/asisapt/assets/dental/W0010432-Nota-Informativa-Familia.pdf",
+  "https://stportalportugalpro.blob.core.windows.net/asisapt/assets/health%20PME/W0010948-DIP-Saude-Plus-PMEs.pdf",
+  "https://stportalportugalpro.blob.core.windows.net/asisapt/assets/health%20PME/W0010950-DIP-Essencial-PMEs.pdf",
+  "https://stportalportugalpro.blob.core.windows.net/asisapt/assets/health/DIP-Essencial.pdf",
+  "https://stportalportugalpro.blob.core.windows.net/asisapt/assets/health/DIP-Plus.pdf",
+  "https://www.aegon-santander.pt/wp-content/uploads/SafeCare-Saude.pdf",
+  "https://www.asisa.pt/app/uploads/2026/03/DIP-Dental-Familia-1.pdf",
+  "https://www.asisa.pt/app/uploads/2026/03/DIP-Dental-Individual.pdf",
+  "https://www.asisa.pt/app/uploads/2026/04/W0010889-Condicoes-Gerais-Saude-Essencial.pdf",
+  "https://www.asisa.pt/app/uploads/2026/04/W0010977-Condicoes-Gerais-Saude-Essencial-PMEs.pdf",
+  "https://www.asisa.pt/app/uploads/2026/11/W0010625-Condicoes-Gerais-Saude-Individual.pdf",
+  "https://www.asisa.pt/app/uploads/2026/11/W0010947-Condicoes-Gerais-Saude-PME.pdf",
+  "https://www.asisa.pt/app/uploads/2026/11/W0010949-DIP-Premium.pdf",
+  "https://www.asisa.pt/app/uploads/2026/11/W0010949-DIP-Saude-Premium-PMEs.pdf",
+  "https://www.asisa.pt/app/uploads/2026/11/W0011059-DIP-Comfort.pdf",
+  "https://www.asisa.pt/app/uploads/2026/11/W0011061-DIP-Comfort-PME.pdf",
+  "https://www.mapfre.pt/media/22220220700_CG_MAPFRE_Saude_Light_e_MAPFRE_Saude_Dental_01102025.pdf",
+  "https://www.mapfre.pt/media/22220230200-CG_Mapfre_Saude-1.pdf",
+  "https://www.mapfre.pt/media/22220230200_CG_MAPFRE_Saude_01102025-1.pdf",
+  "https://www.mapfre.pt/media/22220230200_CG_MAPFRE_Saude_01102025.pdf",
+  "https://www.mapfre.pt/media/DIPS_222_MAPFRE_SaudeDental_SaudeLight_15072022.pdf",
+  "https://www.mapfre.pt/media/DIPS_222_MAPFRE_Saude_Individual_01022023.pdf",
+  "https://www.mapfre.pt/media/DIPS_223_MAPFRE_Saude_Empresas_01022023.pdf",
+  "https://www.mapfre.pt/media/FAQs-Trofa-Saude-Clientes.pdf",
+  "https://www.mapfre.pt/media/IPC_MAPFRE_SaudeDental_SaudeLight_01102025.pdf",
+  "https://www.mapfre.pt/media/IPC_MAPFRE_Saude_01022023-1.pdf",
+  "https://www.mapfre.pt/media/IPC_MAPFRE_Saude_01102025-1.pdf",
+  "https://www.mapfre.pt/media/IPC_MAPFRE_Saude_01102025.pdf",
+  "https://www.mapfre.pt/media/dips-222-mapfre-saude-dental01102020.pdf",
+  "https://www.mapfre.pt/media/dips-222-mapfre-saude-vintage01-04-2020.pdf",
+  "https://www.medis.pt/media/3362/ipid_medis-dental.pdf",
+  "https://www.medis.pt/media/5179/ipid-medis-individual.pdf",
+  "https://www.medis.pt/media/5837/condicoes-gerais-medis.pdf",
+  "https://www.medis.pt/media/6121/ipid-medis-vintage.pdf",
+  "https://www.medis.pt/media/6555/condicoes_gerais_medis_dental.pdf",
+  "https://www.medis.pt/media/7572/proposta-individuais-pt_medis-editavel.pdf",
+  "https://www.medis.pt/media/7573/proposta-individual-en-medis-editavel.pdf",
+  "https://www.medis.pt/media/7574/proposta-individual-fr_medis.pdf",
+  "https://www.medis.pt/media/7575/proposta-dental-pt_medis-editavel.pdf",
+  "https://www.medis.pt/media/7576/proposta-dental-medis-ingles-editavel.pdf",
+  "https://www.medis.pt/media/7577/proposta-dental_fr_medis-1.pdf",
+  "https://www.medis.pt/media/7581/proposta-senior-pt_medis.pdf",
+  "https://www.medis.pt/media/7582/proposta-saude-senior-mediadores-ingles-medis-ed.pdf",
+  "https://www.medis.pt/media/7583/proposta-senior-fr_medis.pdf",
+  "https://www.medis.pt/media/avuhzhqq/condicoes-gerais-medis-individuais.pdf",
+  "https://www.medis.pt/media/qypgvakv/cg-individuais-ing_medis.pdf",
+  "https://www.medis.pt/media/u1ed442t/condicoes-gerais-medis-frances.pdf",
+  "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/CGE%20Seguro%20Sa%C3%BAde%20Neg%C3%B3cios_v01.03024.pdf.coredownload.inline.pdf",
+  "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/DIPS_Seguro%20Sa%C3%BAde%20Neg%C3%B3cios.pdf.coredownload.inline.pdf",
+  "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/Ficha%20Produto%20Saude%20Neg%C3%B3cios.pdf.coredownload.inline.pdf",
+  "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/mudum/cge/CGE%20Seguro%20GNB%20Sa%C3%BAde%20Plus%20e%20Guia%20Cliente_SI_Set21.pdf.coredownload.inline.pdf",
+  "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/novobanco/cge/CGE%20Seguro%20Dental%20Care.pdf.coredownload.inline.pdf",
+  "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/novobanco/cge/CGE%20Seguro%20Sa%C3%BAde%20Plus.pdf.coredownload.inline.pdf",
+  "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/novobanco/cge/CGE%20Seguro%20Sa%C3%BAde%20S%C3%A9nior.pdf.coredownload.inline.pdf",
+  "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/novobanco/cge/CGE%20e%20Guia%20Cliente%20Dental%20Care_out21.pdf.coredownload.inline.pdf",
+  "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/novobanco/dips/Doc%20Informativo%20Dental%20Care_out21.pdf.coredownload.inline.pdf",
+  "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/novobanco/dips/Doc%20Informativo%20Sa%C3%BAde%20S%C3%A9nior_out21.pdf.coredownload.inline.pdf",
+  "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/novobanco/fichas-produto/Ficha%20Produto%20Seguro%20Dental%20Care_202110.pdf.coredownload.inline.pdf",
+  "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/novobanco/fichas-produto/ficha_produto_seguro_saude_plus.pdf.coredownload.inline.pdf",
+  "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/seguro-saude/Ficha_Produto_Saude.pdf",
+  "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/seguro-saude/cge-seguro-saude-2025.pdf.coredownload.inline.pdf",
+  "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/seguro-saude/doc-inf-seguro-saude-2025.pdf.coredownload.inline.pdf",
+  "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/seguro-saude/ficha-produto-saude-2025.pdf.coredownload.inline.pdf",
+  "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/seguro-saude/ficha-produto-saude-senior-2025.pdf.coredownload.inline.pdf",
+  "https://www.novobancodosacores.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/seguro-saude/Ficha_Produto_Saude.pdf",
+  "https://www.novobancodosacores.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/seguro-saude/cge-seguro-saude-2025.pdf.coredownload.inline.pdf",
+  "https://www.novobancodosacores.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/seguro-saude/doc-inf-seguro-saude-2025.pdf.coredownload.inline.pdf",
+  "https://www.novobancodosacores.pt/content/dam/novobancopublicsites/docs/pdfs/seguros/seguro-saude/ficha-produto-saude-2025.pdf.coredownload.inline.pdf"
+ ]
+}
