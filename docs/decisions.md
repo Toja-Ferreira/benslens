@@ -57,6 +57,8 @@ Strength of evidence:
 | 42 | Eight Multicare and Victoria values are added to the check sheet, after the 50 there, which are unchanged. Drawn by the same script: half figures, one plan at a time | Owner's decision | | |
 | 43 | On the Portuguese automatic plans, "excluded" is shown only when the exclusion holds for the whole plan and its quotes show that by themselves. Otherwise the area is not confirmed. A test asks for a quote chosen for each one | Owner's decision, 2026-12-25 | All 16 read in the full PDFs (section "Showing every plan"): 9 did not hold for the whole plan | The reading rules are unchanged, so new readings can repeat the mistake; the test stops one from being shown |
 | 44 | The same rule for the Spanish and Italian automatic plans | Owner's decision, 2026-12-25 | All 14 read in the full PDFs: 4 did not hold | |
+| 45 | A quote in the public data can be replaced by a better one from a source the readers did not see (`data/baseline/evidence.yaml`); the answer never changes. Used once: SNS mental health | Owner's decision, 2026-12-27 | The old quote was about joining up physical and mental care. Article 3 of Decreto-Lei n.º 113/2021 says SNS institutions provide mental health care; Lei n.º 35/2023 changed only its article 7 | The new quote was chosen knowing the answer, by Claude alone |
+| 46 | `pt_medis_light` shows only Médis Light. Dentist and online doctor are not confirmed there | Owner's decision, 2026-12-27 | The PDF covers two products. [Médis's proposal form](https://www.medis.pt/media/7580/proposta-light-e-dental-medis.pdf) (April 2025) sells them apart or together: Light has no dentist, and its online GP is "Ilimitado", with "2 por anuidade" for Dental only | The form is not one of our read documents, so its values are not shown. The business version (`pt_ageas_medis_light_dental_empresas`) mixes the two in the same way, but it is a reference answer and stays as it is |
 
 ## Trial 1: table rows read without a model
 
@@ -236,7 +238,7 @@ corrections are in `data/automatic.yaml`.
 
 **The 14 Spanish and Italian exclusions (row 44).** 10 stay, with better quotes: medicines in Acunsa, IMQ and MútuaTerrassa,
 hospital and day surgery in IMQ, glasses in Alter Mutua, MGC, Nobis and Crédit Agricole, and mental health in Nobis.
-4 are now not confirmed. After this there is no gap, and 88 areas say "Check" and 139 are left out.
+4 are now not confirmed. After this there is no gap, and 88 areas say "Check" and 139 are left out (141 after row 46).
 
 | Plan | Area | What the document says |
 |---|---|---|

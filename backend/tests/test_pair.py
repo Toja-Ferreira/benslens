@@ -118,6 +118,11 @@ def test_the_list_can_leave_out_an_area_or_give_a_better_quote() -> None:
         pair.publish(both, both, {"unconfirmed": ["no_such_area"]}, [])
 
 
+def test_the_list_can_name_the_one_product_shown() -> None:
+    assert pair.publish(plan(), plan(), {"product_name": "Light"}, [])[0]["product_name"] == "Light"
+    assert pair.publish(plan(), plan(), {}, [])[0]["product_name"] == "Y"
+
+
 @pytest.mark.parametrize("path", PLANS, ids=lambda p: p.stem)
 def test_an_exclusion_shows_only_with_a_quote_chosen_for_the_whole_plan(path: Path) -> None:
     """Both models took an exclusion from one cover for one of the whole plan, so each is read by itself."""

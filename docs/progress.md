@@ -21,5 +21,8 @@ values, still not filled in. Every plan was opened at 375 px in Portuguese, thre
 the check sheet have a note in a new last column; their values are as drawn. The 14 on Spanish and Italian plans followed (row 44): 4 were
 wrong, 10 stay with better quotes. No model call was paid for.
 
+**Two fixes on 2026-12-27** (rows 45 and 46): a better quote for SNS mental health, and the Médis Light entry no longer shows
+Médis Dental's dentist and online doctor. No model call was paid for.
+
 **Spent on model calls:** about $0.86 of 5 EUR, worked out from the token counts at the off-peak price (31 readings by
 DeepSeek and their corrections, 25 December).

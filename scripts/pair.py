@@ -8,7 +8,8 @@ backend/app/schema.py on purpose: it is about our readings, not about what a doc
 The app shows "differs" as "not confirmed", and it has two more causes. A value whose quote is not in the
 PDF's text cannot be checked; those quotes are listed under "uncheckable" and not shown. And agreement does
 not catch a mistake both make, so `unconfirmed` in the list names the kinds of value, or the areas, to leave
-out of a plan. `flags` says why. `evidence` gives a better quote for a value that stays the same.
+out of a plan. `flags` says why. `evidence` gives a better quote for a value that stays the same, and
+`product_name` names the one product shown when a document covers two.
 A reading made with other rules stops that document. No model is called.
 Why it is done this way, with the evidence: docs/decisions.md, Trial 3.
 """
@@ -134,6 +135,7 @@ def publish(
 ) -> tuple[Plan, list[str]]:
     """What `pair` gives, without values that rest on a quote in `bad` or that the list calls unconfirmed."""
     out, different = pair(strip(claude, bad), strip(deepseek, bad))
+    out["product_name"] = source.get("product_name", out["product_name"])
     areas = {a["area"]: a for a in out["coverage"]}
     for place, items in source.get("evidence", {}).items():  # "area.field": [[page, quote], ...]
         name, field = place.split(".")
