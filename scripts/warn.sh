@@ -3,7 +3,9 @@
 # Usage: scripts/warn.sh NEWS_FILE   (an empty file closes the issue). Run by .github/workflows/pages.yml.
 set -euo pipefail
 title="Documents to read again"
-open=$(gh issue list --state open --author "app/github-actions" --json number,title -q ".[] | select(.title == \"$title\") | .number" | head -1)
+# Not --author: that goes through GitHub's search, which leaves out issues opened by its own bot.
+open=$(gh issue list --state open --limit 200 --json number,title,author -q \
+  ".[] | select(.title == \"$title\" and .author.login == \"app/github-actions\") | .number" | head -1)
 if [ ! -s "$1" ]; then
   [ -z "$open" ] || gh issue close "$open" --comment "Nothing left to read again."
 elif [ -z "$open" ]; then
