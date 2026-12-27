@@ -247,8 +247,9 @@ Portuguese, Spanish and Irish insurers, and say little about a new one.
 ## Keeping up with the documents
 Every day `scripts/watch.py` downloads each document again and compares its words with the ones we read. If they changed, or
 the file is gone, the plan says so at the top. It also looks at 34 pages of Portuguese insurers for new health PDFs. What it
-finds goes into one GitHub issue. **It does not read the new version by itself:** that takes the two models. Allianz refuses
-programs, Médis does not answer GitHub's servers (`python scripts/watch.py` checks it from a normal computer), and Victoria, Generali Tranquilidade, Crédito Agrícola and Millennium have no page it can search for new documents.
+finds goes into one GitHub issue. **It does not read the new version by itself**, so no key is kept on GitHub: `make reread ID=...` has
+DeepSeek read it, Claude Code's `labeller` agent reads it apart, and `make reread-done` publishes what they agree on. Allianz refuses
+programs, Médis does not answer GitHub's servers (`make watch` checks it from a normal computer), and Victoria, Generali Tranquilidade, Crédito Agrícola and Millennium have no page it can search for new documents.
 
 ## Against public healthcare
 Each plan is compared with what the public system of its country covers in the same 15 areas (`data/baseline/`). The answers

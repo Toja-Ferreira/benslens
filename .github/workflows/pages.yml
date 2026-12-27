@@ -6,6 +6,10 @@ on:
   schedule:
     - cron: "23 5 * * *" # daily, to look for changed documents
   workflow_dispatch:
+    inputs:
+      test:
+        description: Send a test warning
+        type: boolean
 permissions:
   contents: read
   issues: write
@@ -33,15 +37,13 @@ jobs:
         timeout-minutes: 10
         env:
           GH_TOKEN: ${{ github.token }}
+          TEST: ${{ inputs.test }}
         run: |
           pip install -q pyyaml "pypdf[crypto]"
           python scripts/watch.py > news.md
           cat news.md
-          title="Documents to read again"
-          open=$(gh issue list --state open --search "in:title \"$title\"" --json number -q ".[0].number")
-          if [ -s news.md ] && [ -z "$open" ]; then gh issue create --title "$title" --body-file news.md
-          elif [ -s news.md ]; then gh issue edit "$open" --body-file news.md
-          elif [ -n "$open" ]; then gh issue close "$open" --comment "Nothing left to read again."; fi
+          if [ "$TEST" = true ]; then echo "- This is a test warning. No document changed. It closes at the next check." >> news.md; fi
+          scripts/warn.sh news.md
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
