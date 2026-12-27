@@ -63,6 +63,7 @@ Strength of evidence:
 | 48 | Every document is compared daily with the version we read, by its words and not its bytes (`scripts/watch.py`, in the Pages workflow). Nothing is committed; the site is built with the result | Owner's decision; the comparison is observed | On 2026-12-27, 3 of 74 files had changed bytes and none had changed words (Laya saves its files again) | A new `pypdf` could read the same file differently, but only files whose bytes changed are compared by words |
 | 49 | An old date does not mean an old version. The newest edition found is used: `pt_novobanco_saude_plus` moved from October 2021 to April 2025 and was read again by both models | Observed | Of the Portuguese files, newer addresses were found for Médis Light, Multicare 60+ and Multicare Dental: same words. Only novobanco's was a new edition | That insurers without a readable page have nothing newer |
 | 50 | The Ageas business entry keeps its values and says that two of them belong to Médis Dental (`flag` in `data/caveats.json`) | Owner's decision, 2026-12-27 | It is a reference answer, so its file stays as it was scored | |
+| 51 | GitHub only warns that a document changed. It is read again on the owner's computer (`make reread`), by DeepSeek and by Claude Code on the owner's monthly plan | Owner's decision, 2026-12-27 | No Claude API is used, and no key leaves the computer | A changed document shows its old values, with a warning, until then |
 
 ## Trial 1: table rows read without a model
 

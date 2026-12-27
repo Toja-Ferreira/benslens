@@ -1,4 +1,4 @@
-.PHONY: up test download check-quotes add pair baseline
+.PHONY: up test download check-quotes add pair baseline watch reread reread-done
 
 up:
 	docker compose up --build
@@ -24,6 +24,19 @@ add: .venv/.installed
 # Publishes what Claude and DeepSeek agree on (docs/decisions.md, trial 3)
 pair: .venv/.installed
 	.venv/bin/python scripts/pair.py
+
+# Which documents changed at the insurers, checked from this computer. GitHub does it daily, but cannot reach Médis
+watch: .venv/.installed
+	.venv/bin/python scripts/watch.py
+
+# make reread ID=pt_x [URL=https://...]   sends the new version to DeepSeek, costs about $0.03
+# Then run the labeller agent in Claude Code on the id, and make reread-done
+reread: .venv/.installed
+	.venv/bin/python scripts/reread.py $(ID) $(if $(URL),"$(URL)")
+
+reread-done: pair check-quotes
+	.venv/bin/python scripts/document_dates.py
+	.venv/bin/python scripts/watch.py pin
 
 # Run before committing labels or gold. Needs the PDFs (make download).
 check-quotes: .venv/.installed
