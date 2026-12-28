@@ -99,13 +99,8 @@
     },
     {
       "area": "diagnostics",
-      "status": "differs",
-      "evidence": [
-        {
-          "page": 1,
-          "quote": "Ortopantomografia - 1 por anuidade;"
-        }
-      ],
+      "status": "not_stated",
+      "evidence": [],
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
@@ -384,6 +379,11 @@
       ]
     }
   ],
-  "flags": [],
-  "uncheckable": []
+  "settled": [
+    "diagnostics"
+  ],
+  "reasons": {},
+  "seen": [],
+  "uncheckable": [],
+  "flags": []
 }

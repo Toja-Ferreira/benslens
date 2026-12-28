@@ -43,15 +43,30 @@
   "coverage": [
     {
       "area": "inpatient",
-      "status": "differs",
+      "status": "covered",
       "evidence": [
         {
           "page": 1,
-          "quote": "Base - € 50.000,00;"
+          "quote": "Hospitalização (internamento hospitalar)"
         }
       ],
-      "limits_status": "not_stated",
-      "limits": [],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 50000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Base - € 50.000,00"
+            }
+          ]
+        }
+      ],
       "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
@@ -59,7 +74,7 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": null
+      "other_rows": []
     },
     {
       "area": "day_case",
@@ -85,18 +100,28 @@
           "quote": "Ambulatório (consultas, exames e tratamentos)"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 1,
-          "quote": "Base - € 2.500,00"
+          "money": {
+            "amount": 2500.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Base - € 2.500,00"
+            }
+          ]
         }
       ],
-      "cost_sharing_status": "differs",
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
-      "waiting_status": "differs",
+      "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
       "other_rows": []
@@ -110,18 +135,28 @@
           "quote": "Ambulatório (consultas, exames e tratamentos)"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 1,
-          "quote": "Base - € 2.500,00"
+          "money": {
+            "amount": 2500.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Base - € 2.500,00"
+            }
+          ]
         }
       ],
-      "cost_sharing_status": "differs",
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
-      "waiting_status": "differs",
+      "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
       "other_rows": []
@@ -135,18 +170,28 @@
           "quote": "Ambulatório (consultas, exames e tratamentos)"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 1,
-          "quote": "Base - € 2.500,00"
+          "money": {
+            "amount": 2500.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Base - € 2.500,00"
+            }
+          ]
         }
       ],
-      "cost_sharing_status": "differs",
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
-      "waiting_status": "differs",
+      "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
       "other_rows": []
@@ -175,18 +220,28 @@
           "quote": "Parto (incluído no capital de hospitalização)"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 1,
-          "quote": "Parto (incluído no capital de hospitalização)"
+          "money": {
+            "amount": 50000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Parto (incluído no capital de hospitalização)"
+            }
+          ]
         }
       ],
-      "cost_sharing_status": "differs",
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
-      "waiting_status": "differs",
+      "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
       "other_rows": []
@@ -200,33 +255,20 @@
           "quote": "Saúde Mental"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 1,
-          "quote": "Saúde Mental (quando contratada a cobertura opcional de ambulatório)"
+          "money": null,
+          "max_count": 20,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Internamento Psiquiátrico - 20 dias"
+            }
+          ]
         }
       ],
-      "cost_sharing_status": "differs",
-      "cost_sharing": [],
-      "cost_sharing_evidence": [],
-      "waiting_status": "differs",
-      "waiting_period_days": null,
-      "waiting_evidence": [],
-      "other_rows": []
-    },
-    {
-      "area": "dental",
-      "status": "differs",
-      "evidence": [
-        {
-          "page": 1,
-          "quote": "Coberturas opcionais"
-        }
-      ],
-      "limits_status": "not_stated",
-      "limits": [],
       "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
@@ -234,7 +276,47 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": null
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "Psicologia e Psicoterapia - 20 sessões"
+        }
+      ]
+    },
+    {
+      "area": "dental",
+      "status": "optional_addon",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Estomatologia € 250,00."
+        }
+      ],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 250.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Estomatologia € 250,00."
+            }
+          ]
+        }
+      ],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
     },
     {
       "area": "optical",
@@ -283,15 +365,30 @@
     },
     {
       "area": "oncology",
-      "status": "differs",
+      "status": "covered",
       "evidence": [
         {
           "page": 1,
-          "quote": "Oncologia - próteses e ortóteses (para clientes com doença oncológica)"
+          "quote": "Proteção oncológica reforçada – adicional € 50.000,00"
         }
       ],
-      "limits_status": "not_stated",
-      "limits": [],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 50000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Proteção oncológica reforçada – adicional € 50.000,00"
+            }
+          ]
+        }
+      ],
       "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
@@ -299,7 +396,48 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": null
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "Proteção oncológica reforçada – adicional € 2.500,00"
+        },
+        {
+          "page": 1,
+          "quote": "Soutiens para prótese mamária - 1 por anuidade até € 40,00"
+        },
+        {
+          "page": 1,
+          "quote": "Prótese mamária bilateral exterior - 1 por anuidade até € 110,00"
+        },
+        {
+          "page": 1,
+          "quote": "Prótese mamária unilateral exterior - 1 por anuidade até € 95,00"
+        },
+        {
+          "page": 1,
+          "quote": "Cabeleiras - 1 por vida até € 500,00"
+        },
+        {
+          "page": 1,
+          "quote": "Produtos de apoio para ostomia – até € 500,00"
+        },
+        {
+          "page": 1,
+          "quote": "Transporte de doentes - 2 transportes por anuidade"
+        },
+        {
+          "page": 1,
+          "quote": "Apoio psicológico - 5 consultas por anuidade"
+        },
+        {
+          "page": 1,
+          "quote": "Serviços de conforto - € 1.000,00 por anuidade"
+        },
+        {
+          "page": 1,
+          "quote": "Enfermagem ao domicílio - 10 utilizações por anuidade"
+        }
+      ]
     },
     {
       "area": "overseas_emergency",
@@ -335,8 +473,12 @@
   "exclusions": [
     {
       "category": "pre_existing",
-      "evidence": [],
-      "differs": true
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Doenças que tenha antes de fazer o seguro de saúde"
+        }
+      ]
     },
     {
       "category": "compulsory_insurance",
@@ -358,19 +500,32 @@
     },
     {
       "category": "epidemics",
-      "evidence": [],
-      "differs": true
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Doenças infectocontagiosas, quando declarada como epidemia pela Autoridade de Saúde"
+        }
+      ]
     },
     {
       "category": "other",
-      "evidence": [],
-      "differs": true
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Na Proteção Oncológica Reforçada excluem-se tumores benignos."
+        }
+      ]
     }
   ],
-  "flags": [
-    "no_quotes"
+  "settled": [
+    "outpatient_gp.limits",
+    "outpatient_specialist.limits",
+    "diagnostics.limits",
+    "oncology.limits",
+    "exclusions.other"
   ],
-  "uncheckable": [
+  "reasons": {},
+  "seen": [
     [
       1,
       "Hospitalização (internamento hospitalar)"
@@ -427,5 +582,9 @@
       1,
       "Na Proteção Oncológica Reforçada excluem-se tumores benignos."
     ]
+  ],
+  "uncheckable": [],
+  "flags": [
+    "seen"
   ]
 }

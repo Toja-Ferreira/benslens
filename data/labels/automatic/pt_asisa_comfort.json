@@ -92,14 +92,24 @@
           "quote": "Cirurgias em regime Ambulatório"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 1,
-          "quote": "Hospitalização – Capital €50.000.00"
+          "money": {
+            "amount": 50000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Hospitalização – Capital €50.000.00"
+            }
+          ]
         }
       ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -117,14 +127,24 @@
           "quote": "Consulta de Clínica Geral"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 1,
-          "quote": "Assistência Ambulatória - Capital €1.000.00"
+          "money": {
+            "amount": 1000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Assistência Ambulatória - Capital €1.000.00"
+            }
+          ]
         }
       ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -142,14 +162,24 @@
           "quote": "Consulta de Especialidade"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 1,
-          "quote": "Assistência Ambulatória - Capital €1.000.00"
+          "money": {
+            "amount": 1000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Assistência Ambulatória - Capital €1.000.00"
+            }
+          ]
         }
       ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -172,14 +202,24 @@
           "quote": "Meios Complementares de Diagnóstico"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 1,
-          "quote": "Assistência Ambulatória - Capital €1.000.00"
+          "money": {
+            "amount": 1000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Assistência Ambulatória - Capital €1.000.00"
+            }
+          ]
         }
       ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -197,14 +237,24 @@
           "quote": "Episódio de Urgência"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 1,
-          "quote": "Assistência Ambulatória - Capital €1.000.00"
+          "money": {
+            "amount": 1000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Assistência Ambulatória - Capital €1.000.00"
+            }
+          ]
         }
       ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -262,22 +312,35 @@
           "quote": "Consulta de Psicologia (4 por anuidade)"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 1,
-          "quote": "Consulta de Psicologia (4 por anuidade)"
+          "money": null,
+          "max_count": 4,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Consulta de Psicologia (4 por anuidade)"
+            }
+          ]
         },
         {
-          "page": 1,
-          "quote": "Assistência Ambulatória - Capital €1.000.00"
-        },
-        {
-          "page": 1,
-          "quote": "Consulta de Psicologia (4 por anuidade);"
+          "money": {
+            "amount": 1000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Assistência Ambulatória - Capital €1.000.00"
+            }
+          ]
         }
       ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -313,13 +376,8 @@
     },
     {
       "area": "optical",
-      "status": "differs",
-      "evidence": [
-        {
-          "page": 1,
-          "quote": "Portugal - Rede Mais Optica;"
-        }
-      ],
+      "status": "not_stated",
+      "evidence": [],
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
@@ -340,14 +398,24 @@
           "quote": "Fisioterapia, Terapia da Fala e Cinesioterapia"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 1,
-          "quote": "Assistência Ambulatória - Capital €1.000.00"
+          "money": {
+            "amount": 1000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Assistência Ambulatória - Capital €1.000.00"
+            }
+          ]
         }
       ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -506,6 +574,23 @@
       ]
     }
   ],
-  "flags": [],
-  "uncheckable": []
+  "settled": [
+    "day_case.limits",
+    "outpatient_gp.limits",
+    "outpatient_specialist.limits",
+    "diagnostics.limits",
+    "emergency.limits",
+    "mental_health.limits",
+    "optical",
+    "therapies.limits"
+  ],
+  "reasons": {
+    "territorial_scope": [
+      "Portugal, e em Espanha nos prestadores do Grupo ASISA. No resto do mundo só acidente ou doença súbita (pág. 2).",
+      "Portugal, and in Spain at ASISA Group providers. Elsewhere only an accident or sudden illness (p. 2)."
+    ]
+  },
+  "seen": [],
+  "uncheckable": [],
+  "flags": []
 }

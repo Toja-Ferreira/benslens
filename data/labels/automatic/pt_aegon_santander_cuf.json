@@ -63,18 +63,9 @@
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
-      "waiting_status": "differs",
+      "waiting_status": "not_stated",
       "waiting_period_days": null,
-      "waiting_evidence": [
-        {
-          "page": 9,
-          "quote": "constituem-se com um período de carência alargado de 12 meses os seguintes atos médicos"
-        },
-        {
-          "page": 10,
-          "quote": "prostatectomia por patologia benigna e demais cirurgias ao aparelho geniturinário por patologia benigna"
-        }
-      ],
+      "waiting_evidence": [],
       "other_rows": []
     },
     {
@@ -129,13 +120,8 @@
     },
     {
       "area": "diagnostics",
-      "status": "differs",
-      "evidence": [
-        {
-          "page": 19,
-          "quote": "exames auxiliares de diagnóstico, associados aos atos médicos realizados"
-        }
-      ],
+      "status": "not_stated",
+      "evidence": [],
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
@@ -204,13 +190,8 @@
     },
     {
       "area": "dental",
-      "status": "differs",
-      "evidence": [
-        {
-          "page": 19,
-          "quote": "cirurgias de estomatologia, medicina dentária e cirurgia maxilofacial que resultem de acidente e/ou doença cobertos pelo contrato"
-        }
-      ],
+      "status": "not_stated",
+      "evidence": [],
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
@@ -302,13 +283,8 @@
     },
     {
       "area": "overseas_emergency",
-      "status": "differs",
-      "evidence": [
-        {
-          "page": 14,
-          "quote": "assistência clínica em viagem, quando contratada(s)"
-        }
-      ],
+      "status": "not_stated",
+      "evidence": [],
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
@@ -473,6 +449,19 @@
       ]
     }
   ],
-  "flags": [],
-  "uncheckable": []
+  "settled": [
+    "inpatient.waiting",
+    "diagnostics",
+    "dental",
+    "overseas_emergency"
+  ],
+  "reasons": {
+    "maternity": [
+      "As coberturas de hospital excluem o parto (pág. 20), mas a pág. 9 indica um período de carência para ele.",
+      "The hospital covers exclude childbirth (p. 20), but p. 9 gives a waiting period for it."
+    ]
+  },
+  "seen": [],
+  "uncheckable": [],
+  "flags": []
 }

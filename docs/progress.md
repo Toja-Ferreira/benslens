@@ -27,5 +27,9 @@ Médis Dental's dentist and online doctor. No model call was paid for.
 **Documents kept up to date** (rows 47 to 50, same day): a daily check for changed, removed and new documents, and the April 2025
 edition of novobanco Saúde Plus read by both models. The owner asked for no more manual checking.
 
+**Unconfirmed values settled on 2026-12-28** (rows 52 to 56): Claude went back to the Portuguese PDFs. 118 unconfirmed benefit
+values became 10, each with its reason, and settled ones are marked. "Documento antigo" now gives the year and says if the insurer still
+publishes it. Not done: Spain, France and Italy. No model call was paid for.
+
 **Spent on model calls:** about $0.86 of 5 EUR, worked out from the token counts at the off-peak price (31 readings by
 DeepSeek and their corrections, 25 December).

@@ -43,6 +43,8 @@ export type Area = {
 export type Plan = {
   plan_id: string;
   flags?: string[]; // why some values need care (data/automatic.yaml, data/caveats.json)
+  settled?: string[]; // values Claude decided from the PDF: "area", "area.limits", "territorial_scope" (scripts/pair.py)
+  reasons?: Record<string, [string, string]>; // the same names: why a value is not confirmed, in Portuguese and English
   automatic: boolean; // set below, not in the file: two models apart, reviewed by nobody
   source_url: string;
   doc_type: "ipid" | "table_of_cover";

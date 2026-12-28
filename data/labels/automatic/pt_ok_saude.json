@@ -96,14 +96,22 @@
         }
       ],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
-      "cost_sharing": [],
-      "cost_sharing_evidence": [
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
         {
-          "page": 3,
-          "quote": "Franquia: 10%, mín. 250 € e máx.500 €"
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 10.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Franquia: 10%, mín. 250 € e máx.500 €"
+            }
+          ]
         }
       ],
+      "cost_sharing_evidence": [],
       "waiting_status": "stated",
       "waiting_period_days": 180,
       "waiting_evidence": [
@@ -149,18 +157,22 @@
         }
       ],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
-      "cost_sharing": [],
-      "cost_sharing_evidence": [
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
         {
-          "page": 3,
-          "quote": "Franquia: 10%, mín. 250 € e máx.500 €"
-        },
-        {
-          "page": 3,
-          "quote": "Cirurgia Sem Internamento em Ambiente Hospitalar - Franquia: 10%, mín. 250 € e máx.500 €"
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 10.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Franquia: 10%, mín. 250 € e máx.500 €"
+            }
+          ]
         }
       ],
+      "cost_sharing_evidence": [],
       "waiting_status": "stated",
       "waiting_period_days": 180,
       "waiting_evidence": [
@@ -549,7 +561,7 @@
     },
     {
       "area": "therapies",
-      "status": "differs",
+      "status": "optional_addon",
       "evidence": [
         {
           "page": 23,
@@ -558,22 +570,60 @@
         {
           "page": 12,
           "quote": "Tratamentos de Medicina Física e de Reabilitação, incluindo terapia da fala, desde que prescritos por Médico"
-        },
-        {
-          "page": 11,
-          "quote": "O Segurador disponibiliza, em consequência de Acidente da Pessoa Segura, o acesso a serviços de fisioterapia ao domicílio"
         }
       ],
-      "limits_status": "not_stated",
-      "limits": [],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 200.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 23,
+              "quote": "Exames e Tratamentos, capital de 200 €"
+            },
+            {
+              "page": 23,
+              "quote": "Os capitais são por anuidade e pessoa segura"
+            }
+          ]
+        }
+      ],
       "limits_evidence": [],
-      "cost_sharing_status": "not_stated",
-      "cost_sharing": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 50.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Medicina Física e de Reabilitação 50%"
+            }
+          ]
+        }
+      ],
       "cost_sharing_evidence": [],
-      "waiting_status": "not_stated",
-      "waiting_period_days": null,
-      "waiting_evidence": [],
-      "other_rows": null
+      "waiting_status": "stated",
+      "waiting_period_days": 60,
+      "waiting_evidence": [
+        {
+          "page": 8,
+          "quote": "Exames e Tratamentos 60 dias"
+        }
+      ],
+      "other_rows": [
+        {
+          "page": 3,
+          "quote": "Terapia da Fala 17,5 €"
+        }
+      ]
     },
     {
       "area": "pharmacy",
@@ -634,18 +684,22 @@
         }
       ],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
-      "cost_sharing": [],
-      "cost_sharing_evidence": [
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
         {
-          "page": 3,
-          "quote": "Franquia: 10%, mín. 250 € e máx.500 €"
-        },
-        {
-          "page": 13,
-          "quote": "g) Tratamentos de Quimioterapia e Radioterapia, ainda que realizadas em Ambulatório."
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 10.0,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Franquia: 10%, mín. 250 € e máx.500 €"
+            }
+          ]
         }
       ],
+      "cost_sharing_evidence": [],
       "waiting_status": "stated",
       "waiting_period_days": 180,
       "waiting_evidence": [
@@ -829,6 +883,19 @@
       ]
     }
   ],
-  "flags": [],
-  "uncheckable": []
+  "settled": [
+    "inpatient.cost_sharing",
+    "day_case.cost_sharing",
+    "oncology.cost_sharing",
+    "therapies"
+  ],
+  "reasons": {
+    "maternity": [
+      "A cobertura de internamento exclui o parto (pág. 14). O documento não diz se outra parte do plano o paga.",
+      "The hospital cover excludes childbirth (p. 14). The document does not say if another part of the plan pays for it."
+    ]
+  },
+  "seen": [],
+  "uncheckable": [],
+  "flags": []
 }

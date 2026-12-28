@@ -589,14 +589,17 @@
       "differs": true
     }
   ],
-  "flags": [
-    "no_quotes",
-    "tariff"
-  ],
+  "settled": [],
+  "reasons": {},
+  "seen": [],
   "uncheckable": [
     [
       1,
       "AVANÇONS collectif"
     ]
+  ],
+  "flags": [
+    "no_quotes",
+    "tariff"
   ]
 }

@@ -303,13 +303,8 @@
     },
     {
       "area": "optical",
-      "status": "differs",
-      "evidence": [
-        {
-          "page": 1,
-          "quote": "Portugal - Rede Mais Optica"
-        }
-      ],
+      "status": "not_stated",
+      "evidence": [],
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
@@ -483,6 +478,16 @@
       ]
     }
   ],
-  "flags": [],
-  "uncheckable": []
+  "settled": [
+    "optical"
+  ],
+  "reasons": {
+    "territorial_scope": [
+      "Portugal, e em Espanha nos prestadores do Grupo ASISA. No resto do mundo só acidente ou doença súbita (pág. 2).",
+      "Portugal, and in Spain at ASISA Group providers. Elsewhere only an accident or sudden illness (p. 2)."
+    ]
+  },
+  "seen": [],
+  "uncheckable": [],
+  "flags": []
 }

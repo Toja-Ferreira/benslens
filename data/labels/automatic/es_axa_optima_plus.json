@@ -560,8 +560,11 @@
       ]
     }
   ],
+  "settled": [],
+  "reasons": {},
+  "seen": [],
+  "uncheckable": [],
   "flags": [
     "known_wrong"
-  ],
-  "uncheckable": []
+  ]
 }

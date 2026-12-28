@@ -19,7 +19,7 @@
   "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
   "is_group_product": false,
   "network_model": "network",
-  "territorial_scope": "differs",
+  "territorial_scope": "national",
   "overall_limit_status": "not_stated",
   "overall_annual_limit": null,
   "general_excess_status": "not_stated",
@@ -39,7 +39,12 @@
         "quote": "em qualquer caso exclusivamente na Rede Multicare Dental"
       }
     ],
-    "territorial_scope": []
+    "territorial_scope": [
+      {
+        "page": 5,
+        "quote": "Em Portugal."
+      }
+    ]
   },
   "coverage": [
     {
@@ -104,13 +109,8 @@
     },
     {
       "area": "diagnostics",
-      "status": "differs",
-      "evidence": [
-        {
-          "page": 1,
-          "quote": "RADIOGRAFIA PANORÂMICA (ORTOPANTOMOGRAFIA) OU SERIAÇÃO RADIOLÓGICA 4 1"
-        }
-      ],
+      "status": "not_stated",
+      "evidence": [],
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
@@ -184,7 +184,7 @@
           "quote": "CONSULTAS DE AVALIAÇÃO (SEM TRATAMENTOS) 2 SEM LIMITE"
         }
       ],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "none",
       "cost_sharing": [],
       "cost_sharing_evidence": [
         {
@@ -420,13 +420,20 @@
       ]
     }
   ],
-  "flags": [
-    "no_quotes"
+  "settled": [
+    "territorial_scope",
+    "diagnostics",
+    "dental.cost_sharing"
   ],
-  "uncheckable": [
+  "reasons": {},
+  "seen": [
     [
       5,
       "Em Portugal."
     ]
+  ],
+  "uncheckable": [],
+  "flags": [
+    "seen"
   ]
 }

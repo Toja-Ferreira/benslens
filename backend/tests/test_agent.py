@@ -29,6 +29,15 @@ def test_every_plan_loads_and_is_listed() -> None:
     ]
 
 
+def test_the_chat_is_told_what_claude_settled_and_why_the_rest_is_open() -> None:
+    settled = tools.get_benefit("pt_medis_light", "outpatient_gp")
+    assert settled["settled_by_claude"] == ["outpatient_gp"] and "why_not_confirmed" not in settled
+    still_open = tools.get_benefit("pt_medis_light", "telemedicine")
+    assert still_open["status"] == "differs"
+    assert "Médis Dental list" in still_open["why_not_confirmed"]["telemedicine"]
+    assert "settled_by_claude" not in tools.get_plan(PLAN)
+
+
 def test_a_plan_nobody_could_read_is_listed_by_name_and_link_only() -> None:
     found = tools.list_plans(country="PT", query="asisa")
     unread = {p["plan_id"] for p in found["name_only"]}

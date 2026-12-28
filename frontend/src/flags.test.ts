@@ -21,6 +21,10 @@ test("what the daily check found at the link is shown", () => {
   assert.deepEqual(keys(plan, "2020-01-01", "gone"), ["gone", "old"]);
   assert.deepEqual(keys(plan, "2020-01-01", "same"), ["old_same"]);
   assert.deepEqual(keys(plan, "2020-01-01", "unknown"), ["old"]);
+  setLang("pt");
+  const label = (now: string) => flagsOf(plan, "2020-01-01", now, today)[0].short;
+  assert.equal(label("same"), "documento de 2020, ainda publicado pela seguradora");
+  assert.equal(label("unknown"), "documento de 2020"); // nobody saw it at the link, so the app does not say so
 });
 
 test("every reason in the data has words in both languages", () => {
@@ -28,7 +32,7 @@ test("every reason in the data has words in both languages", () => {
   const inList = [...readFileSync("../data/automatic.yaml", "utf8").matchAll(/flags: \[(\w+)\]/g)].map((m) => m[1]);
   for (const lang of ["pt", "en"] as const) {
     setLang(lang);
-    for (const why of [...listed.map((p) => p.why), ...inList, "no_quotes", "two_products", "changed", "gone"]) assert.ok(whyUnread(why).short && whyUnread(why).long, why);
+    for (const why of [...listed.map((p) => p.why), ...inList, "no_quotes", "seen", "two_products", "changed", "gone"]) assert.ok(whyUnread(why).short && whyUnread(why).long, why);
   }
 });
 

@@ -26,7 +26,9 @@ It is information, not advice. Confirm with the insurer before deciding anything
 | Figures two models agree on, the 6 test documents only | 36 of 40 right (90%) |
 | Quotes in the published data found on the page they cite | all (`data/eval/quote-check.md`) |
 
-The price of agreement: about a third of the figures are not shown, and the site says "not confirmed" and links to the PDF. The known answers
+The price of agreement: about a third of the figures were left out, and the site says "not confirmed" and links to the PDF. In the 24
+automatic Portuguese plans Claude then went back to the PDFs and settled what it could (118 unconfirmed values became 10); **how often those
+decisions are right has not been measured**, and the site marks each one. The known answers
 were themselves made with models and only partly checked by a person. Details are below.
 
 ## Limits
@@ -34,18 +36,21 @@ were themselves made with models and only partly checked by a person. Details ar
   nobody; the site flags each one. The other 26 are reference answers, partly checked by hand.
 - **Both models can make the same mistake.** It was found in 4 of the 48, all Spanish, and one of them had been
   live for some hours. There may be others.
-  Another: of the 30 areas shown as excluded, 13 were not excluded for the whole plan. Those are now "not confirmed".
+  Another: of the 30 areas shown as excluded, 13 were not excluded for the whole plan. Those became "not confirmed".
 - **France and Italy are new ground.** The method was never tested on French or Italian documents, and their public
   healthcare data has no score. In the Italian plans the models differ on most points.
 - **Every plan found is shown, with flags, even when little of it could be confirmed.** A value the models disagree on, one
   known to be wrong, one whose quote cannot be checked and one the format cannot hold show as "not confirmed", with a link
-  to the PDF. They count for nothing in the comparison or next to public healthcare.
+  to the PDF. They count for nothing in the comparison or next to public healthcare. In Portuguese plans each one says why.
+- **Values settled by Claude rest on one model's judgement**, not on two agreeing. Some quotes were read on a picture of the page,
+  where the PDF's text is garbled, and no program can check those.
 - **Ten plans are only a name and a link**, because nobody could read their document: the site refuses downloads, the
   link is dead, or the file is on another company's site.
 - **There is no test set for the current rules.** The one being built was given up so that no plan is hidden
   (`docs/holdout-v3.md`).
 - **No prices**, and no plan whose document is not public. Some documents are old: one Generali sheet is
-  from 2018. Files last changed more than two years ago are flagged.
+  from 2018. Files last changed more than two years ago are labelled with their year, and with "still published by the insurer"
+  when the daily check found the same document at the link.
 - **French amounts given as a share of the state tariff are not recorded**: the format cannot hold them
   (`docs/proposals/state-tariff.md`).
 - No native reader has checked the Portuguese of the site.
@@ -232,7 +237,8 @@ make add ID=es_example URL=https://... COUNTRY=ES     # TYPE=table_of_cover for 
 ```
 This sends the PDF to DeepSeek with your key (about $0.03). Then run the `labeller` agent of Claude Code on the same
 id, and `make pair`. Where the two readings differ, the app says "Not confirmed" and links to the PDF; the quotes of both stay in
-the source panel.
+the source panel. Claude can then decide such a value from the PDF, or say why it stays open, in `data/settled.yaml`. The decisions
+hold only for that version of the document, and `scripts/pair.py` refuses one for a value that is already confirmed.
 
 **Why two readings:** on 20 documents with known answers, 133 of the 138 figures the two agreed on were right (96%),
 against 137 of 201 for DeepSeek alone. The price is that about a third of the figures are not shown. On the six test

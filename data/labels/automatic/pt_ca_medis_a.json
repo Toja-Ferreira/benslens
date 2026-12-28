@@ -287,18 +287,21 @@
           "quote": "Fisioterapia ao domicílio - 5 sessões"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 1,
-          "quote": "Fisioterapia ao domicílio - 5 sessões"
-        },
-        {
-          "page": 1,
-          "quote": "Ambulatório (consultas, exames e tratamentos) - € 150,00;"
+          "money": null,
+          "max_count": 5,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Fisioterapia ao domicílio - 5 sessões"
+            }
+          ]
         }
       ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -406,6 +409,11 @@
       ]
     }
   ],
-  "flags": [],
-  "uncheckable": []
+  "settled": [
+    "therapies.limits"
+  ],
+  "reasons": {},
+  "seen": [],
+  "uncheckable": [],
+  "flags": []
 }

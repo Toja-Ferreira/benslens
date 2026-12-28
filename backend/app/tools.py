@@ -1,5 +1,6 @@
 """The agent's tools: plain lookups over the reference answers in data/gold, and over the automatic plans in
-data/labels/automatic (read by two models apart, reviewed by nobody; "differs": the value is not confirmed).
+data/labels/automatic (read by two models apart, reviewed by nobody; "differs": the value is not confirmed;
+"settled_by_claude": not agreed by both, decided by Claude from the PDF).
 No model is involved here.
 
 Every fact is returned with the page and quote it came from, and a link to the insurer's own PDF at that
@@ -76,6 +77,13 @@ def _cost(plan: Plan, item: dict[str, Any]) -> dict[str, Any]:
     return {"kind": item["kind"], **what, "period": period, "evidence": evidence}
 
 
+def _decided(plan: Plan, area: str | None = None) -> dict[str, Any]:
+    """Which values Claude settled from the PDF, and why the others are not confirmed. Nothing if none."""
+    settled = [n for n in plan.get("settled", []) if area in (None, n.partition(".")[0])]
+    why = {n: r[1] for n, r in plan.get("reasons", {}).items() if area in (None, n.partition(".")[0])}
+    return ({"settled_by_claude": settled} if settled else {}) | ({"why_not_confirmed": why} if why else {})
+
+
 def _unknown(plan_id: str) -> dict[str, Any]:
     if plan := name_only().get(plan_id):
         return {"error": "we have only the name and link of this plan: its document was not read", **plan}
@@ -131,6 +139,7 @@ def get_plan(plan_id: str) -> Any:
             {k: e[k] for k in ("category", "differs") if k in e} | {"evidence": _evidence(p, e["evidence"])}
             for e in p["exclusions"]
         ],
+        **_decided(p),
         "note": NOTE,
     }
 
@@ -166,7 +175,7 @@ def get_benefit(plan_id: str, area: str) -> Any:
             out[f"{slot}_{status}_evidence"] = _evidence(p, c[f"{slot}_evidence"])
     if c.get("other_rows") is not None:
         out["other_rows"] = _evidence(p, c["other_rows"])
-    return out
+    return out | _decided(p, area)
 
 
 def compare(plan_ids: list[str], area: str) -> Any:

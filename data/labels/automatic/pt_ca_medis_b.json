@@ -106,14 +106,24 @@
           "quote": "Ambulatório (consultas, exames e tratamentos) - € 1.000,00"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 1,
-          "quote": "Ambulatório (consultas, exames e tratamentos) - € 1.000,00"
+          "money": {
+            "amount": 1000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Ambulatório (consultas, exames e tratamentos) - € 1.000,00"
+            }
+          ]
         }
       ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -131,14 +141,24 @@
           "quote": "Ambulatório (consultas, exames e tratamentos) - € 1.000,00"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 1,
-          "quote": "Ambulatório (consultas, exames e tratamentos) - € 1.000,00"
+          "money": {
+            "amount": 1000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Ambulatório (consultas, exames e tratamentos) - € 1.000,00"
+            }
+          ]
         }
       ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -156,14 +176,24 @@
           "quote": "Ambulatório (consultas, exames e tratamentos) - € 1.000,00"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 1,
-          "quote": "Ambulatório (consultas, exames e tratamentos) - € 1.000,00"
+          "money": {
+            "amount": 1000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Ambulatório (consultas, exames e tratamentos) - € 1.000,00"
+            }
+          ]
         }
       ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -409,10 +439,17 @@
           "page": 2,
           "quote": "Na Proteção Oncológica Reforçada excluem-se tumores benignos."
         }
-      ],
-      "differs": true
+      ]
     }
   ],
-  "flags": [],
-  "uncheckable": []
+  "settled": [
+    "outpatient_gp.limits",
+    "outpatient_specialist.limits",
+    "diagnostics.limits",
+    "exclusions.other"
+  ],
+  "reasons": {},
+  "seen": [],
+  "uncheckable": [],
+  "flags": []
 }

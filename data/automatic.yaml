@@ -1,6 +1,7 @@
 # Documents for the "automatic" level: read by Claude and DeepSeek apart, reviewed by nobody.
 # Every plan is shown (docs/decisions.md, rows 35 and 36). `unconfirmed` names the kinds of value the app must not show
 # for that plan, and `flags` the reason (texts in frontend/src/flags.ts). Plans nobody could read are in listed.json.
+# What Claude then decided from the PDF for unconfirmed values is in settled.yaml, which has the last word.
 # Written by scripts/add_document.py. To drop a document, delete its entry and its file in data/labels/automatic/.
 # Irish Life lists 111 more tables: https://www.irishlife.ie/health-insurance/help/tables-of-cover
 - id: es_axa_vip_pyme
@@ -72,9 +73,6 @@
   doc_type: ipid
   country: PT
   language: pt
-  # The PDF shows its amounts but its text does not contain them, so no quote can be checked.
-  unconfirmed: [limits, cost_sharing, waiting]
-  flags: [no_quotes]
 - id: pt_allianz_saude
   url: https://www.allianz.pt/content/dam/onemarketing/iberolatam/allianz-pt/seguros-/dental/docs/DISPS_Sa%C3%BAde_012020.pdf
   doc_type: ipid
@@ -268,8 +266,9 @@
   doc_type: ipid
   country: PT
   language: pt
-  # The general exclusions name it, but the plan pays for up to 6 psychiatry visits (p. 2, note 3).
-  unconfirmed: [mental_health]
+  # Mental health: the general exclusions name it, but the plan pays for up to 6 psychiatry visits (p. 2, note 3).
+  # Glasses: both models read a discount network, where the member pays everything, as cover.
+  unconfirmed: [mental_health, optical]
 - id: pt_multicare_dental
   url: https://www.multicare.pt/PT/particulares/seguros/seguros/multicare-dental/Documents/tabela_coberturas_servicos/IPC+DIPS_Seguro_de_Sa%C3%BAde_Individual_Dental.pdf
   doc_type: ipid

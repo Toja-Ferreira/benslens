@@ -43,13 +43,8 @@
   "coverage": [
     {
       "area": "inpatient",
-      "status": "differs",
-      "evidence": [
-        {
-          "page": 1,
-          "quote": "Subsídio diário de hospitalização: 60 dias por anuidade;"
-        }
-      ],
+      "status": "not_stated",
+      "evidence": [],
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
@@ -78,23 +73,37 @@
     },
     {
       "area": "outpatient_gp",
-      "status": "differs",
+      "status": "covered",
       "evidence": [
         {
           "page": 1,
           "quote": "Consultas - ilimitado"
         }
       ],
-      "limits_status": "not_stated",
+      "limits_status": "none",
       "limits": [],
-      "limits_evidence": [],
+      "limits_evidence": [
+        {
+          "page": 1,
+          "quote": "Consultas - ilimitado"
+        }
+      ],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": null
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "Médico Assistente Médis - ilimitado"
+        },
+        {
+          "page": 1,
+          "quote": "Médico ao domicílio - ilimitado"
+        }
+      ]
     },
     {
       "area": "outpatient_specialist",
@@ -214,13 +223,8 @@
     },
     {
       "area": "dental",
-      "status": "differs",
-      "evidence": [
-        {
-          "page": 1,
-          "quote": "Consultas de medicina dentária – ilimitado"
-        }
-      ],
+      "status": "not_stated",
+      "evidence": [],
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
@@ -403,6 +407,18 @@
       ]
     }
   ],
-  "flags": [],
-  "uncheckable": []
+  "settled": [
+    "inpatient",
+    "outpatient_gp",
+    "dental"
+  ],
+  "reasons": {
+    "telemedicine": [
+      "As 2 consultas online por ano estão na lista do Médis Dental. O documento não diz se o Médis Light também as tem.",
+      "The 2 online consultations a year are in the Médis Dental list. The document does not say if Médis Light has them too."
+    ]
+  },
+  "seen": [],
+  "uncheckable": [],
+  "flags": []
 }
