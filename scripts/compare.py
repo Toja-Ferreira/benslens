@@ -430,8 +430,7 @@ def stale(vendor: str = "gemini") -> list[str]:
         f"{who}/{doc}"
         for doc in sorted(sources())
         for who in ("claude", vendor)
-        if doc not in done
-        and (label := load(who, doc)) and label["prompt_sha256"] != prompt_sha256()
+        if doc not in done and (label := load(who, doc)) and label["prompt_sha256"] != prompt_sha256()
     ]
 
 

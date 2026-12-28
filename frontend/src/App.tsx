@@ -4,7 +4,7 @@ import {
   type Area, type Baseline, type Evidence, type Plan, type PublicArea, type Slot, type Status,
 } from "./data";
 import Chat from "./Chat";
-import Compare from "./Compare";
+import Compare, { Settled, Unconfirmed } from "./Compare";
 import { CHARGE_LABEL, LEVEL_LABEL, PUBLIC_LABEL, gap, type Level } from "./gaps";
 import { whyUnread, type Shown } from "./flags";
 import { labels, lang, setLang, t, type Lang } from "./i18n";
@@ -88,9 +88,6 @@ const Flags = ({ items }: { items: Shown[] }) => items.length > 0 && (
     {items.map((f) => <span key={f.key} className="rounded bg-[#f3e6cc] px-2 py-0.5 text-xs font-medium text-check">{f.short}</span>)}
   </span>
 );
-const Unconfirmed = ({ plan }: { plan: Plan }) => (
-  <a className="text-check underline underline-offset-4" href={plan.source_url} target="_blank" rel="noreferrer">{t("Não confirmado: ver PDF", "Not confirmed: see the PDF")}</a>
-);
 
 function Strip({ plan }: { plan: Plan }) {
   return (
@@ -134,8 +131,8 @@ function PlanList({ country }: { country: Plan["country"] | "all" }) {
       <details className="mt-4 max-w-2xl text-sm text-muted">
         <summary className="min-h-11 w-fit cursor-pointer py-3 text-accent underline underline-offset-4">{t("Posso confiar nestes dados?", "Can I trust this data?")}</summary>
         <p>{t(
-          `Só em parte. Dos ${here.length} planos desta lista, ${here.length - auto} são respostas de referência: dois modelos leram cada documento, as diferenças foram resolvidas e só uma parte foi verificada à mão. Os ${auto} marcados «lido automaticamente» foram lidos por dois modelos em separado e ninguém os reviu. Mostramos todos os planos que encontrámos, com avisos. Quando os modelos não coincidem, sabemos que o valor está errado ou não o conseguimos verificar, aparece «Não confirmado» e uma ligação para o PDF. Confirme sempre a citação.`,
-          `Only in part. Of the ${here.length} plans in this list, ${here.length - auto} are reference answers: two models read each document, differences were settled, and only part was checked by hand. The ${auto} marked "read automatically" were read by two models apart and nobody has reviewed them. We show every plan we found, with flags. Where the models differ, or a value is known to be wrong or cannot be checked, you see "Not confirmed" and a link to the PDF. Always check the quote.`,
+          `Só em parte. Dos ${here.length} planos desta lista, ${here.length - auto} são respostas de referência: dois modelos leram cada documento, as diferenças foram resolvidas e só uma parte foi verificada à mão. Os ${auto} marcados «lido automaticamente» foram lidos por dois modelos em separado e ninguém os reviu. Mostramos todos os planos que encontrámos, com avisos. Quando os modelos não coincidem, sabemos que o valor está errado ou não o conseguimos verificar, aparece «Não confirmado» e uma ligação para o PDF. Nos planos portugueses, o Claude voltou ao PDF e decidiu muitos desses valores: estão marcados, porque são a leitura de um só modelo. Confirme sempre a citação.`,
+          `Only in part. Of the ${here.length} plans in this list, ${here.length - auto} are reference answers: two models read each document, differences were settled, and only part was checked by hand. The ${auto} marked "read automatically" were read by two models apart and nobody has reviewed them. We show every plan we found, with flags. Where the models differ, or a value is known to be wrong or cannot be checked, you see "Not confirmed" and a link to the PDF. In the Portuguese plans, Claude went back to the PDF and settled many of those values: they are marked, because they are one model's reading. Always check the quote.`,
         )}</p>
       </details>
       <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted" aria-label={t("Legenda", "Legend")}>
@@ -222,16 +219,16 @@ const factText = (status: Slot, value: string | null) => value ?? (status === "n
 
 function Benefits({ plan }: { plan: Plan }) {
   const [open, setOpen] = useState<string | null>(null);
-  const pdf = <Unconfirmed plan={plan} />;
+  const pdf = (name?: string) => <Unconfirmed plan={plan} name={name} />;
   const exclusions = plan.exclusions.filter((x) => !x.differs);
   return (
     <>
       <dl className="grid grid-cols-2 gap-x-6 gap-y-3 border-b border-rule pb-6 text-sm sm:grid-cols-5">
-        <Fact k={t("Como se acede aos cuidados", "How care is accessed")} v={plan.network_model === "differs" ? pdf : NETWORK[plan.network_model] ?? STATUS_LABEL.not_stated} />
-        <Fact k={t("Onde é válido", "Where covered")} v={plan.territorial_scope === "differs" ? pdf : SCOPE[plan.territorial_scope] ?? STATUS_LABEL.not_stated} />
-        <Fact k={t("Limite anual global", "Overall annual limit")} v={plan.overall_limit_status === "differs" ? pdf : factText(plan.overall_limit_status, plan.overall_annual_limit && limitText(plan.overall_annual_limit))} />
-        <Fact k={t("Franquia geral", "Plan-wide excess")} v={plan.general_excess_status === "differs" ? pdf : factText(plan.general_excess_status, plan.general_excess && costText(plan.general_excess))} />
-        <Fact k={t("Carência geral", "General waiting")} v={plan.general_waiting_status === "differs" ? pdf : factText(plan.general_waiting_status, plan.general_waiting_period_days ? daysText(plan.general_waiting_period_days) : null)} />
+        <Fact k={t("Como se acede aos cuidados", "How care is accessed")} v={plan.network_model === "differs" ? pdf("network_model") : <>{NETWORK[plan.network_model] ?? STATUS_LABEL.not_stated}<Settled plan={plan} area="network_model" /></>} />
+        <Fact k={t("Onde é válido", "Where covered")} v={plan.territorial_scope === "differs" ? pdf("territorial_scope") : <>{SCOPE[plan.territorial_scope] ?? STATUS_LABEL.not_stated}<Settled plan={plan} area="territorial_scope" /></>} />
+        <Fact k={t("Limite anual global", "Overall annual limit")} v={plan.overall_limit_status === "differs" ? pdf() : factText(plan.overall_limit_status, plan.overall_annual_limit && limitText(plan.overall_annual_limit))} />
+        <Fact k={t("Franquia geral", "Plan-wide excess")} v={plan.general_excess_status === "differs" ? pdf() : factText(plan.general_excess_status, plan.general_excess && costText(plan.general_excess))} />
+        <Fact k={t("Carência geral", "General waiting")} v={plan.general_waiting_status === "differs" ? pdf() : factText(plan.general_waiting_status, plan.general_waiting_period_days ? daysText(plan.general_waiting_period_days) : null)} />
       </dl>
       <div className="hidden grid-cols-[1.1fr_1fr_1.5fr_1.3fr_0.8fr_6.5rem] gap-4 border-b border-rule py-2 text-xs uppercase tracking-wide text-muted md:grid">
         <span>{t("Área", "Area")}</span><span>{t("Estado", "Status")}</span><span>{t("Limites", "Limits")}</span><span>{t("Paga", "You pay")}</span><span>{t("Carência", "Waiting")}</span><span aria-hidden="true">{t("Fonte", "Source")}</span>
@@ -241,11 +238,11 @@ function Benefits({ plan }: { plan: Plan }) {
         {plan.coverage.map((a) => (
           <li key={a.area} className="border-b border-rule">
             <div className="grid grid-cols-1 items-start gap-x-4 gap-y-1 py-3 md:grid-cols-[1.1fr_1fr_1.5fr_1.3fr_0.8fr_6.5rem]">
-              <span className="font-medium">{AREA_LABEL[a.area]}</span>
-              <span className="flex items-center gap-2 text-sm"><span className="h-2.5 w-2.5 rounded-full" style={{ background: STATUS_COLOR[a.status] }} />{a.status === "differs" ? pdf : STATUS_LABEL[a.status]}</span>
-              <span className="text-sm">{noFigures(a) ? <span className="hidden text-muted md:inline">–</span> : <><span className="text-muted md:hidden">{t("Limites: ", "Limits: ")}</span>{a.limits_status === "differs" ? pdf : slotText(a.limits_status, a.limits.map(limitText))}{a.limits_status !== "differs" && !!a.other_rows?.length && <span className="block text-muted">{t("Só o primeiro; os outros na fonte", "First item only; others in the source")}</span>}</>}</span>
-              <span className="text-sm">{noFigures(a) ? <span className="hidden text-muted md:inline">–</span> : <><span className="text-muted md:hidden">{t("Paga: ", "You pay: ")}</span>{a.cost_sharing_status === "differs" ? pdf : slotText(a.cost_sharing_status, a.cost_sharing.map(costText))}</>}</span>
-              <span className="text-sm">{noFigures(a) ? <span className="hidden text-muted md:inline">–</span> : <><span className="text-muted md:hidden">{t("Carência: ", "Waiting: ")}</span>{a.waiting_status === "differs" ? pdf : waitingText(a.waiting_status, a.waiting_period_days)}</>}</span>
+              <span className="font-medium">{AREA_LABEL[a.area]}<Settled plan={plan} area={a.area} /></span>
+              <span className="flex items-baseline gap-2 text-sm"><span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: STATUS_COLOR[a.status] }} /><span>{a.status === "differs" ? pdf(a.area) : STATUS_LABEL[a.status]}</span></span>
+              <span className="text-sm">{noFigures(a) ? <span className="hidden text-muted md:inline">–</span> : <><span className="text-muted md:hidden">{t("Limites: ", "Limits: ")}</span>{a.limits_status === "differs" ? pdf(`${a.area}.limits`) : slotText(a.limits_status, a.limits.map(limitText))}{a.limits_status !== "differs" && !!a.other_rows?.length && <span className="block text-muted">{t("Só o primeiro; os outros na fonte", "First item only; others in the source")}</span>}</>}</span>
+              <span className="text-sm">{noFigures(a) ? <span className="hidden text-muted md:inline">–</span> : <><span className="text-muted md:hidden">{t("Paga: ", "You pay: ")}</span>{a.cost_sharing_status === "differs" ? pdf(`${a.area}.cost_sharing`) : slotText(a.cost_sharing_status, a.cost_sharing.map(costText))}</>}</span>
+              <span className="text-sm">{noFigures(a) ? <span className="hidden text-muted md:inline">–</span> : <><span className="text-muted md:hidden">{t("Carência: ", "Waiting: ")}</span>{a.waiting_status === "differs" ? pdf(`${a.area}.waiting`) : waitingText(a.waiting_status, a.waiting_period_days)}</>}</span>
               <button className="min-h-11 self-start text-left align-top text-sm text-accent md:-mt-2.5 underline underline-offset-4 disabled:text-muted disabled:no-underline" disabled={!evidenceOf(a).length}
                 aria-expanded={open === a.area} onClick={() => setOpen(open === a.area ? null : a.area)}>
                 {evidenceOf(a).length ? (open === a.area ? t("Esconder fonte", "Hide source") : t("Ver fonte", "Show source")) : t("Sem fonte", "No source")}
@@ -262,11 +259,11 @@ function Benefits({ plan }: { plan: Plan }) {
           <h2 className="text-lg font-semibold">{t("Exclusões gerais", "General exclusions")}</h2>
           <ul className="mt-3 space-y-4">
             {exclusions.map((x) => (
-              <li key={x.category}><span className="font-medium">{EXCLUSION[x.category] ?? x.category}</span><div className="mt-1"><Quotes items={x.evidence} url={plan.source_url} language={plan.language} /></div></li>
+              <li key={x.category}><span className="font-medium">{EXCLUSION[x.category] ?? x.category}</span><Settled plan={plan} area={`exclusions.${x.category}`} /><div className="mt-1"><Quotes items={x.evidence} url={plan.source_url} language={plan.language} /></div></li>
             ))}
           </ul>
           {exclusions.length < plan.exclusions.length && (
-            <p className="mt-4 text-sm">{t("Outras exclusões", "Other exclusions")} ({plan.exclusions.length - exclusions.length}): {pdf}</p>
+            <p className="mt-4 text-sm">{t("Outras exclusões", "Other exclusions")} ({plan.exclusions.length - exclusions.length}): {pdf()}</p>
           )}
         </section>
       )}
@@ -372,8 +369,8 @@ function AgainstPublic({ plan }: { plan: Plan }) {
         {rowsFor(plan, baseline).map((r) => (
           <li key={r.plan.area} className="border-b border-rule py-3">
             <div className="grid grid-cols-1 gap-x-4 gap-y-1 md:grid-cols-[1fr_1fr_1.6fr_5rem] md:items-center">
-              <span className="font-medium">{AREA_LABEL[r.plan.area]}</span>
-              <span className="text-sm"><span className="text-muted">{t("Plano: ", "Plan: ")}</span>{r.plan.status === "differs" ? <Unconfirmed plan={plan} /> : STATUS_LABEL[r.plan.status]}</span>
+              <span className="font-medium">{AREA_LABEL[r.plan.area]}<Settled plan={plan} area={r.plan.area} /></span>
+              <span className="text-sm"><span className="text-muted">{t("Plano: ", "Plan: ")}</span>{r.plan.status === "differs" ? <Unconfirmed plan={plan} name={r.plan.area} /> : STATUS_LABEL[r.plan.status]}</span>
               <span className="text-sm"><span className="text-muted">{plan.country === "PT" ? "SNS: " : t("Público: ", "Public: ")}</span>{publicText(r.system)}</span>
               <FlagChip level={r.level} />
             </div>
@@ -408,6 +405,7 @@ function Gaps({ plan }: { plan: Plan }) {
           <li key={r.plan.area} className="border-b border-rule pb-5">
             <div className="flex items-center gap-3"><FlagChip level={r.level} /><h2 className="font-semibold">{AREA_LABEL[r.plan.area]}</h2></div>
             <p className="mt-1 text-sm">{r.text}</p>
+            <Settled plan={plan} area={r.plan.area} />
             <h3 className="mb-1 mt-3 text-sm font-medium">{t("O plano", "The plan")}</h3>
             <Quotes items={evidenceOf(r.plan).slice(0, 2)} url={plan.source_url} language={plan.language} />
             <h3 className="mb-1 mt-3 text-sm font-medium">{plan.country === "PT" ? t("O SNS", "The SNS") : t("O sistema público", "The public system")}</h3>

@@ -191,13 +191,8 @@
     },
     {
       "area": "dental",
-      "status": "differs",
-      "evidence": [
-        {
-          "page": 1,
-          "quote": "Acesso à rede de prestadores de saúde (médicos, hospitais e medicina dentária) com descontos nos preços praticados;"
-        }
-      ],
+      "status": "not_stated",
+      "evidence": [],
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
@@ -291,13 +286,8 @@
     },
     {
       "area": "telemedicine",
-      "status": "differs",
-      "evidence": [
-        {
-          "page": 1,
-          "quote": "Contact Our Doctors (opção Valor Mais);"
-        }
-      ],
+      "status": "not_stated",
+      "evidence": [],
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
@@ -453,6 +443,12 @@
       ]
     }
   ],
-  "flags": [],
-  "uncheckable": []
+  "settled": [
+    "dental",
+    "telemedicine"
+  ],
+  "reasons": {},
+  "seen": [],
+  "uncheckable": [],
+  "flags": []
 }

@@ -42,13 +42,8 @@
   "coverage": [
     {
       "area": "inpatient",
-      "status": "differs",
-      "evidence": [
-        {
-          "page": 1,
-          "quote": "Subsídio Diário por Internamento Hospitalar (Capital: 15€/dia)"
-        }
-      ],
+      "status": "not_stated",
+      "evidence": [],
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
@@ -423,6 +418,16 @@
       ]
     }
   ],
-  "flags": [],
-  "uncheckable": []
+  "settled": [
+    "inpatient"
+  ],
+  "reasons": {
+    "mental_health": [
+      "O documento só exclui as doenças psíquicas crónicas (pág. 1). Não diz se paga o resto.",
+      "The document excludes only chronic mental illness (p. 1). It does not say if the rest is paid for."
+    ]
+  },
+  "seen": [],
+  "uncheckable": [],
+  "flags": []
 }

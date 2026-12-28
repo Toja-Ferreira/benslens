@@ -131,14 +131,9 @@
           "quote": "Ambulatório: 1.000 €, 2.500 € ou 5.000 €"
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "not_stated",
       "limits": [],
-      "limits_evidence": [
-        {
-          "page": 1,
-          "quote": "Ambulatório: 1.000 €, 2.500 € ou 5.000 €;"
-        }
-      ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -161,14 +156,9 @@
           "quote": "Ambulatório: 1.000 €, 2.500 € ou 5.000 €"
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "not_stated",
       "limits": [],
-      "limits_evidence": [
-        {
-          "page": 1,
-          "quote": "Ambulatório: 1.000 €, 2.500 € ou 5.000 €;"
-        }
-      ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -184,13 +174,8 @@
     },
     {
       "area": "diagnostics",
-      "status": "differs",
-      "evidence": [
-        {
-          "page": 1,
-          "quote": "Ambulatório: 1.000 €, 2.500 € ou 5.000 €;"
-        }
-      ],
+      "status": "not_stated",
+      "evidence": [],
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
@@ -204,13 +189,8 @@
     },
     {
       "area": "emergency",
-      "status": "differs",
-      "evidence": [
-        {
-          "page": 2,
-          "quote": "O período de carência não se aplica no caso de acidente que requeira tratamento de urgência em hospital."
-        }
-      ],
+      "status": "not_stated",
+      "evidence": [],
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
@@ -361,8 +341,8 @@
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
-      "waiting_status": "differs",
-      "waiting_period_days": null,
+      "waiting_status": "stated",
+      "waiting_period_days": 60,
       "waiting_evidence": [
         {
           "page": 2,
@@ -435,19 +415,29 @@
           "quote": "Hospitalização e Tratamentos Oncológicos na Fundação Champalimaud: 150.000€"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 1,
-          "quote": "Hospitalização e Tratamentos Oncológicos na Fundação Champalimaud: 150.000€"
+          "money": {
+            "amount": 150000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Hospitalização e Tratamentos Oncológicos na Fundação Champalimaud: 150.000€"
+            }
+          ]
         }
       ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
-      "waiting_status": "differs",
-      "waiting_period_days": null,
+      "waiting_status": "stated",
+      "waiting_period_days": 90,
       "waiting_evidence": [
         {
           "page": 2,
@@ -659,6 +649,22 @@
       ]
     }
   ],
-  "flags": [],
-  "uncheckable": []
+  "settled": [
+    "outpatient_gp.limits",
+    "outpatient_specialist.limits",
+    "diagnostics",
+    "emergency",
+    "optical.waiting",
+    "oncology.limits",
+    "oncology.waiting"
+  ],
+  "reasons": {
+    "territorial_scope": [
+      "Portugal. No estrangeiro só em certos casos, como acidente ou doença súbita em viagens até 60 dias (pág. 2).",
+      "Portugal. Abroad only in some cases, such as an accident or sudden illness on trips of up to 60 days (p. 2)."
+    ]
+  },
+  "seen": [],
+  "uncheckable": [],
+  "flags": []
 }

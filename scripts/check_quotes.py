@@ -5,7 +5,8 @@ Case, spacing and punctuation are ignored. Spelling, accents and numbers are not
 that differs only in accents is still a failure, but is named as such. Needs the pinned PDFs (make download).
 The default run checks everything and writes data/eval/quote-check.md. Bad quotes in a model's scored output
 (data/labels/*-eval) are reported there but do not fail the run: they are a result, not something to correct.
-Nor do quotes that scripts/pair.py found it cannot check and listed in the published plan, which hides them.
+Nor do quotes that scripts/pair.py found it cannot check and listed in the published plan: it hides them, or
+shows them as read by Claude on a picture of the page ("seen", from data/settled.yaml).
 """
 
 import json
@@ -78,10 +79,11 @@ def page_texts(doc_id: str) -> list[str]:
 
 def listed_as_uncheckable(file: Path) -> list[list[Any]]:
     published = LABELS / "automatic" / file.name
-    if file.parent.name not in ("claude", "deepseek-auto") or not published.exists():
+    if file.parent.name not in ("claude", "deepseek-auto", "automatic") or not published.exists():
         return []
-    found: list[list[Any]] = json.loads(published.read_text(encoding="utf-8")).get("uncheckable", [])
-    return found
+    plan = json.loads(published.read_text(encoding="utf-8"))
+    seen: list[list[Any]] = plan.get("seen", [])
+    return seen if file.parent.name == "automatic" else [*plan.get("uncheckable", []), *seen]
 
 
 def label_files(paths: list[Path]) -> list[Path]:
@@ -144,7 +146,7 @@ def main(argv: list[str]) -> int:
             why = f"{reason(page, quote, pages)} page {page}"
             print(f"{file}: {why}: {quote!r}")
             problems.append(f"- `{file.parent.name}/{file.name}`, {why}: {quote!r}")
-    print(f"{len(files)} files, {total} quotes, {bad} problems, {known} known (scored, or hidden in the app)")
+    print(f"{len(files)} files, {total} quotes, {bad} problems, {known} known (scored, hidden or seen)")
     if not argv:
         out = ROOT / "data" / "eval" / "quote-check.md"
         out.parent.mkdir(parents=True, exist_ok=True)

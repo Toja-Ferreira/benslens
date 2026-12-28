@@ -22,7 +22,7 @@
   ],
   "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
   "is_group_product": null,
-  "network_model": "differs",
+  "network_model": "mixed",
   "territorial_scope": "national",
   "overall_limit_status": "not_stated",
   "overall_annual_limit": null,
@@ -102,43 +102,83 @@
     },
     {
       "area": "outpatient_gp",
-      "status": "differs",
+      "status": "covered",
       "evidence": [
         {
           "page": 1,
           "quote": "Ambulatório (Limite 2.500€)"
         }
       ],
-      "limits_status": "not_stated",
-      "limits": [],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 2500,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Ambulatório (Limite 2.500€)"
+            }
+          ]
+        }
+      ],
       "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
-      "waiting_status": "not_stated",
-      "waiting_period_days": null,
-      "waiting_evidence": [],
-      "other_rows": null
+      "waiting_status": "stated",
+      "waiting_period_days": 60,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Dois meses para a garantia de: Ambulatório"
+        }
+      ],
+      "other_rows": []
     },
     {
       "area": "outpatient_specialist",
-      "status": "differs",
+      "status": "covered",
       "evidence": [
         {
           "page": 1,
           "quote": "Ambulatório (Limite 2.500€)"
         }
       ],
-      "limits_status": "not_stated",
-      "limits": [],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": {
+            "amount": 2500,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Ambulatório (Limite 2.500€)"
+            }
+          ]
+        }
+      ],
       "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
-      "waiting_status": "not_stated",
-      "waiting_period_days": null,
-      "waiting_evidence": [],
-      "other_rows": null
+      "waiting_status": "stated",
+      "waiting_period_days": 60,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Dois meses para a garantia de: Ambulatório"
+        }
+      ],
+      "other_rows": []
     },
     {
       "area": "diagnostics",
@@ -546,6 +586,13 @@
       ]
     }
   ],
-  "flags": [],
-  "uncheckable": []
+  "settled": [
+    "network_model",
+    "outpatient_gp",
+    "outpatient_specialist"
+  ],
+  "reasons": {},
+  "seen": [],
+  "uncheckable": [],
+  "flags": []
 }

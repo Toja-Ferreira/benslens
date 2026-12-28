@@ -258,18 +258,21 @@
           "quote": "Internamento Psiquiátrico - 20 dias"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 1,
-          "quote": "Internamento Psiquiátrico - 20 dias"
-        },
-        {
-          "page": 1,
-          "quote": "Internamento Psiquiátrico - 20 dias;"
+          "money": null,
+          "max_count": 20,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Internamento Psiquiátrico - 20 dias"
+            }
+          ]
         }
       ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -372,14 +375,24 @@
           "quote": "Proteção oncológica reforçada – adicional € 50.000,00"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 1,
-          "quote": "Proteção oncológica reforçada – adicional € 50.000,00"
+          "money": {
+            "amount": 50000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Proteção oncológica reforçada – adicional € 50.000,00"
+            }
+          ]
         }
       ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -507,6 +520,12 @@
       ]
     }
   ],
-  "flags": [],
-  "uncheckable": []
+  "settled": [
+    "mental_health.limits",
+    "oncology.limits"
+  ],
+  "reasons": {},
+  "seen": [],
+  "uncheckable": [],
+  "flags": []
 }

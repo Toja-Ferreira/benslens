@@ -10,11 +10,15 @@ PDF's text cannot be checked; those quotes are listed under "uncheckable" and no
 not catch a mistake both make, so `unconfirmed` in the list names the kinds of value, or the areas, to leave
 out of a plan. `flags` says why. `evidence` gives a better quote for a value that stays the same, and
 `product_name` names the one product shown when a document covers two.
+Last, data/settled.yaml: what Claude decided from the PDF for values left unconfirmed, or why it could not.
+The published plan lists those under "settled" and "reasons", and quotes read on a picture of the page under
+"seen".
 A reading made with other rules stops that document. No model is called.
 Why it is done this way, with the evidence: docs/decisions.md, Trial 3.
 """
 
 import copy
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -24,10 +28,11 @@ import yaml
 
 import check_quotes
 from compare import EVIDENCE_KEY, SLOTS, _same, flatten
-from labelling import AUTOMATIC, LABELS, prompt_sha256, to_plan
+from labelling import AUTOMATIC, LABELS, ROOT, pdf_path, prompt_sha256, to_plan
 
 Plan = dict[str, Any]
 CLAUDE, DEEPSEEK, OUT = LABELS / "claude", LABELS / "deepseek-auto", LABELS / "automatic"
+SETTLED = ROOT / "data" / "settled.yaml"
 DIFFERS = "differs"
 PLAN_SLOTS = {  # status field -> value field
     "overall_limit_status": "overall_annual_limit",
@@ -130,10 +135,72 @@ def pair(claude: Plan, deepseek: Plan) -> tuple[Plan, list[str]]:
     return out, different
 
 
+def chosen_quotes(settled: dict[str, Any]) -> list[dict[str, Any]]:
+    """The quotes data/settled.yaml gives itself, to be looked for in the PDF like any other."""
+    choices = [c for c in settled.get("values", {}).values() if isinstance(c, dict)]
+    return [{"page": page, "quote": quote} for c in choices for page, quote in c.get("quotes", [])]
+
+
+def settle(out: Plan, name: str, choice: Any, readings: dict[str, Plan]) -> None:
+    """Put one choice from data/settled.yaml in the plan. A confirmed value may not be settled."""
+    choice = choice if isinstance(choice, dict) else {"take": choice}
+    place, _, slot = name.partition(".")
+    if place == "exclusions":
+        node = next(e for e in out["exclusions"] if e["category"] == slot)
+        open_value = node.get(DIFFERS, False)
+    else:
+        node = next((a for a in out["coverage"] if a["area"] == place), out)
+        field = f"{slot}_status" if slot else "status" if node is not out else place
+        open_value = node[field] == DIFFERS
+    if not open_value:
+        raise ValueError(f"settled.yaml: {name} is already confirmed")
+    if "why" in choice:
+        out["reasons"][name] = choice["why"]
+        return
+    out["settled"].append(name)
+    quotes = chosen_quotes({"values": {name: choice}})
+    if choice["take"] in ("not_stated", "excluded"):  # an area; its figures are already empty
+        node.update(status=choice["take"], evidence=quotes)
+        return
+    taken = copy.deepcopy(readings[choice["take"]])
+    if place == "exclusions":
+        node.update(next(e for e in taken["exclusions"] if e["category"] == slot))
+        del node[DIFFERS]
+    elif node is out:
+        out[place], out["plan_evidence"][place] = taken[place], taken["plan_evidence"].get(place, [])
+    else:
+        area = next(a for a in taken["coverage"] if a["area"] == place)
+        node.update({k: area[k] for k in (field, *SLOTS[field])} if slot else area)
+        node["evidence"] = quotes or node["evidence"]
+        if "limit" in choice:
+            money = {"amount": choice["limit"], "currency": "EUR"}
+            limit = {"money": money, "max_count": None, "basis": "unspecified", "evidence": quotes}
+            node.update(limits_status="stated", limits=[limit])
+        for silent in choice.get("silent", []):
+            value, evidence = SLOTS[f"{silent}_status"]
+            node.update({f"{silent}_status": "not_stated", evidence: []})
+            node[value] = [] if isinstance(node[value], list) else None
+
+
+def still_valid(settled: dict[str, Any], pdf: bytes) -> dict[str, Any]:
+    """The decisions, or nothing if they were made from another version of the document."""
+    return settled if settled and hashlib.sha256(pdf).hexdigest().startswith(settled["pdf"]) else {}
+
+
 def publish(
-    claude: Plan, deepseek: Plan, source: dict[str, Any], bad: list[list[Any]]
+    claude: Plan,
+    deepseek: Plan,
+    source: dict[str, Any],
+    bad: list[list[Any]],
+    settled: dict[str, Any] | None = None,
 ) -> tuple[Plan, list[str]]:
-    """What `pair` gives, without values that rest on a quote in `bad` or that the list calls unconfirmed."""
+    """What `pair` gives, without values that rest on a quote in `bad` or that the list calls unconfirmed, and
+    with what `settled` decides about those."""
+    settled = settled or {}
+    seen: list[list[Any]] = settled.get("seen", [])
+    if unused := [q for q in seen if q not in bad]:
+        raise ValueError(f"settled.yaml: no need to read these on a picture of the page: {unused}")
+    bad = [q for q in bad if q not in seen]
     out, different = pair(strip(claude, bad), strip(deepseek, bad))
     out["product_name"] = source.get("product_name", out["product_name"])
     areas = {a["area"]: a for a in out["coverage"]}
@@ -153,8 +220,13 @@ def publish(
             if area["status"] in ("covered", "optional_addon"):
                 area[evidence] = _quotes(_slot_quotes(area, status))
                 area[status], area[value] = DIFFERS, [] if isinstance(area[value], list) else None
-    out["flags"] = sorted({*source.get("flags", []), *(["no_quotes"] if bad else [])})
-    out["uncheckable"] = bad
+    out.update(settled=[], reasons={}, seen=seen, uncheckable=bad)
+    for name, choice in settled.get("values", {}).items():
+        settle(out, name, choice, {"claude": claude, "deepseek": deepseek})
+    if lost := [q for q in check_quotes.quotes(out) if list(q) in bad]:
+        raise ValueError(f"settled.yaml: a settled value rests on a quote nobody can check: {lost}")
+    hidden = ["no_quotes"] if bad and not settled else []
+    out["flags"] = sorted({*source.get("flags", []), *hidden, *(["seen"] if seen else [])})
     return out, different
 
 
@@ -172,12 +244,19 @@ def reading(folder: Path, source: dict[str, Any]) -> Plan:
 
 def main() -> int:
     published = failed = total = 0
+    decided = yaml.safe_load(SETTLED.read_text(encoding="utf-8"))
     for source in yaml.safe_load(AUTOMATIC.read_text(encoding="utf-8")):
         target = OUT / f"{source['id']}.json"
         try:
             both = [reading(folder, source) for folder in (CLAUDE, DEEPSEEK)]
-            bad = check_quotes.missing(both, check_quotes.page_texts(source["id"]))
-            plan, different = publish(both[0], both[1], source, [list(q) for q in dict.fromkeys(bad)])
+            settled = still_valid(decided.get(source["id"], {}), pdf_path(source["id"]).read_bytes())
+            if source["id"] in decided and not settled:
+                print(f"{source['id']} changed: its values in settled.yaml are ignored, decide them again")
+            found = check_quotes.missing(
+                [both, chosen_quotes(settled)], check_quotes.page_texts(source["id"])
+            )
+            bad = [list(q) for q in dict.fromkeys(found)]
+            plan, different = publish(both[0], both[1], source, bad, settled)
         except (OSError, ValueError) as error:
             target.unlink(missing_ok=True)  # an older plan must not outlive a reading that failed
             print(f"not published  {source['id']}: {error}")

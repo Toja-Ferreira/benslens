@@ -442,6 +442,14 @@
       ]
     }
   ],
-  "flags": [],
-  "uncheckable": []
+  "settled": [],
+  "reasons": {
+    "mental_health": [
+      "O documento só exclui as doenças psíquicas crónicas (pág. 1). Não diz se paga o resto.",
+      "The document excludes only chronic mental illness (p. 1). It does not say if the rest is paid for."
+    ]
+  },
+  "seen": [],
+  "uncheckable": [],
+  "flags": []
 }

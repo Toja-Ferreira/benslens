@@ -1,0 +1,286 @@
+# Values the two models did not settle between them, decided by Claude from the PDF (docs/decisions.md, row 52).
+# No person has checked them, and the app marks each one. scripts/pair.py applies this file and refuses an entry for
+# a value that is already confirmed. Under `values`, "area" is the cover and everything about it, "area.limits",
+# "area.cost_sharing" and "area.waiting" one part of it, and the rest are facts about the plan:
+#   claude, deepseek   that model's reading is the one the PDF supports
+#   not_stated         the document does not say (also `excluded`, with quotes, where neither reading has it)
+#   silent             parts of an area taken from a reading that the document does not state
+#   take + quotes      that reading, with quotes that show it better: always for "excluded", which must hold for the plan
+#   limit + quotes     an amount in euros that neither reading recorded; the document gives no period
+#   why                still not confirmed: the reason the app shows, in Portuguese and English
+# `pdf` is the start of the file's SHA-256: for any other version of the document the decisions are ignored.
+# `seen` lists quotes that software cannot find because the PDF's text is garbled. Claude read them on a picture of the
+# page. A quote cited on the wrong page does not belong there.
+pt_ca_medis_a:
+  pdf: e610a5927200
+  values:
+    therapies.limits: claude # 150 € is the limit for consultations, exams and treatments, a separate line
+pt_ca_medis_b:
+  pdf: b364e5de8d05
+  values:
+    outpatient_gp.limits: claude
+    outpatient_specialist.limits: claude
+    diagnostics.limits: claude
+    exclusions.other: deepseek
+pt_novobanco_acores_saude:
+  pdf: a954257fdbe4
+  values:
+    network_model: claude
+    outpatient_gp: {take: claude, limit: 2500, quotes: [[1, "Ambulatório (Limite 2.500€)"]]}
+    outpatient_specialist: {take: claude, limit: 2500, quotes: [[1, "Ambulatório (Limite 2.500€)"]]}
+pt_millennium_medis:
+  pdf: 4645a141b7fe
+  seen:
+    - [1, "Hospitalização (internamento hospitalar)"]
+    - [1, "Internamento Psiquiátrico - 20 dias"]
+    - [1, "Psicologia e Psicoterapia - 20 sessões"]
+    - [1, "Estomatologia € 250,00."]
+    - [1, "Proteção oncológica reforçada – adicional € 50.000,00"]
+    - [1, "Proteção oncológica reforçada – adicional € 2.500,00"]
+    - [1, "Soutiens para prótese mamária - 1 por anuidade até € 40,00"]
+    - [1, "Prótese mamária bilateral exterior - 1 por anuidade até € 110,00"]
+    - [1, "Prótese mamária unilateral exterior - 1 por anuidade até € 95,00"]
+    - [1, "Cabeleiras - 1 por vida até € 500,00"]
+    - [1, "Enfermagem ao domicílio - 10 utilizações por anuidade"]
+    - [1, "Doenças que tenha antes de fazer o seguro de saúde"]
+    - [1, "Doenças infectocontagiosas, quando declarada como epidemia pela Autoridade de Saúde"]
+    - [1, "Na Proteção Oncológica Reforçada excluem-se tumores benignos."]
+  values:
+    outpatient_gp.limits: claude
+    outpatient_specialist.limits: claude
+    diagnostics.limits: claude
+    oncology.limits: claude
+    exclusions.other: claude
+pt_allianz_saude:
+  pdf: 071a760464f2
+  values:
+    outpatient_gp: claude
+    outpatient_specialist: claude
+    optical: claude
+    territorial_scope:
+      why:
+        - Portugal. Em Espanha só por reembolso, e em Itália só o dentista (pág. 2).
+        - Portugal. In Spain by reimbursement only, and in Italy only the dentist (p. 2).
+pt_medis_dental:
+  pdf: 1a3c450f1fc4
+  values:
+    diagnostics: claude # the X-ray is a dental one
+pt_medis_individual:
+  pdf: 09b775750abe
+  values:
+    mental_health.limits: claude
+    oncology.limits: claude
+pt_medis_light:
+  pdf: 0712c4721933
+  values:
+    inpatient: claude # a daily cash payment, not hospital care
+    outpatient_gp: claude
+    dental: not_stated # only in the Médis Dental list
+    telemedicine:
+      why:
+        - As 2 consultas online por ano estão na lista do Médis Dental. O documento não diz se o Médis Light também as tem.
+        - The 2 online consultations a year are in the Médis Dental list. The document does not say if Médis Light has them too.
+pt_generali_saude_individual:
+  pdf: 3579ae5230a8
+  values:
+    outpatient_gp.limits: claude # 1.000 €, 2.500 € or 5.000 €, by option
+    outpatient_specialist.limits: claude
+    diagnostics: claude
+    emergency: claude
+    optical.waiting: claude
+    oncology.limits: claude
+    oncology.waiting: deepseek
+    territorial_scope:
+      why:
+        - Portugal. No estrangeiro só em certos casos, como acidente ou doença súbita em viagens até 60 dias (pág. 2).
+        - Portugal. Abroad only in some cases, such as an accident or sudden illness on trips of up to 60 days (p. 2).
+pt_generali_saude_55:
+  pdf: f3b7eb17ee53
+  values:
+    dental: claude # discounts only
+    telemedicine: claude # "Contact Our Doctors" is a name without a description
+pt_asisa_comfort:
+  pdf: 17479efc7a87
+  values:
+    day_case.limits: claude
+    outpatient_gp.limits: claude
+    outpatient_specialist.limits: claude
+    diagnostics.limits: claude
+    emergency.limits: claude
+    mental_health.limits: claude
+    optical: claude # a network of opticians, with nothing said about payment
+    therapies.limits: claude
+    territorial_scope: &asisa
+      why:
+        - Portugal, e em Espanha nos prestadores do Grupo ASISA. No resto do mundo só acidente ou doença súbita (pág. 2).
+        - Portugal, and in Spain at ASISA Group providers. Elsewhere only an accident or sudden illness (p. 2).
+pt_asisa_premium:
+  pdf: 1e955de0fd49
+  values:
+    optical: claude
+    territorial_scope: *asisa
+pt_aegon_santander_cuf:
+  pdf: 2f6c64e36885
+  values:
+    inpatient.waiting: claude # the 12 months are for a list of operations (p. 9, 10)
+    diagnostics: claude # only as part of a hospital stay (p. 19)
+    dental: claude # only surgery after an accident or illness the plan covers (p. 19)
+    overseas_emergency: claude
+    maternity:
+      why:
+        - As coberturas de hospital excluem o parto (pág. 20), mas a pág. 9 indica um período de carência para ele.
+        - The hospital covers exclude childbirth (p. 20), but p. 9 gives a waiting period for it.
+pt_multicare_123: # Multicare 2, option 1. The table on p. 2 marks what the option lacks with a dash.
+  pdf: 6c8c41d34a87
+  seen:
+    - [14, "Multicare 2 – 50.000,00€, incluindo Parto na Opção 2"]
+    - [14, "Que riscos não são segurados?"]
+    - [14, "Despesas com medicamentos"]
+    - [15, "Em todo o Mundo. No entanto, algumas garantias só são válidas onde exista a Rede Multicare."]
+  values:
+    inpatient.limits: claude # 6,75 € per K and the 60% are for reimbursement, not the network
+    inpatient.cost_sharing: claude
+    day_case.limits: claude
+    day_case.cost_sharing: claude
+    outpatient_gp.waiting: claude # the 60 days are for a cover this option does not have
+    outpatient_specialist.waiting: claude
+    diagnostics: &access
+      take: claude
+      quotes:
+        - [6, "Para os restantes atos de Ambulatório, o Acesso à Rede."]
+        - [6, "suportando a Pessoa Segura a totalidade do respetivo custo"]
+    therapies: *access
+    emergency:
+      take: claude
+      quotes: [[6, "A cobertura não garante despesas com consultas domiciliárias e consultas de urgência."]]
+    maternity:
+      take: claude
+      quotes:
+        - [1, "Caso seja contratado Capital de Ambulatório, o seguro incluirá o Parto."]
+        - [14, "Multicare 2 – 50.000,00€, incluindo Parto na Opção 2"]
+    optical:
+      take: claude
+      quotes:
+        - [8, "está garantido o Acesso à Rede de Óticas, suportando a Pessoa Segura a totalidade dos custos (Preços Convencionados) dos Aros e Lentes."]
+    pharmacy:
+      take: claude
+      quotes: [[14, "Que riscos não são segurados?"], [14, "Despesas com medicamentos"]]
+    oncology: claude # "Doenças Graves" is a wider extra, abroad
+    mental_health: &psychiatry
+      why:
+        - As exclusões gerais incluem a saúde mental (pág. 3), mas o plano paga até 6 consultas de psiquiatria (pág. 2).
+        - The general exclusions include mental health (p. 3), but the plan pays for up to 6 psychiatry visits (p. 2).
+pt_multicare_protecao_padrao:
+  pdf: 2ba59edd7957
+  seen:
+    - [9, "Que riscos não são segurados?"]
+    - [10, "Em todo o Mundo. No entanto, algumas garantias só são válidas onde exista a Rede Multicare."]
+  values:
+    inpatient.cost_sharing: claude
+    day_case.cost_sharing: claude
+    outpatient_gp.limits: claude
+    outpatient_gp.cost_sharing: deepseek # listed under "Consultas"
+    outpatient_specialist.limits: claude
+    outpatient_specialist.cost_sharing: deepseek
+    diagnostics.limits: claude
+    emergency: claude
+    therapies.limits: claude
+    oncology.cost_sharing: claude
+    telemedicine.limits: claude
+    dental: # no other cover of this plan pays for a dentist
+      take: claude
+      quotes: [[4, "Com consultas, tratamentos, cirurgia e Próteses e Ortóteses do foro estomatológico ou de Medicina Dentária"]]
+    optical:
+      take: claude
+      quotes: [[5, "Com Próteses e Ortóteses"], [6, "Ortóteses oftalmológicas (óculos e lentes de contacto)"]]
+    pharmacy:
+      take: claude
+      quotes: [[9, "Que riscos não são segurados?"], [9, "Despesas com medicamentos"]]
+    mental_health:
+      why:
+        - O plano paga consultas de psicologia (pág. 4), mas exclui sessões de psicologia e psicoterapia (pág. 3). Não fala de psiquiatria fora do cancro.
+        - The plan pays for psychology consultations (p. 4) but excludes psychology and psychotherapy sessions (p. 3). It mentions psychiatry only for cancer.
+pt_multicare_60mais: # 60+ Multicare 1. DeepSeek cited the information document one page too far, so its quotes stay out.
+  pdf: 562c84f2f687
+  seen:
+    - [10, "Internamento Hospitalar e Cirurgias em Ambiente Hospitalar: 60+ Multicare 1: 50.000€"]
+    - [10, "Que riscos não são segurados?"]
+    - [10, "Parto, cesariana e interrupção da gravidez"]
+    - [10, "Despesas com medicamentos"]
+    - [11, "Os Capitais são por anuidade e Pessoa Segura"]
+    - [11, "Em todo o Mundo. No entanto, algumas garantias só são válidas onde exista a Rede Multicare."]
+  values:
+    territorial_scope: claude
+    inpatient.limits: claude
+    inpatient.cost_sharing: claude
+    day_case.limits: claude
+    outpatient_gp: claude
+    outpatient_specialist: claude
+    diagnostics: &access60
+      take: claude
+      quotes:
+        - [5, "A cobertura não garante tratamentos e exames realizados durante a consulta."]
+        - [6, "suportando a Pessoa Segura a totalidade do respetivo custo"]
+    therapies: *access60
+    # Claude read "no waiting period" in a sentence about urgent hospital treatment, not about these 2 consultations.
+    emergency: {take: claude, silent: [waiting]}
+    optical: # the same discount network as in Multicare 1|2|3
+      take: excluded
+      quotes:
+        - [7, "está garantido o Acesso à Rede de Óticas, suportando a Pessoa Segura a totalidade dos custos (Preços Convencionados) dos Aros e Lentes."]
+    maternity:
+      take: claude
+      quotes: [[10, "Que riscos não são segurados?"], [10, "Parto, cesariana e interrupção da gravidez"]]
+    pharmacy:
+      take: claude
+      quotes: [[10, "Que riscos não são segurados?"], [10, "Despesas com medicamentos"]]
+    oncology.limits: claude
+    oncology.cost_sharing: claude
+    oncology.waiting: claude
+    overseas_emergency.cost_sharing: claude
+    telemedicine: claude
+    mental_health: *psychiatry
+pt_multicare_dental:
+  pdf: 59d50f331128
+  seen:
+    - [5, "Em Portugal."]
+  values:
+    territorial_scope: claude
+    diagnostics: claude # the X-ray is a dental one
+    dental.cost_sharing: claude
+pt_victoria_universal:
+  pdf: a25a4fef8edd
+  values:
+    mental_health: &chronic
+      why:
+        - O documento só exclui as doenças psíquicas crónicas (pág. 1). Não diz se paga o resto.
+        - The document excludes only chronic mental illness (p. 1). It does not say if the rest is paid for.
+pt_victoria_essencial:
+  pdf: d46b662f229f
+  values:
+    network_model: claude # a wellness network says nothing about how care is reached
+    inpatient.limits: deepseek
+    outpatient_gp.limits: deepseek
+    outpatient_specialist.limits: deepseek
+    diagnostics.limits: deepseek
+    mental_health: *chronic
+pt_victoria_base_vic3:
+  pdf: 7d2d4be0d7ae
+  values:
+    inpatient: claude # a daily cash payment, not hospital care
+    mental_health: *chronic
+pt_victoria_helpe:
+  pdf: 7a2fcb66b0f0
+  values:
+    mental_health: *chronic
+pt_ok_saude:
+  pdf: 2336c2a332d0
+  values:
+    inpatient.cost_sharing: claude
+    day_case.cost_sharing: claude
+    oncology.cost_sharing: claude
+    therapies: claude
+    maternity:
+      why:
+        - A cobertura de internamento exclui o parto (pág. 14). O documento não diz se outra parte do plano o paga.
+        - The hospital cover excludes childbirth (p. 14). The document does not say if another part of the plan pays for it.

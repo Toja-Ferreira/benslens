@@ -1,16 +1,17 @@
 // Why a plan should be read with care, in plain words. No data imports, so node can test it.
 import { labels } from "./i18n.ts";
 
-type Flag = "automatic" | "old" | "undated" | "no_quotes" | "known_wrong" | "tariff" | "untested" | "blocked" | "dead" | "elsewhere" | "old_same" | "changed" | "gone" | "two_products";
+type Flag = "automatic" | "old" | "undated" | "no_quotes" | "known_wrong" | "tariff" | "untested" | "blocked" | "dead" | "elsewhere" | "old_same" | "changed" | "gone" | "two_products" | "seen";
 
 const SHORT = labels<Flag>({
   automatic: ["lido automaticamente, não revisto", "read automatically, not reviewed"],
-  old: ["documento antigo", "old document"],
-  old_same: ["documento antigo", "old document"],
+  old: ["documento de {year}", "document from {year}"],
+  old_same: ["documento de {year}, ainda publicado pela seguradora", "document from {year}, still published by the insurer"],
   changed: ["documento alterado", "document changed"],
   gone: ["documento retirado", "document removed"],
   two_products: ["dois seguros num documento", "two products in one document"],
   undated: ["documento sem data", "undated document"],
+  seen: ["citações lidas na imagem da página", "quotes read on a picture of the page"],
   no_quotes: ["citações não verificáveis", "quotes that cannot be checked"],
   known_wrong: ["erro conhecido na leitura", "known reading mistake"],
   tariff: ["valores que não conseguimos registar", "amounts we cannot record"],
@@ -21,13 +22,13 @@ const SHORT = labels<Flag>({
 });
 const LONG = labels<Flag>({
   automatic: [
-    "Dois modelos de empresas diferentes leram o documento em separado e nenhuma pessoa o reviu. Só mostramos um valor quando os dois coincidem, mas podem cometer o mesmo erro.",
-    "Two models from different companies read the document apart and no person reviewed it. A value is shown only where both agree, but they can make the same mistake.",
+    "Dois modelos de empresas diferentes leram o documento em separado e nenhuma pessoa o reviu. Mostramos um valor quando os dois coincidem, mas podem cometer o mesmo erro. Alguns dos outros foram decididos pelo Claude, a partir do PDF, e estão marcados.",
+    "Two models from different companies read the document apart and no person reviewed it. A value is shown where both agree, but they can make the same mistake. Some of the others were settled by Claude from the PDF, and are marked.",
   ],
   old: ["O plano pode ter mudado. Peça à seguradora o documento em vigor.", "The plan may have changed. Ask the insurer for the current document."],
   old_same: [
-    "Continua a ser o que a seguradora publica nesta ligação, mas o plano pode ter mudado. Confirme com a seguradora.",
-    "It is still what the insurer publishes at this link, but the plan may have changed. Confirm with the insurer.",
+    "Não encontrámos uma edição mais recente. O plano pode ter mudado: confirme com a seguradora. O ano é o da data do ficheiro.",
+    "We found no newer edition. The plan may have changed: confirm with the insurer. The year is from the file's date.",
   ],
   changed: [
     "A seguradora alterou o texto do documento depois da nossa leitura. Estes valores são da versão anterior: veja o PDF atual.",
@@ -42,6 +43,10 @@ const LONG = labels<Flag>({
     "The document covers both Médis Light and Médis Dental. The dentist and the 2 online consultations a year are in the Médis Dental list, not in Médis Light's.",
   ],
   undated: ["O ficheiro não diz quando foi feito. Pode ser antigo.", "The file does not say when it was made. It may be old."],
+  seen: [
+    "Parte do texto deste PDF não se consegue ler por software. O Claude leu essas citações na imagem da página, e nenhum programa as pôde confirmar.",
+    "Part of this PDF's text cannot be read by software. Claude read those quotes on a picture of the page, and no program could confirm them.",
+  ],
   no_quotes: [
     "Parte do texto deste PDF não se consegue ler por software, por isso não pudemos verificar algumas citações. Esses valores aparecem como «Não confirmado».",
     'Part of this PDF\'s text cannot be read by software, so some quotes could not be checked. Those values appear as "Not confirmed".',
@@ -64,7 +69,7 @@ const LONG = labels<Flag>({
 const OLD_AFTER_YEARS = 2;
 
 export type Shown = { key: string; short: string; long: string };
-const show = (key: Flag, note = ""): Shown => ({ key, short: SHORT[key] + note, long: LONG[key] });
+const show = (key: Flag, year = ""): Shown => ({ key, short: SHORT[key].replace("{year}", year), long: LONG[key] });
 
 /** `date` is when the PDF file was last changed (data/document_dates.json), or undefined if it does not say.
  * `now` is what scripts/watch.py found at the link: same, changed, gone, unknown, or undefined if it did not run. */
@@ -74,7 +79,7 @@ export function flagsOf(p: { automatic: boolean; country: string; flags?: string
   return [
     ...(now === "changed" || now === "gone" ? [show(now)] : []),
     ...(p.automatic ? [show("automatic")] : []),
-    ...(!date ? [show("undated")] : new Date(date) < limit ? [show(now === "same" ? "old_same" : "old", ` (${date.slice(0, 4)})`)] : []),
+    ...(!date ? [show("undated")] : new Date(date) < limit ? [show(now === "same" ? "old_same" : "old", date.slice(0, 4))] : []),
     ...(p.flags ?? []).map((f) => show(f as Flag)),
     ...(p.automatic && (p.country === "FR" || p.country === "IT") ? [show("untested")] : []),
   ];

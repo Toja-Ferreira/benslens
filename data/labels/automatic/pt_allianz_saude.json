@@ -99,7 +99,7 @@
     },
     {
       "area": "outpatient_gp",
-      "status": "differs",
+      "status": "covered",
       "evidence": [
         {
           "page": 1,
@@ -115,11 +115,11 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": null
+      "other_rows": []
     },
     {
       "area": "outpatient_specialist",
-      "status": "differs",
+      "status": "covered",
       "evidence": [
         {
           "page": 1,
@@ -135,7 +135,7 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": null
+      "other_rows": []
     },
     {
       "area": "diagnostics",
@@ -228,7 +228,7 @@
     },
     {
       "area": "optical",
-      "status": "differs",
+      "status": "covered",
       "evidence": [
         {
           "page": 1,
@@ -244,7 +244,7 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": null
+      "other_rows": []
     },
     {
       "area": "therapies",
@@ -374,6 +374,18 @@
       ]
     }
   ],
-  "flags": [],
-  "uncheckable": []
+  "settled": [
+    "outpatient_gp",
+    "outpatient_specialist",
+    "optical"
+  ],
+  "reasons": {
+    "territorial_scope": [
+      "Portugal. Em Espanha só por reembolso, e em Itália só o dentista (pág. 2).",
+      "Portugal. In Spain by reimbursement only, and in Italy only the dentist (p. 2)."
+    ]
+  },
+  "seen": [],
+  "uncheckable": [],
+  "flags": []
 }

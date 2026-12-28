@@ -20,7 +20,7 @@
   ],
   "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
   "is_group_product": null,
-  "network_model": "differs",
+  "network_model": "not_stated",
   "territorial_scope": "national",
   "overall_limit_status": "not_stated",
   "overall_annual_limit": null,
@@ -34,7 +34,8 @@
         "page": 2,
         "quote": "é válido em Portugal e abrange as despesas médicas realizadas no estrangeiro, nos casos de: Acidente ou doença súbita"
       }
-    ]
+    ],
+    "network_model": []
   },
   "coverage": [
     {
@@ -46,18 +47,28 @@
           "quote": "Internamento Hospitalar (Capital: € 15.000)"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 1,
-          "quote": "Internamento Hospitalar (Capital: € 15.000)"
-        },
-        {
-          "page": 1,
-          "quote": "ficando este reduzido daquele valor desde a data do sinistro até ao vencimento anual do contrato"
+          "money": {
+            "amount": 15000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Internamento Hospitalar (Capital: € 15.000)"
+            },
+            {
+              "page": 1,
+              "quote": "ficando este reduzido daquele valor desde a data do sinistro até ao vencimento anual do contrato"
+            }
+          ]
         }
       ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -90,18 +101,28 @@
           "quote": "Consultas, Tratamentos e Exames Ambulatórios"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 1,
-          "quote": "Consultas, Tratamentos e Exames Ambulatórios (Capital: € 1.500)"
-        },
-        {
-          "page": 1,
-          "quote": "ficando este reduzido daquele valor desde a data do sinistro até ao vencimento anual do contrato"
+          "money": {
+            "amount": 1500.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Consultas, Tratamentos e Exames Ambulatórios (Capital: € 1.500)"
+            },
+            {
+              "page": 1,
+              "quote": "ficando este reduzido daquele valor desde a data do sinistro até ao vencimento anual do contrato"
+            }
+          ]
         }
       ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -119,18 +140,28 @@
           "quote": "Consultas, Tratamentos e Exames Ambulatórios"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 1,
-          "quote": "Consultas, Tratamentos e Exames Ambulatórios (Capital: € 1.500)"
-        },
-        {
-          "page": 1,
-          "quote": "ficando este reduzido daquele valor desde a data do sinistro até ao vencimento anual do contrato"
+          "money": {
+            "amount": 1500.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Consultas, Tratamentos e Exames Ambulatórios (Capital: € 1.500)"
+            },
+            {
+              "page": 1,
+              "quote": "ficando este reduzido daquele valor desde a data do sinistro até ao vencimento anual do contrato"
+            }
+          ]
         }
       ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -148,18 +179,28 @@
           "quote": "Consultas, Tratamentos e Exames Ambulatórios"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 1,
-          "quote": "Consultas, Tratamentos e Exames Ambulatórios (Capital: € 1.500)"
-        },
-        {
-          "page": 1,
-          "quote": "ficando este reduzido daquele valor desde a data do sinistro até ao vencimento anual do contrato"
+          "money": {
+            "amount": 1500.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Consultas, Tratamentos e Exames Ambulatórios (Capital: € 1.500)"
+            },
+            {
+              "page": 1,
+              "quote": "ficando este reduzido daquele valor desde a data do sinistro até ao vencimento anual do contrato"
+            }
+          ]
         }
       ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -461,6 +502,20 @@
       ]
     }
   ],
-  "flags": [],
-  "uncheckable": []
+  "settled": [
+    "network_model",
+    "inpatient.limits",
+    "outpatient_gp.limits",
+    "outpatient_specialist.limits",
+    "diagnostics.limits"
+  ],
+  "reasons": {
+    "mental_health": [
+      "O documento só exclui as doenças psíquicas crónicas (pág. 1). Não diz se paga o resto.",
+      "The document excludes only chronic mental illness (p. 1). It does not say if the rest is paid for."
+    ]
+  },
+  "seen": [],
+  "uncheckable": [],
+  "flags": []
 }

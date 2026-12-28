@@ -483,6 +483,9 @@
       ]
     }
   ],
-  "flags": [],
-  "uncheckable": []
+  "settled": [],
+  "reasons": {},
+  "seen": [],
+  "uncheckable": [],
+  "flags": []
 }

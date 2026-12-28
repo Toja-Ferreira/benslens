@@ -1,4 +1,5 @@
 import copy
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -9,8 +10,10 @@ import yaml
 import check_quotes
 import pair
 from app.schema import CoverageArea, Plan
+from compare import SLOTS
 from labelling import AUTOMATIC, to_plan
 
+SETTLED: dict[str, dict[str, Any]] = yaml.safe_load(pair.SETTLED.read_text(encoding="utf-8"))
 LISTED = {e["id"]: e for e in yaml.safe_load(AUTOMATIC.read_text(encoding="utf-8"))}
 PLANS = sorted(p for p in pair.OUT.glob("*.json") if not p.name.endswith(".error.json"))
 
@@ -123,10 +126,84 @@ def test_the_list_can_name_the_one_product_shown() -> None:
     assert pair.publish(plan(), plan(), {}, [])[0]["product_name"] == "Y"
 
 
+def test_what_the_models_differ_on_can_be_settled_and_is_marked() -> None:
+    first, second = plan(**limit(20, "€20")), plan(**limit(60, "€60"))
+    out, _ = pair.publish(first, second, {}, [], {"values": {"outpatient_gp.limits": "deepseek"}})
+    assert (gp(out)["limits_status"], gp(out)["limits"]) == ("stated", gp(second)["limits"])
+    assert (gp(out)["status"], gp(out)["limits_evidence"], out["settled"]) == (
+        "covered",
+        [],
+        ["outpatient_gp.limits"],
+    )
+    absent = plan(status="not_stated", evidence=[], other_rows=None)
+    choice = {"take": "claude", "limit": 30, "quotes": [[2, "up to €30"]]}
+    out, _ = pair.publish(plan(), absent, {}, [], {"values": {"outpatient_gp": choice}})
+    assert (gp(out)["status"], gp(out)["limits"][0]["money"]["amount"]) == ("covered", 30)
+    assert gp(out)["evidence"] == gp(out)["limits"][0]["evidence"] == [{"page": 2, "quote": "up to €30"}]
+    quotes = [[2, "Not this"]]
+    for take, evidence in (("excluded", [{"page": 2, "quote": "Not this"}]), ("not_stated", [])):
+        one = {"take": take, "quotes": quotes} if evidence else take
+        out, _ = pair.publish(first, absent, {}, [], {"values": {"outpatient_gp": one}})
+        assert (gp(out)["status"], gp(out)["evidence"], gp(out)["limits"]) == (take, evidence, [])
+    silent = {"take": "claude", "silent": ["limits"]}
+    out, _ = pair.publish(first, absent, {}, [], {"values": {"outpatient_gp": silent}})
+    assert (gp(out)["status"], gp(out)["limits_status"], gp(out)["limits"]) == ("covered", "not_stated", [])
+
+
+def test_what_the_document_leaves_open_keeps_no_value_and_gets_a_reason() -> None:
+    why = ["Não diz.", "It does not say."]
+    settled = {"values": {"outpatient_gp.limits": {"why": why}}}
+    out, _ = pair.publish(plan(**limit(20, "€20")), plan(), {}, [], settled)
+    assert (gp(out)["limits_status"], out["settled"]) == ("differs", [])
+    assert out["reasons"] == {"outpatient_gp.limits": why}
+
+
+def test_a_confirmed_value_cannot_be_settled() -> None:
+    both = plan(**limit(20, "€20"))
+    for name in ("outpatient_gp", "outpatient_gp.limits", "territorial_scope"):
+        with pytest.raises(ValueError, match="already confirmed"):
+            pair.publish(both, both, {}, [], {"values": {name: "claude"}})
+
+
+def test_decisions_hold_only_for_the_document_they_were_made_from() -> None:
+    settled = {"pdf": hashlib.sha256(b"old").hexdigest()[:12], "values": {}}
+    assert pair.still_valid(settled, b"old") == settled
+    assert pair.still_valid(settled, b"new") == pair.still_valid({}, b"new") == {}
+    manifest = json.loads(AUTOMATIC.with_suffix(".manifest.json").read_text(encoding="utf-8"))
+    now = {e["id"]: e["sha256"] for e in manifest}
+    assert not [i for i, s in SETTLED.items() if not now[i].startswith(s["pdf"])]
+
+
+def test_a_quote_seen_on_a_picture_of_the_page_counts_and_is_listed() -> None:
+    both, bad = plan(**limit(20, "garbled")), [[1, "garbled"]]
+    out, _ = pair.publish(both, both, {}, bad, {"seen": bad})
+    assert (gp(out)["limits"], out["seen"], out["uncheckable"]) == (gp(both)["limits"], bad, [])
+    assert out["flags"] == ["seen"]
+    with pytest.raises(ValueError, match="no need"):
+        pair.publish(both, both, {}, [], {"seen": bad})
+    with pytest.raises(ValueError, match="nobody can check"):
+        pair.publish(both, both, {}, bad, {"values": {"outpatient_gp.limits": "claude"}})
+
+
+@pytest.mark.parametrize("path", [p for p in PLANS if p.stem.startswith("pt_")], ids=lambda p: p.stem)
+def test_every_unconfirmed_value_of_a_portuguese_plan_says_why(path: Path) -> None:
+    published = json.loads(path.read_text(encoding="utf-8"))
+    names = [k for k in ("network_model", "territorial_scope") if published[k] == "differs"]
+    names += [v for k, v in pair.PLAN_SLOTS.items() if published[k] == "differs"]
+    names += [f"exclusions.{e['category']}" for e in published["exclusions"] if e.get("differs")]
+    for area in published["coverage"]:
+        names += [area["area"]] if area["status"] == "differs" else []
+        names += [f"{area['area']}.{s.removesuffix('_status')}" for s in SLOTS if area[s] == "differs"]
+    assert sorted(names) == sorted(published["reasons"])
+    assert all(len(why) == 2 and all(why) for why in published["reasons"].values())
+
+
 @pytest.mark.parametrize("path", PLANS, ids=lambda p: p.stem)
 def test_an_exclusion_shows_only_with_a_quote_chosen_for_the_whole_plan(path: Path) -> None:
     """Both models took an exclusion from one cover for one of the whole plan, so each is read by itself."""
-    chosen = LISTED[path.stem].get("evidence", {})
+    values = SETTLED.get(path.stem, {}).get("values", {})
+    chosen = {*LISTED[path.stem].get("evidence", {})}
+    chosen |= {f"{name}.evidence" for name, c in values.items() if isinstance(c, dict) and c.get("quotes")}
     for area in json.loads(path.read_text(encoding="utf-8"))["coverage"]:
         assert area["status"] != "excluded" or f"{area['area']}.evidence" in chosen, area["area"]
 
@@ -145,12 +222,13 @@ def test_a_reimbursement_share_is_not_shown_as_the_charge_for_all_care(path: Pat
 
 @pytest.mark.parametrize("path", PLANS, ids=lambda p: p.stem)
 def test_published_plans_are_exactly_what_the_two_readings_give(path: Path) -> None:
-    """Nobody may edit a published plan by hand, and none may come from a single reading."""
+    """Nobody may edit a published plan by hand. A value comes from both readings or settled.yaml."""
     source = LISTED[path.stem]  # also fails for a plan that is unlisted
     texts = [(folder / path.name).read_text(encoding="utf-8") for folder in (pair.CLAUDE, pair.DEEPSEEK)]
     first, second = (to_plan(text, source).model_dump(mode="json") for text in texts)
     published = json.loads(path.read_text(encoding="utf-8"))
     bad = published["uncheckable"]  # make check-quotes compares these with the PDFs
-    assert published == pair.publish(first, second, source, bad)[0]
+    settled = SETTLED.get(path.stem)
+    assert published == pair.publish(first, second, source, bad + published["seen"], settled)[0]
     shown = {(e[0], e[1]) for e in check_quotes.quotes(published)}
     assert not shown & {(page, quote) for page, quote in bad}

@@ -1,18 +1,18 @@
 import { useState } from "react";
 import { AREA_LABEL, COUNTRIES, COUNTRY_LABEL, STATUS_LABEL, costText, limitText, planFlags, plans, slotText, waitingText, type Area, type Plan } from "./data";
-import { t } from "./i18n";
+import { labels, t } from "./i18n";
 import { verdict } from "./same";
 
 // Trading name in brackets if the label has one, else the legal name up to the first comma.
 const name = (p: Plan) => `${/\(([^)]+)\)/.exec(p.insurer)?.[1] ?? p.insurer.split(",")[0]}: ${p.plan_name ?? p.product_name}`;
 
 // Everything a reader would act on. null where the value is not confirmed: shown as a link, never compared.
-function lines(a: Area): [string, string | null][] {
+function lines(a: Area): [string, string | null, string?][] {
   if (a.status === "not_stated" || a.status === "excluded" || a.status === "differs") return [];
   return [
-    [t("Limites", "Limits"), a.limits_status === "differs" ? null : slotText(a.limits_status, a.limits.map(limitText)) + (a.other_rows?.length ? t(" (só o primeiro; os outros na página do plano)", " (first item only; others on the plan's page)") : "")],
-    [t("Paga", "You pay"), a.cost_sharing_status === "differs" ? null : slotText(a.cost_sharing_status, a.cost_sharing.map(costText))],
-    [t("Carência", "Waiting"), a.waiting_status === "differs" ? null : waitingText(a.waiting_status, a.waiting_period_days)],
+    [t("Limites", "Limits"), a.limits_status === "differs" ? null : slotText(a.limits_status, a.limits.map(limitText)) + (a.other_rows?.length ? t(" (só o primeiro; os outros na página do plano)", " (first item only; others on the plan's page)") : ""), "limits"],
+    [t("Paga", "You pay"), a.cost_sharing_status === "differs" ? null : slotText(a.cost_sharing_status, a.cost_sharing.map(costText)), "cost_sharing"],
+    [t("Carência", "Waiting"), a.waiting_status === "differs" ? null : waitingText(a.waiting_status, a.waiting_period_days), "waiting"],
   ];
 }
 const facts = (a: Area) => {
@@ -20,9 +20,24 @@ const facts = (a: Area) => {
   const figures = lines(a).map(([, v]) => v);
   return [a.status, ...(figures.length ? figures : ["", "", ""])];
 };
-const Unconfirmed = ({ plan }: { plan: Plan }) => (
-  <a className="text-check underline underline-offset-4" href={plan.source_url} target="_blank" rel="noreferrer">{t("Não confirmado: ver PDF", "Not confirmed: see the PDF")}</a>
-);
+/** `name` is the value's name in the plan's `reasons` and `settled`: "area", "area.limits" or a fact about the plan. */
+export const Unconfirmed = ({ plan, name }: { plan: Plan; name?: string }) => {
+  const why = name && plan.reasons?.[name];
+  return (
+    <>
+      <a className="text-check underline underline-offset-4" href={plan.source_url} target="_blank" rel="noreferrer">{t("Não confirmado: ver PDF", "Not confirmed: see the PDF")}</a>
+      {why && <span className="block text-xs text-muted">{t(...why)}</span>}
+    </>
+  );
+};
+const PART: Record<string, string> = labels({ limits: ["limites", "limits"], cost_sharing: ["o que paga", "what you pay"], waiting: ["carência", "waiting"] });
+/** Says which values of an area, or which fact about the plan, rest on Claude's judgement instead of two models agreeing. */
+export const Settled = ({ plan, area }: { plan: Plan; area: string }) => {
+  const names = (plan.settled ?? []).filter((n) => n === area || n.startsWith(`${area}.`));
+  if (!names.length) return null;
+  const parts = names.includes(area) ? "" : ` (${names.map((n) => PART[n.split(".")[1]]).join(", ")})`;
+  return <span className="block text-xs font-normal text-muted">{t("Decidido pelo Claude a partir do PDF", "Settled by Claude from the PDF")}{parts}</span>;
+};
 
 export default function Compare({ ids }: { ids?: string }) {
   const [onlyDiff, setOnlyDiff] = useState(false);
@@ -94,10 +109,11 @@ export default function Compare({ ids }: { ids?: string }) {
                   <th scope="row" className="py-3 pr-3 font-medium">{AREA_LABEL[r.area]}</th>
                   {r.cells.map((c, i) => (
                     <td key={chosen[i].plan_id} className="py-3 pr-3">
-                      {c.status === "differs" ? <Unconfirmed plan={chosen[i]} /> : <span className={c.status === "covered" ? "font-medium text-covered" : c.status === "excluded" ? "font-medium text-excluded" : "text-muted"}>{STATUS_LABEL[c.status]}</span>}
-                      {lines(c).map(([k, v]) => (
-                        <span key={k} className={`block ${v === t("Não indicado", "Not stated") ? "text-muted" : ""}`}><span className="text-muted">{k}: </span>{v ?? <Unconfirmed plan={chosen[i]} />}</span>
+                      {c.status === "differs" ? <Unconfirmed plan={chosen[i]} name={c.area} /> : <span className={c.status === "covered" ? "font-medium text-covered" : c.status === "excluded" ? "font-medium text-excluded" : "text-muted"}>{STATUS_LABEL[c.status]}</span>}
+                      {lines(c).map(([k, v, slot]) => (
+                        <span key={k} className={`block ${v === t("Não indicado", "Not stated") ? "text-muted" : ""}`}><span className="text-muted">{k}: </span>{v ?? <Unconfirmed plan={chosen[i]} name={`${c.area}.${slot}`} />}</span>
                       ))}
+                      <Settled plan={chosen[i]} area={c.area} />
                     </td>
                   ))}
                 </tr>
