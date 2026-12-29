@@ -375,11 +375,11 @@
     },
     {
       "area": "overseas_emergency",
-      "status": "differs",
+      "status": "covered",
       "evidence": [
         {
           "page": 2,
-          "quote": "Dans le cas où les soins ont été dispensés à l’étranger"
+          "quote": "Dans le cas où les soins ont été dispensés à l’étranger, le remboursement se fait sur la base de remboursement du régime d’Assurance maladie obligatoire français"
         }
       ],
       "limits_status": "not_stated",
@@ -391,7 +391,7 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": null
+      "other_rows": []
     },
     {
       "area": "telemedicine",
@@ -437,7 +437,9 @@
       ]
     }
   ],
-  "settled": [],
+  "settled": [
+    "overseas_emergency"
+  ],
   "reasons": {},
   "seen": [],
   "uncheckable": [],

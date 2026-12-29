@@ -67,30 +67,12 @@
           "quote": "Hospitalización (quirúrgica, médica, psiquiátrica, hospital de día y en Unidades Especiales)."
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "not_stated",
       "limits": [],
-      "limits_evidence": [
-        {
-          "page": 2,
-          "quote": "Hospitalización 250 € / día."
-        },
-        {
-          "page": 2,
-          "quote": "Límite anual de 60 días para hospitalización psiquiátrica."
-        },
-        {
-          "page": 2,
-          "quote": "UVI o UCI 400 € / día."
-        }
-      ],
-      "cost_sharing_status": "differs",
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
       "cost_sharing": [],
-      "cost_sharing_evidence": [
-        {
-          "page": 2,
-          "quote": "Nacional hospitalización 90 %"
-        }
-      ],
+      "cost_sharing_evidence": [],
       "waiting_status": "stated",
       "waiting_period_days": 180,
       "waiting_evidence": [
@@ -119,17 +101,12 @@
           "quote": "Hospitalización (quirúrgica, médica, psiquiátrica, hospital de día y en Unidades Especiales)."
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "not_stated",
       "cost_sharing": [],
-      "cost_sharing_evidence": [
-        {
-          "page": 2,
-          "quote": "Nacional hospitalización 90 %"
-        }
-      ],
+      "cost_sharing_evidence": [],
       "waiting_status": "stated",
       "waiting_period_days": 180,
       "waiting_evidence": [
@@ -149,22 +126,12 @@
           "quote": "Consultas ambulatorias y pruebas diagnósticas."
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "not_stated",
       "limits": [],
-      "limits_evidence": [
-        {
-          "page": 2,
-          "quote": "Medicina general y pediatría 85 € / consulta."
-        }
-      ],
-      "cost_sharing_status": "differs",
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
       "cost_sharing": [],
-      "cost_sharing_evidence": [
-        {
-          "page": 2,
-          "quote": "Nacional ambulatorio 80 %"
-        }
-      ],
+      "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
@@ -179,22 +146,12 @@
           "quote": "Consultas ambulatorias y pruebas diagnósticas."
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "not_stated",
       "limits": [],
-      "limits_evidence": [
-        {
-          "page": 2,
-          "quote": "Resto de especialidades 180 € / consulta."
-        }
-      ],
-      "cost_sharing_status": "differs",
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
       "cost_sharing": [],
-      "cost_sharing_evidence": [
-        {
-          "page": 2,
-          "quote": "Nacional ambulatorio 80 %"
-        }
-      ],
+      "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
@@ -209,22 +166,12 @@
           "quote": "Consultas ambulatorias y pruebas diagnósticas."
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "not_stated",
       "limits": [],
-      "limits_evidence": [
-        {
-          "page": 2,
-          "quote": "Pruebas diagnósticas 3.000 € / año."
-        }
-      ],
-      "cost_sharing_status": "differs",
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
       "cost_sharing": [],
-      "cost_sharing_evidence": [
-        {
-          "page": 2,
-          "quote": "Nacional ambulatorio 80 %"
-        }
-      ],
+      "cost_sharing_evidence": [],
       "waiting_status": "stated",
       "waiting_period_days": 180,
       "waiting_evidence": [
@@ -244,17 +191,12 @@
           "quote": "Urgencias ambulatorias y hospitalarias."
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "not_stated",
       "cost_sharing": [],
-      "cost_sharing_evidence": [
-        {
-          "page": 2,
-          "quote": "Nacional ambulatorio 80 %"
-        }
-      ],
+      "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
@@ -273,22 +215,12 @@
           "quote": "8 meses: Seguimiento del embarazo y partos."
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "not_stated",
       "limits": [],
-      "limits_evidence": [
-        {
-          "page": 2,
-          "quote": "Parto 5.000 €."
-        }
-      ],
-      "cost_sharing_status": "differs",
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
       "cost_sharing": [],
-      "cost_sharing_evidence": [
-        {
-          "page": 2,
-          "quote": "Nacional ambulatorio 80 %"
-        }
-      ],
+      "cost_sharing_evidence": [],
       "waiting_status": "stated",
       "waiting_period_days": 240,
       "waiting_evidence": [
@@ -308,26 +240,24 @@
           "quote": "Hospitalización (quirúrgica, médica, psiquiátrica, hospital de día y en Unidades Especiales)."
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 2,
-          "quote": "Límite anual de 60 días para hospitalización psiquiátrica."
-        },
-        {
-          "page": 2,
-          "quote": "Límite de 22 sesiones anuales de psicoterapia."
+          "money": null,
+          "max_count": 60,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Límite anual de 60 días para hospitalización psiquiátrica."
+            }
+          ]
         }
       ],
-      "cost_sharing_status": "differs",
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
       "cost_sharing": [],
-      "cost_sharing_evidence": [
-        {
-          "page": 2,
-          "quote": "Nacional ambulatorio 80 %"
-        }
-      ],
+      "cost_sharing_evidence": [],
       "waiting_status": "stated",
       "waiting_period_days": 180,
       "waiting_evidence": [
@@ -352,26 +282,12 @@
           "quote": "Seguro dental o mediante reembolso de gastos para determinadas asistencias en centros dentales no concertados."
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "not_stated",
       "limits": [],
-      "limits_evidence": [
-        {
-          "page": 2,
-          "quote": "Odontoestomatología: actos médicos concretos con límite de 85 € / acto."
-        },
-        {
-          "page": 2,
-          "quote": "Limpieza de boca (tartrectomía) 1 vez / año."
-        }
-      ],
-      "cost_sharing_status": "differs",
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
       "cost_sharing": [],
-      "cost_sharing_evidence": [
-        {
-          "page": 2,
-          "quote": "Nacional ambulatorio 80 %"
-        }
-      ],
+      "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
@@ -406,22 +322,24 @@
           "quote": "Límite de 50 sesiones anuales de rehabilitación."
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 2,
-          "quote": "Límite de 50 sesiones anuales de rehabilitación."
+          "money": null,
+          "max_count": 50,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Límite de 50 sesiones anuales de rehabilitación."
+            }
+          ]
         }
       ],
-      "cost_sharing_status": "differs",
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
       "cost_sharing": [],
-      "cost_sharing_evidence": [
-        {
-          "page": 2,
-          "quote": "Nacional ambulatorio 80 %"
-        }
-      ],
+      "cost_sharing_evidence": [],
       "waiting_status": "stated",
       "waiting_period_days": 180,
       "waiting_evidence": [
@@ -469,22 +387,12 @@
           "quote": "Tratamiento endovenoso de enfermedades oncológicas:"
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "not_stated",
       "limits": [],
-      "limits_evidence": [
-        {
-          "page": 2,
-          "quote": "Protonterapia para indicaciones oncológicas concretas en Cuadro Médico Concertado y con un límite de 25.000 € por tratamiento."
-        }
-      ],
-      "cost_sharing_status": "differs",
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
       "cost_sharing": [],
-      "cost_sharing_evidence": [
-        {
-          "page": 2,
-          "quote": "Nacional ambulatorio 80 %"
-        }
-      ],
+      "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
@@ -512,26 +420,43 @@
           "quote": "Seguro de asistencia en viajes en todo el mundo."
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 2,
-          "quote": "Límite de 12.000 € en los gastos médicos del seguro de viaje."
+          "money": {
+            "amount": 12000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Límite de 12.000 € en los gastos médicos del seguro de viaje."
+            }
+          ]
         }
       ],
-      "cost_sharing_status": "differs",
-      "cost_sharing": [],
-      "cost_sharing_evidence": [
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
         {
-          "page": 2,
-          "quote": "Con franquicia de 50 € a cargo del Asegurado por cada servicio prestado."
-        },
-        {
-          "page": 2,
-          "quote": "Extranjero 80 %"
+          "kind": "excess",
+          "money": {
+            "amount": 50.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "other",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Con franquicia de 50 € a cargo del Asegurado por cada servicio prestado."
+            }
+          ]
         }
       ],
+      "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
@@ -546,17 +471,12 @@
           "quote": "Servicio de Telemedicina."
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "not_stated",
       "cost_sharing": [],
-      "cost_sharing_evidence": [
-        {
-          "page": 2,
-          "quote": "Nacional ambulatorio 80 %"
-        }
-      ],
+      "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
@@ -693,11 +613,38 @@
       ]
     }
   ],
-  "settled": [],
+  "settled": [
+    "inpatient.limits",
+    "inpatient.cost_sharing",
+    "day_case.limits",
+    "day_case.cost_sharing",
+    "outpatient_gp.limits",
+    "outpatient_gp.cost_sharing",
+    "outpatient_specialist.limits",
+    "outpatient_specialist.cost_sharing",
+    "diagnostics.limits",
+    "diagnostics.cost_sharing",
+    "emergency.limits",
+    "emergency.cost_sharing",
+    "maternity.limits",
+    "maternity.cost_sharing",
+    "mental_health.limits",
+    "mental_health.cost_sharing",
+    "dental.limits",
+    "dental.cost_sharing",
+    "therapies.limits",
+    "therapies.cost_sharing",
+    "oncology.limits",
+    "oncology.cost_sharing",
+    "overseas_emergency.limits",
+    "overseas_emergency.cost_sharing",
+    "telemedicine.limits",
+    "telemedicine.cost_sharing"
+  ],
   "reasons": {},
   "seen": [],
   "uncheckable": [],
   "flags": [
-    "known_wrong"
+    "network"
   ]
 }

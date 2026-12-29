@@ -74,14 +74,9 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "not_stated",
       "cost_sharing": [],
-      "cost_sharing_evidence": [
-        {
-          "page": 1,
-          "quote": "Reembolso del 90% en los gastos en hospitalización en territorio español."
-        }
-      ],
+      "cost_sharing_evidence": [],
       "waiting_status": "stated",
       "waiting_period_days": 300,
       "waiting_evidence": [
@@ -134,14 +129,9 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "not_stated",
       "cost_sharing": [],
-      "cost_sharing_evidence": [
-        {
-          "page": 1,
-          "quote": "Reembolso del 80% en los gastos en asistencia ambulatoria en territorio español."
-        }
-      ],
+      "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
@@ -159,14 +149,9 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "not_stated",
       "cost_sharing": [],
-      "cost_sharing_evidence": [
-        {
-          "page": 1,
-          "quote": "Reembolso del 80% en los gastos en asistencia ambulatoria en territorio español."
-        }
-      ],
+      "cost_sharing_evidence": [],
       "waiting_status": "stated",
       "waiting_period_days": 180,
       "waiting_evidence": [
@@ -189,7 +174,7 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
       "waiting_status": "none",
@@ -204,7 +189,7 @@
     },
     {
       "area": "maternity",
-      "status": "differs",
+      "status": "covered",
       "evidence": [
         {
           "page": 2,
@@ -217,40 +202,57 @@
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
-      "waiting_status": "not_stated",
-      "waiting_period_days": null,
-      "waiting_evidence": [],
-      "other_rows": null
+      "waiting_status": "stated",
+      "waiting_period_days": 300,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Diez meses para hospitalización, intervenciones quirúrgicas y gastos derivados del embarazo y parto."
+        }
+      ],
+      "other_rows": []
     },
     {
       "area": "mental_health",
-      "status": "differs",
+      "status": "covered",
       "evidence": [
         {
           "page": 2,
           "quote": "Hospitalización psiquiátrica: máximo de 60 días por año."
         }
       ],
-      "limits_status": "not_stated",
-      "limits": [],
+      "limits_status": "stated",
+      "limits": [
+        {
+          "money": null,
+          "max_count": 60,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Hospitalización psiquiátrica: máximo de 60 días por año."
+            }
+          ]
+        }
+      ],
       "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
-      "waiting_status": "not_stated",
-      "waiting_period_days": null,
-      "waiting_evidence": [],
-      "other_rows": null
+      "waiting_status": "stated",
+      "waiting_period_days": 300,
+      "waiting_evidence": [
+        {
+          "page": 2,
+          "quote": "Diez meses para hospitalización, intervenciones quirúrgicas y gastos derivados del embarazo y parto."
+        }
+      ],
+      "other_rows": []
     },
     {
       "area": "dental",
-      "status": "differs",
-      "evidence": [
-        {
-          "page": 1,
-          "quote": "Servicio dental"
-        }
-      ],
+      "status": "not_stated",
+      "evidence": [],
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
@@ -349,13 +351,8 @@
     },
     {
       "area": "telemedicine",
-      "status": "differs",
-      "evidence": [
-        {
-          "page": 1,
-          "quote": "Orientación médica telefónica."
-        }
-      ],
+      "status": "not_stated",
+      "evidence": [],
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
@@ -424,11 +421,25 @@
       ]
     }
   ],
-  "settled": [],
-  "reasons": {},
+  "settled": [
+    "inpatient.cost_sharing",
+    "outpatient_specialist.cost_sharing",
+    "diagnostics.cost_sharing",
+    "emergency.cost_sharing",
+    "maternity",
+    "mental_health",
+    "dental",
+    "telemedicine"
+  ],
+  "reasons": {
+    "overseas_emergency.cost_sharing": [
+      "O plano devolve 90% das despesas de saúde no estrangeiro (pág. 1). O documento não diz se paga algo na assistência em viagem.",
+      "The plan pays back 90% of health costs abroad (p. 1). The document does not say if you pay for travel assistance."
+    ]
+  },
   "seen": [],
   "uncheckable": [],
   "flags": [
-    "known_wrong"
+    "network"
   ]
 }

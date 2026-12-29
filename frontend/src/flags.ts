@@ -1,7 +1,7 @@
 // Why a plan should be read with care, in plain words. No data imports, so node can test it.
 import { labels } from "./i18n.ts";
 
-type Flag = "automatic" | "old" | "undated" | "no_quotes" | "known_wrong" | "tariff" | "untested" | "blocked" | "dead" | "elsewhere" | "old_same" | "changed" | "gone" | "two_products" | "seen";
+type Flag = "automatic" | "old" | "undated" | "no_quotes" | "network" | "tariff" | "untested" | "blocked" | "dead" | "elsewhere" | "old_same" | "changed" | "gone" | "two_products" | "seen";
 
 const SHORT = labels<Flag>({
   automatic: ["lido automaticamente, não revisto", "read automatically, not reviewed"],
@@ -13,7 +13,7 @@ const SHORT = labels<Flag>({
   undated: ["documento sem data", "undated document"],
   seen: ["citações lidas na imagem da página", "quotes read on a picture of the page"],
   no_quotes: ["citações não verificáveis", "quotes that cannot be checked"],
-  known_wrong: ["erro conhecido na leitura", "known reading mistake"],
+  network: ["valores só para a rede da seguradora", "values for the insurer's network only"],
   tariff: ["valores que não conseguimos registar", "amounts we cannot record"],
   untested: ["método não testado neste país", "method not tested for this country"],
   blocked: ["não lido: o site não deixa descarregar", "not read: the site blocks downloads"],
@@ -51,13 +51,13 @@ const LONG = labels<Flag>({
     "Parte do texto deste PDF não se consegue ler por software, por isso não pudemos verificar algumas citações. Esses valores aparecem como «Não confirmado».",
     'Part of this PDF\'s text cannot be read by software, so some quotes could not be checked. Those values appear as "Not confirmed".',
   ],
-  known_wrong: [
-    "Os dois modelos registaram valores do reembolso, para cuidados fora da rede, como se valessem para todos os cuidados. Por isso não os mostramos.",
-    "Both models recorded amounts for reimbursement, outside the insurer's network, as if they applied to all care. So they are not shown.",
+  network: [
+    "Este plano também paga cuidados fora da rede da seguradora, por reembolso, com outros limites e com uma parte a seu cargo. Veja-os no PDF.",
+    "This plan also pays for care outside the insurer's network, by reimbursement, with other limits and with a share you pay. See them in the PDF.",
   ],
   tariff: [
-    "O documento indica muitos valores como percentagem da tarifa do Estado, que o nosso formato não guarda. Veja os limites e o que paga no PDF.",
-    "The document gives many amounts as a share of the state tariff, which our format cannot hold. See the limits and what you pay in the PDF.",
+    "O documento indica muitos valores como percentagem da tarifa do Estado, que o nosso formato não guarda. Explicamo-los em cada benefício, em «Não confirmado».",
+    "The document gives many amounts as a share of the state tariff, which our format cannot hold. Each benefit explains them, under 'Not confirmed'.",
   ],
   untested: ["Nunca medimos quantas vezes este método acerta em documentos franceses ou italianos.", "We have never measured how often this method is right on French or Italian documents."],
   blocked: ["O site da seguradora não permite que programas descarreguem o documento.", "The insurer's site does not let programs download the document."],

@@ -158,6 +158,36 @@ def test_what_the_document_leaves_open_keeps_no_value_and_gets_a_reason() -> Non
     assert out["reasons"] == {"outpatient_gp.limits": why}
 
 
+def test_one_part_of_an_area_can_be_reopened_and_settled_with_what_neither_reading_has() -> None:
+    both, source = plan(**limit(20, "€20")), {"unconfirmed": ["outpatient_gp.limits"]}
+    name, quotes = "outpatient_gp.limits", [[1, "no limit"]]
+    assert gp(pair.publish(both, both, source, [])[0])["limits_status"] == "differs"
+    out, _ = pair.publish(both, both, source, [], {"values": {name: {"take": "none", "quotes": quotes}}})
+    assert (gp(out)["limits_status"], gp(out)["limits"]) == ("none", [])
+    assert (gp(out)["limits_evidence"], gp(out)["evidence"]) == (ev("no limit"), ev("GP"))
+    out, _ = pair.publish(both, both, source, [], {"values": {name: "not_stated"}})
+    assert (gp(out)["limits_status"], gp(out)["limits_evidence"]) == ("not_stated", [])
+    for wrong in ("none", "covered", {"take": "not_stated", "quotes": quotes}):
+        with pytest.raises(ValueError, match=r"needs quotes|cannot be"):
+            pair.publish(both, both, source, [], {"values": {name: wrong}})
+
+
+def test_a_plan_wide_amount_can_be_reopened_and_settled() -> None:
+    first, name = plan(), "overall_annual_limit"
+    money = {"amount": 9, "currency": "EUR"}
+    first[name] = {"money": money, "max_count": None, "basis": "per_year", "evidence": ev("€9")}
+    first["overall_limit_status"] = "stated"
+    source = {"unconfirmed": [name]}
+    assert pair.publish(first, first, source, [])[0]["overall_limit_status"] == "differs"
+    for take, status in (("not_stated", "not_stated"), ("claude", "stated")):
+        out, _ = pair.publish(first, first, source, [], {"values": {name: take}})
+        assert (out["overall_limit_status"], out[name], out["settled"]) == (
+            status,
+            first[name] if take == "claude" else None,
+            [name],
+        )
+
+
 def test_a_confirmed_value_cannot_be_settled() -> None:
     both = plan(**limit(20, "€20"))
     for name in ("outpatient_gp", "outpatient_gp.limits", "territorial_scope"):
@@ -185,8 +215,8 @@ def test_a_quote_seen_on_a_picture_of_the_page_counts_and_is_listed() -> None:
         pair.publish(both, both, {}, bad, {"values": {"outpatient_gp.limits": "claude"}})
 
 
-@pytest.mark.parametrize("path", [p for p in PLANS if p.stem.startswith("pt_")], ids=lambda p: p.stem)
-def test_every_unconfirmed_value_of_a_portuguese_plan_says_why(path: Path) -> None:
+@pytest.mark.parametrize("path", [p for p in PLANS if not p.stem.startswith("ie_")], ids=lambda p: p.stem)
+def test_every_unconfirmed_value_outside_ireland_says_why(path: Path) -> None:
     published = json.loads(path.read_text(encoding="utf-8"))
     names = [k for k in ("network_model", "territorial_scope") if published[k] == "differs"]
     names += [v for k, v in pair.PLAN_SLOTS.items() if published[k] == "differs"]

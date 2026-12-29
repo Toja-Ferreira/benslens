@@ -243,14 +243,21 @@
           "quote": "Psicología clínica y logopedia*."
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 2,
-          "quote": "Hospitalización psiquiátrica: límite de 30 días anuales en centros concertados por la Mutualidad."
+          "money": null,
+          "max_count": 30,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Hospitalización psiquiátrica: límite de 30 días anuales en centros concertados por la Mutualidad."
+            }
+          ]
         }
       ],
+      "limits_evidence": [],
       "cost_sharing_status": "stated",
       "cost_sharing": [
         {
@@ -306,18 +313,9 @@
           "quote": "seguro de asistencia sanitaria sin copago"
         }
       ],
-      "waiting_status": "differs",
+      "waiting_status": "not_stated",
       "waiting_period_days": null,
-      "waiting_evidence": [
-        {
-          "page": 2,
-          "quote": "Seis meses: medios de diagnóstico de alta tecnología como la resonancia magnética, TAC y PET-PET/TC"
-        },
-        {
-          "page": 2,
-          "quote": "tratamientos como la fisioterapia, psicología, así como los tratamientos que no sean causa de un accidente, excepto los de urgencia vital."
-        }
-      ],
+      "waiting_evidence": [],
       "other_rows": []
     },
     {
@@ -426,8 +424,8 @@
           "quote": "seguro de asistencia sanitaria sin copago"
         }
       ],
-      "waiting_status": "differs",
-      "waiting_period_days": null,
+      "waiting_status": "stated",
+      "waiting_period_days": 180,
       "waiting_evidence": [
         {
           "page": 2,
@@ -467,14 +465,9 @@
         }
       ],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "not_stated",
       "cost_sharing": [],
-      "cost_sharing_evidence": [
-        {
-          "page": 1,
-          "quote": "Salut Plus es un seguro de asistencia sanitaria sin copago"
-        }
-      ],
+      "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
@@ -482,13 +475,8 @@
     },
     {
       "area": "telemedicine",
-      "status": "differs",
-      "evidence": [
-        {
-          "page": 1,
-          "quote": "Avantsalud: consejo médico y psicológico telefónico 24h"
-        }
-      ],
+      "status": "not_stated",
+      "evidence": [],
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
@@ -579,7 +567,13 @@
       ]
     }
   ],
-  "settled": [],
+  "settled": [
+    "mental_health.limits",
+    "dental.waiting",
+    "oncology.waiting",
+    "overseas_emergency.cost_sharing",
+    "telemedicine"
+  ],
   "reasons": {},
   "seen": [],
   "uncheckable": [],

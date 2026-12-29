@@ -63,22 +63,9 @@
           "quote": "Hospitalisation et maternité : honoraires, frais de séjour"
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "not_stated",
       "limits": [],
-      "limits_evidence": [
-        {
-          "page": 1,
-          "quote": "Forfait journalier hospitalier : 23 €/jour sauf en psychiatrie (17€/jour)"
-        },
-        {
-          "page": 1,
-          "quote": "sauf en psychiatrie (17€/jour)"
-        },
-        {
-          "page": 1,
-          "quote": "limité à 90 jours pour les établissements médico-sociaux"
-        }
-      ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -89,13 +76,8 @@
     },
     {
       "area": "day_case",
-      "status": "differs",
-      "evidence": [
-        {
-          "page": 1,
-          "quote": "En cas d'hospitalisation, notamment prévue, ou de chirurgie ambulatoire, aide au retour du domicile (ménage, courses)."
-        }
-      ],
+      "status": "not_stated",
+      "evidence": [],
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
@@ -201,18 +183,9 @@
           "quote": "Hospitalisation et maternité : honoraires, frais de séjour"
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "not_stated",
       "limits": [],
-      "limits_evidence": [
-        {
-          "page": 1,
-          "quote": "Forfait journalier hospitalier : 23 €/jour"
-        },
-        {
-          "page": 1,
-          "quote": "Hospitalisation et maternité : honoraires, frais de séjour, forfait journalier, transport sanitaire, forfait patient urgences."
-        }
-      ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -284,18 +257,21 @@
           "quote": "Frais optiques : lunettes (monture et verres)"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 1,
-          "quote": "Optique : prise en charge limitée à un équipement par période de 2 ans"
-        },
-        {
-          "page": 1,
-          "quote": "réduite à 1 an pour les moins de 16 ans ou en cas d’évolution de la vue."
+          "money": null,
+          "max_count": 1,
+          "basis": "per_24_months",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Optique : prise en charge limitée à un équipement par période de 2 ans"
+            }
+          ]
         }
       ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -380,15 +356,11 @@
     },
     {
       "area": "overseas_emergency",
-      "status": "differs",
+      "status": "covered",
       "evidence": [
         {
           "page": 2,
-          "quote": "En France et à l’étranger."
-        },
-        {
-          "page": 2,
-          "quote": "Dans le cas où les soins ont été dispensés à l’étranger, le remboursement se fait sur la base de remboursement"
+          "quote": "Dans le cas où les soins ont été dispensés à l’étranger, le remboursement se fait sur la base de remboursement du régime d’Assurance maladie obligatoire français"
         }
       ],
       "limits_status": "not_stated",
@@ -400,7 +372,7 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": null
+      "other_rows": []
     },
     {
       "area": "telemedicine",
@@ -467,7 +439,13 @@
       ]
     }
   ],
-  "settled": [],
+  "settled": [
+    "inpatient.limits",
+    "day_case",
+    "maternity.limits",
+    "optical.limits",
+    "overseas_emergency"
+  ],
   "reasons": {},
   "seen": [],
   "uncheckable": [],

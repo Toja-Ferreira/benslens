@@ -344,14 +344,25 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
-      "cost_sharing": [],
-      "cost_sharing_evidence": [
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
         {
-          "page": 1,
-          "quote": "Les franchises de 1€ sur les boites de médicaments et actes paramédicaux"
+          "kind": "excess",
+          "money": {
+            "amount": 1.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Les franchises de 1€ sur les boites de médicaments et actes paramédicaux"
+            }
+          ]
         }
       ],
+      "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
@@ -378,18 +389,25 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
-      "cost_sharing": [],
-      "cost_sharing_evidence": [
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
         {
-          "page": 1,
-          "quote": "Les franchises de 1€ sur les boites de médicaments"
-        },
-        {
-          "page": 1,
-          "quote": "Les franchises de 1€ sur les boites de médicaments et actes paramédicaux"
+          "kind": "excess",
+          "money": {
+            "amount": 1.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "other",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Les franchises de 1€ sur les boites de médicaments"
+            }
+          ]
         }
       ],
+      "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
@@ -421,8 +439,13 @@
     },
     {
       "area": "overseas_emergency",
-      "status": "not_stated",
-      "evidence": [],
+      "status": "covered",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "Dans le cas où les soins ont été dispensés à l’étranger, le remboursement se fait sur la base de remboursement du régime d’Assurance maladie obligatoire français"
+        }
+      ],
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
@@ -432,7 +455,7 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": null
+      "other_rows": []
     },
     {
       "area": "telemedicine",
@@ -483,7 +506,11 @@
       ]
     }
   ],
-  "settled": [],
+  "settled": [
+    "therapies.cost_sharing",
+    "pharmacy.cost_sharing",
+    "overseas_emergency"
+  ],
   "reasons": {},
   "seen": [],
   "uncheckable": [],

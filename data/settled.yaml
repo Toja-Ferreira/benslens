@@ -4,6 +4,8 @@
 # "area.cost_sharing" and "area.waiting" one part of it, and the rest are facts about the plan:
 #   claude, deepseek   that model's reading is the one the PDF supports
 #   not_stated         the document does not say (also `excluded`, with quotes, where neither reading has it)
+#   none               with quotes, for one part of an area: the document says there is none
+#   covered, optional_addon   with quotes: a status neither reading has
 #   silent             parts of an area taken from a reading that the document does not state
 #   take + quotes      that reading, with quotes that show it better: always for "excluded", which must hold for the plan
 #   limit + quotes     an amount in euros that neither reading recorded; the document gives no period
@@ -284,3 +286,303 @@ pt_ok_saude:
       why:
         - A cobertura de internamento exclui o parto (pág. 14). O documento não diz se outra parte do plano o paga.
         - The hospital cover excludes childbirth (p. 14). The document does not say if another part of the plan pays for it.
+# Spain, France and Italy. In a plan with a network and reimbursement (flag `network`), the values shown are the network's.
+es_axa_vip_pyme:
+  pdf: 264536e6c8e2
+  values:
+    overall_annual_limit: deepseek # 200.000 € is the limit of the reimbursement
+    inpatient.cost_sharing: &nocopay {take: none, quotes: [[1, "Se trata de una modalidad de seguro sin copagos."]]}
+    outpatient_gp.cost_sharing: *nocopay
+    outpatient_specialist.cost_sharing: *nocopay
+    diagnostics.cost_sharing: *nocopay
+    emergency.cost_sharing: *nocopay
+    maternity.cost_sharing: *nocopay
+    dental.cost_sharing: *nocopay
+    therapies.cost_sharing: *nocopay
+    therapies.waiting: claude # 12 months only for one kind of rehabilitation
+    oncology.cost_sharing: *nocopay
+    telemedicine: claude # telephone advice, not a consultation
+    mental_health.cost_sharing:
+      why:
+        - As consultas de psicologia são só por reembolso, e o plano devolve 80% da fatura até um máximo que o documento não indica (pág. 1).
+        - Psychology is by reimbursement only, and the plan pays back 80% of the bill up to a maximum the document does not give (p. 1).
+    overseas_emergency.cost_sharing: &axa_abroad
+      why:
+        - Quem escolhe o médico no estrangeiro recebe 80% da fatura (pág. 1). O documento não diz se paga algo na assistência em viagem.
+        - If you choose your own doctor abroad, you get back 80% of the bill (p. 1). The document does not say if you pay for travel assistance.
+es_axa_optima_plus:
+  pdf: 531b48e637d3
+  values:
+    overall_annual_limit: {take: not_stated} # 767.963,85 € is the limit of the reimbursement
+    inpatient.cost_sharing: *nocopay
+    outpatient_gp.cost_sharing: *nocopay
+    outpatient_specialist.cost_sharing: claude
+    diagnostics.cost_sharing: *nocopay
+    emergency.cost_sharing: *nocopay
+    maternity.cost_sharing: *nocopay
+    mental_health.cost_sharing: claude
+    dental.cost_sharing: *nocopay
+    dental.waiting: claude # 7 months for fillings, which are in the optional dental cover
+    therapies.cost_sharing: *nocopay
+    therapies.waiting: claude
+    oncology.cost_sharing: *nocopay
+    oncology.waiting: claude # 24 months for preventive surgery and a genetic test
+    overseas_emergency.cost_sharing: *axa_abroad
+es_mgc_as_total:
+  pdf: 0f6ad145d6fe
+  values:
+    inpatient.limits: not_stated
+    emergency.limits: not_stated
+    outpatient_gp.waiting: claude # 10 months only for preventive visits
+    outpatient_specialist: claude # "asistencia médica en consultorio" is a row for both kinds of doctor
+    pharmacy: # the last quote is the exception
+      take: claude
+      quotes:
+        - [1, "¿Qué no está asegurado?"]
+        - [1, "Productos farmacéuticos no distribuidos ni administrados en régimen de hospitalización."]
+        - [1, "productos farmacéuticos específicamente citostáticos, productos antieméticos y protectores gástricos o similares que sean utilizados en quimioterapia antineoplásica."]
+es_imq_vital60:
+  pdf: f18f7cd721c0
+  values:
+    optical: not_stated # the document excludes correcting short sight, and does not name glasses
+    exclusions.other: claude
+es_cigna_reembolso_titanium: # "80% o del 90%" is the reimbursement; nothing is said about paying in the network
+  pdf: 40ccb5681653
+  values:
+    inpatient.cost_sharing: claude
+    outpatient_gp.cost_sharing: claude
+    outpatient_specialist.cost_sharing: claude
+    diagnostics.cost_sharing: claude
+    emergency.cost_sharing: claude
+    maternity.cost_sharing: claude
+    mental_health.cost_sharing: claude
+    therapies.cost_sharing: claude
+    oncology.cost_sharing: claude
+    overseas_emergency.cost_sharing: claude
+    telemedicine: claude
+es_mutuaterrassa_salut_plus:
+  pdf: 5744509319ea
+  values:
+    mental_health.limits: deepseek # psychiatric stays, as in MGC and Altermutua
+    dental.waiting: claude
+    oncology.waiting: deepseek # "los tratamientos que no sean causa de un accidente"
+    overseas_emergency.cost_sharing: claude
+    telemedicine: claude
+es_previsora_previsalud_oro:
+  pdf: be7fc77e15d3
+  values:
+    inpatient.cost_sharing: not_stated # 90% and 80% are the reimbursement
+    outpatient_specialist.cost_sharing: not_stated
+    diagnostics.cost_sharing: not_stated
+    emergency.cost_sharing: claude
+    maternity: {take: deepseek, silent: [cost_sharing]} # a waiting period is for something the plan covers
+    mental_health: {take: deepseek, silent: [cost_sharing]}
+    dental: claude # a club with special prices
+    telemedicine: claude
+    overseas_emergency.cost_sharing:
+      why:
+        - O plano devolve 90% das despesas de saúde no estrangeiro (pág. 1). O documento não diz se paga algo na assistência em viagem.
+        - The plan pays back 90% of health costs abroad (p. 1). The document does not say if you pay for travel assistance.
+es_altermutua_salud:
+  pdf: 07b20adc4fae
+  values:
+    territorial_scope: claude # abroad there is only travel assistance
+    inpatient.limits: claude # 42.000 € and 12.000 € are for care its own providers could not give
+    day_case.limits: claude
+    emergency.limits: claude
+    outpatient_specialist: claude
+    pharmacy: # the last quote is the exception
+      take: claude
+      quotes:
+        - [1, "¿Qué no está asegurado?"]
+        - [2, "Productos farmacéuticos no distribuidos ni administrados en régimen de hospitalización."]
+        - [1, "Específicamente citostáticos, productos antieméticos y protectores gástricos o similares que sean utilizados en quimioterapia antineoplásica."]
+es_acunsa_global: # the amounts per visit and the percentages are "límites parciales del reembolso"
+  pdf: c79a415fcacc
+  values:
+    inpatient.limits: not_stated
+    inpatient.cost_sharing: not_stated
+    day_case.limits: claude
+    day_case.cost_sharing: claude
+    outpatient_gp.limits: not_stated
+    outpatient_gp.cost_sharing: not_stated
+    outpatient_specialist.limits: not_stated
+    outpatient_specialist.cost_sharing: not_stated
+    diagnostics.limits: not_stated
+    diagnostics.cost_sharing: not_stated
+    emergency.limits: claude
+    emergency.cost_sharing: claude
+    maternity.limits: not_stated
+    maternity.cost_sharing: claude
+    mental_health.limits: claude
+    mental_health.cost_sharing: claude
+    dental.limits: not_stated
+    dental.cost_sharing: claude
+    therapies.limits: claude
+    therapies.cost_sharing: claude
+    oncology.limits: claude # 25.000 € is for proton therapy
+    oncology.cost_sharing: claude
+    overseas_emergency.limits: claude
+    overseas_emergency.cost_sharing: claude
+    telemedicine.limits: claude
+    telemedicine.cost_sharing: claude
+fr_matmut_vous_bien:
+  pdf: 51be581d6a8a
+  values:
+    inpatient.limits: claude # 23 € a day is the hospital's daily charge, not treatment
+    day_case: claude # only help at home afterwards
+    maternity.limits: claude
+    optical.limits: claude
+    overseas_emergency: &abroad
+      take: covered
+      quotes:
+        - [2, "Dans le cas où les soins ont été dispensés à l’étranger, le remboursement se fait sur la base de remboursement du régime d’Assurance maladie obligatoire français"]
+fr_mmj_liberte:
+  pdf: 1d1f26bf468f
+  values:
+    therapies.cost_sharing: claude # a "franchise"
+    pharmacy.cost_sharing: claude
+    overseas_emergency: *abroad
+fr_refuge_accessible:
+  pdf: 96ec9b4e9f30
+  values:
+    overseas_emergency: *abroad
+fr_essenza_praeconis:
+  pdf: 8542130f06dc
+  values:
+    therapies: deepseek # physiotherapists are "paramédicaux", and that is in the compulsory cover
+    territorial_scope:
+      why:
+        - França. No estrangeiro só em estadias de menos de 3 meses, e se a segurança social também pagar (pág. 2).
+        - France. Abroad only on stays of less than 3 months, and if social security pays too (p. 2).
+fr_harmonie_idf: # most amounts are a share of the state tariff (docs/proposals/state-tariff.md); there is no limit in euros
+  pdf: 32e90d175859
+  values:
+    inpatient.limits: claude
+    outpatient_gp.limits: claude
+    outpatient_specialist.limits: claude
+    diagnostics.limits: claude
+    emergency.limits: claude
+    emergency.cost_sharing: claude
+    maternity.limits: claude
+    mental_health.limits: claude
+    dental.limits: claude
+    optical.limits: claude
+    therapies.limits: claude
+    pharmacy.limits: claude
+    overseas_emergency.limits: claude
+    overseas_emergency.cost_sharing: claude
+    oncology: claude # only a prosthesis or wig after cancer
+    exclusions.other: claude
+    inpatient.cost_sharing: &stay
+      why:
+        - O Estado e o plano pagam juntos 100% da tarifa do Estado pela estadia, e até 125% pelos médicos. Paga o que passar disso (pág. 2).
+        - The state and the plan together pay 100% of the state tariff for the stay, and up to 125% for doctors. You pay anything above that (p. 2).
+    maternity.cost_sharing: *stay
+    outpatient_gp.cost_sharing: &tariff
+      why:
+        - O Estado e o plano pagam juntos 100% da tarifa do Estado. Paga o que passar disso (pág. 1).
+        - The state and the plan together pay 100% of the state tariff. You pay anything above that (p. 1).
+    outpatient_specialist.cost_sharing:
+      why:
+        - O Estado e o plano pagam juntos até 125% da tarifa do Estado, ou 100% se o médico não aderiu ao acordo de preços. Paga o que passar disso (pág. 1).
+        - The state and the plan together pay up to 125% of the state tariff, or 100% if the doctor has not joined the price agreement. You pay anything above that (p. 1).
+    diagnostics.cost_sharing: *tariff
+    therapies.cost_sharing: *tariff
+    mental_health.cost_sharing:
+      why:
+        - Nas sessões com psicólogo que o Estado comparticipa, o plano paga a parte da tarifa que o Estado não paga (pág. 1).
+        - For the psychologist sessions the state helps pay for, the plan pays the part of the tariff the state does not (p. 1).
+    dental.cost_sharing:
+      why:
+        - Os tratamentos «100% Santé» são pagos até ao preço máximo legal. Nos outros, o Estado e o plano pagam juntos 100% da tarifa do Estado, ou 125% nas próteses (pág. 2).
+        - '"100% Santé" treatment is paid up to the legal maximum price. For the rest, the state and the plan together pay 100% of the state tariff, or 125% for crowns and dentures (p. 2).'
+    optical.cost_sharing:
+      why:
+        - Os óculos «100% Santé» são pagos até ao preço máximo legal. Nos outros, o documento indica entre 50 € e 200 €, conforme as lentes (pág. 2).
+        - '"100% Santé" glasses are paid up to the legal maximum price. For others the document gives between €50 and €200, depending on the lenses (p. 2).'
+    pharmacy.cost_sharing:
+      why:
+        - O Estado e o plano pagam juntos 100%, 80% ou 15% da tarifa do Estado, conforme a utilidade do medicamento (pág. 1).
+        - The state and the plan together pay 100%, 80% or 15% of the state tariff, depending on how useful the medicine is rated (p. 1).
+it_axa_protezione_salute: # every cover is chosen from a list
+  pdf: 4db975b710e5
+  values:
+    inpatient: claude
+    outpatient_specialist: claude
+    diagnostics: claude
+    therapies: claude
+    emergency:
+      take: optional_addon
+      quotes:
+        - [1, "Visite e Accertamenti Urgenti Brevi"]
+        - [2, "garanzie disponibili per ambito di bisogno selezionabili in base alle regole tecniche di abbinamento"]
+it_nobis_tutto_ok:
+  pdf: b2f6b9046385
+  values:
+    general_waiting_period_days: deepseek # not for every cover, so it is on each area
+    inpatient.limits: claude
+    inpatient.cost_sharing: claude # in the network
+    inpatient.waiting: &illness
+      take: deepseek
+      quotes:
+        - [14, "per le malattie dalle ore 24.00 del 20° giorno successivo alla data di decorrenza della copertura"]
+        - [14, "il suddetto termine di aspettativa - carenza di 20 giorni si intende aumentato a 180 giorni"]
+    day_case.limits: claude # 300.000 € is for all hospital cover together
+    day_case.cost_sharing: claude
+    day_case.waiting: *illness
+    outpatient_specialist.waiting: *illness
+    diagnostics.limits: claude
+    diagnostics.cost_sharing: claude
+    diagnostics.waiting: *illness
+    emergency.limits: claude
+    emergency.waiting: *illness
+    maternity.limits: claude
+    therapies.limits: claude
+    therapies.cost_sharing: claude
+    therapies.waiting: *illness
+    oncology.limits: claude
+    oncology.cost_sharing: claude
+    oncology.waiting: *illness
+    overseas_emergency.limits: claude
+    overseas_emergency.waiting: *illness
+    telemedicine: claude # a second opinion
+    dental: # the last quote is the exception
+      take: claude
+      quotes:
+        - [19, "Non sono, inoltre, risarcibili le spese per"]
+        - [20, "le visite, le cure e le protesi dentarie ed ortodontiche, l’impiantologia"]
+        - [18, "nel caso di cure dentarie conseguenti ad infortunio, rimborsa le spese sostenute nel limite di € 1.500,00 per periodo assicurativo"]
+    pharmacy: # the last quote is the exception, for the 120 days before and after a hospital stay
+      take: claude
+      quotes:
+        - [19, "Non sono, inoltre, risarcibili le spese per"]
+        - [19, "acquisto di farmaci/medicinali e di presidi ortopedici (ove non specificamente inclusi in garanzia)"]
+        - [17, "Le spese per l’acquisto di medicinali sono rimborsabili su prescrizione effettuata da medico specialista"]
+it_ca_persona_salute: # Linea Diaria
+  pdf: ea7f803197fd
+  values:
+    general_waiting_period_days: claude # 30, 60 or 270 days, by cover
+    inpatient.waiting: claude
+    day_case.waiting: claude
+    emergency.limits: claude
+    emergency.cost_sharing: claude
+    emergency.waiting: claude
+    overseas_emergency.waiting: claude
+    telemedicine.limits: claude
+    telemedicine.waiting: claude
+    therapies.limits: claude
+    outpatient_gp:
+      take: claude
+      quotes:
+        - [2, "Per tutte le garanzie sono esclusi gli eventi derivanti da"]
+        - [2, "le prestazioni di medicina generale e pediatrica di routine"]
+    mental_health: # the last quote is an optional package
+      take: claude
+      quotes:
+        - [1, "Non sono coperti"]
+        - [1, "le malattie mentali e i disturbi psichici in genere, ivi compresi i comportamenti nevrotici"]
+        - [54, "può ricorrere al supporto psicologico telefonico o presso lo studio del professionista"]
+    pharmacy: # only the delivery is paid for
+      take: claude
+      quotes: [[52, "il costo dei medicinali resta a carico dell’Assicurato"]]

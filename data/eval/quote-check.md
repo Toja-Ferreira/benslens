@@ -5,7 +5,7 @@ Spelling, accents and numbers must match.
 
 | Folder | Files | Quotes | Problems |
 |---|---|---|---|
-| `automatic` | 48 | 2260 | 32 |
+| `automatic` | 48 | 2190 | 32 |
 | `claude` | 74 | 2979 | 26 |
 | `deepseek-auto` | 48 | 2171 | 17 |
 | `deepseek-eval` | 6 | 216 | 0 |
