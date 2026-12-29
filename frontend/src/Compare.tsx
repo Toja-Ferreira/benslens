@@ -1,10 +1,9 @@
 import { useState } from "react";
-import { AREA_LABEL, COUNTRIES, COUNTRY_LABEL, STATUS_LABEL, costText, limitText, planFlags, plans, slotText, waitingText, type Area, type Plan } from "./data";
-import { labels, t } from "./i18n";
+import { AREA_LABEL, brand, COUNTRIES, COUNTRY_LABEL, STATUS_LABEL, costText, limitText, planFlags, plans, slotText, waitingText, type Area, type Plan } from "./data";
+import { t } from "./i18n";
 import { verdict } from "./same";
 
-// Trading name in brackets if the label has one, else the legal name up to the first comma.
-const name = (p: Plan) => `${/\(([^)]+)\)/.exec(p.insurer)?.[1] ?? p.insurer.split(",")[0]}: ${p.plan_name ?? p.product_name}`;
+const name = (p: Plan) => `${brand(p.insurer)}: ${p.plan_name ?? p.product_name}`;
 
 // Everything a reader would act on. null where the value is not confirmed: shown as a link, never compared.
 function lines(a: Area): [string, string | null, string?][] {
@@ -30,14 +29,13 @@ export const Unconfirmed = ({ plan, name }: { plan: Plan; name?: string }) => {
     </>
   );
 };
-const PART: Record<string, string> = labels({ limits: ["limites", "limits"], cost_sharing: ["o que paga", "what you pay"], waiting: ["carência", "waiting"] });
-/** Says which values of an area, or which fact about the plan, rest on Claude's judgement instead of two models agreeing. */
-export const Settled = ({ plan, area }: { plan: Plan; area: string }) => {
-  const names = (plan.settled ?? []).filter((n) => n === area || n.startsWith(`${area}.`));
-  if (!names.length) return null;
-  const parts = names.includes(area) ? "" : ` (${names.map((n) => PART[n.split(".")[1]]).join(", ")})`;
-  return <span className="block text-xs font-normal text-muted">{t("Decidido pelo Claude a partir do PDF", "Settled by Claude from the PDF")}{parts}</span>;
-};
+/** Marks a value that rests on Claude's judgement instead of two models agreeing. `name` as in Unconfirmed. */
+export const Settled = ({ plan, name }: { plan: Plan; name: string }) => plan.settled?.includes(name) && (
+  <> <span className="rounded-sm border border-rule px-1 text-[0.7rem] font-normal text-muted" title={t("Decidido pelo Claude a partir do PDF", "Settled by Claude from the PDF")}><span aria-hidden="true">C</span><span className="sr-only">{t("(decidido pelo Claude)", "(settled by Claude)")}</span></span></>
+);
+export const SettledKey = ({ plans }: { plans: Plan[] }) => plans.some((p) => p.settled?.length) && (
+  <p className="py-2 text-xs text-muted"><span className="rounded-sm border border-rule px-1">C</span> {t("Decidido pelo Claude a partir do PDF. É a leitura de um só modelo: confirme a citação.", "Settled by Claude from the PDF. It is one model's reading: check the quote.")}</p>
+);
 
 export default function Compare({ ids }: { ids?: string }) {
   const [onlyDiff, setOnlyDiff] = useState(false);
@@ -90,7 +88,9 @@ export default function Compare({ ids }: { ids?: string }) {
       {chosen.length === 0 ? (
         <p className="mt-8 text-muted">{t("Escolha um plano para começar.", "Choose a plan to start.")}</p>
       ) : (
-        <div className="mt-6 overflow-x-auto" tabIndex={0} role="region" aria-label={t("Tabela de comparação", "Comparison table")}>
+        <>
+        <div className="mt-4"><SettledKey plans={chosen} /></div>
+        <div className="mt-2 overflow-x-auto" tabIndex={0} role="region" aria-label={t("Tabela de comparação", "Comparison table")}>
           <table className="w-full min-w-[40rem] table-fixed border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-rule align-bottom">
@@ -109,11 +109,10 @@ export default function Compare({ ids }: { ids?: string }) {
                   <th scope="row" className="py-3 pr-3 font-medium">{AREA_LABEL[r.area]}</th>
                   {r.cells.map((c, i) => (
                     <td key={chosen[i].plan_id} className="py-3 pr-3">
-                      {c.status === "differs" ? <Unconfirmed plan={chosen[i]} name={c.area} /> : <span className={c.status === "covered" ? "font-medium text-covered" : c.status === "excluded" ? "font-medium text-excluded" : "text-muted"}>{STATUS_LABEL[c.status]}</span>}
+                      {c.status === "differs" ? <Unconfirmed plan={chosen[i]} name={c.area} /> : <span className={c.status === "covered" ? "font-medium text-covered" : c.status === "excluded" ? "font-medium text-excluded" : "text-muted"}>{STATUS_LABEL[c.status]}</span>}<Settled plan={chosen[i]} name={c.area} />
                       {lines(c).map(([k, v, slot]) => (
-                        <span key={k} className={`block ${v === t("Não indicado", "Not stated") ? "text-muted" : ""}`}><span className="text-muted">{k}: </span>{v ?? <Unconfirmed plan={chosen[i]} name={`${c.area}.${slot}`} />}</span>
+                        <span key={k} className={`block ${v === t("Não indicado", "Not stated") ? "text-muted" : ""}`}><span className="text-muted">{k}: </span>{v ?? <Unconfirmed plan={chosen[i]} name={`${c.area}.${slot}`} />}<Settled plan={chosen[i]} name={`${c.area}.${slot}`} /></span>
                       ))}
-                      <Settled plan={chosen[i]} area={c.area} />
                     </td>
                   ))}
                 </tr>
@@ -122,6 +121,7 @@ export default function Compare({ ids }: { ids?: string }) {
             </tbody>
           </table>
         </div>
+        </>
       )}
     </>
   );

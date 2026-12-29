@@ -4,6 +4,7 @@ import caveats from "../../data/caveats.json";
 import dates from "../../data/document_dates.json";
 import watched from "../../data/watch.json";
 import unread from "../../data/listed.json";
+import { brand } from "./brand";
 import { flagsOf } from "./flags";
 import type { Charge, PublicStatus } from "./gaps";
 import { labels } from "./i18n";
@@ -77,7 +78,7 @@ export const plans: Plan[] = [
   ...Object.values(gold).map((p) => ({ ...p, automatic: false })),
   ...Object.values(automatic).filter((p) => !reviewed.has(p.plan_id)).map((p) => ({ ...p, automatic: true })),
 ]
-  .sort((a, b) => a.country.localeCompare(b.country) || a.insurer.localeCompare(b.insurer) || a.plan_id.localeCompare(b.plan_id));
+  .sort((a, b) => a.country.localeCompare(b.country) || brand(a.insurer).localeCompare(brand(b.insurer)) || a.plan_id.localeCompare(b.plan_id));
 
 // Plans whose document nobody could read: name, reason and link only.
 export type Unread = { id: string; country: Plan["country"]; insurer: string; plan: string; url: string; why: string };
@@ -114,6 +115,7 @@ export type Baseline = {
 const published = import.meta.glob("../../data/baseline/[A-Z][A-Z].json", { eager: true, import: "default" }) as Record<string, Baseline>;
 export const baselines: Partial<Record<Plan["country"], Baseline>> = Object.fromEntries(Object.values(published).map((b) => [b.country, b]));
 
+export * from "./brand";
 export * from "./format";
 
 export const AREA_LABEL: Record<string, string> = labels({
