@@ -199,6 +199,28 @@ of five documents is left out. All four misses are in one Vhi plan. The pair can
 **Adopted.** Both read every plan outside `data/gold`. Claude's reading is the base, and a figure the two differ on is
 shown as "readings differ" instead of a value.
 
+## Values settled by Claude: how often are they right?
+
+Written 2026-12-29, before any of these decisions were made.
+
+**Question.** Claude decided most values the two models differed on (rows 52 and 57). How often is such a decision right?
+
+**Data.** The same 20 development documents, rules v2: 78 points the two readings differ on. The 6 test documents are not
+used. The answers and all past scores stay as they are.
+
+**How.** A fresh Claude, with none of this project's history, gets both readings by name, the rules and the documents, but not the
+answers. It settles each point as rows 52 and 57 did: one reading, a value neither has, or "open". `scripts/settled_eval.py` scores it.
+
+**The weak points.** The answers were themselves made from Claude's readings, and most disputes went its way, so the score favours
+Claude. For the same reason the score is shown next to what simply keeping Claude's first reading would give. Only a few of the points
+are from Portugal and Spain, where the settled values are. France and Italy have no answers.
+
+**Rule,** on the figures it settles, all 20 documents:
+1. 90% right or more: as good as agreement. The site keeps the mark `C`.
+2. From 68% (DeepSeek alone) to 90%: the values stay, and the site gives the score where it explains `C`.
+3. Below 68%: settled figures go back to "not confirmed".
+The result is published whichever it is.
+
 ## First use of the adopted method
 
 2026-12-25, the 19 documents in `data/automatic.yaml`, rules v3. Claude's readings are new and blind, made with Claude
