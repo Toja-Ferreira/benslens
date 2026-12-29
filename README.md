@@ -43,8 +43,9 @@ flowchart LR
   quotes were real; the conclusion was not.
 - **Many early disagreements came from my rules, not the models.** Does "covered" mean no limit? Which of five rows is "the" dental limit?
   Those had to be decided in writing before anything could be scored.
-- **Not measured yet:** Claude later settled most disagreements by going back to the PDF. How often it was right is unknown, so the
-  site marks each of those values.
+- **Settling disagreements with a model is weaker than agreement.** Claude settled most of them by going back to the PDF. I then tested that
+  blind: 52 of 63 figures right (83%), and 14 of 19 (74%) on Portuguese and Spanish documents. Keeping Claude's first reading would have
+  scored 55. The site marks every such value and gives the score.
 
 ## How it is built
 | Part | Where |

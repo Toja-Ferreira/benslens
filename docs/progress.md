@@ -43,5 +43,8 @@ list to each plan's page.
 
 **README and licence, 2026-12-29** (rows 64 and 65): one page, with the rest in `docs/details.md`, and the MIT licence.
 
+**Weak points, 2026-12-29** (rows 66 and 67): each plan's page lists what to ask the insurer, and the values Claude settled were tested
+blind: 52 of 63 right. No model call was paid for.
+
 **Spent on model calls:** about $0.86 of 5 EUR, worked out from the token counts at the off-peak price (31 readings by
 DeepSeek and their corrections, 25 December).

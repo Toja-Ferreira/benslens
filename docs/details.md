@@ -20,8 +20,8 @@ in [decisions.md](decisions.md).
 | Quotes in the published data found on the page they cite | all (`data/eval/quote-check.md`) |
 
 The price of agreement: about a third of the figures were left out, and the site says "not confirmed" and links to the PDF. In the 41
-automatic plans outside Ireland Claude then went back to the PDFs and settled what it could (280 unconfirmed values became 24); **how often those
-decisions are right has not been measured**, and the site marks each one. The known answers
+automatic plans outside Ireland Claude then went back to the PDFs and settled what it could (280 unconfirmed values became 24); **in a blind
+test such decisions were right for 52 of 63 figures (83%), 14 of 19 for Portugal and Spain** (`data/eval/settled-dev.md`), and the site marks each one. The known answers
 were themselves made with models and only partly checked by a person. Details are below.
 
 ## Limits

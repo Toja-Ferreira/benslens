@@ -79,6 +79,7 @@ Strength of evidence:
 | 64 | The README is one page. Everything else moved to `docs/details.md`, unchanged | Owner's request, 2026-12-29. It had 283 lines, and 20 limits came before how it works | The two results, what went wrong and what is not measured stay on the front page | Fewer readers will see the full list of limits |
 | 65 | The code has the MIT licence | Owner's decision, 2026-12-29 | Without a licence nobody may reuse it | It does not cover the insurers' documents or the quotes in `data/` |
 | 66 | Each plan's page lists what to ask the insurer: the charges, waiting periods, limits and benefits its document leaves out | Owner's request, 2026-12-29. Only 3 of the 26 Portuguese plans that cover a hospital stay say what you pay | The gap is in the documents, so no reading can fill it. The questions come from the plan's data by fixed rules (`frontend/src/questions.ts`), not from a model | Not on Irish plans, which stay as they are. Not tried with real users or insurers |
+| 67 | The site says how often a value marked `C` was right in a test: 52 of 63 (83%) | Measured, "Values settled by Claude" below | The rule was committed before the test. This replaces "Not measured" in rows 52 and 57 | 14 of 19 for Portugal and Spain, with answers that favour Claude. Nothing for France and Italy |
 
 ## Trial 1: table rows read without a model
 
@@ -221,6 +222,17 @@ are from Portugal and Spain, where the settled values are. France and Italy have
 2. From 68% (DeepSeek alone) to 90%: the values stay, and the site gives the score where it explains `C`.
 3. Below 68%: settled figures go back to "not confirmed".
 The result is published whichever it is.
+
+**Result, 2026-12-29: 52 of 63 figures right (83%).** Point 2 of the rule applies: the values stay and the site gives the score. The reader's log
+shows it opened nothing but the documents, the rules and the two readings. `data/eval/settled-dev.md`:
+- Portugal and Spain: 14 of 19 (74%). Ireland, which has no settled values on the site: 38 of 44 (86%).
+- Whether the benefit is covered at all: 7 of 12.
+- **Going back to the PDF did not beat keeping Claude's first reading,** which was right on 55. The answers favour that reading, so this
+  does not prove the step is useless, but nothing here shows that it helps.
+- It took DeepSeek's side on 15 of the 78 points. DeepSeek's reading was right on 4 of the 63 figures.
+
+**Against it.** One run, few points, and many decided by the same rule: a cap on a block of benefits is not an area's limit. That rule
+was written after these documents were first read, which makes the score kinder. The site's own values use rules v3, which has no score.
 
 ## First use of the adopted method
 
