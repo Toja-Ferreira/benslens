@@ -3,7 +3,7 @@
 Usage:  python scripts/settled_eval.py prepare DIR    # the disputes, for a reader who has not seen the key
         python scripts/settled_eval.py score          # writes data/eval/settled-dev.md
 Uses the 20 development documents, whose answers are known. `prepare` writes DIR/disputes.json with both
-readings and no answer. The blind reader's decisions go in data/labels/settled-eval/decisions.json, and
+readings and no answer. The blind reader's decisions go in data/eval/settled-decisions.json, and
 `score` compares them with data/gold. A figure is counted as in scripts/consensus.py. No model is called.
 The rule was written before the decisions were made: docs/decisions.md, "Values settled by Claude".
 """
@@ -16,12 +16,12 @@ from typing import Any
 
 from compare import NO_COVER, SLOTS, _same, flatten, load
 from consensus import SLOTS as FIGURES
-from labelling import LABELS, ROOT
+from labelling import ROOT
 from score import split_ids
 
 Plan = dict[str, Any]
 FIRST, SECOND = "deepseek-files-eval", "claude"
-DECISIONS = LABELS / "settled-eval" / "decisions.json"
+DECISIONS = ROOT / "data" / "eval" / "settled-decisions.json"
 KEYS = ("figures", "right", "open", "claude_right", "deepseek_right", "kept_claude", "cover", "cover_right")
 
 
@@ -113,7 +113,11 @@ def report(rows: dict[str, dict[str, int]]) -> str:
     def line(name: str, ids: list[str]) -> str:
         t = {k: sum(rows[i][k] for i in ids) for k in KEYS}
         done = t["figures"] - t["open"]
-        cells = [t["figures"], t["open"], f"{t['right']} of {done} ({t['right'] / (done or 1):.0%})"]
+        cells = [
+            t["figures"],
+            t["open"],
+            f"{t['right']} of {done} ({t['right'] / done:.0%})" if done else "none",
+        ]
         cells += [
             t["kept_claude"],
             t["claude_right"],

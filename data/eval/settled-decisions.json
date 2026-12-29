@@ -1,0 +1,291 @@
+{
+ "es_asisa_proxima_pymes": {},
+ "es_axa_complet_colectivos": {
+  "telemedicine.waiting": {
+   "take": "claude"
+  }
+ },
+ "es_axa_premier_colectivos": {
+  "overseas_emergency": {
+   "take": "claude"
+  }
+ },
+ "es_imq_azul": {
+  "mental_health.limits": {
+   "take": "claude"
+  }
+ },
+ "es_mgc_as_ideal": {
+  "outpatient_specialist": {
+   "take": "claude"
+  },
+  "diagnostics.waiting": {
+   "take": "claude"
+  },
+  "therapies.waiting": {
+   "take": "claude"
+  }
+ },
+ "es_sanitas_mas_salud_familias_plus": {
+  "maternity": {
+   "take": "claude"
+  },
+  "mental_health": {
+   "take": "claude"
+  },
+  "therapies.waiting": {
+   "take": "claude"
+  }
+ },
+ "ie_irishlife_business_plan_extra": {
+  "inpatient.limits": {
+   "take": "claude"
+  },
+  "outpatient_gp.limits": {
+   "take": "claude"
+  },
+  "outpatient_specialist.limits": {
+   "take": "claude"
+  },
+  "emergency.limits": {
+   "take": "claude"
+  },
+  "dental.limits": {
+   "take": "claude"
+  },
+  "optical.limits": {
+   "take": "claude"
+  },
+  "therapies.limits": {
+   "take": "claude"
+  },
+  "pharmacy.limits": {
+   "take": "claude"
+  },
+  "diagnostics.cost_sharing": {
+   "take": "claude"
+  },
+  "overseas_emergency.limits": {
+   "take": "claude"
+  },
+  "telemedicine.cost_sharing": {
+   "take": "claude"
+  }
+ },
+ "ie_irishlife_first_cover": {
+  "inpatient.limits": {
+   "take": "claude"
+  },
+  "inpatient.cost_sharing": {
+   "take": "claude"
+  },
+  "outpatient_gp": {
+   "take": "claude"
+  },
+  "outpatient_specialist.limits": {
+   "take": "claude"
+  },
+  "diagnostics.cost_sharing": {
+   "take": "claude"
+  },
+  "dental.limits": {
+   "take": "claude"
+  },
+  "therapies": {
+   "take": "claude"
+  },
+  "oncology": {
+   "take": "deepseek"
+  }
+ },
+ "ie_laya_companycare_advanced": {
+  "inpatient.cost_sharing": {
+   "take": "claude"
+  },
+  "day_case.cost_sharing": {
+   "take": "claude"
+  },
+  "diagnostics.cost_sharing": {
+   "take": "claude"
+  },
+  "maternity.limits": {
+   "take": "deepseek"
+  },
+  "maternity.cost_sharing": {
+   "take": "neither",
+   "value": {
+    "status": "none",
+    "items": []
+   }
+  },
+  "mental_health.cost_sharing": {
+   "take": "claude"
+  },
+  "oncology.limits": {
+   "take": "deepseek"
+  },
+  "oncology.cost_sharing": {
+   "take": "neither",
+   "value": {
+    "status": "none",
+    "items": []
+   }
+  }
+ },
+ "ie_laya_companycare_plus": {
+  "outpatient_gp.limits": {
+   "take": "claude"
+  },
+  "outpatient_specialist.limits": {
+   "take": "claude"
+  },
+  "emergency.limits": {
+   "take": "claude"
+  },
+  "dental.limits": {
+   "take": "claude"
+  },
+  "optical.limits": {
+   "take": "claude"
+  },
+  "therapies.limits": {
+   "take": "claude"
+  },
+  "diagnostics.limits": {
+   "take": "claude"
+  },
+  "diagnostics.cost_sharing": {
+   "take": "claude"
+  },
+  "maternity.limits": {
+   "take": "deepseek"
+  },
+  "oncology.limits": {
+   "take": "deepseek"
+  },
+  "oncology.cost_sharing": {
+   "take": "deepseek"
+  }
+ },
+ "ie_laya_companyhealth": {
+  "outpatient_gp.limits": {
+   "take": "claude"
+  },
+  "outpatient_specialist.limits": {
+   "take": "claude"
+  },
+  "dental.limits": {
+   "take": "claude"
+  },
+  "optical.limits": {
+   "take": "claude"
+  },
+  "therapies.limits": {
+   "take": "claude"
+  },
+  "diagnostics.cost_sharing": {
+   "take": "deepseek"
+  },
+  "emergency.limits": {
+   "take": "claude"
+  },
+  "emergency.cost_sharing": {
+   "take": "claude"
+  },
+  "maternity.cost_sharing": {
+   "take": "deepseek"
+  },
+  "mental_health.cost_sharing": {
+   "take": "deepseek"
+  },
+  "oncology.cost_sharing": {
+   "take": "deepseek"
+  },
+  "telemedicine.cost_sharing": {
+   "take": "deepseek"
+  }
+ },
+ "ie_vhi_company_plan": {
+  "diagnostics.cost_sharing": {
+   "take": "claude"
+  },
+  "emergency": {
+   "take": "deepseek"
+  },
+  "telemedicine": {
+   "take": "claude"
+  }
+ },
+ "ie_vhi_enhancedcare_350": {},
+ "ie_vhi_publicplus_care": {
+  "inpatient.limits": {
+   "take": "claude"
+  },
+  "day_case.limits": {
+   "take": "claude"
+  },
+  "diagnostics.cost_sharing": {
+   "take": "neither",
+   "value": {
+    "status": "stated",
+    "items": [
+     {
+      "kind": "coinsurance",
+      "member_pct": 34,
+      "basis": "unspecified"
+     }
+    ]
+   }
+  },
+  "emergency": {
+   "take": "deepseek"
+  },
+  "oncology.limits": {
+   "take": "claude"
+  }
+ },
+ "pt_allianz_saude_empresas": {
+  "oncology.waiting": {
+   "take": "claude"
+  }
+ },
+ "pt_caravela_medis_pme": {
+  "outpatient_gp": {
+   "take": "claude"
+  },
+  "maternity.limits": {
+   "take": "claude"
+  },
+  "mental_health.limits": {
+   "take": "claude"
+  }
+ },
+ "pt_mapfre_saude_empresas": {
+  "outpatient_gp": {
+   "take": "deepseek"
+  }
+ },
+ "pt_mapfre_saude_individual": {
+  "oncology.limits": {
+   "take": "claude"
+  }
+ },
+ "pt_medis_pme": {},
+ "pt_tranquilidade_saude_empresas": {
+  "inpatient.limits": {
+   "take": "claude"
+  },
+  "maternity.limits": {
+   "take": "claude"
+  },
+  "dental.limits": {
+   "take": "claude"
+  },
+  "optical.limits": {
+   "take": "claude"
+  },
+  "oncology.waiting": {
+   "take": "deepseek"
+  }
+ }
+}

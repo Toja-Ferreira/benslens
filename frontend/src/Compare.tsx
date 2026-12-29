@@ -34,7 +34,7 @@ export const Settled = ({ plan, name }: { plan: Plan; name: string }) => plan.se
   <> <span className="rounded-sm border border-rule px-1 text-[0.7rem] font-normal text-muted" title={t("Decidido pelo Claude a partir do PDF", "Settled by Claude from the PDF")}><span aria-hidden="true">C</span><span className="sr-only">{t("(decidido pelo Claude)", "(settled by Claude)")}</span></span></>
 );
 export const SettledKey = ({ plans }: { plans: Plan[] }) => plans.some((p) => p.settled?.length) && (
-  <p className="py-2 text-xs text-muted"><span className="rounded-sm border border-rule px-1">C</span> {t("Decidido pelo Claude a partir do PDF. É a leitura de um só modelo: confirme a citação.", "Settled by Claude from the PDF. It is one model's reading: check the quote.")}</p>
+  <p className="py-2 text-xs text-muted"><span className="rounded-sm border border-rule px-1">C</span> {t("Decidido pelo Claude a partir do PDF. Num teste com respostas conhecidas, acertou em 52 de 63 valores destes (83%). Confirme a citação.", "Settled by Claude from the PDF. In a test with known answers, it got 52 of 63 such values right (83%). Check the quote.")}</p>
 );
 
 export function Quotes({ items, url, language }: { items: Evidence[]; url: string; language: string }) {
