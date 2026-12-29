@@ -1,4 +1,4 @@
-import { AREA_LABEL, STATUS_LABEL, brand, evidenceOf, planFlags, plans, unreadPlans, type Status } from "./data";
+import { AREA_LABEL, STATUS_LABEL, brand, evidenceOf, planFlags, plans, unreadPlans, type Area, type Status } from "./data";
 import { Quotes, Settled, SettledKey, Unconfirmed, lines } from "./Compare";
 import { labels, t } from "./i18n";
 
@@ -11,6 +11,7 @@ const NOTE = labels<Status>({
   excluded: ["O documento diz que o plano não cobre isto.", "The document says the plan does not cover this."],
   not_stated: ["O documento não fala disto. Não quer dizer que esteja excluído: pergunte à seguradora.", "The document does not mention this. That does not mean it is excluded: ask the insurer."],
 });
+const says = (rows: { a: Area }[]) => rows.filter((r) => r.a.cost_sharing_status === "stated" || r.a.cost_sharing_status === "none").length;
 const COLUMNS = "md:grid-cols-[1.4fr_1.3fr_1.2fr_0.9fr]";
 
 /** One benefit across every Portuguese plan we have read. Facts only: no order of merit. */
@@ -38,6 +39,10 @@ export default function Need({ area: wanted }: { area?: string }) {
         return group.length > 0 && (
           <section key={status} className="mt-8">
             <h2 className="text-lg font-semibold">{STATUS_LABEL[status]} ({group.length})</h2>
+            {status === "covered" && <p className="max-w-2xl text-sm text-muted">{t(
+              `Dizem quanto paga: ${says(group)} de ${group.length}. Nos outros, a página do plano tem as perguntas a fazer à seguradora.`,
+              `Say what you pay: ${says(group)} of ${group.length}. For the others, the plan's page lists what to ask the insurer.`,
+            )}</p>}
             {NOTE[status] && <p className="text-sm text-muted">{NOTE[status]}</p>}
             <ul className="mt-2 border-t border-rule">
               {group.map(({ plan, a }) => (

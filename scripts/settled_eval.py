@@ -1,11 +1,11 @@
 """How often is Claude right when it settles a value the two models differ on?
 
-Usage:  python scripts/settled_eval.py prepare DIR    # the disputes, for a reader who has not seen the answers
+Usage:  python scripts/settled_eval.py prepare DIR    # the disputes, for a reader who has not seen the key
         python scripts/settled_eval.py score          # writes data/eval/settled-dev.md
-Uses the 20 development documents, whose answers are known. `prepare` writes DIR/disputes.json with both readings and
-no answer. The blind reader's decisions go in data/labels/settled-eval/decisions.json, and `score` compares them
-with data/gold. A figure is counted as in scripts/consensus.py. No model is called. The rule was written before the
-decisions were made: docs/decisions.md, "Values settled by Claude".
+Uses the 20 development documents, whose answers are known. `prepare` writes DIR/disputes.json with both
+readings and no answer. The blind reader's decisions go in data/labels/settled-eval/decisions.json, and
+`score` compares them with data/gold. A figure is counted as in scripts/consensus.py. No model is called.
+The rule was written before the decisions were made: docs/decisions.md, "Values settled by Claude".
 """
 
 import copy
