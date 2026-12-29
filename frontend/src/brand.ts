@@ -1,0 +1,32 @@
+// The name people know, for the legal name in the document. An insurer that is not here shows its own name.
+const BRAND: Record<string, string> = {
+  "Aegon Santander Portugal Não Vida, Companhia de Seguros, S.A.": "Aegon Santander",
+  "Ageas Portugal - Companhia de Seguros, S.A.": "Médis (Ageas)",
+  "ASISA Portugal": "ASISA",
+  "Companhia de Seguros ASISA, Asistencia Sanitária Interprovincial de Seguros, S.A.U. - Sucursal em Portugal": "ASISA",
+  "Companhia de Seguros Allianz Portugal, S.A.": "Allianz",
+  "Fidelidade - Companhia de Seguros, S.A.": "Multicare (Fidelidade)",
+  "Generali Seguros, S.A.": "Generali Tranquilidade",
+  "MAPFRE SEGUROS GERAIS, S.A.": "MAPFRE",
+  "Mudum-Companhia de Seguros, S.A.": "novobanco (Mudum)",
+  "Médis - Companhia Portuguesa de Seguros de Saúde, S.A. e CARAVELA, Companhia de Seguros, S.A.": "Médis (Caravela)",
+  "Médis - Companhia Portuguesa de Seguros de Saúde, S.A. e Crédito Agrícola Seguros - Companhia de Seguros de Ramos Reais, S.A.": "Médis (Crédito Agrícola)",
+  "Médis - Companhia Portuguesa de Seguros de Saúde, S.A.": "Médis",
+  "VICTORIA - Seguros, S.A.": "Victoria",
+  "Via Directa - Companhia de Seguros, S.A.": "ok! seguros",
+  "ASISA, Asistencia Sanitaria Interprovincial de Seguros, S.A.U.": "ASISA",
+  "AXA Seguros Generales, S.A. de Seguros y Reaseguros": "AXA",
+  "Alter Mutua de Abogados y Abogadas": "Alter Mutua",
+  "Asistencia Clínica Universitaria de Navarra, S.A. de Seguros y Reaseguros": "ACUNSA",
+  "Cigna Life Insurance Company of Europe, SA/NV, Sucursal en España": "Cigna",
+  "IGUALATORIO MÉDICO QUIRÚRGICO, SA, DE SEGUROS Y REASEGUROS": "IMQ",
+  "MGC Insurance, Mutua de Seguros y Reaseguros a Prima Fija": "MGC",
+  "Mútua de Terrassa, Mutualitat de Previsió Social": "MútuaTerrassa",
+  "Previsora General, Mutualidad de previsión social": "Previsora General",
+  "Sanitas S.A. de Seguros": "Sanitas",
+  "AXA Assicurazioni S.p.A.": "AXA",
+  "Crédit Agricole Assicurazioni S.p.A.": "Crédit Agricole",
+  "Nobis Compagnia di Assicurazioni S.p.A.": "Nobis",
+};
+export const brand = (insurer: string) => BRAND[insurer] ?? insurer;
+export const mapped = Object.keys(BRAND);

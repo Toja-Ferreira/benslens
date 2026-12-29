@@ -35,5 +35,8 @@ publishes it. No model call was paid for.
 1, each with its reason. 10 of the 14 are Harmonie's shares of the state tariff. Four values both models agreed on were wrong and are
 corrected. Ireland stays as it is. No model call was paid for.
 
+**First impression, 2026-12-29** (rows 60 and 61): an example at the top, short insurer names, quieter warnings and an image for
+shared links.
+
 **Spent on model calls:** about $0.86 of 5 EUR, worked out from the token counts at the off-peak price (31 readings by
 DeepSeek and their corrections, 25 December).
