@@ -34,7 +34,7 @@
   "is_group_product": true,
   "network_model": "mixed",
   "territorial_scope": "worldwide",
-  "overall_limit_status": "differs",
+  "overall_limit_status": "not_stated",
   "overall_annual_limit": null,
   "general_excess_status": "not_stated",
   "general_excess": null,
@@ -63,16 +63,7 @@
         "quote": "validez mundial"
       }
     ],
-    "overall_limit": [
-      {
-        "page": 1,
-        "quote": "Total anual reembolso de gastos"
-      },
-      {
-        "page": 1,
-        "quote": "Modalidad Vip hasta 200.000€"
-      }
-    ]
+    "overall_limit": []
   },
   "coverage": [
     {
@@ -87,12 +78,12 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "none",
       "cost_sharing": [],
       "cost_sharing_evidence": [
         {
           "page": 1,
-          "quote": "del 90% en asistencia hospitalaria"
+          "quote": "Se trata de una modalidad de seguro sin copagos."
         }
       ],
       "waiting_status": "stated",
@@ -145,12 +136,12 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "none",
       "cost_sharing": [],
       "cost_sharing_evidence": [
         {
           "page": 1,
-          "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"
+          "quote": "Se trata de una modalidad de seguro sin copagos."
         }
       ],
       "waiting_status": "not_stated",
@@ -170,12 +161,12 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "none",
       "cost_sharing": [],
       "cost_sharing_evidence": [
         {
           "page": 1,
-          "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"
+          "quote": "Se trata de una modalidad de seguro sin copagos."
         }
       ],
       "waiting_status": "not_stated",
@@ -200,12 +191,12 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "none",
       "cost_sharing": [],
       "cost_sharing_evidence": [
         {
           "page": 1,
-          "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"
+          "quote": "Se trata de una modalidad de seguro sin copagos."
         }
       ],
       "waiting_status": "stated",
@@ -239,12 +230,12 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "none",
       "cost_sharing": [],
       "cost_sharing_evidence": [
         {
           "page": 1,
-          "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"
+          "quote": "Se trata de una modalidad de seguro sin copagos."
         }
       ],
       "waiting_status": "not_stated",
@@ -269,16 +260,12 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "none",
       "cost_sharing": [],
       "cost_sharing_evidence": [
         {
           "page": 1,
-          "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"
-        },
-        {
-          "page": 1,
-          "quote": "del 90% en asistencia hospitalaria"
+          "quote": "Se trata de una modalidad de seguro sin copagos."
         }
       ],
       "waiting_status": "stated",
@@ -333,12 +320,12 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "none",
       "cost_sharing": [],
       "cost_sharing_evidence": [
         {
           "page": 1,
-          "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"
+          "quote": "Se trata de una modalidad de seguro sin copagos."
         }
       ],
       "waiting_status": "not_stated",
@@ -378,22 +365,17 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "none",
       "cost_sharing": [],
       "cost_sharing_evidence": [
         {
           "page": 1,
-          "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"
+          "quote": "Se trata de una modalidad de seguro sin copagos."
         }
       ],
-      "waiting_status": "differs",
+      "waiting_status": "not_stated",
       "waiting_period_days": null,
-      "waiting_evidence": [
-        {
-          "page": 2,
-          "quote": "Doce meses: Rehabilitación incon nencia urinaria."
-        }
-      ],
+      "waiting_evidence": [],
       "other_rows": []
     },
     {
@@ -423,16 +405,12 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "none",
       "cost_sharing": [],
       "cost_sharing_evidence": [
         {
           "page": 1,
-          "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"
-        },
-        {
-          "page": 1,
-          "quote": "del 90% en asistencia hospitalaria"
+          "quote": "Se trata de una modalidad de seguro sin copagos."
         }
       ],
       "waiting_status": "not_stated",
@@ -495,13 +473,8 @@
     },
     {
       "area": "telemedicine",
-      "status": "differs",
-      "evidence": [
-        {
-          "page": 1,
-          "quote": "Orientación médica telefónica, psicológica"
-        }
-      ],
+      "status": "not_stated",
+      "evidence": [],
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
@@ -582,11 +555,33 @@
       ]
     }
   ],
-  "settled": [],
-  "reasons": {},
+  "settled": [
+    "overall_annual_limit",
+    "inpatient.cost_sharing",
+    "outpatient_gp.cost_sharing",
+    "outpatient_specialist.cost_sharing",
+    "diagnostics.cost_sharing",
+    "emergency.cost_sharing",
+    "maternity.cost_sharing",
+    "dental.cost_sharing",
+    "therapies.cost_sharing",
+    "therapies.waiting",
+    "oncology.cost_sharing",
+    "telemedicine"
+  ],
+  "reasons": {
+    "mental_health.cost_sharing": [
+      "As consultas de psicologia são só por reembolso, e o plano devolve 80% da fatura até um máximo que o documento não indica (pág. 1).",
+      "Psychology is by reimbursement only, and the plan pays back 80% of the bill up to a maximum the document does not give (p. 1)."
+    ],
+    "overseas_emergency.cost_sharing": [
+      "Quem escolhe o médico no estrangeiro recebe 80% da fatura (pág. 1). O documento não diz se paga algo na assistência em viagem.",
+      "If you choose your own doctor abroad, you get back 80% of the bill (p. 1). The document does not say if you pay for travel assistance."
+    ]
+  },
   "seen": [],
   "uncheckable": [],
   "flags": [
-    "known_wrong"
+    "network"
   ]
 }

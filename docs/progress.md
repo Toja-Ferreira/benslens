@@ -29,7 +29,11 @@ edition of novobanco Saúde Plus read by both models. The owner asked for no mor
 
 **Unconfirmed values settled on 2026-12-28** (rows 52 to 56): Claude went back to the Portuguese PDFs. 118 unconfirmed benefit
 values became 10, each with its reason, and settled ones are marked. "Documento antigo" now gives the year and says if the insurer still
-publishes it. Not done: Spain, France and Italy. No model call was paid for.
+publishes it. No model call was paid for.
+
+**Spain, France and Italy settled on 2026-12-29** (rows 57 to 59): 162 unconfirmed benefit values became 14 and 7 plan-wide facts became
+1, each with its reason. 10 of the 14 are Harmonie's shares of the state tariff. Four values both models agreed on were wrong and are
+corrected. Ireland stays as it is. No model call was paid for.
 
 **Spent on model calls:** about $0.86 of 5 EUR, worked out from the token counts at the off-peak price (31 readings by
 DeepSeek and their corrections, 25 December).

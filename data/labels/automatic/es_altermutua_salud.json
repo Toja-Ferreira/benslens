@@ -25,7 +25,7 @@
   "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
   "is_group_product": null,
   "network_model": "network",
-  "territorial_scope": "differs",
+  "territorial_scope": "national",
   "overall_limit_status": "not_stated",
   "overall_annual_limit": null,
   "general_excess_status": "not_stated",
@@ -56,14 +56,9 @@
           "quote": "Asistencia hospitalaria: gastos de hospitalización"
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "not_stated",
       "limits": [],
-      "limits_evidence": [
-        {
-          "page": 2,
-          "quote": "Intervenciones u hospitalizaciones que no puedan ser practicadas por ninguno de los servicios autorizados de la Mutua: 42.000 € por proceso."
-        }
-      ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -81,14 +76,9 @@
           "quote": "cirugía de día o ambulatoria"
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "not_stated",
       "limits": [],
-      "limits_evidence": [
-        {
-          "page": 2,
-          "quote": "Intervenciones u hospitalizaciones que no puedan ser practicadas por ninguno de los servicios autorizados de la Mutua: 42.000 € por proceso."
-        }
-      ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -119,7 +109,7 @@
     },
     {
       "area": "outpatient_specialist",
-      "status": "differs",
+      "status": "covered",
       "evidence": [
         {
           "page": 1,
@@ -135,7 +125,7 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": null
+      "other_rows": []
     },
     {
       "area": "diagnostics",
@@ -166,14 +156,9 @@
           "quote": "asistencia médica en consultorio y de urgencia en el propio domicilio"
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "not_stated",
       "limits": [],
-      "limits_evidence": [
-        {
-          "page": 2,
-          "quote": "Urgencia que, por razones justificadas, no se haya podido practicar por los servicios autorizados: 12.000 €."
-        }
-      ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
@@ -356,11 +341,19 @@
     },
     {
       "area": "pharmacy",
-      "status": "differs",
+      "status": "excluded",
       "evidence": [
+        {
+          "page": 1,
+          "quote": "¿Qué no está asegurado?"
+        },
         {
           "page": 2,
           "quote": "Productos farmacéuticos no distribuidos ni administrados en régimen de hospitalización."
+        },
+        {
+          "page": 1,
+          "quote": "Específicamente citostáticos, productos antieméticos y protectores gástricos o similares que sean utilizados en quimioterapia antineoplásica."
         }
       ],
       "limits_status": "not_stated",
@@ -564,7 +557,14 @@
       ]
     }
   ],
-  "settled": [],
+  "settled": [
+    "territorial_scope",
+    "inpatient.limits",
+    "day_case.limits",
+    "emergency.limits",
+    "outpatient_specialist",
+    "pharmacy"
+  ],
   "reasons": {},
   "seen": [],
   "uncheckable": [],

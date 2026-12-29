@@ -26,8 +26,8 @@ It is information, not advice. Confirm with the insurer before deciding anything
 | Figures two models agree on, the 6 test documents only | 36 of 40 right (90%) |
 | Quotes in the published data found on the page they cite | all (`data/eval/quote-check.md`) |
 
-The price of agreement: about a third of the figures were left out, and the site says "not confirmed" and links to the PDF. In the 24
-automatic Portuguese plans Claude then went back to the PDFs and settled what it could (118 unconfirmed values became 10); **how often those
+The price of agreement: about a third of the figures were left out, and the site says "not confirmed" and links to the PDF. In the 41
+automatic plans outside Ireland Claude then went back to the PDFs and settled what it could (280 unconfirmed values became 24); **how often those
 decisions are right has not been measured**, and the site marks each one. The known answers
 were themselves made with models and only partly checked by a person. Details are below.
 
@@ -38,10 +38,10 @@ were themselves made with models and only partly checked by a person. Details ar
   live for some hours. There may be others.
   Another: of the 30 areas shown as excluded, 13 were not excluded for the whole plan. Those became "not confirmed".
 - **France and Italy are new ground.** The method was never tested on French or Italian documents, and their public
-  healthcare data has no score. In the Italian plans the models differ on most points.
+  healthcare data has no score. In the Italian plans the models differed on most points, and Claude settled those.
 - **Every plan found is shown, with flags, even when little of it could be confirmed.** A value the models disagree on, one
   known to be wrong, one whose quote cannot be checked and one the format cannot hold show as "not confirmed", with a link
-  to the PDF. They count for nothing in the comparison or next to public healthcare. In Portuguese plans each one says why.
+  to the PDF. They count for nothing in the comparison or next to public healthcare. Outside Ireland each one says why.
 - **Values settled by Claude rest on one model's judgement**, not on two agreeing. Some quotes were read on a picture of the page,
   where the PDF's text is garbled, and no program can check those.
 - **Ten plans are only a name and a link**, because nobody could read their document: the site refuses downloads, the
@@ -245,8 +245,8 @@ against 137 of 201 for DeepSeek alone. The price is that about a third of the fi
 documents it was 36 of 40. The full test, and what speaks against it, is in `docs/decisions.md`.
 
 **What it does not catch:** a mistake both models make. It was found in 4 of the 48 plans (two from AXA, Previsora
-and Acunsa): each model gave the charge for using your own doctor as the charge for all care. Their charges show as
-"not confirmed" (`unconfirmed` in `data/automatic.yaml`), and were found only because that mistake was already known. `docs/check-sheet.csv` has
+and Acunsa): each model gave the charge for using your own doctor as the charge for all care. Claude
+has since replaced them with what the document says about the insurer's network (`data/settled.yaml`). They were found only because that mistake was already known. `docs/check-sheet.csv` has
 58 values drawn at random to be checked against the documents; the owner has answered 41, all "right". The 20 test documents came from
 Portuguese, Spanish and Irish insurers, and say little about a new one.
 

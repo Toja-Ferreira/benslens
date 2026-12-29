@@ -46,7 +46,7 @@
   "coverage": [
     {
       "area": "inpatient",
-      "status": "differs",
+      "status": "optional_addon",
       "evidence": [
         {
           "page": 1,
@@ -66,7 +66,20 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": null
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "Ricoveri e Interventi Patologie Gravi"
+        },
+        {
+          "page": 1,
+          "quote": "Ricoveri e Interventi Premium"
+        },
+        {
+          "page": 1,
+          "quote": "Ricoveri e Interventi Comfort"
+        }
+      ]
     },
     {
       "area": "day_case",
@@ -100,7 +113,7 @@
     },
     {
       "area": "outpatient_specialist",
-      "status": "differs",
+      "status": "optional_addon",
       "evidence": [
         {
           "page": 1,
@@ -120,40 +133,25 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": null
-    },
-    {
-      "area": "diagnostics",
-      "status": "differs",
-      "evidence": [
-        {
-          "page": 1,
-          "quote": "Visite, Accertamenti e fisioterapia"
-        },
-        {
-          "page": 2,
-          "quote": "garanzie disponibili per ambito di bisogno selezionabili in base alle regole tecniche di abbinamento"
-        }
-      ],
-      "limits_status": "not_stated",
-      "limits": [],
-      "limits_evidence": [],
-      "cost_sharing_status": "not_stated",
-      "cost_sharing": [],
-      "cost_sharing_evidence": [],
-      "waiting_status": "not_stated",
-      "waiting_period_days": null,
-      "waiting_evidence": [],
-      "other_rows": null
-    },
-    {
-      "area": "emergency",
-      "status": "differs",
-      "evidence": [
+      "other_rows": [
         {
           "page": 1,
           "quote": "Visite e Accertamenti Urgenti Brevi"
         }
+      ]
+    },
+    {
+      "area": "diagnostics",
+      "status": "optional_addon",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Visite, Accertamenti e fisioterapia"
+        },
+        {
+          "page": 2,
+          "quote": "garanzie disponibili per ambito di bisogno selezionabili in base alle regole tecniche di abbinamento"
+        }
       ],
       "limits_status": "not_stated",
       "limits": [],
@@ -164,7 +162,40 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": null
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "Alta diagnostica e fisioterapia"
+        },
+        {
+          "page": 1,
+          "quote": "Visite e Accertamenti Urgenti Brevi"
+        }
+      ]
+    },
+    {
+      "area": "emergency",
+      "status": "optional_addon",
+      "evidence": [
+        {
+          "page": 1,
+          "quote": "Visite e Accertamenti Urgenti Brevi"
+        },
+        {
+          "page": 2,
+          "quote": "garanzie disponibili per ambito di bisogno selezionabili in base alle regole tecniche di abbinamento"
+        }
+      ],
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
+      "cost_sharing_evidence": [],
+      "waiting_status": "not_stated",
+      "waiting_period_days": null,
+      "waiting_evidence": [],
+      "other_rows": []
     },
     {
       "area": "maternity",
@@ -228,7 +259,7 @@
     },
     {
       "area": "therapies",
-      "status": "differs",
+      "status": "optional_addon",
       "evidence": [
         {
           "page": 1,
@@ -248,7 +279,12 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": null
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "Alta diagnostica e fisioterapia"
+        }
+      ]
     },
     {
       "area": "pharmacy",
@@ -312,7 +348,13 @@
     }
   ],
   "exclusions": [],
-  "settled": [],
+  "settled": [
+    "inpatient",
+    "outpatient_specialist",
+    "diagnostics",
+    "therapies",
+    "emergency"
+  ],
   "reasons": {},
   "seen": [],
   "uncheckable": [],

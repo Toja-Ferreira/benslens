@@ -22,11 +22,12 @@ import hashlib
 import json
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, get_args
 
 import yaml
 
 import check_quotes
+from app.schema import CoverageStatus
 from compare import EVIDENCE_KEY, SLOTS, _same, flatten
 from labelling import AUTOMATIC, LABELS, ROOT, pdf_path, prompt_sha256, to_plan
 
@@ -150,7 +151,8 @@ def settle(out: Plan, name: str, choice: Any, readings: dict[str, Plan]) -> None
         open_value = node.get(DIFFERS, False)
     else:
         node = next((a for a in out["coverage"] if a["area"] == place), out)
-        field = f"{slot}_status" if slot else "status" if node is not out else place
+        fact = next((status for status, value in PLAN_SLOTS.items() if value == place), place)
+        field = f"{slot}_status" if slot else "status" if node is not out else fact
         open_value = node[field] == DIFFERS
     if not open_value:
         raise ValueError(f"settled.yaml: {name} is already confirmed")
@@ -159,19 +161,32 @@ def settle(out: Plan, name: str, choice: Any, readings: dict[str, Plan]) -> None
         return
     out["settled"].append(name)
     quotes = chosen_quotes({"values": {name: choice}})
-    if choice["take"] in ("not_stated", "excluded"):  # an area; its figures are already empty
-        node.update(status=choice["take"], evidence=quotes)
+    if (take := choice["take"]) not in readings:  # neither reading has it; figures are already empty
+        if take not in (("none", "not_stated") if slot or node is out else get_args(CoverageStatus)):
+            raise ValueError(f"settled.yaml: {name} cannot be {take}")
+        if (take == "not_stated") == bool(quotes):
+            raise ValueError(f"settled.yaml: {name} needs quotes, unless it is not stated")
+        node[field] = take
+        if node is out:
+            out["plan_evidence"][EVIDENCE_KEY[field]] = quotes
+        else:
+            node[SLOTS[field][1] if slot else "evidence"] = quotes
+            if take in ("covered", "optional_addon"):
+                node["other_rows"] = []
         return
-    taken = copy.deepcopy(readings[choice["take"]])
+    taken = copy.deepcopy(readings[take])
     if place == "exclusions":
         node.update(next(e for e in taken["exclusions"] if e["category"] == slot))
         del node[DIFFERS]
     elif node is out:
-        out[place], out["plan_evidence"][place] = taken[place], taken["plan_evidence"].get(place, [])
+        key = EVIDENCE_KEY[field]
+        out[field], out[place] = taken[field], taken[place]
+        out["plan_evidence"][key] = taken["plan_evidence"].get(key, [])
     else:
         area = next(a for a in taken["coverage"] if a["area"] == place)
         node.update({k: area[k] for k in (field, *SLOTS[field])} if slot else area)
-        node["evidence"] = quotes or node["evidence"]
+        if quotes:
+            node[SLOTS[field][1] if slot else "evidence"] = quotes
         if "limit" in choice:
             money = {"amount": choice["limit"], "currency": "EUR"}
             limit = {"money": money, "max_count": None, "basis": "unspecified", "evidence": quotes}
@@ -207,7 +222,11 @@ def publish(
     for place, items in source.get("evidence", {}).items():  # "area.field": [[page, quote], ...]
         name, field = place.split(".")
         areas[name][field] = [{"page": page, "quote": quote} for page, quote in items]
-    for slot in source.get("unconfirmed", []):
+    for name in source.get("unconfirmed", []):  # "area", "limits", "area.limits" or "overall_annual_limit"
+        if fact := next((status for status, value in PLAN_SLOTS.items() if value == name), None):
+            out[fact], out[name] = DIFFERS, None
+            continue
+        only, _, slot = name.rpartition(".")
         status = f"{slot}_status"
         if status not in SLOTS:
             areas[slot].update(status=DIFFERS, other_rows=None)
@@ -217,7 +236,7 @@ def publish(
             continue
         value, evidence = SLOTS[status]
         for area in out["coverage"]:
-            if area["status"] in ("covered", "optional_addon"):
+            if area["status"] in ("covered", "optional_addon") and only in ("", area["area"]):
                 area[evidence] = _quotes(_slot_quotes(area, status))
                 area[status], area[value] = DIFFERS, [] if isinstance(area[value], list) else None
     out.update(settled=[], reasons={}, seen=seen, uncheckable=bad)

@@ -60,7 +60,7 @@
           "quote": "dans un établissement conventionné 80 % BR 100 % BR"
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
       "cost_sharing_status": "differs",
@@ -121,7 +121,7 @@
           "quote": "Consultation et visite d'un médecin généraliste adhérent à l'un des DPTAM 70 % BR 100 % BR"
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
       "cost_sharing_status": "differs",
@@ -151,7 +151,7 @@
           "quote": "Consultation et visite d'un médecin spécialiste adhérent à l'un des DPTAM 70 % BR 125 % BR"
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
       "cost_sharing_status": "differs",
@@ -181,7 +181,7 @@
           "quote": "Actes d’imagerie, échographies et dopplers pratiqués par un médecin adhérent à l'un des DPTAM 70 % BR 100 % BR"
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
       "cost_sharing_status": "differs",
@@ -231,7 +231,7 @@
           "quote": "Forfait Patient Urgences Non pris en charge Frais réels"
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "none",
       "limits": [],
       "limits_evidence": [
         {
@@ -239,7 +239,7 @@
           "quote": "Forfait Patient Urgences Non pris en charge Frais réels"
         }
       ],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "none",
       "cost_sharing": [],
       "cost_sharing_evidence": [
         {
@@ -261,7 +261,7 @@
           "quote": "Hospitalisation chirurgicale et médicale (y compris maternité)"
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
       "cost_sharing_status": "differs",
@@ -291,7 +291,7 @@
           "quote": "Séances d'accompagnement réalisées par un psychologue et prise en charge par la Sécurité sociale 60 % BR 100 % TM"
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
       "cost_sharing_status": "differs",
@@ -321,7 +321,7 @@
           "quote": "Soins et prothèses 100% Santé (2) 60 % BR 100 % PLV"
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
       "cost_sharing_status": "differs",
@@ -371,14 +371,21 @@
           "quote": "Équipements 100% Santé (classe A) (7) (9) (10) 60 % BR 100 % PLV"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 2,
-          "quote": "Prise en charge limitée à un équipement par période de deux ans"
+          "money": null,
+          "max_count": 1,
+          "basis": "per_24_months",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Prise en charge limitée à un équipement par période de deux ans"
+            }
+          ]
         }
       ],
+      "limits_evidence": [],
       "cost_sharing_status": "differs",
       "cost_sharing": [],
       "cost_sharing_evidence": [
@@ -450,7 +457,7 @@
           "quote": "Actes pratiqués par les auxiliaires médicaux : les infirmiers, les masseurs kinésithérapeutes, les orthophonistes, les orthoptistes et les pédicures-podologues 60 % BR 100 % BR"
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
       "cost_sharing_status": "differs",
@@ -480,7 +487,7 @@
           "quote": "Médicaments à SMR important 65 % BR 100 % BR"
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
       "cost_sharing_status": "differs",
@@ -523,13 +530,8 @@
     },
     {
       "area": "oncology",
-      "status": "differs",
-      "evidence": [
-        {
-          "page": 1,
-          "quote": "Prothèses mammaire ou capillaire sur prescription médicale par suite de cancer et chimiothérapie 100 % BR 200 €"
-        }
-      ],
+      "status": "not_stated",
+      "evidence": [],
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
@@ -550,10 +552,10 @@
           "quote": "Assistance santé et assistance à l'étranger (voir notice d'information) Oui Oui"
         }
       ],
-      "limits_status": "differs",
+      "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
@@ -585,12 +587,69 @@
           "page": 3,
           "quote": "Les dépassements d’honoraires en cas de circonstances exceptionnelles de temps ou de lieu dues à une exigence particulière du bénéficiaire"
         }
-      ],
-      "differs": true
+      ]
     }
   ],
-  "settled": [],
-  "reasons": {},
+  "settled": [
+    "inpatient.limits",
+    "outpatient_gp.limits",
+    "outpatient_specialist.limits",
+    "diagnostics.limits",
+    "emergency.limits",
+    "emergency.cost_sharing",
+    "maternity.limits",
+    "mental_health.limits",
+    "dental.limits",
+    "optical.limits",
+    "therapies.limits",
+    "pharmacy.limits",
+    "overseas_emergency.limits",
+    "overseas_emergency.cost_sharing",
+    "oncology",
+    "exclusions.other"
+  ],
+  "reasons": {
+    "inpatient.cost_sharing": [
+      "O Estado e o plano pagam juntos 100% da tarifa do Estado pela estadia, e até 125% pelos médicos. Paga o que passar disso (pág. 2).",
+      "The state and the plan together pay 100% of the state tariff for the stay, and up to 125% for doctors. You pay anything above that (p. 2)."
+    ],
+    "maternity.cost_sharing": [
+      "O Estado e o plano pagam juntos 100% da tarifa do Estado pela estadia, e até 125% pelos médicos. Paga o que passar disso (pág. 2).",
+      "The state and the plan together pay 100% of the state tariff for the stay, and up to 125% for doctors. You pay anything above that (p. 2)."
+    ],
+    "outpatient_gp.cost_sharing": [
+      "O Estado e o plano pagam juntos 100% da tarifa do Estado. Paga o que passar disso (pág. 1).",
+      "The state and the plan together pay 100% of the state tariff. You pay anything above that (p. 1)."
+    ],
+    "outpatient_specialist.cost_sharing": [
+      "O Estado e o plano pagam juntos até 125% da tarifa do Estado, ou 100% se o médico não aderiu ao acordo de preços. Paga o que passar disso (pág. 1).",
+      "The state and the plan together pay up to 125% of the state tariff, or 100% if the doctor has not joined the price agreement. You pay anything above that (p. 1)."
+    ],
+    "diagnostics.cost_sharing": [
+      "O Estado e o plano pagam juntos 100% da tarifa do Estado. Paga o que passar disso (pág. 1).",
+      "The state and the plan together pay 100% of the state tariff. You pay anything above that (p. 1)."
+    ],
+    "therapies.cost_sharing": [
+      "O Estado e o plano pagam juntos 100% da tarifa do Estado. Paga o que passar disso (pág. 1).",
+      "The state and the plan together pay 100% of the state tariff. You pay anything above that (p. 1)."
+    ],
+    "mental_health.cost_sharing": [
+      "Nas sessões com psicólogo que o Estado comparticipa, o plano paga a parte da tarifa que o Estado não paga (pág. 1).",
+      "For the psychologist sessions the state helps pay for, the plan pays the part of the tariff the state does not (p. 1)."
+    ],
+    "dental.cost_sharing": [
+      "Os tratamentos «100% Santé» são pagos até ao preço máximo legal. Nos outros, o Estado e o plano pagam juntos 100% da tarifa do Estado, ou 125% nas próteses (pág. 2).",
+      "\"100% Santé\" treatment is paid up to the legal maximum price. For the rest, the state and the plan together pay 100% of the state tariff, or 125% for crowns and dentures (p. 2)."
+    ],
+    "optical.cost_sharing": [
+      "Os óculos «100% Santé» são pagos até ao preço máximo legal. Nos outros, o documento indica entre 50 € e 200 €, conforme as lentes (pág. 2).",
+      "\"100% Santé\" glasses are paid up to the legal maximum price. For others the document gives between €50 and €200, depending on the lenses (p. 2)."
+    ],
+    "pharmacy.cost_sharing": [
+      "O Estado e o plano pagam juntos 100%, 80% ou 15% da tarifa do Estado, conforme a utilidade do medicamento (pág. 1).",
+      "The state and the plan together pay 100%, 80% or 15% of the state tariff, depending on how useful the medicine is rated (p. 1)."
+    ]
+  },
   "seen": [],
   "uncheckable": [
     [
@@ -599,7 +658,6 @@
     ]
   ],
   "flags": [
-    "no_quotes",
     "tariff"
   ]
 }

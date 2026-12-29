@@ -40,7 +40,7 @@
   "overall_annual_limit": null,
   "general_excess_status": "none",
   "general_excess": null,
-  "general_waiting_status": "differs",
+  "general_waiting_status": "not_stated",
   "general_waiting_period_days": null,
   "plan_evidence": {
     "is_group_product": [
@@ -71,12 +71,7 @@
         "quote": "Non sono previste Franchigie."
       }
     ],
-    "general_waiting": [
-      {
-        "page": 24,
-        "quote": "linee obbligatorie (compresa la garanzia Check Up): dal 30° giorno successivo alla Data di Decorrenza della Polizza;"
-      }
-    ]
+    "general_waiting": []
   },
   "coverage": [
     {
@@ -94,8 +89,8 @@
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
-      "waiting_status": "differs",
-      "waiting_period_days": null,
+      "waiting_status": "stated",
+      "waiting_period_days": 30,
       "waiting_evidence": [
         {
           "page": 3,
@@ -119,8 +114,8 @@
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
-      "waiting_status": "differs",
-      "waiting_period_days": null,
+      "waiting_status": "stated",
+      "waiting_period_days": 30,
       "waiting_evidence": [
         {
           "page": 3,
@@ -131,8 +126,12 @@
     },
     {
       "area": "outpatient_gp",
-      "status": "differs",
+      "status": "excluded",
       "evidence": [
+        {
+          "page": 2,
+          "quote": "Per tutte le garanzie sono esclusi gli eventi derivanti da"
+        },
         {
           "page": 2,
           "quote": "le prestazioni di medicina generale e pediatrica di routine"
@@ -291,15 +290,22 @@
           "quote": "Invio di un medico o di un’ambulanza in caso di urgenza"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 45,
-          "quote": "Con un limite di 3 Sinistri, durante ciascun Anno Assicurativo."
+          "money": null,
+          "max_count": 3,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 45,
+              "quote": "Con un limite di 3 Sinistri, durante ciascun Anno Assicurativo."
+            }
+          ]
         }
       ],
-      "cost_sharing_status": "differs",
+      "limits_evidence": [],
+      "cost_sharing_status": "none",
       "cost_sharing": [],
       "cost_sharing_evidence": [
         {
@@ -307,8 +313,8 @@
           "quote": "La prestazione viene fornita con costi a carico di Crédit Agricole Assicurazioni."
         }
       ],
-      "waiting_status": "differs",
-      "waiting_period_days": null,
+      "waiting_status": "stated",
+      "waiting_period_days": 30,
       "waiting_evidence": [
         {
           "page": 3,
@@ -353,11 +359,19 @@
     },
     {
       "area": "mental_health",
-      "status": "differs",
+      "status": "excluded",
       "evidence": [
         {
           "page": 1,
-          "quote": "le malattie mentali e i disturbi psichici in genere"
+          "quote": "Non sono coperti"
+        },
+        {
+          "page": 1,
+          "quote": "le malattie mentali e i disturbi psichici in genere, ivi compresi i comportamenti nevrotici"
+        },
+        {
+          "page": 54,
+          "quote": "può ricorrere al supporto psicologico telefonico o presso lo studio del professionista"
         }
       ],
       "limits_status": "not_stated",
@@ -523,18 +537,24 @@
           "quote": "prevede il Rimborso delle spese relative ad accertamenti diagnostici, Visite Specialistiche e Trattamenti Fisioterapici e Rieducativi"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 38,
-          "quote": "Sottomassimale Fisioterapia (da Malattia e Infortuni) euro 1.000"
-        },
-        {
-          "page": 38,
-          "quote": "Massimale Assicurato per Anno Assicurativo per persona euro 2.500"
+          "money": {
+            "amount": 1000.0,
+            "currency": "EUR"
+          },
+          "max_count": null,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 38,
+              "quote": "Sottomassimale Fisioterapia (da Malattia e Infortuni) euro 1.000"
+            }
+          ]
         }
       ],
+      "limits_evidence": [],
       "cost_sharing_status": "stated",
       "cost_sharing": [
         {
@@ -572,7 +592,7 @@
     },
     {
       "area": "pharmacy",
-      "status": "differs",
+      "status": "excluded",
       "evidence": [
         {
           "page": 52,
@@ -620,8 +640,8 @@
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
-      "waiting_status": "differs",
-      "waiting_period_days": null,
+      "waiting_status": "stated",
+      "waiting_period_days": 30,
       "waiting_evidence": [
         {
           "page": 3,
@@ -639,19 +659,26 @@
           "quote": "Assistenza in Italia, Assistenza all’Estero, Teleconsulto e Videoconsulto"
         }
       ],
-      "limits_status": "differs",
-      "limits": [],
-      "limits_evidence": [
+      "limits_status": "stated",
+      "limits": [
         {
-          "page": 45,
-          "quote": "Con un limite di 3 Sinistri, durante ciascun Anno Assicurativo."
+          "money": null,
+          "max_count": 3,
+          "basis": "per_year",
+          "evidence": [
+            {
+              "page": 45,
+              "quote": "Con un limite di 3 Sinistri, durante ciascun Anno Assicurativo."
+            }
+          ]
         }
       ],
+      "limits_evidence": [],
       "cost_sharing_status": "not_stated",
       "cost_sharing": [],
       "cost_sharing_evidence": [],
-      "waiting_status": "differs",
-      "waiting_period_days": null,
+      "waiting_status": "stated",
+      "waiting_period_days": 30,
       "waiting_evidence": [
         {
           "page": 3,
@@ -793,7 +820,21 @@
       ]
     }
   ],
-  "settled": [],
+  "settled": [
+    "general_waiting_period_days",
+    "inpatient.waiting",
+    "day_case.waiting",
+    "emergency.limits",
+    "emergency.cost_sharing",
+    "emergency.waiting",
+    "overseas_emergency.waiting",
+    "telemedicine.limits",
+    "telemedicine.waiting",
+    "therapies.limits",
+    "outpatient_gp",
+    "mental_health",
+    "pharmacy"
+  ],
   "reasons": {},
   "seen": [],
   "uncheckable": [],

@@ -240,16 +240,8 @@
     },
     {
       "area": "therapies",
-      "status": "differs",
+      "status": "covered",
       "evidence": [
-        {
-          "page": 1,
-          "quote": "GARANTIES OPTIONNELLES"
-        },
-        {
-          "page": 1,
-          "quote": "psychomotricité"
-        },
         {
           "page": 1,
           "quote": "honoraires paramédicaux et médicaux"
@@ -264,7 +256,12 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": null
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "Vaccins, pédicure, podologue, analyses, dépistage, ostéopathie, acupuncture, nutrithérapie, aromathérapie, sexothérapeute/sexologue, psychologue, psychomotricité, huiles essentielles, probiotiques etc."
+        }
+      ]
     },
     {
       "area": "pharmacy",
@@ -378,8 +375,15 @@
       ]
     }
   ],
-  "settled": [],
-  "reasons": {},
+  "settled": [
+    "therapies"
+  ],
+  "reasons": {
+    "territorial_scope": [
+      "França. No estrangeiro só em estadias de menos de 3 meses, e se a segurança social também pagar (pág. 2).",
+      "France. Abroad only on stays of less than 3 months, and if social security pays too (p. 2)."
+    ]
+  },
   "seen": [],
   "uncheckable": [],
   "flags": []

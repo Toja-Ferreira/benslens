@@ -34,21 +34,8 @@
   "is_group_product": null,
   "network_model": "mixed",
   "territorial_scope": "worldwide",
-  "overall_limit_status": "stated",
-  "overall_annual_limit": {
-    "money": {
-      "amount": 767963.85,
-      "currency": "EUR"
-    },
-    "max_count": null,
-    "basis": "per_year",
-    "evidence": [
-      {
-        "page": 1,
-        "quote": "Total anual reembolso de gastos hasta 767.963,85 €"
-      }
-    ]
-  },
+  "overall_limit_status": "not_stated",
+  "overall_annual_limit": null,
   "general_excess_status": "not_stated",
   "general_excess": null,
   "general_waiting_status": "not_stated",
@@ -65,7 +52,8 @@
         "page": 2,
         "quote": "El seguro tiene validez mundial"
       }
-    ]
+    ],
+    "overall_limit": []
   },
   "coverage": [
     {
@@ -80,12 +68,12 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "none",
       "cost_sharing": [],
       "cost_sharing_evidence": [
         {
           "page": 1,
-          "quote": "del 90% en asistencia hospitalaria"
+          "quote": "Se trata de una modalidad de seguro sin copagos."
         }
       ],
       "waiting_status": "stated",
@@ -125,12 +113,12 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "none",
       "cost_sharing": [],
       "cost_sharing_evidence": [
         {
           "page": 1,
-          "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"
+          "quote": "Se trata de una modalidad de seguro sin copagos."
         }
       ],
       "waiting_status": "not_stated",
@@ -150,16 +138,12 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "none",
       "cost_sharing": [],
       "cost_sharing_evidence": [
         {
           "page": 1,
           "quote": "Se trata de una modalidad de seguro sin copagos."
-        },
-        {
-          "page": 1,
-          "quote": "libre elección de médicos con reembolso del 80% del importe total de la factura en asistencia ambulatoria"
         }
       ],
       "waiting_status": "not_stated",
@@ -179,12 +163,12 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "none",
       "cost_sharing": [],
       "cost_sharing_evidence": [
         {
           "page": 1,
-          "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"
+          "quote": "Se trata de una modalidad de seguro sin copagos."
         }
       ],
       "waiting_status": "stated",
@@ -213,12 +197,12 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "none",
       "cost_sharing": [],
       "cost_sharing_evidence": [
         {
           "page": 1,
-          "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"
+          "quote": "Se trata de una modalidad de seguro sin copagos."
         }
       ],
       "waiting_status": "not_stated",
@@ -243,16 +227,12 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "none",
       "cost_sharing": [],
       "cost_sharing_evidence": [
         {
           "page": 1,
-          "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"
-        },
-        {
-          "page": 1,
-          "quote": "del 90% en asistencia hospitalaria"
+          "quote": "Se trata de una modalidad de seguro sin copagos."
         }
       ],
       "waiting_status": "stated",
@@ -277,16 +257,12 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "none",
       "cost_sharing": [],
       "cost_sharing_evidence": [
         {
           "page": 1,
           "quote": "Se trata de una modalidad de seguro sin copagos."
-        },
-        {
-          "page": 1,
-          "quote": "libre elección de médicos con reembolso del 80% del importe total de la factura en asistencia ambulatoria"
         }
       ],
       "waiting_status": "not_stated",
@@ -306,22 +282,17 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "none",
       "cost_sharing": [],
       "cost_sharing_evidence": [
         {
           "page": 1,
-          "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"
+          "quote": "Se trata de una modalidad de seguro sin copagos."
         }
       ],
-      "waiting_status": "differs",
+      "waiting_status": "not_stated",
       "waiting_period_days": null,
-      "waiting_evidence": [
-        {
-          "page": 2,
-          "quote": "Siete meses: Vacuna virus papiloma humano. Obturaciones en caso de tener la cobertura dental contratada."
-        }
-      ],
+      "waiting_evidence": [],
       "other_rows": [
         {
           "page": 1,
@@ -356,22 +327,17 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "none",
       "cost_sharing": [],
       "cost_sharing_evidence": [
         {
           "page": 1,
-          "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"
+          "quote": "Se trata de una modalidad de seguro sin copagos."
         }
       ],
-      "waiting_status": "differs",
+      "waiting_status": "not_stated",
       "waiting_period_days": null,
-      "waiting_evidence": [
-        {
-          "page": 2,
-          "quote": "Doce meses: Rehabilitación incontinencia urinaria. Telerehabilitación cognitiva."
-        }
-      ],
+      "waiting_evidence": [],
       "other_rows": []
     },
     {
@@ -401,30 +367,17 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "differs",
+      "cost_sharing_status": "none",
       "cost_sharing": [],
       "cost_sharing_evidence": [
         {
           "page": 1,
-          "quote": "reembolso del 80% del importe total de la factura en asistencia ambulatoria"
-        },
-        {
-          "page": 1,
-          "quote": "del 90% en asistencia hospitalaria"
+          "quote": "Se trata de una modalidad de seguro sin copagos."
         }
       ],
-      "waiting_status": "differs",
+      "waiting_status": "not_stated",
       "waiting_period_days": null,
-      "waiting_evidence": [
-        {
-          "page": 2,
-          "quote": "Veinticuatro meses: Reproducción asistida. Fisioterapia músculo esquelética por accidente cerebro vascular."
-        },
-        {
-          "page": 2,
-          "quote": "Mastectomía/Ooforectomía profiláctica. Prueba diagnóstica BRCA PLUS."
-        }
-      ],
+      "waiting_evidence": [],
       "other_rows": [
         {
           "page": 1,
@@ -560,11 +513,31 @@
       ]
     }
   ],
-  "settled": [],
-  "reasons": {},
+  "settled": [
+    "overall_annual_limit",
+    "inpatient.cost_sharing",
+    "outpatient_gp.cost_sharing",
+    "outpatient_specialist.cost_sharing",
+    "diagnostics.cost_sharing",
+    "emergency.cost_sharing",
+    "maternity.cost_sharing",
+    "mental_health.cost_sharing",
+    "dental.cost_sharing",
+    "dental.waiting",
+    "therapies.cost_sharing",
+    "therapies.waiting",
+    "oncology.cost_sharing",
+    "oncology.waiting"
+  ],
+  "reasons": {
+    "overseas_emergency.cost_sharing": [
+      "Quem escolhe o médico no estrangeiro recebe 80% da fatura (pág. 1). O documento não diz se paga algo na assistência em viagem.",
+      "If you choose your own doctor abroad, you get back 80% of the bill (p. 1). The document does not say if you pay for travel assistance."
+    ]
+  },
   "seen": [],
   "uncheckable": [],
   "flags": [
-    "known_wrong"
+    "network"
   ]
 }

@@ -1,6 +1,6 @@
 # Documents for the "automatic" level: read by Claude and DeepSeek apart, reviewed by nobody.
-# Every plan is shown (docs/decisions.md, rows 35 and 36). `unconfirmed` names the kinds of value the app must not show
-# for that plan, and `flags` the reason (texts in frontend/src/flags.ts). Plans nobody could read are in listed.json.
+# Every plan is shown (docs/decisions.md, rows 35 and 36). `unconfirmed` names what the app must not show for that plan
+# (an area, a kind of value, `area.limits` or `overall_annual_limit`), and `flags` the reason (texts in frontend/src/flags.ts). Plans nobody could read are in listed.json.
 # What Claude then decided from the PDF for unconfirmed values is in settled.yaml, which has the last word.
 # Written by scripts/add_document.py. To drop a document, delete its entry and its file in data/labels/automatic/.
 # Irish Life lists 111 more tables: https://www.irishlife.ie/health-insurance/help/tables-of-cover
@@ -11,22 +11,24 @@
   language: es
   # Both models record the 20% and 10% for reimbursement as the charge for all care; network care has none.
   unconfirmed: [cost_sharing]
-  flags: [known_wrong]
+  flags: [network]
 - id: es_axa_optima_plus
   url: https://www.racc.es/wp-content/docs/pdf/IPID_OptimaPlus_Cast.pdf
   doc_type: ipid
   country: ES
   language: es
   # Both models record the 20% and 10% for reimbursement as the charge for all care; network care has none.
-  unconfirmed: [cost_sharing]
-  flags: [known_wrong]
+  # The annual limit is for reimbursement too.
+  unconfirmed: [cost_sharing, overall_annual_limit]
+  flags: [network]
 - id: es_mgc_as_total
   url: https://www.mgc.es/wp-content/uploads/2022/03/220307_IPID-AS-TOTAL_es.pdf
   doc_type: ipid
   country: ES
   language: es
   # Medicines: excluded outside hospital, but the plan pays for some of them with chemotherapy (p. 1).
-  unconfirmed: [pharmacy]
+  # 42.000 € and 12.000 € are only for care the insurer's own providers could not give (p. 2).
+  unconfirmed: [pharmacy, inpatient.limits, emergency.limits]
   evidence:
     optical.evidence:
       - [1, "¿Qué no está asegurado?"]
@@ -179,6 +181,7 @@
   doc_type: ipid
   country: ES
   language: es
+  flags: [network]
 - id: es_mutuaterrassa_salut_plus
   url: https://www.lasseguradora.com/uploads/20251201/IPID_Salut_Plus_esp.pdf
   doc_type: ipid
@@ -195,7 +198,7 @@
   language: es
   # Both models record the 20% and 10% for reimbursement as the charge for all care. It also has a provider network.
   unconfirmed: [cost_sharing]
-  flags: [known_wrong]
+  flags: [network]
 - id: es_altermutua_salud
   url: https://www.altermutua.com/docs/ipid/Seguro_Salud_ES.pdf
   doc_type: ipid
@@ -217,6 +220,8 @@
   doc_type: ipid
   country: FR
   language: fr
+  # Both models left out care abroad, though p. 2 says how it is paid, in the words of Matmut and Le Refuge.
+  unconfirmed: [overseas_emergency]
 - id: fr_refuge_accessible
   url: https://www.lerefugemutualiste.com/Portals/0/DNNrocket/rocketcontentapi/docs/405/fiche%20ipid%202026%20ACCESSIBLE.pdf
   doc_type: ipid
@@ -232,6 +237,7 @@
   doc_type: ipid
   country: IT
   language: it
+  flags: [network]
   evidence:
     mental_health.evidence:
       - [5, "Esclusioni comuni ai Settori Rimborso spese di cura, Second Opinion, Crtical Illness e Prestazioni specialistiche extraricovero"]
@@ -316,7 +322,7 @@
   language: es
   # The same mistake, and its amounts per visit are "límites parciales del reembolso", not limits on network care.
   unconfirmed: [limits, cost_sharing]
-  flags: [known_wrong]
+  flags: [network]
   evidence:
     pharmacy.evidence:
       - [1, "¿Qué no está asegurado?"]

@@ -243,13 +243,8 @@
     },
     {
       "area": "optical",
-      "status": "differs",
-      "evidence": [
-        {
-          "page": 1,
-          "quote": "Corrección de la miopía, el astigmatismo, la hipermetropía y otras alteraciones de la refracción."
-        }
-      ],
+      "status": "not_stated",
+      "evidence": [],
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
@@ -420,11 +415,13 @@
           "page": 1,
           "quote": "las vacunas de todo tipo, la determinación y empleo de alérgenos recombinantes y el tratamiento de la Hemofilia"
         }
-      ],
-      "differs": true
+      ]
     }
   ],
-  "settled": [],
+  "settled": [
+    "optical",
+    "exclusions.other"
+  ],
   "reasons": {},
   "seen": [],
   "uncheckable": [],
