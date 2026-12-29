@@ -78,6 +78,7 @@ Strength of evidence:
 | 63 | A page per benefit lists every Portuguese plan we have read, grouped by what its document says (`#/need/dental`) | Owner's request, 2026-12-29. People come with a need, and before this they had to open 32 plans or compare three at a time | Groups, then alphabetical order. Nothing is sorted by amount: periods and what a limit includes differ, and a ranking would read as advice. "Not stated" says to ask the insurer | Portugal only. Most plans do not state what you pay, so that column is often empty. Not tried with real users |
 | 64 | The README is one page. Everything else moved to `docs/details.md`, unchanged | Owner's request, 2026-12-29. It had 283 lines, and 20 limits came before how it works | The two results, what went wrong and what is not measured stay on the front page | Fewer readers will see the full list of limits |
 | 65 | The code has the MIT licence | Owner's decision, 2026-12-29 | Without a licence nobody may reuse it | It does not cover the insurers' documents or the quotes in `data/` |
+| 66 | Each plan's page lists what to ask the insurer: the charges, waiting periods, limits and benefits its document leaves out | Owner's request, 2026-12-29. Only 3 of the 26 Portuguese plans that cover a hospital stay say what you pay | The gap is in the documents, so no reading can fill it. The questions come from the plan's data by fixed rules (`frontend/src/questions.ts`), not from a model | Not on Irish plans, which stay as they are. Not tried with real users or insurers |
 
 ## Trial 1: table rows read without a model
 
@@ -198,6 +199,28 @@ of five documents is left out. All four misses are in one Vhi plan. The pair can
 
 **Adopted.** Both read every plan outside `data/gold`. Claude's reading is the base, and a figure the two differ on is
 shown as "readings differ" instead of a value.
+
+## Values settled by Claude: how often are they right?
+
+Written 2026-12-29, before any of these decisions were made.
+
+**Question.** Claude decided most values the two models differed on (rows 52 and 57). How often is such a decision right?
+
+**Data.** The same 20 development documents, rules v2: 78 points the two readings differ on. The 6 test documents are not
+used. The answers and all past scores stay as they are.
+
+**How.** A fresh Claude, with none of this project's history, gets both readings by name, the rules and the documents, but not the
+answers. It settles each point as rows 52 and 57 did: one reading, a value neither has, or "open". `scripts/settled_eval.py` scores it.
+
+**The weak points.** The answers were themselves made from Claude's readings, and most disputes went its way, so the score favours
+Claude. For the same reason the score is shown next to what simply keeping Claude's first reading would give. Only a few of the points
+are from Portugal and Spain, where the settled values are. France and Italy have no answers.
+
+**Rule,** on the figures it settles, all 20 documents:
+1. 90% right or more: as good as agreement. The site keeps the mark `C`.
+2. From 68% (DeepSeek alone) to 90%: the values stay, and the site gives the score where it explains `C`.
+3. Below 68%: settled figures go back to "not confirmed".
+The result is published whichever it is.
 
 ## First use of the adopted method
 

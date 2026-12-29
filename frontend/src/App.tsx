@@ -9,6 +9,7 @@ import Need from "./Need";
 import { CHARGE_LABEL, LEVEL_LABEL, PUBLIC_LABEL, gap, type Level } from "./gaps";
 import { whyUnread, type Shown } from "./flags";
 import { labels, lang, setLang, t, type Lang } from "./i18n";
+import { questions } from "./questions";
 import { reportUrl } from "./report";
 
 // The public site has no server, so `npm run build:static` leaves the chat out and opens on the plans.
@@ -246,6 +247,23 @@ function PlanView({ plan, tab }: { plan: Plan; tab: string }) {
 const noFigures = (a: Area) => a.status === "not_stated" || a.status === "excluded" || a.status === "differs";
 const factText = (status: Slot, value: string | null) => value ?? (status === "none" ? t("Nenhum", "None") : STATUS_LABEL.not_stated);
 
+function Ask({ plan }: { plan: Plan }) {
+  const [copied, setCopied] = useState(false);
+  const list = questions(plan, (area) => AREA_LABEL[area].toLowerCase());
+  if (!list.length || plan.country === "IE") return null;
+  const text = `${plan.plan_name ?? plan.product_name}\n\n${list.map((q) => `- ${q}`).join("\n")}`;
+  return (
+    <details className="border-b border-rule text-sm">
+      <summary className="min-h-11 cursor-pointer py-3 font-medium text-accent">{t("O que perguntar à seguradora", "What to ask the insurer")} ({list.length})</summary>
+      <p className="max-w-2xl text-muted">{t("O que o documento não diz, ou não conseguimos confirmar.", "What the document leaves out, or we could not confirm.")}</p>
+      <ul className="mt-2 max-w-3xl list-disc space-y-1.5 pl-5">{list.map((q) => <li key={q}>{q}</li>)}</ul>
+      <button onClick={() => navigator.clipboard.writeText(text).then(() => setCopied(true), () => setCopied(false))} className="my-3 min-h-11 rounded border border-accent px-4 text-accent">
+        <span role="status">{copied ? t("Copiado", "Copied") : t("Copiar perguntas", "Copy the questions")}</span>
+      </button>
+    </details>
+  );
+}
+
 function Benefits({ plan }: { plan: Plan }) {
   const [open, setOpen] = useState<string | null>(null);
   const pdf = (name?: string) => <Unconfirmed plan={plan} name={name} />;
@@ -259,6 +277,7 @@ function Benefits({ plan }: { plan: Plan }) {
         <Fact k={t("Franquia geral", "Plan-wide excess")} v={plan.general_excess_status === "differs" ? pdf("general_excess") : <>{factText(plan.general_excess_status, plan.general_excess && costText(plan.general_excess))}<Settled plan={plan} name="general_excess" /></>} />
         <Fact k={t("Carência geral", "General waiting")} v={plan.general_waiting_status === "differs" ? pdf("general_waiting_period_days") : <>{factText(plan.general_waiting_status, plan.general_waiting_period_days ? daysText(plan.general_waiting_period_days) : null)}<Settled plan={plan} name="general_waiting_period_days" /></>} />
       </dl>
+      <Ask plan={plan} />
       <div className="hidden grid-cols-[1.1fr_1fr_1.5fr_1.3fr_0.8fr_6.5rem] gap-4 border-b border-rule py-2 text-xs uppercase tracking-wide text-muted md:grid">
         <span>{t("Área", "Area")}</span><span>{t("Estado", "Status")}</span><span>{t("Limites", "Limits")}</span><span>{t("Paga", "You pay")}</span><span>{t("Carência", "Waiting")}</span><span aria-hidden="true">{t("Fonte", "Source")}</span>
       </div>
