@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { AREA_LABEL, brand, COUNTRIES, COUNTRY_LABEL, STATUS_LABEL, costText, limitText, planFlags, plans, slotText, waitingText, type Area, type Plan } from "./data";
+import { AREA_LABEL, brand, COUNTRIES, COUNTRY_LABEL, STATUS_LABEL, costText, limitText, planFlags, plans, slotText, waitingText, type Area, type Evidence, type Plan } from "./data";
 import { t } from "./i18n";
 import { verdict } from "./same";
 
 const name = (p: Plan) => `${brand(p.insurer)}: ${p.plan_name ?? p.product_name}`;
 
 // Everything a reader would act on. null where the value is not confirmed: shown as a link, never compared.
-function lines(a: Area): [string, string | null, string?][] {
+export function lines(a: Area): [string, string | null, string?][] {
   if (a.status === "not_stated" || a.status === "excluded" || a.status === "differs") return [];
   return [
     [t("Limites", "Limits"), a.limits_status === "differs" ? null : slotText(a.limits_status, a.limits.map(limitText)) + (a.other_rows?.length ? t(" (só o primeiro; os outros na página do plano)", " (first item only; others on the plan's page)") : ""), "limits"],
@@ -36,6 +36,17 @@ export const Settled = ({ plan, name }: { plan: Plan; name: string }) => plan.se
 export const SettledKey = ({ plans }: { plans: Plan[] }) => plans.some((p) => p.settled?.length) && (
   <p className="py-2 text-xs text-muted"><span className="rounded-sm border border-rule px-1">C</span> {t("Decidido pelo Claude a partir do PDF. É a leitura de um só modelo: confirme a citação.", "Settled by Claude from the PDF. It is one model's reading: check the quote.")}</p>
 );
+
+export function Quotes({ items, url, language }: { items: Evidence[]; url: string; language: string }) {
+  if (!items.length) return <p className="text-sm text-muted">{t("Sem citação: o documento não o indica.", "No quote: not stated in this document.")}</p>;
+  return (
+    <ul className="space-y-2">
+      {items.map((e, i) => (
+        <li key={i} className="text-sm"><a href={`${url}#page=${e.page}`} target="_blank" rel="noreferrer" aria-label={t(`Abrir o documento na página ${e.page}`, `Open the source document at page ${e.page}`)} className="mr-2 inline-block rounded bg-accent-soft px-1.5 font-mono text-xs underline">p.{e.page}</a><q lang={language} className="italic">{e.quote}</q></li>
+      ))}
+    </ul>
+  );
+}
 
 export default function Compare({ ids }: { ids?: string }) {
   const [onlyDiff, setOnlyDiff] = useState(false);

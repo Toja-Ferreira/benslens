@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   AREA_LABEL, brand, COUNTRIES, COUNTRY_LABEL, DOC_LABEL, PUBLIC_NAME, STATUS_LABEL, costText, baselines, covered, daysText, evidenceOf, lastCheck, limitText, planFlags, plans, slotText, unconfirmed, unreadPlans, waitingText,
-  type Area, type Baseline, type Evidence, type Plan, type PublicArea, type Slot, type Status,
+  type Area, type Baseline, type Plan, type PublicArea, type Slot, type Status,
 } from "./data";
 import Chat from "./Chat";
-import Compare, { Settled, SettledKey, Unconfirmed } from "./Compare";
+import Compare, { Quotes, Settled, SettledKey, Unconfirmed } from "./Compare";
+import Need from "./Need";
 import { CHARGE_LABEL, LEVEL_LABEL, PUBLIC_LABEL, gap, type Level } from "./gaps";
 import { whyUnread, type Shown } from "./flags";
 import { labels, lang, setLang, t, type Lang } from "./i18n";
@@ -43,7 +44,7 @@ export default function App() {
   const [, route, id, tab] = hash.split("/");
   const plan = route === "plan" ? plans.find((p) => p.plan_id === id) : undefined;
   const country = plan?.country ?? (isCountry(id) ? id : "PT");
-  const page = route === "compare" || route === "public" || (route === "ask" && HAS_CHAT) ? route : "plans";
+  const page = route === "compare" || route === "need" || route === "public" || (route === "ask" && HAS_CHAT) ? route : "plans";
   const link = (to: string, name: string, text: string) => <a className="py-2.5" href={to} aria-current={page === name ? "page" : undefined}>{text}</a>;
   return (
     <>
@@ -53,6 +54,7 @@ export default function App() {
           <a href="#/" className="py-2 text-lg font-semibold tracking-tight">benslens</a>
           <nav className="order-last flex w-full gap-5 text-sm sm:order-none sm:ml-auto sm:w-auto" aria-label={t("Principal", "Main")}>
             {link(`#/plans/${country}`, "plans", t("Planos", "Plans"))}
+            {link("#/need", "need", t("Por benefício", "By benefit"))}
             {link("#/compare", "compare", t("Comparar", "Compare"))}
             {link(`#/public/${country}`, "public", country === "PT" ? "SNS" : t("Sistema público", "Public healthcare"))}
             {HAS_CHAT && link("#/ask", "ask", t("Perguntar", "Ask"))}
@@ -66,7 +68,7 @@ export default function App() {
         </div>
       </header>
       <main id="main" className="mx-auto max-w-6xl px-5 pb-24 pt-8">
-        {page === "compare" ? <Compare ids={id} /> : page === "public" ? <PublicView country={country} /> : page === "ask" ? <Chat />
+        {page === "compare" ? <Compare ids={id} /> : page === "need" ? <Need area={id} /> : page === "public" ? <PublicView country={country} /> : page === "ask" ? <Chat />
           : plan ? <PlanView plan={plan} tab={tab || "benefits"} /> : <PlanList country={id === "all" ? "all" : country} />}
       </main>
       <footer className="border-t border-rule">
@@ -142,6 +144,15 @@ function PlanList({ country }: { country: Plan["country"] | "all" }) {
         <a href={`#/public/${country}`} className="mt-5 inline-flex min-h-11 items-center rounded border border-accent bg-accent-soft px-4 py-2 font-medium text-accent">
           {country === "PT" ? t("Veja primeiro o que o SNS já cobre →", "See first what the SNS already covers →") : t("Veja primeiro o que o sistema público já cobre →", "See first what public healthcare already covers →")}
         </a>
+      )}
+      {country === "PT" && (
+        <nav className="mt-6" aria-label={t("Procurar por benefício", "Find by benefit")}>
+          <p className="text-sm font-medium">{t("Quero saber de", "I want to know about")}</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {["dental", "maternity", "inpatient", "outpatient_specialist", "mental_health", "optical"].map((a) => <a key={a} href={`#/need/${a}`} className={chip(false)}>{AREA_LABEL[a]}</a>)}
+            <a href="#/need" className="inline-flex min-h-11 items-center px-2 text-sm text-accent underline underline-offset-4">{t("Outros", "Others")}</a>
+          </div>
+        </nav>
       )}
       </div>
       {country === "PT" && <Example />}
@@ -229,17 +240,6 @@ function PlanView({ plan, tab }: { plan: Plan; tab: string }) {
         {tab === "gaps" && <Gaps plan={plan} />}
       </div>
     </>
-  );
-}
-
-function Quotes({ items, url, language }: { items: Evidence[]; url: string; language: string }) {
-  if (!items.length) return <p className="text-sm text-muted">{t("Sem citação: o documento não o indica.", "No quote: not stated in this document.")}</p>;
-  return (
-    <ul className="space-y-2">
-      {items.map((e, i) => (
-        <li key={i} className="text-sm"><a href={`${url}#page=${e.page}`} target="_blank" rel="noreferrer" aria-label={t(`Abrir o documento na página ${e.page}`, `Open the source document at page ${e.page}`)} className="mr-2 inline-block rounded bg-accent-soft px-1.5 font-mono text-xs underline">p.{e.page}</a><q lang={language} className="italic">{e.quote}</q></li>
-      ))}
-    </ul>
   );
 }
 

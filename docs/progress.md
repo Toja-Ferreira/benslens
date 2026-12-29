@@ -38,5 +38,8 @@ corrected. Ireland stays as it is. No model call was paid for.
 **First impression, 2026-12-29** (rows 60 and 61): an example at the top, short insurer names, quieter warnings and an image for
 shared links.
 
+**Search by benefit, 2026-12-29** (rows 62 and 63): one page lists the 32 Portuguese plans for each benefit, and flags moved from the
+list to each plan's page.
+
 **Spent on model calls:** about $0.86 of 5 EUR, worked out from the token counts at the off-peak price (31 readings by
 DeepSeek and their corrections, 25 December).
