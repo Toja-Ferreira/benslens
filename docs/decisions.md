@@ -81,6 +81,7 @@ Strength of evidence:
 | 66 | Each plan's page lists what to ask the insurer: the charges, waiting periods, limits and benefits its document leaves out | Owner's request, 2026-12-29. Only 3 of the 26 Portuguese plans that cover a hospital stay say what you pay | The gap is in the documents, so no reading can fill it. The questions come from the plan's data by fixed rules (`frontend/src/questions.ts`), not from a model | Not on Irish plans, which stay as they are. Not tried with real users or insurers |
 | 67 | The site says how often a value marked `C` was right in a test: 52 of 63 (83%) | Measured, "Values settled by Claude" below | The rule was committed before the test. This replaces "Not measured" in rows 52 and 57 | 14 of 19 for Portugal and Spain, with answers that favour Claude. Nothing for France and Italy |
 | 68 | Documents are still read whole, without retrieval (RAG) | Measured, "Trial 4" below. Limits, charges and waiting periods right: whole 73%, pieces by section 70%, fixed-size pieces 71% | No difference shown, so the arm with the fewest parts stays: no index, no cutting, no ranking | One run, short documents. It does not show that whole is better, and says nothing about long contracts |
+| 69 | `pgvector` is removed; the database is plain Postgres 17 | Owner's decision, 2026-12-31. No code used it, and Trial 4 gave no reason to start | An unused part has to be explained and kept up to date | A database made before this still lists the extension. No tables use it |
 
 ## Trial 1: table rows read without a model
 
