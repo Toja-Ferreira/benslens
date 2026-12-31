@@ -49,5 +49,9 @@ blind: 52 of 63 right. No model call was paid for.
 **Whole document or retrieval, 2026-12-31** (row 68): 900 questions to DeepSeek on the 20 documents with known answers. No difference
 shown, so documents are still read whole.
 
-**Spent on model calls:** about $2.07 of 5 EUR, worked out from the token counts at the off-peak price: $0.86 for 31 readings by
-DeepSeek and their corrections (25 December), and at most $1.21 for the retrieval test (31 December).
+**Irish Life, January 2027 editions, 2026-12-31** (row 70): five plans read again by both models. The three reference answers keep their
+values and a warning.
+
+**Spent on model calls:** about $2.22 of 5 EUR, worked out from the token counts at the off-peak price: $0.86 for 31 readings by
+DeepSeek and their corrections (25 December), and at most $1.21 for the retrieval test and about
+$0.15 for five Irish Life plans (31 December).

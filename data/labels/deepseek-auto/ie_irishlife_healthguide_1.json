@@ -4,27 +4,44 @@
   "doc_type": "table_of_cover",
   "country": "IE",
   "language": "en",
-  "insurer": "Irish Life Health dac",
+  "insurer": "Irish Life Health",
   "product_name": "HealthGuide 1",
   "tier_count": 1,
   "plan_name": null,
   "ambiguities": [
-    "overall_annual_limit: \"Maximum amount of outpatient benefits per member per policy year €4000\" caps a block of outpatient benefits without naming the areas it applies to, so it is not recorded as an overall or area limit.",
-    "coverage.inpatient.cost_sharing: Used the first private-hospital column; Public Hospital says \"Covered\" and High-tech Hospital has different excess and 45% cover values.",
-    "coverage.day_case.cost_sharing: Used the first private-hospital column; Public Hospital says \"Covered\" while the private-hospital columns state a €100 excess per claim.",
-    "coverage.telemedicine.cost_sharing: \"Out-patient Benefits not subject to excess\" only explicitly excludes an excess and does not state whether a co-payment applies, so cost sharing is not_stated."
+    "overall_annual_limit: The €4000 'Maximum amount of all out-patient benefits listed in the out-patient section' is a block cap that does not name specific areas, so it is logged rather than recorded as an overall or area limit.",
+    "coverage[inpatient].cost_sharing: Cost sharing differs by hospital column; the first private-hospital column (Private Hospital) was used, while Public Hospital has no excess and High-tech Hospital has Beacon-only and Mater Private/Blackrock differences.",
+    "coverage[day_case].cost_sharing: Public Hospital has no excess while Private Hospital and High-tech Hospital have a €100 excess per claim; the first private-hospital column was used.",
+    "coverage[therapies].limits: Manual Lymph Drainage appears before the physiotherapy row and was treated as the area's first therapy row; later physiotherapy, occupational and speech rows are quoted in other_rows."
   ],
   "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
   "is_group_product": null,
-  "network_model": "not_stated",
-  "territorial_scope": "not_stated",
+  "network_model": "mixed",
+  "territorial_scope": "worldwide",
   "overall_limit_status": "not_stated",
   "overall_annual_limit": null,
   "general_excess_status": "not_stated",
   "general_excess": null,
   "general_waiting_status": "not_stated",
   "general_waiting_period_days": null,
-  "plan_evidence": {},
+  "plan_evidence": {
+    "network_model": [
+      {
+        "page": 2,
+        "quote": "Covered in approved clinics with our approved consultant"
+      },
+      {
+        "page": 2,
+        "quote": "Minor Injury Clinic Cover (Pay & Claim) 50% up to €200 per visit"
+      }
+    ],
+    "territorial_scope": [
+      {
+        "page": 2,
+        "quote": "Elective Procedure abroad - for procedures that are available in Ireland Covered up to the level of cover available in Ireland"
+      }
+    ]
+  },
   "coverage": [
     {
       "area": "inpatient",
@@ -32,7 +49,7 @@
       "evidence": [
         {
           "page": 1,
-          "quote": "Inpatient Consultant fees and Inpatient Scans are fully covered"
+          "quote": "Semi Private Room Covered"
         }
       ],
       "limits_status": "not_stated",
@@ -66,7 +83,7 @@
           "evidence": [
             {
               "page": 1,
-              "quote": "subject to €3,000 co- payment on certain orthopaedic procedures"
+              "quote": "subject to €3,000 co-payment on certain orthopaedic procedures"
             }
           ]
         },
@@ -81,7 +98,7 @@
           "evidence": [
             {
               "page": 1,
-              "quote": "and €500 co- payment on certain ophthalmic procedures1"
+              "quote": "€500 co-payment on certain ophthalmic procedures"
             }
           ]
         }
@@ -93,7 +110,7 @@
       "other_rows": [
         {
           "page": 1,
-          "quote": "Private Room Covered Covered subject to €200 nightly excess"
+          "quote": "Private Room Covered"
         },
         {
           "page": 1,
@@ -130,7 +147,7 @@
           "evidence": [
             {
               "page": 1,
-              "quote": "Covered subject to €100 excess per claim"
+              "quote": "Day Case Covered Covered subject to €100 excess per claim"
             }
           ]
         }
@@ -180,8 +197,8 @@
           "basis": "unspecified",
           "evidence": [
             {
-              "page": 3,
-              "quote": "Day to Day Benefits subject to excess Individual Day-to-day excess €10"
+              "page": 4,
+              "quote": "Individual Day-to-day excess €10"
             }
           ]
         }
@@ -232,7 +249,7 @@
           "evidence": [
             {
               "page": 3,
-              "quote": "Out-patient Benefits subject to excess Outpatient excess per person €1"
+              "quote": "Outpatient excess per person €1"
             }
           ]
         }
@@ -241,12 +258,7 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": [
-        {
-          "page": 3,
-          "quote": "Menopause Benefit €60 cover for initial and €60 cover for 1 follow up review consultation"
-        }
-      ]
+      "other_rows": []
     },
     {
       "area": "diagnostics",
@@ -345,7 +357,7 @@
           "evidence": [
             {
               "page": 3,
-              "quote": "Out-patient Benefits subject to excess Outpatient excess per person €1"
+              "quote": "Outpatient excess per person €1"
             }
           ]
         }
@@ -389,10 +401,6 @@
         },
         {
           "page": 3,
-          "quote": "Antenatal Class €50 towards an antenatal class"
-        },
-        {
-          "page": 3,
           "quote": "Breastfeeding Consultancy €25 x 2 sessions"
         },
         {
@@ -411,7 +419,7 @@
       "evidence": [
         {
           "page": 2,
-          "quote": "Not related to substance abuse 100 days (up to the level of Hospital Cover provided under your plan)"
+          "quote": "Psychiatric Treatment Not related to substance abuse 100 days"
         }
       ],
       "limits_status": "stated",
@@ -445,7 +453,7 @@
           "quote": "Healthy Minds Online access to mental health assessments and content and up to 6 counselling sessions via phone, chat, video or face to face"
         },
         {
-          "page": 2,
+          "page": 3,
           "quote": "Psychotherapy and counselling benefit (including practitioners at the Dean Clinic) 50% up to 12 visits capped at €300 per policy year"
         },
         {
@@ -498,7 +506,7 @@
           "evidence": [
             {
               "page": 3,
-              "quote": "Out-patient Benefits subject to excess Outpatient excess per person €1"
+              "quote": "Outpatient excess per person €1"
             }
           ]
         }
@@ -565,8 +573,8 @@
           "basis": "unspecified",
           "evidence": [
             {
-              "page": 3,
-              "quote": "Day to Day Benefits subject to excess Individual Day-to-day excess €10"
+              "page": 4,
+              "quote": "Individual Day-to-day excess €10"
             }
           ]
         }
@@ -575,46 +583,41 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": [
-        {
-          "page": 4,
-          "quote": "Laser Eye Surgery"
-        }
-      ]
+      "other_rows": []
     },
     {
       "area": "therapies",
       "status": "covered",
       "evidence": [
         {
-          "page": 4,
-          "quote": "Physiotherapist or Physical therapist €30 x 10 visits"
+          "page": 3,
+          "quote": "Manual Lymph Drainage 50% up to €25 x 5 visits"
         }
       ],
       "limits_status": "stated",
       "limits": [
         {
           "money": {
-            "amount": 30.0,
+            "amount": 25.0,
             "currency": "EUR"
           },
           "max_count": null,
           "basis": "per_visit",
           "evidence": [
             {
-              "page": 4,
-              "quote": "Physiotherapist or Physical therapist €30 x 10 visits"
+              "page": 3,
+              "quote": "Manual Lymph Drainage 50% up to €25 x 5 visits"
             }
           ]
         },
         {
           "money": null,
-          "max_count": 10,
+          "max_count": 5,
           "basis": "unspecified",
           "evidence": [
             {
-              "page": 4,
-              "quote": "Physiotherapist or Physical therapist €30 x 10 visits"
+              "page": 3,
+              "quote": "Manual Lymph Drainage 50% up to €25 x 5 visits"
             }
           ]
         }
@@ -623,9 +626,21 @@
       "cost_sharing_status": "stated",
       "cost_sharing": [
         {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 50.0,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Manual Lymph Drainage 50% up to €25 x 5 visits"
+            }
+          ]
+        },
+        {
           "kind": "excess",
           "money": {
-            "amount": 10.0,
+            "amount": 1.0,
             "currency": "EUR"
           },
           "member_pct": null,
@@ -633,7 +648,7 @@
           "evidence": [
             {
               "page": 3,
-              "quote": "Day to Day Benefits subject to excess Individual Day-to-day excess €10"
+              "quote": "Outpatient excess per person €1"
             }
           ]
         }
@@ -643,6 +658,10 @@
       "waiting_period_days": null,
       "waiting_evidence": [],
       "other_rows": [
+        {
+          "page": 4,
+          "quote": "Physiotherapist or Physical therapist €30 x 10 visits"
+        },
         {
           "page": 4,
           "quote": "Occupational therapist Visits 50% up to €35 x 10 combined visits4"
@@ -703,8 +722,8 @@
           "basis": "unspecified",
           "evidence": [
             {
-              "page": 3,
-              "quote": "Day to Day Benefits subject to excess Individual Day-to-day excess €10"
+              "page": 4,
+              "quote": "Individual Day-to-day excess €10"
             }
           ]
         }
@@ -741,6 +760,10 @@
         {
           "page": 3,
           "quote": "Psycho-oncology Counselling 50% up to €25 x 8 visits"
+        },
+        {
+          "page": 3,
+          "quote": "Post cancer treatment sleeping caps Covered up to €60 once per policy year"
         }
       ]
     },
@@ -761,7 +784,7 @@
             "currency": "EUR"
           },
           "max_count": null,
-          "basis": "unspecified",
+          "basis": "per_event",
           "evidence": [
             {
               "page": 1,

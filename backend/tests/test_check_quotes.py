@@ -77,6 +77,20 @@ def test_default_run_reports_bad_quotes_in_model_outputs_without_failing(
     assert check_quotes.main([str(tmp_path / "m-eval")]) == 1
 
 
+def test_only_the_named_old_trial_reading_is_excused(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(check_quotes, "LABELS", tmp_path)
+    monkeypatch.setattr(check_quotes, "ROOT", tmp_path / "none")
+    monkeypatch.setattr(check_quotes, "page_texts", lambda _: ["other"])
+    monkeypatch.setattr(check_quotes, "OLD_EDITION", {"tables-1/old.json"})
+    (tmp_path / "tables-1").mkdir()
+    (tmp_path / "tables-1" / "old.json").write_text(json.dumps(label(1, "Seguro")), encoding="utf-8")
+    assert check_quotes.main([]) == 0
+    report = (tmp_path / "none" / "data" / "eval" / "quote-check.md").read_text(encoding="utf-8")
+    assert "tables-1/old.json" in report
+    (tmp_path / "tables-1" / "new.json").write_text(json.dumps(label(1, "Seguro")), encoding="utf-8")
+    assert check_quotes.main([]) == 1
+
+
 def test_accents_and_spelling_must_match_but_accents_are_named() -> None:
     pages = ["correção de malformações"]
     assert not check_quotes.missing(label(1, "Correc\u0327a\u0303o de malformações"), pages)  # same letters

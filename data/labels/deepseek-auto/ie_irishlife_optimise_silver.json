@@ -4,25 +4,21 @@
   "doc_type": "table_of_cover",
   "country": "IE",
   "language": "en",
-  "insurer": "Irish Life Health dac",
+  "insurer": "Irish Life Health",
   "product_name": "Optimise Silver",
   "tier_count": 1,
   "plan_name": null,
   "ambiguities": [
-    "coverage.inpatient.cost_sharing_status: High-tech hospital rows show 55%, 40% and 90% cover; the private-hospital column was used.",
-    "coverage.diagnostics: Inpatient scans and genetic testing could both be read as diagnostics; the genetic-test row was used and inpatient scans were left to inpatient.",
-    "coverage.emergency.limits: The €75 contribution was read as the insurer's benefit cap rather than a member copayment; the less-cover reading was used.",
-    "coverage.maternity.limits: 3 nights accommodation was recorded as 3 nights per maternity event; later home-birth and grant amounts were not recorded.",
-    "coverage.mental_health.limits: 180 days has no stated period, so the basis was recorded as unspecified.",
-    "coverage.telemedicine.limits: Plain text couples Digital Doctor with Unlimited while the parsed table couples it with 50% cover x 4 consultations per year; the parsed value was used.",
-    "overall_annual_limit: Maximum amount of outpatient benefits per member per policy year €4000 is a block cap not tied to named areas, so it was not recorded at area or plan level.",
-    "network_model: Pay & Claim appears for Minor Injury Clinic, but the overall model was treated as network from the hospital list rather than mixed.",
-    "coverage.outpatient_gp: Digital Doctor was treated as telemedicine rather than general-practice cover.",
-    "coverage.pharmacy: Vaccination rows do not state prescription or pharmacy cover, so pharmacy was treated as not stated."
+    "overall_annual_limit: 'Maximum amount of all out-patient benefits listed in the out-patient section per member per policy year €4000' caps a block of benefits without naming covered areas, so it is neither an area limit nor an overall annual limit.",
+    "coverage.inpatient.cost_sharing: high-tech hospital rows show differing cover for Mater Private and Blackrock Clinic (55% semi-private room, 40% private room, 90% listed special procedures); the first private-hospital column was used and these high-tech values are logged.",
+    "coverage.mental_health.limits: the second psychiatric row states '91 days per 5 years', a period not expressible by the basis enum; under the first-row rule only the 180-day first row is recorded.",
+    "coverage.oncology.cost_sharing: Psycho-oncology Counselling could also be treated as mental health; it is assigned to oncology.",
+    "coverage.emergency: ExpressCare Clinic and Minor Injury Clinic are urgent-care style benefits but are not explicitly A&E; emergency uses A&E Cover only.",
+    "territorial_scope: emergency inpatient treatment abroad and elective procedures abroad are stated, but there is no 'Where am I covered?' statement; left not_stated."
   ],
   "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
   "is_group_product": null,
-  "network_model": "network",
+  "network_model": "mixed",
   "territorial_scope": "not_stated",
   "overall_limit_status": "not_stated",
   "overall_annual_limit": null,
@@ -33,8 +29,12 @@
   "plan_evidence": {
     "network_model": [
       {
-        "page": 1,
-        "quote": "The hospitals and treatment centres covered on this plan are set out in List 1"
+        "page": 3,
+        "quote": "MRI Scan: approved centre Covered"
+      },
+      {
+        "page": 3,
+        "quote": "MRI Scan: non approved centre €350"
       }
     ]
   },
@@ -68,6 +68,14 @@
       "waiting_period_days": null,
       "waiting_evidence": [],
       "other_rows": [
+        {
+          "page": 1,
+          "quote": "Semi Private Room Covered Covered Covered (Beacon only). Mater Private and Blackrock Clinic 55% cover."
+        },
+        {
+          "page": 1,
+          "quote": "Private Room Covered Covered Covered (Beacon Only). Mater Private and Blackrock Clinic 40% cover."
+        },
         {
           "page": 1,
           "quote": "Listed Cardiac Procedures1 - - Covered"
@@ -169,24 +177,36 @@
       "status": "covered",
       "evidence": [
         {
-          "page": 2,
-          "quote": "Genetic Testing: Test for specified genetic mutations Covered in approved clinics with our approved consultant"
+          "page": 3,
+          "quote": "MRI Scan: approved centre Covered"
         }
       ],
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "not_stated",
-      "cost_sharing": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 1.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Outpatient excess per person €1"
+            }
+          ]
+        }
+      ],
       "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
       "other_rows": [
-        {
-          "page": 3,
-          "quote": "MRI Scan: approved centre Covered"
-        },
         {
           "page": 3,
           "quote": "CT Scan: approved centre Covered"
@@ -231,7 +251,7 @@
       "evidence": [
         {
           "page": 3,
-          "quote": "A&E Cover (in choice of High Tech, Private and Public Hospitals)"
+          "quote": "€75 contribution towards A&E visit in any hi-tech, private or public hospital once per policy year"
         }
       ],
       "limits_status": "stated",
@@ -296,32 +316,32 @@
           "quote": "Public hospital cover for maternity 3 nights accommodation"
         }
       ],
-      "limits_status": "stated",
-      "limits": [
+      "limits_status": "not_stated",
+      "limits": [],
+      "limits_evidence": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
         {
-          "money": null,
-          "max_count": 3,
-          "basis": "per_event",
+          "kind": "excess",
+          "money": {
+            "amount": 1.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "unspecified",
           "evidence": [
             {
-              "page": 1,
-              "quote": "Public hospital cover for maternity 3 nights accommodation"
+              "page": 3,
+              "quote": "Outpatient excess per person €1"
             }
           ]
         }
       ],
-      "limits_evidence": [],
-      "cost_sharing_status": "not_stated",
-      "cost_sharing": [],
       "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
       "other_rows": [
-        {
-          "page": 1,
-          "quote": "Grant-in-aid amount Covered up to €3,450"
-        },
         {
           "page": 1,
           "quote": "Home birth Covered up to €3,450"
@@ -344,10 +364,6 @@
         },
         {
           "page": 3,
-          "quote": "Maternity Mental Health Support €40 x 10 sessions with Nurture"
-        },
-        {
-          "page": 3,
           "quote": "Pre/Post natal medical expenses €400"
         }
       ]
@@ -358,7 +374,7 @@
       "evidence": [
         {
           "page": 2,
-          "quote": "Not related to substance abuse 180 days (up to the level of Hospital Cover provided under your plan)"
+          "quote": "Psychiatric Treatment Not related to substance abuse 180 days (up to the level of Hospital Cover provided under your plan)"
         }
       ],
       "limits_status": "stated",
@@ -389,7 +405,11 @@
         },
         {
           "page": 2,
-          "quote": "Healthy Minds Online access to mental health assessments and content and up to 6 counselling sessions via phone, chat, video or face to face"
+          "quote": "Healthy Minds Online access to mental health assessments and content and up to 6 counselling sessions"
+        },
+        {
+          "page": 3,
+          "quote": "Maternity Mental Health Support €40 x 10 sessions with Nurture"
         }
       ]
     },
@@ -548,8 +568,24 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "not_stated",
-      "cost_sharing": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 1.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Outpatient excess per person €1"
+            }
+          ]
+        }
+      ],
       "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
@@ -602,39 +638,19 @@
       "evidence": [
         {
           "page": 2,
-          "quote": "Digital Doctor Unlimited."
+          "quote": "Digital Doctor Unlimited. See irishlifehealth.ie for further information."
         }
       ],
-      "limits_status": "stated",
-      "limits": [
+      "limits_status": "none",
+      "limits": [],
+      "limits_evidence": [
         {
-          "money": null,
-          "max_count": 4,
-          "basis": "per_year",
-          "evidence": [
-            {
-              "page": 2,
-              "quote": "50% cover x 4 consultations per year with our provider partner"
-            }
-          ]
+          "page": 2,
+          "quote": "Digital Doctor Unlimited. See irishlifehealth.ie for further information."
         }
       ],
-      "limits_evidence": [],
-      "cost_sharing_status": "stated",
-      "cost_sharing": [
-        {
-          "kind": "coinsurance",
-          "money": null,
-          "member_pct": 50.0,
-          "basis": "per_visit",
-          "evidence": [
-            {
-              "page": 2,
-              "quote": "50% cover x 4 consultations per year with our provider partner"
-            }
-          ]
-        }
-      ],
+      "cost_sharing_status": "not_stated",
+      "cost_sharing": [],
       "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
