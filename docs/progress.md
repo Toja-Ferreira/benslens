@@ -46,5 +46,8 @@ list to each plan's page.
 **Weak points, 2026-12-29** (rows 66 and 67): each plan's page lists what to ask the insurer, and the values Claude settled were tested
 blind: 52 of 63 right. No model call was paid for.
 
-**Spent on model calls:** about $0.86 of 5 EUR, worked out from the token counts at the off-peak price (31 readings by
-DeepSeek and their corrections, 25 December).
+**Whole document or retrieval, 2026-12-31** (row 68): 900 questions to DeepSeek on the 20 documents with known answers. No difference
+shown, so documents are still read whole.
+
+**Spent on model calls:** about $2.07 of 5 EUR, worked out from the token counts at the off-peak price: $0.86 for 31 readings by
+DeepSeek and their corrections (25 December), and at most $1.21 for the retrieval test (31 December).

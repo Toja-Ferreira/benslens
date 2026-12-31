@@ -17,6 +17,7 @@ in [decisions.md](decisions.md).
 | Figures two models agree on, 20 documents with known answers | 133 of 138 right (96%) |
 | Figures from DeepSeek alone, same documents | 137 of 201 right (68%) |
 | Figures two models agree on, the 6 test documents only | 36 of 40 right (90%) |
+| Whole document against retrieved pieces (RAG), one model, figures right | 73% against 70% and 71%: no difference shown, so documents are read whole (`data/eval/rag-trial.md`) |
 | Quotes in the published data found on the page they cite | all (`data/eval/quote-check.md`) |
 
 The price of agreement: about a third of the figures were left out, and the site says "not confirmed" and links to the PDF. In the 41
