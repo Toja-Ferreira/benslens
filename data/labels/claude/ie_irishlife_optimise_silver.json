@@ -4,19 +4,23 @@
   "tier_count": 1,
   "plan_name": null,
   "ambiguities": [
-    "network_model: the plan covers a set list of hospitals and approved centres (network); '(Pay & Claim)' appears only on the minor injury clinic row, so 'mixed' was not chosen",
-    "overall_annual_limit: 'Maximum amount of outpatient benefits per member per policy year €4000' is a cap on a block of benefits, not on the whole plan or a named area",
-    "coverage.inpatient.cost_sharing_status: 'Inpatient Consultant fees and Inpatient Scans are fully covered' speaks only of fees and scans; the hospital room row is a bare 'Covered', so not_stated",
-    "coverage.inpatient.cost_sharing: private hospital column used; high-tech column differs (Beacon covered; Mater Private and Blackrock Clinic 55% semi-private room, 40% private room, 90% listed special procedures)",
-    "coverage.diagnostics.cost_sharing: first row (MRI approved centre) is in the section 'not subject to excess'; the €1 outpatient excess applies only to later pathology, radiology and non-approved centre rows",
-    "coverage.emergency: ExpressCare Clinic and Minor Injury Clinic rows (75% up to €500 per visit) are printed earlier but not named as emergency; the A&E row was used as it claims less cover",
-    "coverage.maternity.limits: '3 nights accommodation' read as the cap on hospital maternity cover, not as a left-out accommodation allowance; no period is stated",
-    "coverage.maternity.cost_sharing: the €1 outpatient excess applies only to the later pre/post natal row, not to the first row",
-    "coverage.mental_health.limits: '180 days' has no stated period, so basis is unspecified",
-    "coverage.mental_health.cost_sharing: the €1 outpatient excess applies only to the later psycho-oncology row, not to the first row",
-    "coverage.dental.status: only emergency dental care is covered; routine dental care is not mentioned",
-    "coverage.therapies.status: manual lymph drainage (€40 x 5 visits) is not named as physiotherapy or another listed therapy, so not_stated",
-    "coverage.oncology.status: only cancer-related tests and an accommodation benefit are listed; cancer treatment itself is not described"
+    "overall_annual_limit: EUR 4000 per member per policy year caps all out-patient benefits as a block, without naming areas; not recorded as an area limit or overall limit",
+    "general_excess: 'Outpatient excess per person EUR 1' covers only the out-patient section subject to excess, so it is recorded on the areas with rows there, not at plan level",
+    "network_model: hospitals and centres come from List 1 and approved centres (network); 'Pay & Claim' appears only on the minor injury row, so not labelled mixed",
+    "coverage.inpatient.cost_sharing_status: consultant fees and scans are 'fully covered' but hospital accommodation is a bare 'Covered' in the private hospital column; not_stated chosen",
+    "coverage.inpatient.cost_sharing: high-tech column differs: Mater Private and Blackrock Clinic 55% cover (semi-private room), 40% (private room), 90% (listed special procedures)",
+    "coverage.outpatient_specialist.limits: Female Health Consultation (50% cover x 4 per year) and Female Fertility Assessment (EUR 60 co-payment) are printed earlier but treated as wellness items; Consultant fees row used",
+    "coverage.diagnostics.cost_sharing: first row (MRI approved centre) is not subject to excess, but pathology, radiology and non approved centre scans are; the section excess is recorded",
+    "coverage.emergency.cost_sharing: first row (ExpressCare Clinic) is not subject to excess, but A&E Cover is; the section excess is recorded",
+    "coverage.emergency.cost_sharing: '75% up to EUR 500 per visit' read as a visits row, so the 25% share has basis per_visit",
+    "coverage.maternity.limits: '3 nights accommodation' is read as a cap on the hospital stay; no period stated, so basis unspecified",
+    "coverage.maternity.cost_sharing: first row is in-patient, but Pre/Post natal medical expenses are subject to the out-patient excess; the section excess is recorded",
+    "coverage.mental_health.limits: 180 days has no stated period, so basis unspecified; the later row '91 days per 5 years' is not recorded as a limit",
+    "coverage.mental_health.cost_sharing: first row is in-patient, but Psycho-oncology Counselling is subject to the out-patient excess; the section excess is recorded",
+    "coverage.dental.status: only emergency dental care is covered; routine dental is not mentioned",
+    "coverage.therapies.status: only Manual Lymph Drainage (EUR 40 x 5 visits) is listed; no physiotherapy, occupational or speech therapy, so not_stated chosen",
+    "coverage.oncology.status: based on cancer test rows (Oncotype DX, Foundation One CDx); no general cancer treatment row",
+    "coverage.telemedicine.limits: Nurse on call is printed first but is not a doctor consultation; Digital Doctor row used"
   ],
   "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
   "is_group_product": null,
@@ -30,7 +34,7 @@
   "general_waiting_period_days": null,
   "plan_evidence": {
     "network_model": [
-      {"page": 1, "quote": "The hospitals and treatment centres covered on this plan are set out in List 1"}
+      {"page": 1, "quote": "hospitals and treatment centres covered on this plan are set out in List 1"}
     ]
   },
   "coverage": [
@@ -69,6 +73,10 @@
       "area": "diagnostics",
       "status": "covered",
       "evidence": [{"page": 3, "quote": "MRI Scan: approved centre Covered"}],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {"kind": "excess", "money": {"amount": 1, "currency": "EUR"}, "basis": "unspecified", "evidence": [{"page": 3, "quote": "Outpatient excess per person €1"}]}
+      ],
       "other_rows": [
         {"page": 3, "quote": "CT Scan: approved centre Covered"},
         {"page": 3, "quote": "PET-CT Scan: approved centre Covered"},
@@ -84,17 +92,20 @@
     {
       "area": "emergency",
       "status": "covered",
-      "evidence": [{"page": 3, "quote": "A&E Cover (in choice of High Tech, Private and Public Hospitals)"}],
+      "evidence": [{"page": 2, "quote": "Irish Life Health ExpressCare Clinic Cover 75% up to €500 per visit"}],
       "limits_status": "stated",
       "limits": [
-        {"money": {"amount": 75, "currency": "EUR"}, "basis": "per_visit", "evidence": [{"page": 3, "quote": "€75 contribution towards A&E visit"}]},
-        {"max_count": 1, "basis": "per_year", "evidence": [{"page": 3, "quote": "once per policy year"}]}
+        {"money": {"amount": 500, "currency": "EUR"}, "basis": "per_visit", "evidence": [{"page": 2, "quote": "Irish Life Health ExpressCare Clinic Cover 75% up to €500 per visit"}]}
       ],
       "cost_sharing_status": "stated",
       "cost_sharing": [
+        {"kind": "coinsurance", "member_pct": 25, "basis": "per_visit", "evidence": [{"page": 2, "quote": "Irish Life Health ExpressCare Clinic Cover 75% up to €500 per visit"}]},
         {"kind": "excess", "money": {"amount": 1, "currency": "EUR"}, "basis": "unspecified", "evidence": [{"page": 3, "quote": "Outpatient excess per person €1"}]}
       ],
-      "other_rows": []
+      "other_rows": [
+        {"page": 2, "quote": "Minor Injury Clinic Cover (Pay & Claim) 75% up to €500 per visit"},
+        {"page": 3, "quote": "€75 contribution towards A&E visit in any hi-tech, private or public hospital once per policy year"}
+      ]
     },
     {
       "area": "maternity",
@@ -104,26 +115,35 @@
       "limits": [
         {"max_count": 3, "basis": "unspecified", "evidence": [{"page": 1, "quote": "Public hospital cover for maternity 3 nights accommodation"}]}
       ],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {"kind": "excess", "money": {"amount": 1, "currency": "EUR"}, "basis": "unspecified", "evidence": [{"page": 3, "quote": "Outpatient excess per person €1"}]}
+      ],
       "other_rows": [
         {"page": 1, "quote": "Grant-in-aid amount Covered up to €3,450"},
         {"page": 1, "quote": "Home birth Covered up to €3,450"},
         {"page": 1, "quote": "Inpatient maternity consultant fees As per schedule of benefits for professional fees"},
-        {"page": 1, "quote": "Home Early Midwife Support following 1 night stay in hospital 4 x 2 hour sessions with a midwife"},
-        {"page": 1, "quote": "Home Early Midwife Support following 2 nights stay in hospital 3 x 2 hour sessions with a midwife"},
+        {"page": 1, "quote": "4 x 2 hour sessions with a midwife"},
+        {"page": 1, "quote": "3 x 2 hour sessions with a midwife"},
+        {"page": 3, "quote": "Breastfeeding Consultancy €30 x 2 sessions"},
         {"page": 3, "quote": "Pre/Post natal medical expenses €400"}
       ]
     },
     {
       "area": "mental_health",
       "status": "covered",
-      "evidence": [{"page": 2, "quote": "Not related to substance abuse 180 days"}],
+      "evidence": [{"page": 2, "quote": "Not related to substance abuse 180 days (up to the level of Hospital Cover provided under your plan)"}],
       "limits_status": "stated",
       "limits": [
         {"max_count": 180, "basis": "unspecified", "evidence": [{"page": 2, "quote": "Not related to substance abuse 180 days"}]}
       ],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {"kind": "excess", "money": {"amount": 1, "currency": "EUR"}, "basis": "unspecified", "evidence": [{"page": 3, "quote": "Outpatient excess per person €1"}]}
+      ],
       "other_rows": [
         {"page": 2, "quote": "Related to substance abuse 91 days per 5 years"},
-        {"page": 2, "quote": "up to 6 counselling sessions via phone, chat, video or face to face"},
+        {"page": 2, "quote": "Online access to mental health assessments and content and up to 6 counselling sessions via phone, chat, video or face to face"},
         {"page": 3, "quote": "Maternity Mental Health Support €40 x 10 sessions with Nurture"},
         {"page": 3, "quote": "Psycho-oncology Counselling €40 x 5 visits"}
       ]

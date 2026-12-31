@@ -7,6 +7,7 @@ The default run checks everything and writes data/eval/quote-check.md. Bad quote
 (data/labels/*-eval) are reported there but do not fail the run: they are a result, not something to correct.
 Nor do quotes that scripts/pair.py found it cannot check and listed in the published plan: it hides them, or
 shows them as read by Claude on a picture of the page ("seen", from data/settled.yaml).
+Nor does an old trial reading of a PDF that a new edition has since replaced (OLD_EDITION): still reported.
 """
 
 import json
@@ -22,6 +23,9 @@ from pypdf import PdfReader
 from pypdf.errors import PyPdfError
 
 from labelling import LABELS, ROOT, pdf_path
+
+# read from the July 2026 edition; in the January 2027 one its bad quote is on page 3 (decisions.md, row 70)
+OLD_EDITION = {"tables-1/ie_irishlife_optimise_silver.json"}
 
 logging.getLogger("pypdf").setLevel(logging.ERROR)  # font warnings; a page it cannot read fails its quotes
 
@@ -136,7 +140,8 @@ def main(argv: list[str]) -> int:
         row[1] += found
         row[2] += len(wrong)
         excused = listed_as_uncheckable(file)
-        if not argv and file.parent.name.endswith("-eval"):
+        old = f"{file.parent.name}/{file.name}" in OLD_EDITION
+        if not argv and (file.parent.name.endswith("-eval") or old):
             known += len(wrong)
         else:
             hidden = sum([page, quote] in excused for page, quote in wrong)

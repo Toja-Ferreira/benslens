@@ -4,15 +4,18 @@
   "doc_type": "table_of_cover",
   "country": "IE",
   "language": "en",
-  "insurer": "Irish Life Health",
+  "insurer": "Irish Life Health dac",
   "product_name": "BeneFit Access 300",
   "tier_count": 1,
   "plan_name": null,
   "ambiguities": [
-    "overall_annual_limit: 'Maximum amount of outpatient benefits per member per policy year €2000' is a block cap on outpatient benefits not tied to named areas, so it is not recorded as an area or plan limit.",
-    "coverage.inpatient.cost_sharing: Public Hospital is Covered with no stated excess, while High-tech Hospital is Covered (Beacon Only) subject to €300 excess per claim and €2,000 co-payment; first private-hospital column used.",
-    "day_case.cost_sharing: Public Hospital is Covered with no stated excess, while High-tech Hospital is Covered (Beacon Only) subject to €100 excess per claim; first private-hospital column used.",
-    "coverage.diagnostics.cost_sharing: The section heading says 'Out-patient Benefits not subject to excess', but the first row is a bare 'Covered'; treated as not_stated for cost sharing."
+    "overall_annual_limit: 'Maximum amount of all out-patient benefits listed in the out-patient section per member per policy year €2000' is a cap on a block of out-patient benefits, not an overall plan limit or an area limit.",
+    "coverage[inpatient].cost_sharing: Public Hospital shows no excess and High-tech Hospital states €300 excess per claim; the first private-hospital column was used.",
+    "coverage[inpatient].cost_sharing: Semi Private Room was used as the first row; the preceding 'Inpatient Consultant fees and Inpatient Scans are fully covered' statement is treated as a general note.",
+    "coverage[day_case].cost_sharing: Public Hospital shows no excess; the first private-hospital column was used, and High-tech Hospital states the same €100 excess per claim.",
+    "coverage[diagnostics].cost_sharing: 'Genetic Testing: Initial consultation' was used as the first diagnostics row; later pathology and radiology rows fall under the section-wide outpatient excess.",
+    "network_model: 'Pay & Claim' appears for one benefit alongside List 1 and approved-provider restrictions; treated as mixed network and reimbursement.",
+    "coverage[oncology].other_rows: Psycho-oncology Counselling was treated as an oncology row rather than a mental-health row."
   ],
   "prompt_sha256": "61963c26e80b65e5a5f0fa47bd8d072b916f0687aa64cce4402e34b6c6d4fb4c",
   "is_group_product": null,
@@ -27,8 +30,8 @@
   "plan_evidence": {
     "network_model": [
       {
-        "page": 2,
-        "quote": "Covered in approved clinics with our approved consultant"
+        "page": 1,
+        "quote": "The hospitals and treatment centres covered on this plan are set out in List 1"
       },
       {
         "page": 2,
@@ -77,7 +80,7 @@
           "evidence": [
             {
               "page": 1,
-              "quote": "subject to a €2,000 co-payment on certain cardiac & orthopaedic procedures"
+              "quote": "subject to a €2,000 co-payment on certain cardiac & orthopaedic procedures1"
             }
           ]
         }
@@ -93,11 +96,11 @@
         },
         {
           "page": 1,
-          "quote": "Listed Cardiac Procedures1 - - Covered (Beacon Only) subject to €300 excess per claim"
+          "quote": "Listed Cardiac Procedures1 - - Covered (Beacon Only)"
         },
         {
           "page": 1,
-          "quote": "Listed Special Procedures1 - - Covered (Beacon Only) subject to €300 excess per claim"
+          "quote": "Listed Special Procedures1 - - Covered (Beacon Only)"
         }
       ]
     },
@@ -141,7 +144,7 @@
           "evidence": [
             {
               "page": 1,
-              "quote": "subject to €2,000 co-payment on certain cardiac procedures"
+              "quote": "subject to €2,000 co-payment on certain cardiac procedures1"
             }
           ]
         }
@@ -207,6 +210,10 @@
           "evidence": [
             {
               "page": 3,
+              "quote": "Out-patient Benefits subject to excess"
+            },
+            {
+              "page": 3,
               "quote": "Outpatient excess per person €250"
             }
           ]
@@ -224,14 +231,46 @@
       "evidence": [
         {
           "page": 2,
-          "quote": "MRI Scan: approved centre Covered"
+          "quote": "Genetic Testing: Initial consultation 50% cover"
         }
       ],
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "not_stated",
-      "cost_sharing": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "coinsurance",
+          "money": null,
+          "member_pct": 50.0,
+          "basis": "per_visit",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Genetic Testing: Initial consultation 50% cover"
+            }
+          ]
+        },
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 250.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Out-patient Benefits subject to excess"
+            },
+            {
+              "page": 3,
+              "quote": "Outpatient excess per person €250"
+            }
+          ]
+        }
+      ],
       "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
@@ -239,10 +278,18 @@
       "other_rows": [
         {
           "page": 2,
-          "quote": "CT Scan: approved centre Covered"
+          "quote": "Genetic Testing: Test for specified genetic mutations Covered in approved clinics with our approved consultant"
         },
         {
           "page": 2,
+          "quote": "MRI Scan: approved centre Covered"
+        },
+        {
+          "page": 3,
+          "quote": "CT Scan: approved centre Covered"
+        },
+        {
+          "page": 3,
           "quote": "PET-CT Scan: approved centre Covered"
         },
         {
@@ -314,6 +361,10 @@
           "evidence": [
             {
               "page": 3,
+              "quote": "Out-patient Benefits subject to excess"
+            },
+            {
+              "page": 3,
               "quote": "Outpatient excess per person €250"
             }
           ]
@@ -342,7 +393,7 @@
             "currency": "EUR"
           },
           "max_count": null,
-          "basis": "per_event",
+          "basis": "unspecified",
           "evidence": [
             {
               "page": 1,
@@ -362,6 +413,10 @@
         {
           "page": 1,
           "quote": "Inpatient maternity consultant fees Covered up to €296"
+        },
+        {
+          "page": 1,
+          "quote": "GentleBirth App See handbook for details"
         }
       ]
     },
@@ -403,10 +458,6 @@
         {
           "page": 2,
           "quote": "Healthy Minds Online access to mental health assessments and content and up to 6 counselling sessions"
-        },
-        {
-          "page": 3,
-          "quote": "Psycho-oncology Counselling €40 x 5 visits"
         }
       ]
     },
@@ -448,6 +499,10 @@
           "member_pct": null,
           "basis": "unspecified",
           "evidence": [
+            {
+              "page": 3,
+              "quote": "Out-patient Benefits subject to excess"
+            },
             {
               "page": 3,
               "quote": "Outpatient excess per person €250"
@@ -527,6 +582,10 @@
           "evidence": [
             {
               "page": 3,
+              "quote": "Out-patient Benefits subject to excess"
+            },
+            {
+              "page": 3,
               "quote": "Outpatient excess per person €250"
             }
           ]
@@ -565,8 +624,28 @@
       "limits_status": "not_stated",
       "limits": [],
       "limits_evidence": [],
-      "cost_sharing_status": "not_stated",
-      "cost_sharing": [],
+      "cost_sharing_status": "stated",
+      "cost_sharing": [
+        {
+          "kind": "excess",
+          "money": {
+            "amount": 250.0,
+            "currency": "EUR"
+          },
+          "member_pct": null,
+          "basis": "unspecified",
+          "evidence": [
+            {
+              "page": 3,
+              "quote": "Out-patient Benefits subject to excess"
+            },
+            {
+              "page": 3,
+              "quote": "Outpatient excess per person €250"
+            }
+          ]
+        }
+      ],
       "cost_sharing_evidence": [],
       "waiting_status": "not_stated",
       "waiting_period_days": null,
@@ -595,7 +674,7 @@
             "currency": "EUR"
           },
           "max_count": null,
-          "basis": "per_event",
+          "basis": "unspecified",
           "evidence": [
             {
               "page": 1,
@@ -611,7 +690,24 @@
       "waiting_status": "not_stated",
       "waiting_period_days": null,
       "waiting_evidence": [],
-      "other_rows": []
+      "other_rows": [
+        {
+          "page": 1,
+          "quote": "Repatriation expenses Covered up to €1 million"
+        },
+        {
+          "page": 1,
+          "quote": "Expenses for companion who remains with you Covered up to €1,000"
+        },
+        {
+          "page": 1,
+          "quote": "Companion repatriation expenses Covered up to €1,000"
+        },
+        {
+          "page": 1,
+          "quote": "24 hour telephone assistance Covered"
+        }
+      ]
     },
     {
       "area": "telemedicine",

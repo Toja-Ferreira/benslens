@@ -5,9 +5,9 @@ Spelling, accents and numbers must match.
 
 | Folder | Files | Quotes | Problems |
 |---|---|---|---|
-| `automatic` | 48 | 2190 | 32 |
-| `claude` | 74 | 2979 | 26 |
-| `deepseek-auto` | 48 | 2171 | 17 |
+| `automatic` | 48 | 2209 | 32 |
+| `claude` | 74 | 2988 | 26 |
+| `deepseek-auto` | 48 | 2180 | 17 |
 | `deepseek-eval` | 6 | 216 | 0 |
 | `deepseek-files-eval` | 26 | 941 | 0 |
 | `files-1` | 3 | 164 | 0 |
@@ -17,7 +17,7 @@ Spelling, accents and numbers must match.
 | `gemini-flash-eval` | 19 | 633 | 2 |
 | `gold` | 26 | 851 | 0 |
 | `local` | 26 | 900 | 0 |
-| `tables-1` | 3 | 160 | 0 |
+| `tables-1` | 3 | 160 | 1 |
 | `tables-2` | 3 | 160 | 0 |
 | `tables-3` | 3 | 170 | 0 |
 
@@ -98,3 +98,4 @@ Spelling, accents and numbers must match.
 - `deepseek-auto/pt_multicare_60mais.json`, not on page 11: 'Medicina Online, serviços de assistência prestados através de telefone ou de canais digitais, incluindo videoconsulta;'
 - `gemini-flash-eval/ie_laya_companycare_plus.json`, not on page 1: 'up to €3,500 per year towards homebirth costs'
 - `gemini-flash-eval/pt_novobanco_saude_negocios.json`, not on page 1: 'Cirurgias e/ou tratamentos destinadas à correcção de malformações congénitas'
+- `tables-1/ie_irishlife_optimise_silver.json`, not on page 2: 'Postnatal Domestic Cleaning Support Covered up to €60 for a 2 hour cleaning session three times per year'
