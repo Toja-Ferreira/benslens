@@ -19,7 +19,7 @@ structured, evaluated data + gaps vs statutory baseline.
 - Gap flags are computed from Plan + Baseline, never stored in Plan. The Baseline is data/baseline/, built by scripts/baseline.py.
 
 ## Stack
-Python 3.12, FastAPI, SQLAlchemy, Postgres+pgvector, Docker,
+Python 3.12, FastAPI, SQLAlchemy, Postgres, Docker,
 React+TypeScript (frontend/), GitHub Actions.
 
 ## Models
