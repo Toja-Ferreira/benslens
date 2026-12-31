@@ -201,6 +201,37 @@ of five documents is left out. All four misses are in one Vhi plan. The pair can
 **Adopted.** Both read every plan outside `data/gold`. Claude's reading is the base, and a figure the two differ on is
 shown as "readings differ" instead of a value.
 
+## Trial 4: whole document or retrieved pieces (RAG)
+
+Written 2026-12-31, before any of these documents was read this way. Scripts: `scripts/trial_rag.py`, `scripts/rag_embed.py`. Result:
+`data/eval/rag-trial.md`.
+
+**Question.** The models here read whole documents. That was chosen from their size (60 of 75 have 4 pages or fewer) and never
+tested. Would a model answer better from retrieved pieces?
+
+**Arms.** The same 300 questions in each: 15 benefits in the 20 development documents. Same model, rules (v2) and settings, and the same
+note saying which plan to read. Only the text differs:
+- `whole`: all of the document's text.
+- `simple`: pieces of 1,000 characters with 200 of overlap, a common default, and the best 4.
+- `sections`: pieces cut at headings, found by font size, bold text and wording, each with its headings in front. Up to the same 4,000 characters.
+
+Pieces are ranked by Qwen3-Embedding-4B on this computer, with each benefit's names in three languages as the question.
+
+**Measures.** Main one: limits, charges and waiting periods right, where the known answer or any arm has one. Also: whether the
+benefit is covered, what was invented or missed, and whether the text shown held the quotes of the known answer (needs no model).
+
+**Rule.** One arm is better than another only if it gets at least 5 points more figures right **and** luck alone would do that less than 1
+time in 20 (exact McNemar test). Otherwise the result is "no difference shown".
+- If a retrieval arm is better than `whole`, it is tried in the real reading next.
+- If not, documents are still read whole.
+
+**Limits.** One run per question. The known answers came from models that read whole documents, which may favour `whole`. These documents
+are short, so four pieces are about half of one: this says nothing about contracts of 100 pages. One question per benefit is easier on
+retrieval than the real reading, which asks for all 15 at once. A low thinking setting is used to keep the cost down, so the scores do not
+compare with others here.
+
+**Cost.** Off-peak only. The script stops at $1.60, counted without the discount for repeated text.
+
 ## Values settled by Claude: how often are they right?
 
 Written 2026-12-29, before any of these decisions were made.
