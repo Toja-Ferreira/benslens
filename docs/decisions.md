@@ -80,6 +80,7 @@ Strength of evidence:
 | 65 | The code has the MIT licence | Owner's decision, 2026-12-29 | Without a licence nobody may reuse it | It does not cover the insurers' documents or the quotes in `data/` |
 | 66 | Each plan's page lists what to ask the insurer: the charges, waiting periods, limits and benefits its document leaves out | Owner's request, 2026-12-29. Only 3 of the 26 Portuguese plans that cover a hospital stay say what you pay | The gap is in the documents, so no reading can fill it. The questions come from the plan's data by fixed rules (`frontend/src/questions.ts`), not from a model | Not on Irish plans, which stay as they are. Not tried with real users or insurers |
 | 67 | The site says how often a value marked `C` was right in a test: 52 of 63 (83%) | Measured, "Values settled by Claude" below | The rule was committed before the test. This replaces "Not measured" in rows 52 and 57 | 14 of 19 for Portugal and Spain, with answers that favour Claude. Nothing for France and Italy |
+| 68 | Documents are still read whole, without retrieval (RAG) | Measured, "Trial 4" below. Limits, charges and waiting periods right: whole 73%, pieces by section 70%, fixed-size pieces 71% | No difference shown, so the arm with the fewest parts stays: no index, no cutting, no ranking | One run, short documents. It does not show that whole is better, and says nothing about long contracts |
 
 ## Trial 1: table rows read without a model
 
@@ -231,6 +232,20 @@ retrieval than the real reading, which asks for all 15 at once. A low thinking s
 compare with others here.
 
 **Cost.** Off-peak only. The script stops at $1.60, counted without the discount for repeated text.
+
+**Result, 2026-12-31: no difference shown.** All 900 questions were answered (`data/eval/rag-trial.md`). Of 216 figures, `whole` got 157
+right, `simple` 153 and `sections` 151. The gaps are 2 and 3 points, and luck explains them easily (p = 0.67 and 0.46). By the rule,
+documents are still read whole.
+
+**Seen afterwards, not part of the rule:**
+- Cutting at headings did help the search: the quotes behind the known answers were in the text shown 97% of the time, against 89% for
+  fixed-size pieces. It did not lead to more figures right.
+- Fixed-size pieces said "not stated" 13 times where the document says something. `whole` did 3 times and `sections` 2.
+- Pieces halved the document text sent (about 3,900 characters a question, against 7,600), but the rules sent with each question are
+  longer than either, so the saving is small.
+
+**Cost.** At most $1.14 for the run and $0.07 for a first try on one plan outside the test, `pt_medis_individual`. After that try, and
+before the run, the cap was raised from $0.90 to $1.60.
 
 ## Values settled by Claude: how often are they right?
 

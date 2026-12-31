@@ -303,9 +303,7 @@ def report() -> int:
         rows = records()
         kept = {f"{r['id']}|{r['area']}|{r['arm']}": r["answer"] for r in rows if r["id"] in split_ids("dev")}
         cost = sum(r["usd"] for r in rows)
-        ANSWERS.write_text(
-            json.dumps({"usd": round(cost, 3), "answers": kept}, indent=0) + "\n", encoding="utf-8"
-        )
+        ANSWERS.write_text(json.dumps({"usd": round(cost, 3), "answers": kept}) + "\n", encoding="utf-8")
     saved = json.loads(ANSWERS.read_text(encoding="utf-8"))
     ids, answers = split_ids("dev"), saved["answers"]
     points: dict[tuple[str, str, str], dict[str, bool | None]] = {}
